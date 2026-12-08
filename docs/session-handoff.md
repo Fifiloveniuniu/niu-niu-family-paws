@@ -1,3 +1,9 @@
+## Delivered fifty-card collection — 2026-12-08
+
+PRs [228](https://github.com/Fifiloveniuniu/niu-niu-family-paws/pull/228), [229](https://github.com/Fifiloveniuniu/niu-niu-family-paws/pull/229) and [230](https://github.com/Fifiloveniuniu/niu-niu-family-paws/pull/230) merged through protected stack231 as GitHub-verified `b89906e613d4492b81c4d62a3905aef8ad2f13fa`. All PR checks passed; API-layer approval tests independently use the fifty-ID contract. Automatic release [48046613817](https://github.com/Fifiloveniuniu/niu-niu-family-paws/actions/runs/48046613817) succeeded; exact hosted manifest, public pages, API and protected-access verification passed. Fresh headless hosted Chrome also verified all six navbar languages, protected Branding and every new artwork/font asset.
+
+Final follow-up on branding/svg-license-notices adds source-license metadata to editable SVGs, distinguishes repeated reverse motifs with contextual original vector illustrations, and softens abstract corners. It preserves all fifty designs and the approved contact/QR geometry. Node24 build, all118 unit tests, API/format and all nine headless Chrome journeys pass on this follow-up; the complete PDF/PNG exports were regenerated and reviewed. Focused signed PR delivery is next.
+
 ## Current collection revision — 2026-12-08
 
 Latest target is exactly 50 cards, preserving the original fourteen IDs. Six languages (EN/zh/es/tl/vi/ko) in navbar and card previews/paired downloads. Approved localized names are in business.json. New TL/VI/KO catalogs have an initial machine-assisted translation pass, with Branding controls and approved business names manually set; do not claim native review of every app string. New owner-approved species rabbit/mouse are informational, not new pricing rules.

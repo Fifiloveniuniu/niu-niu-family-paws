@@ -1,5 +1,5 @@
 import QRCode from 'qrcode';
-import { cardIcons } from './card-icons.mjs';
+import { cardIcons, cardIconLicense } from './card-icons.mjs';
 import { cardDesigns, cardStyles } from './card-designs.mjs';
 export { cardStyles } from './card-designs.mjs';
 export const cardArtworkAsset = (style) => cardDesigns[style]?.illustration?.asset;
@@ -446,7 +446,7 @@ export function renderBusinessCard(
       displayName +
       ': ' +
       faceNames[title.endsWith(': front') ? 0 : title.endsWith(': back') ? 1 : 2];
-    return `<svg xmlns="http://www.w3.org/2000/svg" xml:lang="${language}" data-card-style="${style}" ${dimensions} role="img" aria-labelledby="${titleId}"><title id="${titleId}">${xml(accessibleTitle)}</title>${styles}<metadata>${xml(licenses)}</metadata>${body}</svg>`;
+    return `<svg xmlns="http://www.w3.org/2000/svg" xml:lang="${language}" data-card-style="${style}" ${dimensions} role="img" aria-labelledby="${titleId}"><title id="${titleId}">${xml(accessibleTitle)}</title>${styles}<metadata>${xml(cardIconLicense)}\n${xml(licenses)}</metadata>${body}</svg>`;
   };
   return {
     'front.svg': svg(front, business.name + ': front'),
