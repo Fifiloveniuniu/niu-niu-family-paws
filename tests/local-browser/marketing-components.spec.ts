@@ -178,26 +178,27 @@ test('live estimate preserves exact band boundaries, units, holiday totals and r
     });
   });
   await page.goto('/pricing/?lang=en#price-calculator');
-  const calculator = page.locator('#price-calculator');
+  await page.getByRole('button', { name: 'Build estimate', exact: true }).click();
+  const calculator = page.locator('.public-estimate-dialog');
   await calculator.getByLabel('Weight', { exact: true }).fill('8');
   await calculator.getByLabel('Arrival date', { exact: true }).fill('2026-12-24');
   await calculator.getByLabel('Pickup date', { exact: true }).fill('2026-12-26');
-  await expect(calculator.locator('output')).toHaveText('$166.40');
+  await expect(calculator.locator('.estimate-grand-total output')).toHaveText('$166.40');
   const initialReads = reads; // React development StrictMode can replay the initial read.
   await expect(page.locator('tr[data-estimate-match]')).toHaveCount(1);
   await expect(page.locator('tr[data-estimate-match]')).toContainText('Matches your estimate');
   await expect(calculator.locator('dl')).toContainText('20%');
   await expect(calculator.locator('.price-calculator-holidays')).toContainText('Dec 25, 2026');
   await chooseCalculator(page, 'Weight unit', 'kg');
-  await expect(calculator.locator('output')).toHaveText('$166.40');
+  await expect(calculator.locator('.estimate-grand-total output')).toHaveText('$166.40');
   await chooseCalculator(page, 'Weight unit', 'lb');
   await expect(calculator.getByLabel('Weight', { exact: true })).toHaveValue('8');
   await calculator.getByLabel('Weight', { exact: true }).fill('11.5');
-  await expect(calculator.locator('output')).toHaveText('$176.00');
+  await expect(calculator.locator('.estimate-grand-total output')).toHaveText('$176.00');
   await calculator.getByLabel('Weight', { exact: true }).fill('15.5');
   await expect(calculator).toContainText('No published rate matches these details');
   await expect(page.locator('tr[data-estimate-match]')).toHaveCount(0);
-  await expect(calculator.locator('output')).toHaveCount(0);
+  await expect(calculator.locator('.estimate-grand-total output')).toHaveCount(0);
   await calculator.getByLabel('Weight', { exact: true }).fill('0');
   await expect(calculator).toContainText('Enter a positive weight');
   await calculator.getByLabel('Weight', { exact: true }).fill('8');
@@ -231,22 +232,24 @@ test('listed service prices require an explicit matching category and unavailabl
         }),
   );
   await page.goto('/pricing/?lang=en');
-  const calculator = page.locator('#price-calculator');
+  await page.getByRole('button', { name: 'Build estimate', exact: true }).click();
+  const calculator = page.locator('.public-estimate-dialog');
   await chooseCalculator(page, 'Service', 'grooming');
   await chooseCalculator(page, 'Pet type', 'cat');
-  await expect(calculator.locator('output')).toHaveCount(0);
+  await expect(calculator.locator('.estimate-grand-total output')).toHaveCount(0);
   const catBath = rates.find(
     (rate) => rate.active && rate.kind === 'service' && rate.species === 'cat',
   )!;
-  await chooseCalculator(page, 'Listed service category', catBath.id);
-  await expect(calculator.locator('output')).toHaveText('$95.00');
+  await chooseCalculator(page, 'Service category', catBath.id);
+  await expect(calculator.locator('.estimate-grand-total output')).toHaveText('$95.00');
   await chooseCalculator(page, 'Pet type', 'rabbit');
   await expect(calculator).toContainText('No published rate matches');
-  await expect(calculator.locator('output')).toHaveCount(0);
+  await expect(calculator.locator('.estimate-grand-total output')).toHaveCount(0);
   unavailable = true;
   await page.reload();
+  await page.getByRole('button', { name: 'Build estimate', exact: true }).click();
   await expect(calculator).toContainText('Current rates are unavailable');
-  await expect(calculator.locator('output')).toHaveCount(0);
+  await expect(calculator.locator('.estimate-grand-total output')).toHaveCount(0);
 });
 
 test('refined cinematic journey preserves chapter controls, reordered content and readable surfaces', async ({
@@ -423,7 +426,8 @@ test('pricing reuses keyboard dropdowns and bounded calendars on desktop and pho
   for (const width of [1440, 390, 320]) {
     await page.setViewportSize({ width, height: 900 });
     await page.goto('/pricing/?lang=en#price-calculator');
-    const calculator = page.locator('#price-calculator');
+    await page.getByRole('button', { name: 'Build estimate', exact: true }).click();
+    const calculator = page.locator('.public-estimate-dialog');
     const pet = calculator.getByRole('combobox', { name: 'Pet type', exact: true });
     await chooseCalculator(page, 'Pet type', 'dog');
     await pet.focus();
@@ -450,7 +454,7 @@ test('pricing reuses keyboard dropdowns and bounded calendars on desktop and pho
     await expect(pickupCalendar.locator('[data-date="2026-12-24"]')).toBeDisabled();
     await pickupCalendar.locator('[data-date="2026-12-27"]').click();
     await expect(pickup).toHaveValue('2026-12-27');
-    await expect(page.getByRole('dialog')).toHaveCount(0);
+    await expect(page.locator('.custom-date-options')).toHaveCount(0);
   }
 });
 

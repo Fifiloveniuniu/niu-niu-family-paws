@@ -207,8 +207,7 @@ export default function MarketingBrandGuide({ topic = 'overview' }: { topic?: st
         <>
           <img className="brand-doc-hero" src={assets['calculator-scale']} alt="" />
           <p>{uiText('ui.publicCalculator.intro')}</p>
-          <p>{uiText('ui.publicCalculator.boardingNote')}</p>
-          <p>{uiText('ui.publicCalculator.serviceNote')}</p>
+          <p>{uiText('ui.publicCalculator.estimateRules')}</p>
           <a className="brand-guide-download" href="/pricing/#price-calculator">
             {uiText('ui.publicCalculator.try')} ↗
           </a>

@@ -1,0 +1,78 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { initialPricing } from '../apps/api/src/pricing.ts';
+import {
+  newEstimatePet,
+  newEstimateService,
+  estimatePublicVisit,
+  convertPublicWeight,
+  listedEstimateServices,
+} from '../packages/pricing/public-estimate.ts';
+function pet(id = 'one') {
+  const value = newEstimatePet(id);
+  value.weight = '8';
+  Object.assign(value.services[0], { arrival: '2030-01-01', pickup: '2030-01-03' });
+  return value;
+}
+test('combined estimates itemize pets, service ranges, holidays and matched rows', () => {
+  const config = initialPricing();
+  config.holidays = ['2030-01-02'];
+  const first = pet();
+  const second = pet('two');
+  second.services[0].pickup = '2030-01-01';
+  const listed = listedEstimateServices(config, 'dog')[0];
+  first.services.push({ ...newEstimateService('bath'), kind: 'grooming', category: listed.id });
+  const quote = estimatePublicVisit(config, [first, second]);
+  assert.equal(quote.lines.length, 3);
+  assert.deepEqual(quote.lines[0].holidayDates, ['2030-01-02']);
+  assert.equal(
+    quote.totalCents,
+    quote.lines.reduce((sum, line) => sum + line.totalCents, 0),
+  );
+  assert.equal(quote.lines[1].totalCents, listed.minCents);
+  assert.equal(quote.rateIds.length, 2);
+  first.services.pop();
+  assert.equal(estimatePublicVisit(config, [first, second]).rateIds.length, 1);
+});
+test('unit round trips retain exact boarding band boundaries', () => {
+  const config = initialPricing();
+  const value = pet();
+  const original = estimatePublicVisit(config, [value]);
+  let converted = value;
+  for (let index = 0; index < 10; index++)
+    converted = convertPublicWeight(convertPublicWeight(converted, 'kg'), 'lb');
+  assert.equal(converted.weight, '8');
+  assert.equal(estimatePublicVisit(config, [converted]).totalCents, original.totalCents);
+  assert.deepEqual(estimatePublicVisit(config, [converted]).rateIds, original.rateIds);
+});
+test('incomplete, invalid and unavailable lines prevent a misleading grand total', () => {
+  const config = initialPricing();
+  for (const patch of [
+    { arrival: '2030-02-30' },
+    { pickup: '2029-01-01' },
+    { startTime: '12:00', endTime: '' },
+    { arrival: '2030-01-01', pickup: '2030-01-01', startTime: '13:00', endTime: '12:00' },
+    { kind: 'grooming', category: '' },
+  ]) {
+    const value = pet();
+    Object.assign(value.services[0], patch);
+    assert.equal(estimatePublicVisit(config, [value]).totalCents, null);
+  }
+  const cat = { ...pet(), species: 'cat' };
+  assert.equal(estimatePublicVisit(config, [cat]).totalCents, null);
+  assert.equal(estimatePublicVisit(null, [pet()]).totalCents, null);
+});
+test('inclusive boarding overlaps are rejected per pet, separate ranges and pets are allowed', () => {
+  const config = initialPricing();
+  const value = pet();
+  value.services.push({
+    ...newEstimateService('second'),
+    arrival: '2030-01-03',
+    pickup: '2030-01-04',
+  });
+  assert.equal(estimatePublicVisit(config, [value]).lines[0].issue, 'overlap');
+  assert.equal(estimatePublicVisit(config, [value]).totalCents, null);
+  value.services[1].arrival = '2030-01-04';
+  assert.ok(estimatePublicVisit(config, [value]).totalCents > 0);
+  assert.ok(estimatePublicVisit(config, [pet(), pet('two')]).totalCents > 0);
+});

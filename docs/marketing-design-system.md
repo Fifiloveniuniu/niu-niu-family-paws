@@ -83,3 +83,7 @@ Home retains all nine cinematic chapters as brief introductions. Full family quo
 Service discovery uses three aligned columns on desktop and one row per service on phones. The opening illustration uses a warm-white arch, pale sky/mint landscape and a soft apricot sun. Preparation uses four shared inline icons. Pricing begins directly with the estimate rather than repeated shortcut navigation.
 
 FAQ expansion uses shared AnimatedDisclosure: native details/summary semantics,220ms interruptible height motion, keyboard support and instant reduced-motion fallback. Answer links and text share one aligned content wrapper.
+
+### Multi-pet estimates
+
+Pricing uses one illustrated entry and the shared accessible modal, selects and date picker. Pet details are entered once; each pet can have multiple itemized services with separate date ranges and optional preferred times. A persistent combined total and per-pet subtotals use existing published rates. Incomplete lines withhold the total. Configured holiday dates are explicit; time preferences never imply availability or hourly rates. White surfaces, subtle separators and shared evergreen actions keep the form readable without nested decorative boxes.
