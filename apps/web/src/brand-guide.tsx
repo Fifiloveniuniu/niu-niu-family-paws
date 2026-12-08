@@ -142,6 +142,8 @@ export default function BrandGuide({
         <div className="brand-art-samples">
           <img src={business.marketingArtwork.carePets} alt={text('carePets')} />
           <img src={business.marketingArtwork.gentleGrooming} alt={text('gentleGrooming')} />
+          <img src={business.marketingArtwork.rabbitCare} alt={text('rabbitCare')} />
+          <img src={business.marketingArtwork.mouseCare} alt={text('mouseCare')} />
         </div>
         <p className="brand-visual-caption">{text('artCaption')}</p>
       </section>

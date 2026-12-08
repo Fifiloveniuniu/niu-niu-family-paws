@@ -29,3 +29,7 @@ output/business-card/
 
 output/brand-research/
 output/pdf/
+
+# Raw design-review captures; curated contact sheets live in docs/review.
+docs/review/card-gallery-*.png
+test-results-fifty-followup/

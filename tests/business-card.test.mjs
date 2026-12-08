@@ -192,5 +192,79 @@ test('clean QR remains readable under reduced size, desaturation and mild blur',
   assert.ok(illustrated['back.svg'].includes('408-596-3152'));
   const { getCardElements } = await import('../packages/brand/render-card.mjs');
   const elements = getCardElements(business, 'illustrated');
-  assert.equal(elements.qr.background, elements.backBackground.fill);
+  const { data, info } = await sharp(Buffer.from(illustrated['back.svg']))
+    .resize(1050)
+    .ensureAlpha()
+    .raw()
+    .toBuffer({ resolveWithObject: true });
+  const color = elements.qr.background
+    .slice(1)
+    .match(/../g)
+    .map((value) => parseInt(value, 16));
+  for (const [x, y] of [
+    [elements.qr.x - 3, elements.qr.y + elements.qr.size / 2],
+    [elements.qr.x + 2, elements.qr.y + 2],
+  ]) {
+    const at = (Math.round(y) * info.width + Math.round(x)) * 4;
+    color.forEach((channel, i) =>
+      assert.ok(
+        Math.abs(data[at + i] - channel) < 3,
+        'QR quiet zone must match its actual card surface',
+      ),
+    );
+  }
+});
+
+test('the fifty-card collection preserves the original fourteen and uses original local campaign artwork', async () => {
+  assert.equal(cardStyles.length, 50);
+  assert.deepEqual(cardStyles.slice(0, 14), [
+    'classic',
+    'soft',
+    'minimal',
+    'illustrated',
+    'artist',
+    'portrait',
+    'pop',
+    'journey',
+    'tangerine',
+    'mosaic',
+    'abstract',
+    'confetti',
+    'rosette',
+    'modern',
+  ]);
+  assert.ok(Object.keys(business.marketingArtwork).length >= 22);
+  for (const path of Object.values(business.marketingArtwork)) {
+    assert.ok(path.startsWith('/images/branding/') && path.endsWith('-original.png'));
+    const bytes = await readFile(new URL('../public' + path, import.meta.url));
+    assert.ok(bytes.length > 1000);
+  }
+  const { cardDesigns } = await import('../packages/brand/card-designs.mjs');
+  const signatures = cardStyles.map((id) => JSON.stringify(cardDesigns[id]));
+  assert.equal(new Set(signatures).size, 50);
+  const rendered = await businessCardAssets(undefined, 'zh', 'cuddle');
+  assert.ok(rendered['front.svg'].includes('data-card-illustration="carePets"'));
+  assert.ok(!/href="\//.test(rendered['front.svg']), 'Editable export must embed its illustration');
+  const nameText = [...rendered['back.svg'].matchAll(/<text[^>]*>(.*?)<\/text>/g)]
+    .map((m) => m[1])
+    .join(' ');
+  assert.ok(!nameText.includes(business.legalName));
+  assert.ok(!rendered['back.svg'].includes('data-card-element="backName"'));
+});
+
+test('reverse contacts align with QR centers and QR uses the uninterrupted card surface', async () => {
+  const { cardDesigns } = await import('../packages/brand/card-designs.mjs');
+  const { getCardElements } = await import('../packages/brand/render-card.mjs');
+  for (const id of cardStyles) {
+    const design = cardDesigns[id],
+      elements = getCardElements(business, id);
+    assert.equal(elements.qr.background, design.palette.back, id + ' has no special QR field');
+    if (['right', 'left', 'sideTitle', 'letterhead'].includes(design.backLayout)) {
+      const contactCenter = (elements.wechatValue.y + elements.phoneValue.y) / 2 - 16;
+      assert.equal(contactCenter, elements.qr.y + elements.qr.size / 2, id + ' vertical balance');
+    }
+    const rendered = await businessCardAssets(undefined, 'en', id);
+    assert.ok(!rendered['back.svg'].includes('data-card-element="backName"'));
+    assert.ok(!rendered['back.svg'].includes('data-card-element="divider"'));
+  }
 });

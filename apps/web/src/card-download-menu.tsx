@@ -3,16 +3,20 @@ import { useDropdownState } from './dropdown-state';
 import useAnchoredPopover from './use-anchored-popover';
 import Icon from './icons';
 import IconButton from './icon-button';
+import Button from './button';
 import { uiText } from './i18n';
 import type { CardDownloadFormat } from './card-downloads';
 const text = (key: string) => uiText('ui.branding.' + key);
 export default function CardDownloadMenu({
   disabled,
   onDownload,
+  collection = false,
 }: {
   disabled: boolean;
+  collection?: boolean;
   onDownload: (format: CardDownloadFormat) => Promise<void>;
 }) {
+  const Trigger = collection ? Button : IconButton;
   const [open, setOpen] = useDropdownState(false);
   const root = React.useRef<HTMLDivElement>(null);
   const popup = React.useRef<HTMLDivElement>(null);
@@ -57,8 +61,8 @@ export default function CardDownloadMenu({
         }
       }}
     >
-      <IconButton
-        aria-label={text('downloadBoth')}
+      <Trigger
+        aria-label={text(collection ? 'exportAll' : 'downloadBoth')}
         disabled={disabled}
         aria-haspopup="menu"
         aria-expanded={open}
@@ -69,7 +73,8 @@ export default function CardDownloadMenu({
         }}
       >
         <Icon name="download" />
-      </IconButton>
+        {collection && text('exportAll')}
+      </Trigger>
       {open && (
         <div
           id={id}
@@ -79,20 +84,22 @@ export default function CardDownloadMenu({
           aria-label={text('downloadFormat')}
           className="branding-download-options"
         >
-          {(['pdf', 'png', 'svg'] as const).map((format) => (
-            <button
-              key={format}
-              type="button"
-              role="menuitem"
-              onClick={() => {
-                close();
-                focusTrigger();
-                void onDownload(format);
-              }}
-            >
-              {text('format' + format)}
-            </button>
-          ))}
+          {(collection ? (['pdf', 'png'] as const) : (['pdf', 'png', 'svg'] as const)).map(
+            (format) => (
+              <button
+                key={format}
+                type="button"
+                role="menuitem"
+                onClick={() => {
+                  close();
+                  focusTrigger();
+                  void onDownload(format);
+                }}
+              >
+                {text((collection ? 'collectionFormat' : 'format') + format)}
+              </button>
+            ),
+          )}
         </div>
       )}
     </div>

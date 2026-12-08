@@ -9,6 +9,10 @@ import type { PriceRate } from '../../../packages/pricing/calculations';
 import './price-name-editor.css';
 
 type NameLanguage = 'en' | 'zh' | 'es';
+const nameLanguages = supportedLanguages.filter(
+  (language): language is Extract<(typeof supportedLanguages)[number], { code: NameLanguage }> =>
+    ['en', 'zh', 'es'].includes(language.code),
+);
 export default function PriceNameEditor({
   rate,
   onChange,
@@ -19,8 +23,8 @@ export default function PriceNameEditor({
   onPendingChange: (pending: boolean) => void;
 }) {
   const { i18n } = useTranslation();
-  const [language, setLanguage] = React.useState<NameLanguage>(() =>
-    resolveLanguage(i18n.language),
+  const [language, setLanguage] = React.useState<NameLanguage>(
+    () => nameLanguages.find((item) => item.code === resolveLanguage(i18n.language))?.code ?? 'en',
   );
   const [drafts, setDrafts] = React.useState({ en: '', zh: '', es: '' });
   React.useEffect(() => {
@@ -64,7 +68,7 @@ export default function PriceNameEditor({
             </span>
           )}
         >
-          {supportedLanguages.map(({ code, name, htmlLang }) => (
+          {nameLanguages.map(({ code, name, htmlLang }) => (
             <option key={code} value={code} lang={htmlLang}>
               {name}
             </option>
@@ -107,7 +111,7 @@ export default function PriceNameEditor({
         )}
       </div>
       <ul className="price-name-list" aria-label={t('title')}>
-        {supportedLanguages
+        {nameLanguages
           .filter(({ code }) => names[code].trim())
           .map(({ code, name, htmlLang }) => (
             <li key={code}>

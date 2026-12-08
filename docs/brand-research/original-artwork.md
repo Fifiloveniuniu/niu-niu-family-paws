@@ -27,3 +27,15 @@ Use case: illustration-story. Create an original transparent-background editoria
 Final file: `public/images/branding/three-cats-original.png`.
 
 Use case: illustration-story. Create an original transparent-background set of three cats forming one playful horizontal vignette: black-and-white tuxedo cat sitting upright at left with tilted head, fluffy sandy cat reclining center with a peach yarn ball, cinnamon tabby at right stretching forelegs and lifting tail. Fresh original expressive characters, rounded clean ink outlines with subtle gouache fill, warm cocoa/cream/sand/peach palette. Distinct poses and markings, coherent professional cute illustration, full tails/paws, generous clear margins. No scratch marks, text, logos, watermark, leaves, plants or green. No reference image and no imitation of a known character.
+
+## Additional original collection
+
+Twenty independent illustration briefs and final paths are recorded in [additional-artwork.json](additional-artwork.json). Each used the built-in generator with no reference image. The optimized transparent PNGs are in `public/images/branding/`.
+
+## quiet-friends-original
+
+Final file: `public/images/branding/quiet-friends-original.png`.
+
+Use case: illustration-story. Create an original transparent-background horizontal pet-care illustration with no reference image. A sleepy small sandy dachshund and a silver tabby kitten curled beside one another on a single simple cream oval cushion, heads close but distinct, both resting naturally with fully visible bodies, tails and paws. Gentle quiet companionship. Professional cute editorial gouache, clear rounded silhouettes, delicate cocoa outlines, restrained soft fur texture, cream, cocoa, peach, sand and natural grey only. Compact balanced group with no scene background, no enclosing frame, generous transparent margins. No green, plants, leaves, cottage, typography, logo or watermark. Fresh independent characters and arrangement, not a recreation of any photograph.
+
+The Care & comfort conceptual photograph is available only in marketing assets and excluded from every business card. There are 25 new original assets, plus the two existing approved grooming photographs.

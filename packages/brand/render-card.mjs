@@ -2,6 +2,7 @@ import QRCode from 'qrcode';
 import { cardIcons } from './card-icons.mjs';
 import { cardDesigns, cardStyles } from './card-designs.mjs';
 export { cardStyles } from './card-designs.mjs';
+export const cardArtworkAsset = (style) => cardDesigns[style]?.illustration?.asset;
 const xml = (value) =>
   String(value).replace(
     /[&<>"']/g,
@@ -139,7 +140,7 @@ function defaults(business, selectedStyle) {
       textWidth: value.length > 24 ? 480 : 0,
     });
   });
-  Object.assign(items.backName, { x: 76, y: 116, fontSize: 52 });
+  Object.assign(items.backName, { x: 76, y: 116, fontSize: 42 });
   Object.assign(items.qr, { x: 678, y: 188, size: 320 });
   if (design.backLayout === 'left') {
     Object.assign(items.qr, { x: 62, y: 186, size: 328 });
@@ -152,11 +153,42 @@ function defaults(business, selectedStyle) {
     Object.assign(items.backName, { x: 525, y: 112, align: 'middle' });
     Object.assign(items.qr, { x: 363, y: 157, size: 324 });
     contacts.forEach(([kind], index) => {
+      Object.assign(items[kind + 'Label'], { x: 68 + index * 532, y: 551 });
+      Object.assign(items[kind + 'Value'], { x: 148 + index * 532, y: 551 });
+    });
+  }
+  if (design.backLayout === 'sideTitle') {
+    Object.assign(items.qr, { x: 64, y: 220, size: 300 });
+    Object.assign(items.backName, { x: 452, y: 172, wrapAt: 22, lineHeight: 52 });
+    contacts.forEach(([kind], index) => {
+      Object.assign(items[kind + 'Label'], { x: 448, y: 315 + index * 120 });
+      Object.assign(items[kind + 'Value'], { x: 534, y: 315 + index * 120 });
+    });
+  }
+  if (design.backLayout === 'portraitLabel') {
+    Object.assign(items.qr, { x: 75, y: 150, size: 300 });
+    Object.assign(items.backName, { x: 452, y: 230, wrapAt: 22, lineHeight: 52 });
+    contacts.forEach(([kind], index) => {
       Object.assign(items[kind + 'Label'], { x: 68 + index * 532, y: 535 });
       Object.assign(items[kind + 'Value'], { x: 148 + index * 532, y: 535 });
     });
   }
+  if (design.backLayout === 'letterhead') {
+    Object.assign(items.qr, { x: 702, y: 278, size: 270 });
+    contacts.forEach(([kind], index) => {
+      Object.assign(items[kind + 'Label'], { x: 76, y: 255 + index * 125 });
+      Object.assign(items[kind + 'Value'], { x: 162, y: 255 + index * 125 });
+    });
+  }
   for (const [id, values] of Object.entries(design.elements)) Object.assign(items[id], values);
+  // Contact icons are 64 units high; their center is baseline minus 16.
+  // Match the contact group's center to the adjacent QR's center at y=300.
+  if (['right', 'left', 'sideTitle', 'letterhead'].includes(design.backLayout)) {
+    contacts.forEach(([kind], index) => {
+      items[kind + 'Value'].y = 256 + index * 120;
+      items[kind + 'Label'].y = 256 + index * 120;
+    });
+  }
   return items;
 }
 export function sanitizeCardOverrides(business, style, overrides) {
@@ -208,19 +240,62 @@ export function getCardElements(business, style = 'classic', overrides = {}) {
 }
 export function renderBusinessCard(
   business,
-  { logo, lora, nunito, caveat, licenses, embedFonts = true },
+  {
+    logo,
+    lora,
+    nunito,
+    caveat,
+    chinese,
+    vietnamese,
+    korean,
+    licenses,
+    embedFonts = true,
+    illustrations = {},
+  },
   selectedLanguage = 'en',
   selectedStyle = 'classic',
   overrides = {},
 ) {
-  const language = ['en', 'zh', 'es'].includes(selectedLanguage) ? selectedLanguage : 'en';
+  const language = ['en', 'zh', 'es', 'tl', 'vi', 'ko'].includes(selectedLanguage)
+    ? selectedLanguage
+    : 'en';
   const style = cardStyles.includes(selectedStyle) ? selectedStyle : 'classic';
   const localized = (value) => value[language] ?? value.en;
   const website = new URL(business.website);
   const elements = getCardElements(business, style, overrides);
+  if (language === 'zh') {
+    Object.assign(elements.frontName, {
+      fontFamily: 'CardChinese',
+      fontSize: Math.min(elements.frontName.fontSize, 82),
+      fontWeight: 400,
+      y: elements.frontName.y + 10,
+    });
+    elements.frontSuffix.visible = false;
+  } else if (language === 'vi') {
+    Object.assign(elements.frontName, {
+      fontFamily: 'CardVietnamese',
+      fontSize: 50,
+      fontWeight: 600,
+      wrapAt: 8,
+      lineHeight: 52,
+      y: Math.max(elements.frontName.y, 150),
+    });
+    elements.frontSuffix.visible = false;
+    if (style === 'soft') Object.assign(elements.logo, { x: 390, y: 230, size: 270 });
+  } else if (language === 'ko') {
+    Object.assign(elements.frontName, {
+      fontFamily: 'CardKorean',
+      fontSize: Math.min(elements.frontName.fontSize, 82),
+      fontWeight: 400,
+    });
+    Object.assign(elements.frontSuffix, { fontFamily: 'CardKorean', fontWeight: 400 });
+  } else if (language === 'tl')
+    elements.frontName.fontSize = Math.min(elements.frontName.fontSize, 104);
+  else if (language === 'es')
+    elements.frontName.fontSize = Math.min(elements.frontName.fontSize, 100);
   const styles = !embedFonts
     ? ''
-    : `<style>@font-face{font-family:CardSerif;font-weight:400 700;src:url(data:font/ttf;base64,${lora})}@font-face{font-family:CardSans;font-weight:100 900;src:url(data:font/ttf;base64,${nunito})}${caveat ? `@font-face{font-family:CardCute;font-weight:400 700;src:url(data:font/ttf;base64,${caveat})}` : ''}</style>`;
+    : `<style>@font-face{font-family:CardSerif;font-weight:400 700;src:url(data:font/ttf;base64,${lora})}@font-face{font-family:CardSans;font-weight:100 900;src:url(data:font/ttf;base64,${nunito})}${caveat ? `@font-face{font-family:CardCute;font-weight:400 700;src:url(data:font/ttf;base64,${caveat})}` : ''}${language === 'zh' && chinese ? `@font-face{font-family:CardChinese;font-weight:400;src:url(data:font/ttf;base64,${chinese})}` : ''}${language === 'vi' && vietnamese ? `@font-face{font-family:CardVietnamese;font-weight:600;src:url(data:font/ttf;base64,${vietnamese})}` : ''}${language === 'ko' && korean ? `@font-face{font-family:CardKorean;font-weight:400;src:url(data:font/ttf;base64,${korean})}` : ''}</style>`;
   const wrap = (value, limit) => {
     if (!limit) return [value];
     const lines = [''];
@@ -269,9 +344,8 @@ export function renderBusinessCard(
         finders.some(([fx, fy]) => x >= fx && x < fx + 7 && y >= fy && y < fy + 7)
       )
         continue;
-      // Preserve full timing/alignment modules; soften only ordinary data modules.
-      const radius = qr.modules.reservedBit[y * moduleCount + x] ? 0 : 0.14;
-      modules += `<rect x="${x + 4}" y="${y + 4}" width="1" height="1" rx="${radius}"/>`;
+      // One editable path keeps fifty live QR codes light without changing square modules.
+      modules += `M${x + 4} ${y + 4}h1v1h-1z`;
     }
   const eyes = finders
     .map(
@@ -280,22 +354,50 @@ export function renderBusinessCard(
     )
     .join('');
   const qrGraphic = code.visible
-    ? `<g data-card-element="qr" ${rotation(code, code.x + code.size / 2, code.y + code.size / 2)}><svg x="${code.x}" y="${code.y}" width="${code.size}" height="${code.size}" viewBox="0 0 ${qrSize} ${qrSize}"><rect width="${qrSize}" height="${qrSize}" fill="${code.background}"/><g fill="${code.fill}">${modules}</g>${eyes}</svg></g>`
+    ? `<g data-card-element="qr" ${rotation(code, code.x + code.size / 2, code.y + code.size / 2)}><svg x="${code.x}" y="${code.y}" width="${code.size}" height="${code.size}" viewBox="0 0 ${qrSize} ${qrSize}"><rect width="${qrSize}" height="${qrSize}" fill="${code.background}"/><path fill="${code.fill}" d="${modules}"/>${eyes}</svg></g>`
     : '';
-  const words = business.name.split(' ');
+  const displayName =
+    language === 'en' ? business.name : (business.localizedNames?.[language] ?? business.name);
+  const words = displayName.split(' ');
+  const frontName = ['zh', 'vi'].includes(language)
+    ? displayName
+    : language === 'vi'
+      ? words.slice(0, 4).join(' ')
+      : ['es', 'tl', 'ko'].includes(language)
+        ? words[0]
+        : words.slice(0, 2).join(' ');
+  const frontSuffix =
+    language === 'vi'
+      ? words.slice(4).join(' ')
+      : ['es', 'tl', 'ko'].includes(language)
+        ? words.slice(1).join(' ')
+        : words.slice(2).join(' ');
   const design = cardDesigns[style];
   const artwork = (face) =>
     face === 'front' && design.artwork
       ? `<g data-card-artwork="${style}" aria-hidden="true">${design.artwork}</g>`
-      : '';
+      : face === 'back'
+        ? `<g data-card-back-artwork="${style}" aria-hidden="true">${design.backArtwork ?? ''}</g>`
+        : '';
+  const drawIllustration = (art, face) => {
+    const source =
+      art && (!embedFonts ? business.marketingArtwork?.[art.asset] : illustrations[art.asset]);
+    if (!source) return '';
+    const clip = `card-art-${style}-${language}-${face}`;
+    const photo = art.asset === 'careComfort';
+    return `${photo ? `<defs><clipPath id="${clip}"><rect x="${art.x}" y="${art.y}" width="${art.width}" height="${art.height}" rx="${art.radius ?? 24}"/></clipPath></defs>` : ''}<image data-card-illustration="${xml(art.asset)}" x="${art.x}" y="${art.y}" width="${art.width}" height="${art.height}" href="${xml(source)}" preserveAspectRatio="xMidYMid ${photo ? 'slice' : 'meet'}" ${photo ? `clip-path="url(#${clip})"` : ''}/>`;
+  };
+  const illustration = drawIllustration(design.illustration, 'front');
+  const reverseIllustration = drawIllustration(design.backIllustration, 'back');
   const servicePositions = design.positions;
   const serviceIcons = `<g data-card-element="services" fill="none" stroke="${elements.services.fill}" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><title>${xml(localized(business.card.services))}</title>${business.card.serviceIcons.map((service, index) => `<g data-card-service="${service.id}" transform="translate(${servicePositions[index][0]} ${servicePositions[index][1]}) scale(2.5)" aria-label="${xml(localized(service.label))}"><title>${xml(localized(service.label))}</title>${cardIcons[service.icon]}</g>`).join('')}</g>`;
   const front =
     rect('frontBackground') +
     artwork('front') +
+    illustration +
     logoGraphic +
-    text('frontName', words.slice(0, 2).join(' ')) +
-    text('frontSuffix', words.slice(2).join(' ')) +
+    text('frontName', frontName) +
+    text('frontSuffix', frontSuffix) +
     rect('frontAccent') +
     serviceIcons +
     text('frontTagline', localized(business.tagline));
@@ -317,7 +419,7 @@ export function renderBusinessCard(
   const back =
     rect('backBackground') +
     artwork('back') +
-    text('backName', business.name) +
+    reverseIllustration +
     text('backTagline', localized(business.tagline)) +
     contacts +
     qrGraphic +
@@ -336,9 +438,12 @@ export function renderBusinessCard(
       en: ['Front', 'Back', 'Front and back'],
       zh: ['正面', '背面', '正反面'],
       es: ['Anverso', 'Reverso', 'Anverso y reverso'],
+      tl: ['Harap', 'Likod', 'Harap at likod'],
+      vi: ['Mặt trước', 'Mặt sau', 'Mặt trước và mặt sau'],
+      ko: ['앞면', '뒷면', '앞면과 뒷면'],
     }[language];
     const accessibleTitle =
-      business.name +
+      displayName +
       ': ' +
       faceNames[title.endsWith(': front') ? 0 : title.endsWith(': back') ? 1 : 2];
     return `<svg xmlns="http://www.w3.org/2000/svg" xml:lang="${language}" data-card-style="${style}" ${dimensions} role="img" aria-labelledby="${titleId}"><title id="${titleId}">${xml(accessibleTitle)}</title>${styles}<metadata>${xml(licenses)}</metadata>${body}</svg>`;

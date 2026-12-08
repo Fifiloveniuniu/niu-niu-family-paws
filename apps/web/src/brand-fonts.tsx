@@ -20,13 +20,15 @@ export default function BrandFonts() {
           <h3>{font.name}</h3>
           <p className="brand-font-role">
             {text(
-              font.chinese
-                ? 'roleChinese'
-                : font.role === 'fontSans'
-                  ? 'roleReading'
-                  : font.role === 'fontSerif'
-                    ? 'roleEditorial'
-                    : 'roleDisplay',
+              font.sampleLanguage === 'ko'
+                ? 'roleKorean'
+                : font.chinese
+                  ? 'roleChinese'
+                  : font.role === 'fontSans'
+                    ? 'roleReading'
+                    : font.role === 'fontSerif'
+                      ? 'roleEditorial'
+                      : 'roleDisplay',
             )}
           </p>
           <p
@@ -35,9 +37,19 @@ export default function BrandFonts() {
               fontFamily: existing[font.file] ?? 'Brand-' + font.file,
               fontWeight: Math.min(font.maxWeight, 600),
             }}
-            lang={font.chinese ? 'zh' : i18n.language === 'zh' ? 'en' : i18n.language}
+            lang={
+              font.sampleLanguage === 'ko'
+                ? 'ko'
+                : font.chinese
+                  ? 'zh'
+                  : i18n.language === 'zh'
+                    ? 'en'
+                    : i18n.language
+            }
           >
-            {font.chinese || i18n.language === 'zh' ? font.sample : text('fontSample')}
+            {font.sampleLanguage === 'ko' || font.chinese || i18n.language === 'zh'
+              ? font.sample
+              : text('fontSample')}
           </p>
           <div className="branding-font-links">
             <a href={font.source} target="_blank" rel="noreferrer">

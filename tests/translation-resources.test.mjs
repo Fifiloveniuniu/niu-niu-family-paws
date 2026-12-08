@@ -25,7 +25,22 @@ function variables(value, path = '') {
     return [[path, [...value.matchAll(/\{\{([^}]+)\}\}/g)].map((match) => match[1]).sort()]];
   return Object.entries(value).flatMap(([key, child]) => variables(child, path + '.' + key));
 }
+const extraCatalogs = await Promise.all(
+  ['tl', 'vi', 'ko'].map(async (code) =>
+    JSON.parse(
+      await readFile(new URL('../apps/web/src/locales/' + code + '.json', import.meta.url), 'utf8'),
+    ),
+  ),
+);
+
 test('locale resources cover the same keys, structures and interpolation values', () => {
+  for (const catalog of extraCatalogs) {
+    assert.deepEqual(shape(catalog), shape(english));
+    assert.deepEqual(
+      variables(catalog).sort(([a], [b]) => a.localeCompare(b)),
+      variables(english).sort(([a], [b]) => a.localeCompare(b)),
+    );
+  }
   assert.deepEqual(shape(chinese), shape(english));
   assert.deepEqual(shape(spanish), shape(english));
   assert.deepEqual(

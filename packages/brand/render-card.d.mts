@@ -5,6 +5,7 @@ export type CardElement = {
 };
 export type CardOverrides = Record<string, Record<string, string | number | boolean>>;
 export const cardStyles: string[];
+export function cardArtworkAsset(style: string): string | undefined;
 export function colorContrast(a: string, b: string): number;
 export function sanitizeCardOverrides(
   business: unknown,
@@ -20,9 +21,13 @@ export function renderBusinessCard(
   business: unknown,
   assets: {
     logo: string;
+    illustrations?: Record<string, string>;
     lora: string;
     nunito: string;
     caveat?: string;
+    chinese?: string;
+    vietnamese?: string;
+    korean?: string;
     embedFonts?: boolean;
     licenses: string;
   },

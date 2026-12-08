@@ -1,5 +1,12 @@
 // Pair-only packaging is shared by the administrator UI and the export checks.
-const sideNames = { en: ['front', 'back'], zh: ['正面', '背面'], es: ['anverso', 'reverso'] };
+const sideNames = {
+  en: ['front', 'back'],
+  zh: ['正面', '背面'],
+  es: ['anverso', 'reverso'],
+  tl: ['harap', 'likod'],
+  vi: ['mat-truoc', 'mat-sau'],
+  ko: ['앞면', '뒷면'],
+};
 export function pairFileNames(language, extension) {
   return (sideNames[language] ?? sideNames.en).map((side) => `${side}.${extension}`);
 }

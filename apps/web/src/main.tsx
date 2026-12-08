@@ -115,10 +115,41 @@ export function App({ initialPath = '/' }: { initialPath?: string } = {}) {
     } else if (!appVisible && animated) animateMarketingPageEntry();
     else window.scrollTo({ top: 0, behavior: 'instant' });
   }, [page, route.path, route.hash]);
+  const languageScrollVersion = React.useRef(0);
   function setLanguage(lang: Language) {
     const language = resolveLanguage(lang);
+    const position = { x: window.scrollX, y: window.scrollY };
+    const previousAnchor = document.documentElement.style.overflowAnchor;
+    const scrollers = [...document.querySelectorAll<HTMLElement>('*')]
+      .filter((node) => node.scrollTop || node.scrollLeft)
+      .map((node) => ({ node, top: node.scrollTop, left: node.scrollLeft }));
+    const version = ++languageScrollVersion.current;
+    const restore = () => {
+      if (version !== languageScrollVersion.current || i18n.language !== language) return;
+      for (const { node, top, left } of scrollers)
+        if (node.isConnected) {
+          node.scrollTop = top;
+          node.scrollLeft = left;
+        }
+      window.scrollTo({ left: position.x, top: position.y, behavior: 'instant' });
+    };
     if (navigate(withLanguage(routeUrl(), language, location.origin), true)) {
-      void i18n.changeLanguage(language);
+      document.documentElement.style.overflowAnchor = 'none';
+      void i18n.changeLanguage(language).then(() =>
+        requestAnimationFrame(() => {
+          restore();
+          requestAnimationFrame(() => {
+            restore();
+            void document.fonts.ready.then(() => {
+              restore();
+              requestAnimationFrame(() => {
+                restore();
+                document.documentElement.style.overflowAnchor = previousAnchor;
+              });
+            });
+          });
+        }),
+      );
       try {
         localStorage.setItem('language', language);
       } catch {

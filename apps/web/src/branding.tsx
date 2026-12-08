@@ -1,21 +1,33 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import business, { brandText, businessContacts } from './business-brand';
+import business, { brandText, businessContacts, businessName } from './business-brand';
 import { uiText } from './i18n';
 import { currentRoute, updateQuery } from './routing';
-import { renderBusinessCard, cardStyles } from '../../../packages/brand/render-card.mjs';
+import {
+  renderBusinessCard,
+  cardStyles,
+  cardArtworkAsset,
+} from '../../../packages/brand/render-card.mjs';
 import SegmentedTabs from './segmented-tabs';
+import CustomSelect from './custom-select';
 import Button from './button';
+import IconButton from './icon-button';
 import CardDownloadMenu from './card-download-menu';
 import Icon from './icons';
 import Modal from './modal';
 import { useDialogState } from './dialog-routing';
 import './branding.css';
 import BrandGuide from './brand-guide';
+import useCardApprovals from './card-approvals';
 import type { CardDownloadFormat } from './card-downloads';
+import { vectorAssets, vectorAssetLabel } from './brand-vector-assets';
 
 const text = (key: string) => uiText('ui.branding.' + key);
-const files = { ...business.graphics, ...business.marketingArtwork };
+const files: Record<string, string> = {
+  ...business.graphics,
+  ...business.marketingArtwork,
+  ...vectorAssets,
+};
 type Asset = keyof typeof files;
 
 async function readAsset(path: string, signal: AbortSignal) {
@@ -35,10 +47,20 @@ async function dataUrl(path: string, signal: AbortSignal) {
 
 export default function Branding() {
   const { i18n } = useTranslation();
+  const assetLabel = (key: string) =>
+    key.includes(':') ? vectorAssetLabel(key, i18n.language) : text(key);
   const query = new URLSearchParams(currentRoute().search);
   const requested = query.get('brand');
   const styleChoice = query.get('cardStyle');
   const activeStyles = cardStyles;
+  const approvals = useCardApprovals();
+  const gallerySection = query.get('cards') === 'approved' ? 'approved' : 'all';
+  const visibleStyles =
+    gallerySection === 'approved'
+      ? activeStyles.filter((id) =>
+          (approvals.value?.approved as string[] | undefined)?.includes(id),
+        )
+      : activeStyles;
   const section =
     requested === 'details'
       ? 'info'
@@ -88,24 +110,66 @@ export default function Branding() {
       readAsset('/fonts/Lora-OFL.txt', signal).then((value) => value.text()),
       readAsset('/fonts/Nunito-Sans-OFL.txt', signal).then((value) => value.text()),
       readAsset('/fonts/Caveat-OFL.txt', signal).then((value) => value.text()),
+      dataUrl('/fonts/brand-chinese.ttf', signal),
+      readAsset('/fonts/zcoolkuaile-OFL.txt', signal).then((value) => value.text()),
+      dataUrl('/fonts/brand-vietnamese.ttf', signal),
+      dataUrl('/fonts/brand-korean.ttf', signal),
+      readAsset('/fonts/mali-OFL.txt', signal).then((value) => value.text()),
+      readAsset('/fonts/jua-OFL.txt', signal).then((value) => value.text()),
     ])
-      .then(([logo, lora, nunito, caveat, loraLicense, nunitoLicense, caveatLicense]) => {
-        if (!signal.aborted)
-          setSourceAssets({
-            logo,
-            lora: lora.split(',')[1],
-            nunito: nunito.split(',')[1],
-            caveat: caveat.split(',')[1],
-            licenses: loraLicense + '\n\n' + nunitoLicense + '\n\n' + caveatLicense,
-          });
-      })
+      .then(
+        ([
+          logo,
+          lora,
+          nunito,
+          caveat,
+          loraLicense,
+          nunitoLicense,
+          caveatLicense,
+          chinese,
+          chineseLicense,
+          vietnamese,
+          korean,
+          vietnameseLicense,
+          koreanLicense,
+        ]) => {
+          if (!signal.aborted)
+            setSourceAssets({
+              logo,
+              lora: lora.split(',')[1],
+              nunito: nunito.split(',')[1],
+              caveat: caveat.split(',')[1],
+              chinese: chinese.split(',')[1],
+              vietnamese: vietnamese.split(',')[1],
+              korean: korean.split(',')[1],
+              licenses:
+                loraLicense +
+                '\n\n' +
+                nunitoLicense +
+                '\n\n' +
+                caveatLicense +
+                '\n\n' +
+                chineseLicense +
+                '\n\n' +
+                vietnameseLicense +
+                '\n\n' +
+                koreanLicense,
+            });
+        },
+      )
       .catch(() => {
         if (!signal.aborted) setFailed(true);
       });
     return () => controller.abort();
   }, [attempt]);
+  const revealedStyle = React.useRef<string | undefined>(undefined);
   React.useEffect(() => {
-    if (!collection || !styleChoice) return;
+    if (!styleChoice) {
+      revealedStyle.current = undefined;
+      return;
+    }
+    if (!collection || revealedStyle.current === styleChoice) return;
+    revealedStyle.current = styleChoice;
     document.getElementById('card-' + styleChoice)?.scrollIntoView({ block: 'start' });
   }, [collection, styleChoice]);
   const download = async (id: string, format: CardDownloadFormat) => {
@@ -114,15 +178,67 @@ export default function Branding() {
     setDownloadError(undefined);
     try {
       const { downloadCardPair } = await import('./card-downloads');
-      const files = renderBusinessCard(business, sourceAssets, i18n.language, id);
+      const assetName = cardArtworkAsset(id);
+      const illustrationPath =
+        assetName && (business.marketingArtwork as Record<string, string>)[assetName];
+      const illustrations = illustrationPath
+        ? { [assetName!]: await dataUrl(illustrationPath, new AbortController().signal) }
+        : {};
+      const files = renderBusinessCard(
+        business,
+        { ...sourceAssets, illustrations },
+        i18n.language,
+        id,
+      );
       await downloadCardPair(
         files,
         i18n.language,
-        business.name + '-' + text('style' + id),
+        businessName(i18n.language) + '-' + text('style' + id),
         format,
       );
     } catch {
       setDownloadError(id);
+    } finally {
+      setPendingDownload(undefined);
+    }
+  };
+  const downloadAll = async (format: CardDownloadFormat) => {
+    if (!sourceAssets || pendingDownload || format === 'svg') return;
+    setPendingDownload('all');
+    setDownloadError(undefined);
+    const language = i18n.language;
+    try {
+      const { downloadCardCollection } = await import('./card-collection-downloads');
+      const images: Record<string, string> = {};
+      async function* entries() {
+        for (const id of cardStyles) {
+          const asset = cardArtworkAsset(id);
+          if (asset && !images[asset])
+            images[asset] = await dataUrl(
+              (business.marketingArtwork as Record<string, string>)[asset],
+              new AbortController().signal,
+            );
+          yield {
+            name: text('style' + id),
+            files: renderBusinessCard(
+              business,
+              { ...sourceAssets!, illustrations: images },
+              language,
+              id,
+            ),
+          };
+        }
+      }
+      await downloadCardCollection(
+        entries(),
+        cardStyles.length,
+        language,
+        businessName(language),
+        format,
+        [text('front'), text('back')],
+      );
+    } catch {
+      setDownloadError('all');
     } finally {
       setPendingDownload(undefined);
     }
@@ -143,13 +259,39 @@ export default function Branding() {
       <div role="tabpanel" id={'brand-panel-' + section} aria-labelledby={'brand-tab-' + section}>
         {section === 'card' && (
           <>
-            <div className="branding-toolbar">
-              <div>
-                <p className="branding-subtitle">{text('size')}</p>
-                <p className="branding-size-note">{text('actualSize')}</p>
-                <p className="branding-size-note">{text('pairHint')}</p>
-              </div>
+            <div className="branding-collection-filter">
+              <label>
+                <CustomSelect
+                  aria-label={text('filterCards')}
+                  value={gallerySection}
+                  onChange={(event) =>
+                    updateQuery({ cards: event.target.value === 'all' ? null : event.target.value })
+                  }
+                >
+                  <option value="all">{text('allAvailable')}</option>
+                  <option value="approved">{text('ownerApproved')}</option>
+                </CustomSelect>
+              </label>
+              <CardDownloadMenu
+                collection
+                disabled={!sourceAssets || !!pendingDownload}
+                onDownload={downloadAll}
+              />
             </div>
+            {pendingDownload === 'all' && <p role="status">{text('preparingDownload')}</p>}
+            {downloadError === 'all' && <p role="alert">{text('error')}</p>}
+            {approvals.error && (
+              <div role="alert" className="branding-approval-error">
+                <p>{text(approvals.error)}</p>
+                <Button
+                  variant="secondary"
+                  disabled={approvals.busy}
+                  onClick={() => void (approvals.canRetry ? approvals.retry() : approvals.load())}
+                >
+                  {text('retry')}
+                </Button>
+              </div>
+            )}
             {failed ? (
               <div role="alert">
                 <p>{text('error')}</p>
@@ -159,15 +301,20 @@ export default function Branding() {
               </div>
             ) : !collection ? (
               <p role="status">{text('loading')}</p>
-            ) : activeStyles.length === 0 ? (
-              <p>{text('noDesigns')}</p>
+            ) : visibleStyles.length === 0 ? (
+              <p className="branding-guide-intro">
+                {text(gallerySection === 'approved' ? 'noApproved' : 'noDesigns')}
+              </p>
             ) : (
               <div className="branding-design-gallery">
-                {activeStyles.map((id) => (
+                {visibleStyles.map((id) => (
                   <article
                     className="branding-design-card"
                     id={'card-' + id}
                     data-card-design={id}
+                    data-approved={
+                      (approvals.value?.approved as string[] | undefined)?.includes(id) || undefined
+                    }
                     key={id}
                     aria-labelledby={'card-heading-' + id}
                     aria-busy={pendingDownload === id}
@@ -182,12 +329,44 @@ export default function Branding() {
                           {/* Only our XML-escaped, asset-backed renderer supplies this markup. */}
                           <div
                             className="branding-card-face"
-                            dangerouslySetInnerHTML={{ __html: collection[id][side + '.svg'] }}
+                            dangerouslySetInnerHTML={{
+                              __html: collection[id][side + '.svg'],
+                            }}
                           />
                         </figure>
                       ))}
                     </div>
                     <div className="branding-design-downloads">
+                      <IconButton
+                        className={
+                          'branding-approval-button' +
+                          ((approvals.value?.approved as string[] | undefined)?.includes(id)
+                            ? ' is-approved'
+                            : '')
+                        }
+                        disabled={!approvals.value || approvals.busy || !!approvals.error}
+                        aria-pressed={
+                          (approvals.value?.approved as string[] | undefined)?.includes(id) ?? false
+                        }
+                        aria-label={
+                          text(
+                            (approvals.value?.approved as string[] | undefined)?.includes(id)
+                              ? 'removeApproval'
+                              : 'approveCard',
+                          ) +
+                          ': ' +
+                          text('style' + id)
+                        }
+                        onClick={() => approvals.toggle(id)}
+                      >
+                        <Icon
+                          name={
+                            (approvals.value?.approved as string[] | undefined)?.includes(id)
+                              ? 'close'
+                              : 'check'
+                          }
+                        />
+                      </IconButton>
                       <CardDownloadMenu
                         disabled={!!pendingDownload}
                         onDownload={(format) => download(id, format)}
@@ -199,10 +378,6 @@ export default function Branding() {
                 ))}
               </div>
             )}
-            <p className="branding-qr-note">
-              <Icon name="globe" />
-              {text('qr')} <a href={business.website}>{new URL(business.website).hostname} ↗</a>
-            </p>
           </>
         )}
         {section === 'assets' && (
@@ -213,18 +388,18 @@ export default function Branding() {
                 <article className="branding-asset" key={kind}>
                   <button
                     className="branding-asset-preview"
-                    aria-label={text('preview') + ': ' + text(kind)}
+                    aria-label={text('preview') + ': ' + assetLabel(kind)}
                     onClick={() => setSelected(kind)}
                   >
-                    <img src={src} alt={text(kind)} />
+                    <img src={src} alt={assetLabel(kind)} />
                   </button>
                   <div className="branding-asset-caption">
-                    <h2>{text(kind)}</h2>
+                    <h2>{assetLabel(kind)}</h2>
                     <a
                       className="language"
                       href={src}
-                      download
-                      aria-label={text('download') + ': ' + text(kind)}
+                      download={kind.includes(':') ? kind.replaceAll(':', '-') + '.svg' : true}
+                      aria-label={text('download') + ': ' + assetLabel(kind)}
                     >
                       <Icon name="download" />
                       {text('download')}
@@ -242,7 +417,11 @@ export default function Branding() {
               <dl>
                 <div>
                   <dt>{text('name')}</dt>
-                  <dd>{business.name}</dd>
+                  <dd>
+                    {i18n.language === 'en'
+                      ? business.name
+                      : brandText({ ...business.localizedNames, en: business.name }, i18n.language)}
+                  </dd>
                 </div>
                 <div>
                   <dt>{text('legalName')}</dt>
@@ -252,6 +431,14 @@ export default function Branding() {
                   <dt>{text('website')}</dt>
                   <dd>
                     <a href={business.website}>{new URL(business.website).hostname} ↗</a>
+                  </dd>
+                </div>
+                <div>
+                  <dt>{text('careSpecies')}</dt>
+                  <dd>
+                    {business.careSpecies
+                      .map((species) => brandText(species.label, i18n.language))
+                      .join(' · ')}
                   </dd>
                 </div>
                 <div>
@@ -277,11 +464,11 @@ export default function Branding() {
       </div>
       {selected && (
         <Modal
-          title={text(selected)}
+          title={assetLabel(selected)}
           onClose={() => setSelected(null)}
           className="branding-asset-modal"
         >
-          <img src={files[selected]} alt={text(selected)} />
+          <img src={files[selected]} alt={assetLabel(selected)} />
           <a className="language" href={files[selected]} download>
             <Icon name="download" />
             {text('download')}

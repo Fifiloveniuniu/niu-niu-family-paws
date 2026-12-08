@@ -19,3 +19,7 @@ export function businessContacts(language: string) {
     }))
     .filter(({ value }) => value.trim());
 }
+
+export function businessName(language: string) {
+  return brandText({ en: business.name, ...business.localizedNames }, language);
+}

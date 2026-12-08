@@ -1,7 +1,7 @@
 import { readFile, mkdir, writeFile } from 'node:fs/promises';
 import { resolve, relative, sep, extname } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { renderBusinessCard } from '../packages/brand/render-card.mjs';
+import { cardArtworkAsset, renderBusinessCard } from '../packages/brand/render-card.mjs';
 
 const root = resolve(import.meta.dirname, '..');
 export const businessConfigPath = resolve(root, 'packages/brand/business.json');
@@ -25,19 +25,36 @@ export async function businessCardAssets(config, language = 'en', style = 'class
   }[extname(logoPath).toLowerCase()];
   if (!mime) throw Error('Unsupported logo format.');
   const logo = `data:${mime};base64,${(await readFile(logoPath)).toString('base64')}`;
-  const [lora, nunito, caveat] = await Promise.all(
-    ['lora', 'nunito', 'caveat'].map(async (name) =>
-      (await readFile(resolve(publicRoot, `fonts/${name}.ttf`))).toString('base64'),
+  const [lora, nunito, caveat, chinese, vietnamese, korean] = await Promise.all(
+    ['lora', 'nunito', 'caveat', 'brand-chinese', 'brand-vietnamese', 'brand-korean'].map(
+      async (name) => (await readFile(resolve(publicRoot, `fonts/${name}.ttf`))).toString('base64'),
     ),
   );
   const licenses = (
     await Promise.all(
-      ['Lora-OFL.txt', 'Nunito-Sans-OFL.txt', 'Caveat-OFL.txt'].map((name) =>
-        readFile(resolve(publicRoot, 'fonts', name), 'utf8'),
-      ),
+      [
+        'Lora-OFL.txt',
+        'Nunito-Sans-OFL.txt',
+        'Caveat-OFL.txt',
+        'zcoolkuaile-OFL.txt',
+        'mali-OFL.txt',
+        'jua-OFL.txt',
+      ].map((name) => readFile(resolve(publicRoot, 'fonts', name), 'utf8')),
     )
   ).join('\n\n');
-  return renderBusinessCard(business, { logo, lora, nunito, caveat, licenses }, language, style);
+  const assetName = cardArtworkAsset(style);
+  const illustrations = {};
+  if (assetName && business.marketingArtwork?.[assetName]) {
+    const path = resolve(publicRoot, '.' + business.marketingArtwork[assetName]);
+    if (relative(publicRoot, path).startsWith('..' + sep)) throw Error('Artwork must be local.');
+    illustrations[assetName] = 'data:image/png;base64,' + (await readFile(path)).toString('base64');
+  }
+  return renderBusinessCard(
+    business,
+    { logo, lora, nunito, caveat, chinese, vietnamese, korean, licenses, illustrations },
+    language,
+    style,
+  );
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
