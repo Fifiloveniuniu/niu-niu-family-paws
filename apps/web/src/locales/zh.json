@@ -1716,5 +1716,13 @@
   "ui.branding.fontDownload": "下载字体",
   "ui.branding.fontLibrary": "字体库 · 11 个字体家族",
   "ui.branding.fontSample": "关爱相伴，爪爪安心",
-  "ui.branding.fontPairing": "选择一种有特色的标题字体，搭配一种清晰的正文字体。新增字体供设计选择；现有网站及名片暂时保留当前字体。"
+  "ui.branding.fontPairing": "选择一种有特色的标题字体，搭配一种清晰的正文字体。新增字体供设计选择；现有网站及名片暂时保留当前字体。",
+  "ui.branding.logoClearSpace": "原始标志 · 四周保留留白",
+  "ui.branding.safeArea": "文字及二维码保持在安全区域内",
+  "ui.branding.artDirection": "插画风格",
+  "ui.branding.artCaption": "温暖配色 · 原创角色 · 清晰轮廓",
+  "ui.branding.roleChinese": "简体中文",
+  "ui.branding.roleReading": "正文与联系方式",
+  "ui.branding.roleEditorial": "编辑感标题",
+  "ui.branding.roleDisplay": "可爱展示标题"
 }

@@ -1,3 +1,8 @@
+## Latest final scope — 2026-12-08
+
+Latest owner final total: 50 cards (supersedes 100). Keep the existing 14, add 36 distinct compositions with original graphics. Navbar language changes must immediately update live cards and paired exports. Business info first tab; logo shown in visual Brand guide and excluded from Marketing assets.
+
+
 ## Brand guide, fonts and original campaign assets — 2026-12-08
 
 Prepared two signed delivery layers: `design/complete-card-gallery` preserves/restores all 14 designs with centered gallery, click-only icon download menu and paired PDF/PNG/SVG exports; `branding/guide-and-assets` adds Business info and Brand guide, full legal company name, print/layout rules, eleven locally served Google Fonts families and four original campaign assets. Old `brand=details` links map to Business info. EN/zh/es and administrator gating retained. Fonts and unmodified OFL licenses in public/fonts; metadata/source URLs in packages/brand/fonts.json. New Chinese options are ZCOOL KuaiLe and Noto Sans SC. Existing site/card fonts unchanged.

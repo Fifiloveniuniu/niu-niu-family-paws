@@ -167,10 +167,13 @@ for (const width of [1440, 390, 320]) {
     await page.goto('/app/branding/?lang=en&cardStyle=modern');
     await expect(page.locator('#card-modern')).toBeInViewport();
     await page.getByRole('tab', { name: 'Marketing assets', exact: true }).click();
-    await expect(page.locator('.branding-asset')).toHaveCount(7);
-    await page.getByRole('button', { name: 'Preview: Brand logo', exact: true }).click();
+    await expect(page.locator('.branding-asset')).toHaveCount(6);
+    await expect(page.locator('.branding-asset img[src="' + business.logo + '"]')).toHaveCount(0);
+    await page.getByRole('button', { name: 'Preview: Grooming photograph', exact: true }).click();
     await page.reload();
-    await expect(page.getByRole('dialog', { name: 'Brand logo', exact: true })).toBeVisible();
+    await expect(
+      page.getByRole('dialog', { name: 'Grooming photograph', exact: true }),
+    ).toBeVisible();
     await page.getByRole('dialog').getByRole('button', { name: 'Close', exact: true }).click();
     expect(errors).toEqual([]);
   });
@@ -351,6 +354,11 @@ test('brand guide, business info and font library work across languages and phon
       await expect(page.getByText(business.legalName, { exact: true })).toBeVisible();
       await page.getByRole('tab', { name: catalog['ui.branding.guide'], exact: true }).click();
       await expect(page.locator('.branding-font-card')).toHaveCount(11);
+      await expect(page.locator('.brand-logo-specimen image')).toHaveAttribute(
+        'href',
+        business.logo,
+      );
+      await expect(page.locator('[role=tab]').first()).toHaveText(catalog['ui.branding.info']);
       await page.evaluate(() => document.fonts.ready);
       await expect(
         page
@@ -363,7 +371,8 @@ test('brand guide, business info and font library work across languages and phon
       if (language === 'en')
         await page.screenshot({ path: `docs/review/brand-guide-${width}.png`, fullPage: true });
       await page.getByRole('tab', { name: catalog['ui.branding.assets'], exact: true }).click();
-      await expect(page.locator('.branding-asset')).toHaveCount(7);
+      await expect(page.locator('.branding-asset')).toHaveCount(6);
+      await expect(page.locator('.branding-asset img[src="' + business.logo + '"]')).toHaveCount(0);
       await expect
         .poll(() =>
           page
