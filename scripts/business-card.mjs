@@ -6,7 +6,7 @@ import { renderBusinessCard } from '../packages/brand/render-card.mjs';
 const root = resolve(import.meta.dirname, '..');
 export const businessConfigPath = resolve(root, 'packages/brand/business.json');
 
-export async function businessCardAssets(config) {
+export async function businessCardAssets(config, language = 'en', style = 'classic') {
   const business = config ?? JSON.parse(await readFile(businessConfigPath, 'utf8'));
   const website = new URL(business.website);
   if (website.protocol !== 'https:') throw Error('The public website must use HTTPS.');
@@ -37,13 +37,15 @@ export async function businessCardAssets(config) {
       ),
     )
   ).join('\n\n');
-  return renderBusinessCard(business, { logo, lora, nunito, licenses });
+  return renderBusinessCard(business, { logo, lora, nunito, licenses }, language, style);
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
   const destination = resolve(root, 'output/business-card');
   await mkdir(destination, { recursive: true });
-  for (const [name, content] of Object.entries(await businessCardAssets()))
+  for (const [name, content] of Object.entries(
+    await businessCardAssets(undefined, process.argv[2] ?? 'en', process.argv[3] ?? 'classic'),
+  ))
     await writeFile(resolve(destination, name), content);
   console.log('Generated standalone SVG cards and preview in output/business-card/');
 }

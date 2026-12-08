@@ -29,6 +29,11 @@
       "en": "Scan to visit our website",
       "zh": "扫码访问网站",
       "es": "Escanea para visitar la web"
+    },
+    "website": {
+      "en": "Website",
+      "zh": "网站",
+      "es": "Sitio web"
     }
   },
   "contactLabels": {
