@@ -58,3 +58,11 @@ Current reference sources: https://www.apple.com/ and https://store.google.com/c
 ## Button, icon and divider refinement — 2026-12-08
 
 Filled buttons use their own high-contrast text paint rather than cinematic text clipping. Contact remains white on evergreen at rest, hover and keyboard focus, including reduced motion. About step icons are centered 22px SVGs inside44px warm-white surfaces; inherited inline-icon margins must not displace them. Pricing keeps the live calculator and published rate tables without repeating the Services overview. Topic navigation has no surrounding rules; pricing uses table-header/total separation instead of lines around every group/row. Services retains only the single separators between service introductions. All use existing Design system colors and geometry.
+
+## Shared controls and interaction states — 2026-12-08
+
+Marketing navigation uses 16px horizontal padding, 8px corners and a 160ms color/background transition. Hover and open states use evergreen at6% on white; selected/primary buttons use evergreen with the existing darker evergreen hover. Text links underline on hover. Buttons stay in place; reduced motion removes transitions. Service discovery uses three aligned rows with bounded artwork, copy and an arrow in separate columns. The painted asset replaces its redundant symbol, avoiding overflow.
+
+The estimate reuses CustomSelect and CustomDateInput, with keyboard access, bounded phone popovers and pickup-date bounds. Calendar popovers inherit public typography/colors even when rendered outside the page. Short pricing copy preserves confirmed policy; holiday dates appear beside the estimate in the selected language’s date format, using only configured dates. No cultural holiday names or unconfigured dates are inferred.
+
+Language selection also reuses CustomSelect. The navbar has one measured 220ms sliding indicator for pointer and keyboard focus; it returns to the active page and stops animating under reduced motion. Care icons use round evergreen tints. Flowers retain white petals and green stems, with no orange head or stem. Short windows use the existing naturally scrolling fallback.

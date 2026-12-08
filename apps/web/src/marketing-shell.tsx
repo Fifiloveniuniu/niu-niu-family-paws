@@ -1,3 +1,4 @@
+import useNavigationIndicator from './use-navigation-indicator';
 import business, { brandText } from './business-brand';
 import Icon from './icons';
 import AppearanceControl from './appearance';
@@ -51,6 +52,7 @@ export function MarketingHeader({
 }) {
   const { t, i18n } = useTranslation();
   const zh = i18n.language === 'zh';
+  const indicator = useNavigationIndicator(page, i18n.language);
   const [open, setOpen] = useState(false);
   const [dropdown, setDropdown] = useDropdownState<string | null>(null);
   const menu = useRef<HTMLButtonElement>(null);
@@ -185,7 +187,15 @@ export function MarketingHeader({
       <div id="marketing-menu" className="marketing-menu">
         {navigation}
         {showNavigation && (
-          <nav aria-label={uiText('ui.marketingShell.mainNavigation')}>
+          <nav
+            ref={indicator.nav}
+            onPointerOver={(event) => indicator.move(event.target as Element)}
+            onPointerLeave={() => indicator.move(document.activeElement)}
+            onFocusCapture={(event) => indicator.move(event.target as Element)}
+            onBlurCapture={(event) => indicator.move(event.relatedTarget as Element | null)}
+            aria-label={uiText('ui.marketingShell.mainNavigation')}
+          >
+            <span className="nav-indicator" aria-hidden="true" />
             {link('/home/', t('home'), 'home')}
             {submenu('services', '/services/', t('services'), [
               ['/services/#boarding', t('night')],

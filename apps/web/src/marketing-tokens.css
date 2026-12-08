@@ -4,7 +4,8 @@
 .marketing-footer,
 .marketing-guide-specimen,
 .marketing-sign-in,
-.photo-dialog {
+.photo-dialog,
+body:has(.marketing-site) .custom-date-options {
   --marketing-ink: #202522;
   --marketing-muted: #515854;
   --marketing-cream: #fff8ef;

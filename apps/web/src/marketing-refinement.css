@@ -459,3 +459,314 @@ header.marketing-header:not([data-app-header]) {
     gap: 24px;
   }
 }
+
+/* A quiet evergreen tint replaces warm navigation hover fills. */
+.marketing-header:not([data-app-header])
+  :is(nav a, .nav-submenu-toggle, .language-menu-trigger, .language-menu-options button):is(
+    :hover,
+    :focus-visible
+  ),
+.marketing-header:not([data-app-header]) .nav-dropdown[data-dropdown-open] > a {
+  color: var(--marketing-primary);
+  background: color-mix(in srgb, var(--marketing-primary) 6%, var(--marketing-white));
+  text-decoration: none;
+}
+/* Reuse app controls with the public Design system, including portalled calendars. */
+body:has(.marketing-site) :is(.custom-select, .custom-date-options) {
+  --md-surface: var(--marketing-white);
+  --md-on-surface: var(--marketing-ink);
+  --md-on-surface-variant: var(--marketing-muted);
+  --md-primary: var(--marketing-primary);
+  --md-on-primary: var(--marketing-white);
+  --md-primary-soft: color-mix(in srgb, var(--marketing-primary) 6%, var(--marketing-white));
+  --md-outline-variant: var(--marketing-border);
+  --md-focus: var(--marketing-primary);
+  --component-radius: 8px;
+}
+body:has(.marketing-site) :is(.custom-select-options, .custom-date-options) {
+  font-family: var(--marketing-font-body);
+}
+.marketing-site .price-calculator-fields .custom-date-toggle {
+  position: absolute;
+  right: 4px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: grid;
+  place-items: center;
+  width: 36px;
+  min-height: 36px;
+  padding: 8px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--marketing-primary);
+}
+.marketing-site .price-calculator-fields .custom-date-toggle svg {
+  width: 20px;
+  height: 20px;
+}
+.marketing-site .price-calculator-holidays {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--marketing-muted);
+}
+.marketing-site .price-calculator-holidays .marketing-detail-icon {
+  flex: none;
+  align-self: center;
+  margin: 0;
+}
+
+.marketing-header:not([data-app-header]) nav > a,
+.marketing-header:not([data-app-header]) .nav-dropdown > a {
+  padding-inline: 6px;
+  border-radius: 8px;
+}
+.marketing-header:not([data-app-header]) .language-menu-options button[aria-checked='true']:hover {
+  background: var(--marketing-primaryHover);
+  color: var(--marketing-white);
+}
+.marketing-site .price-calculator-holidays > svg {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  align-self: center;
+}
+
+/* Stable, consistent feedback: color and underline change, controls stay in place. */
+.marketing-header:not([data-app-header]) nav > a,
+.marketing-header:not([data-app-header]) .nav-dropdown > a {
+  padding-inline: 12px;
+}
+:is(
+    .marketing-site,
+    .marketing-header:not([data-app-header]),
+    .marketing-footer,
+    .marketing-sign-in,
+    .photo-dialog
+  )
+  :is(a, button, summary) {
+  transition:
+    background-color 160ms ease,
+    color 160ms ease,
+    border-color 160ms ease,
+    text-decoration-color 160ms ease;
+}
+:is(.marketing-site, .marketing-sign-in) .button:hover,
+.marketing-header:not([data-app-header]) .sign-in-link:hover {
+  background: var(--marketing-primaryHover);
+  border-color: var(--marketing-primaryHover);
+  color: var(--marketing-white);
+  translate: none;
+  box-shadow: none;
+  text-decoration: none;
+}
+.marketing-site .service:hover {
+  translate: none;
+  box-shadow: none;
+}
+:is(.marketing-site, .marketing-footer) a:not(.button, .service-path, .photo-open, .brand):hover {
+  color: var(--marketing-primaryHover);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 5px;
+}
+:is(.marketing-site, .marketing-sign-in, .photo-dialog)
+  :is(.language, .icon-button, .custom-date-toggle):hover,
+.marketing-site summary:hover {
+  color: var(--marketing-primary);
+  background: color-mix(in srgb, var(--marketing-primary) 6%, var(--marketing-white));
+}
+/* One deliberate row per service; each painted asset stays inside its own cell. */
+.marketing-site .home-story.cinematic-story .home-services,
+.marketing-site .home-story.cinematic-story[data-cinema-enabled] .home-services {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+.marketing-site .home-story.cinematic-story .home-services .service-path[href] {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr) 40px;
+  align-items: center;
+  gap: 24px;
+  padding: 16px 24px;
+  min-height: 112px;
+  border-radius: 16px;
+  color: var(--marketing-ink);
+  text-decoration: none;
+}
+.marketing-site .home-story.cinematic-story .home-services .service-path-icon {
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  margin: 0;
+}
+.marketing-site
+  .home-story.cinematic-story
+  .home-services
+  .service-path-icon
+  > .service-illustration {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  object-fit: contain;
+}
+.marketing-site .home-story.cinematic-story .home-services .service-path-icon > .care-symbol {
+  display: none;
+}
+.marketing-site .home-story.cinematic-story .home-services .path-arrow {
+  position: static;
+  align-self: center;
+  display: grid;
+  place-items: center;
+  background: transparent;
+  color: var(--marketing-primary);
+  border-color: var(--marketing-border);
+}
+.marketing-site
+  .home-story.cinematic-story
+  .home-services
+  .service-path[href]:is(:hover, :focus-visible) {
+  background: color-mix(in srgb, var(--marketing-primary) 6%, var(--marketing-white));
+}
+.marketing-site
+  .home-story.cinematic-story
+  .home-services
+  .service-path:is(:hover, :focus-visible)
+  .path-arrow {
+  color: var(--marketing-white);
+  background: var(--marketing-primary);
+  border-color: var(--marketing-primary);
+}
+@media (max-width: 760px) {
+  .marketing-site .home-story.cinematic-story .home-services .service-path[href] {
+    grid-template-columns: 48px minmax(0, 1fr) 28px;
+    gap: 12px;
+    padding: 12px 8px;
+    min-height: 92px;
+  }
+  .marketing-site .home-story.cinematic-story .home-services .service-path-icon {
+    width: 48px;
+    height: 48px;
+  }
+  .marketing-site .home-story.cinematic-story .home-services .path-arrow {
+    width: 28px;
+    height: 28px;
+    font-size: 18px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :is(.marketing-site, .marketing-header, .marketing-footer, .marketing-sign-in, .photo-dialog)
+    :is(a, button, summary) {
+    transition: none;
+  }
+}
+/* Short windows keep chapter copy reachable above the persistent controls. */
+@media (max-height: 700px) {
+  .marketing-site .home-story.cinematic-story[data-cinema-enabled] [data-cinematic-panel] {
+    overflow-y: auto;
+    overflow-x: hidden;
+    align-content: start;
+    padding-bottom: 112px;
+    scroll-padding-block: 24px 112px;
+  }
+}
+.marketing-header:not([data-app-header]) nav > a,
+.marketing-header:not([data-app-header]) .nav-dropdown > a {
+  padding-inline: 16px;
+}
+.marketing-header:not([data-app-header]) nav {
+  gap: clamp(4px, 0.6vw, 10px);
+}
+.marketing-header:not([data-app-header]) .marketing-language-menu .custom-select-trigger {
+  min-height: 44px;
+  padding: 10px 36px 10px 12px;
+  border: 1px solid var(--marketing-border);
+  border-radius: 8px;
+  background: var(--marketing-white);
+  color: var(--marketing-ink);
+  font: 400 13px/1.5 var(--marketing-font-body);
+}
+.marketing-header:not([data-app-header]) .marketing-language-menu .custom-select-rich-value {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--marketing-ink);
+}
+.marketing-header:not([data-app-header]) .marketing-language-menu .custom-select-rich-value > svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+.marketing-header:not([data-app-header]) .marketing-language-menu .custom-select-trigger:hover {
+  background: color-mix(in srgb, var(--marketing-primary) 6%, var(--marketing-white));
+  border-color: var(--marketing-primary);
+}
+.marketing-site
+  .home-story.cinematic-story[data-cinema-enabled]
+  .home-services
+  .service-path
+  .path-arrow {
+  position: static;
+  align-self: center;
+  margin: 0;
+}
+.marketing-site .home-story .trust-principles article:nth-child(n) .trust-symbol {
+  background: color-mix(in srgb, var(--marketing-primary) 6%, var(--marketing-white));
+  color: var(--marketing-primary);
+  border-radius: 50%;
+}
+.marketing-site .garden-core {
+  fill: var(--marketing-white);
+}
+.marketing-site .garden-center {
+  fill: var(--marketing-primary);
+  opacity: 0.35;
+}
+
+.marketing-header:not([data-app-header]) nav {
+  position: relative;
+}
+.nav-indicator {
+  display: none;
+}
+@media (min-width: 1181px) {
+  .marketing-header:not([data-app-header]) .nav-indicator {
+    display: block;
+    position: absolute;
+    pointer-events: none;
+    left: 0;
+    bottom: 0;
+    width: var(--nav-indicator-width, 0px);
+    height: 2px;
+    border-radius: 999px;
+    background: var(--marketing-primary);
+    transform: translateX(var(--nav-indicator-x, 0px));
+    transition:
+      transform 220ms cubic-bezier(0.2, 0.8, 0.2, 1),
+      width 220ms ease;
+  }
+  .marketing-header:not([data-app-header]) nav a[aria-current='page'] {
+    text-decoration: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .marketing-header:not([data-app-header]) .nav-indicator {
+    transition: none;
+  }
+}
+.marketing-site .home-story.cinematic-story[data-cinema-enabled] .shared-flower {
+  color: var(--marketing-white);
+}
+/* Rich choices paint their label once, including while the input text is selected. */
+.marketing-header .marketing-language-menu input[data-rich] {
+  -webkit-text-fill-color: transparent;
+}
+.marketing-header .marketing-language-menu input[data-rich]::selection {
+  color: transparent;
+  background: transparent;
+  -webkit-text-fill-color: transparent;
+}

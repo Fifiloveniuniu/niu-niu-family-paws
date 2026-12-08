@@ -15,7 +15,7 @@ export function GardenBranch({ mirrored = false }: { mirrored?: boolean }) {
         className="garden-stem"
         d="M94 391Q171 214 77 21"
         fill="none"
-        stroke="#76533f"
+        stroke={tokens.colors.primary}
         strokeWidth="3"
       />
       <g className="garden-leaves" fill={tokens.colors.leaf}>
@@ -25,7 +25,13 @@ export function GardenBranch({ mirrored = false }: { mirrored?: boolean }) {
         <path d="M119 165q74-13 60-75-61 13-60 75" />
         <path d="M99 101Q33 80 49 27q56 17 50 74" />
       </g>
-      <g className="garden-veins" fill="none" stroke="#76533f" strokeWidth="1" opacity=".6">
+      <g
+        className="garden-veins"
+        fill="none"
+        stroke={tokens.colors.primary}
+        strokeWidth="1"
+        opacity=".6"
+      >
         <path d="m106 321-52-49m72-3 50-50m-51-7-46-48m40-6 39-44M99 95 65 49" />
       </g>
     </svg>
@@ -48,7 +54,12 @@ export function GardenBlossom() {
           />
         </mask>
       </defs>
-      <g fill="currentColor" mask={`url(#${mask})`}>
+      <g
+        fill={tokens.colors.white}
+        stroke={tokens.colors.mint}
+        strokeWidth="1"
+        mask={`url(#${mask})`}
+      >
         {[0, 60, 120, 180, 240, 300].map((angle) => (
           <g key={angle} transform={`rotate(${angle} 80 80)`}>
             <ellipse className="garden-petal" cx="80" cy="42" rx="23" ry="36" />
@@ -60,10 +71,17 @@ export function GardenBlossom() {
         cx="80"
         cy="80"
         r="24"
-        fill={tokens.colors.apricot}
+        fill={tokens.colors.white}
         style={{ opacity: 'calc(1 - var(--flower-green, 0))' }}
       />
-      <circle className="garden-center" cx="80" cy="80" r="13" fill="#b6814f" opacity=".65" />
+      <circle
+        className="garden-center"
+        cx="80"
+        cy="80"
+        r="13"
+        fill={tokens.colors.primary}
+        opacity=".65"
+      />
     </svg>
   );
 }
@@ -82,7 +100,7 @@ export function GardenFlower() {
           className="question-flower-stem"
           d="M120 90V360"
           fill="none"
-          stroke="#76533f"
+          stroke={tokens.colors.primary}
           strokeWidth="4"
           strokeLinecap="round"
         />
@@ -90,7 +108,12 @@ export function GardenFlower() {
           d="M120 218Q49 219 51 161q67 3 69 57ZM120 253q70-4 69-62-65 5-69 62Z"
           fill={tokens.colors.coral}
         />
-        <path d="m120 218-46-35m46 70 46-39" fill="none" stroke="#76533f" strokeWidth="2" />
+        <path
+          d="m120 218-46-35m46 70 46-39"
+          fill="none"
+          stroke={tokens.colors.primary}
+          strokeWidth="2"
+        />
       </g>
       <svg
         className="question-flower-dock"
@@ -110,19 +133,24 @@ export function GardenArch() {
   return (
     <svg className="garden-arch" viewBox="0 0 600 650" aria-hidden="true" focusable="false">
       <path d="M48 612V286a252 252 0 0 1 504 0v326Z" fill={tokens.colors.butter} />
-      <path d="M72 586V288a228 228 0 0 1 456 0v298Z" fill="none" stroke="#76533f" opacity=".4" />
+      <path
+        d="M72 586V288a228 228 0 0 1 456 0v298Z"
+        fill="none"
+        stroke={tokens.colors.primary}
+        opacity=".4"
+      />
       <circle className="garden-sun" cx="430" cy="166" r="58" fill={tokens.colors.sunshine} />
       <path
         className="garden-hill-back"
         d="M48 471q160-135 296-27t208-25v193H48Z"
-        fill={tokens.colors.apricot}
+        fill={tokens.colors.white}
       />
       <path
         className="garden-hill-front"
         d="M48 558q125-95 249-26t255-24v104H48Z"
         fill={tokens.colors.coral}
       />
-      <path d="M48 612h504" stroke="#76533f" strokeWidth="2" />
+      <path d="M48 612h504" stroke={tokens.colors.primary} strokeWidth="2" />
       <g fill="#fff8ef" opacity=".9">
         <path d="m180 116 4 10 11 4-11 4-4 10-4-10-11-4 11-4z" />
         <path d="m370 275 3 7 8 3-8 3-3 8-3-8-8-3 8-3z" />

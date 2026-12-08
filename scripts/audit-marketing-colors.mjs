@@ -36,7 +36,7 @@ async function capture() {
       );
     }
     for (const node of document.querySelectorAll(
-      '.marketing-site *, .marketing-header *, .marketing-footer *, .marketing-sign-in *, .photo-dialog *',
+      '.marketing-site *, .marketing-header *, .marketing-footer *, .marketing-sign-in *, .photo-dialog *, .custom-date-options, .custom-date-options *',
     )) {
       if (!node.getClientRects().length) continue;
       for (const pseudo of [null, '::before', '::after']) {
@@ -122,7 +122,14 @@ try {
       await calculator.getByLabel('Pickup date', { exact: true }).fill('2026-12-26');
       await calculator.locator('output').waitFor();
       await page.locator('tr[data-estimate-match]').waitFor();
+      await calculator.getByRole('combobox', { name: 'Pet type', exact: true }).click();
       await capture();
+      await page.keyboard.press('Escape');
+      await calculator
+        .getByRole('combobox', { name: 'Arrival date', exact: true })
+        .press('ArrowDown');
+      await capture();
+      await page.keyboard.press('Escape');
     }
     if (route === 'spaces') {
       await page.locator('.photo-open').first().click();
@@ -134,6 +141,8 @@ try {
       await capture();
       await page.keyboard.press('Escape');
     }
+    await page.locator('.marketing-header nav a').first().hover();
+    await capture();
     await page.locator('.marketing-header .brand').focus();
     await capture();
   }

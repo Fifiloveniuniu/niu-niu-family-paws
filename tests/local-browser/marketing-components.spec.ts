@@ -1,4 +1,17 @@
-import { test, expect } from '@playwright/test';
+import { test, expect, type Page } from '@playwright/test';
+
+async function chooseCalculator(page: Page, label: string, value: string) {
+  const field = page
+    .locator('#price-calculator')
+    .getByRole('combobox', { name: label, exact: true });
+  await field.click();
+  // Use the shared control's canonical values, keeping the actual visible interaction.
+  const native = page
+    .locator('#price-calculator select')
+    .filter({ has: page.locator(`option[value="${value}"]`) });
+  const text = await native.last().locator(`option[value="${value}"]`).textContent();
+  await page.getByRole('option', { name: text!.trim(), exact: true }).click();
+}
 
 test('phone navigation retains language, exposes focused menus and opens page patterns', async ({
   page,
@@ -174,9 +187,10 @@ test('live estimate preserves exact band boundaries, units, holiday totals and r
   await expect(page.locator('tr[data-estimate-match]')).toHaveCount(1);
   await expect(page.locator('tr[data-estimate-match]')).toContainText('Matches your estimate');
   await expect(calculator.locator('dl')).toContainText('20%');
-  await calculator.getByLabel('Weight unit', { exact: true }).selectOption('kg');
+  await expect(calculator.locator('.price-calculator-holidays')).toContainText('Dec 25, 2026');
+  await chooseCalculator(page, 'Weight unit', 'kg');
   await expect(calculator.locator('output')).toHaveText('$166.40');
-  await calculator.getByLabel('Weight unit', { exact: true }).selectOption('lb');
+  await chooseCalculator(page, 'Weight unit', 'lb');
   await expect(calculator.getByLabel('Weight', { exact: true })).toHaveValue('8');
   await calculator.getByLabel('Weight', { exact: true }).fill('11.5');
   await expect(calculator.locator('output')).toHaveText('$176.00');
@@ -218,15 +232,15 @@ test('listed service prices require an explicit matching category and unavailabl
   );
   await page.goto('/pricing/?lang=en');
   const calculator = page.locator('#price-calculator');
-  await calculator.getByLabel('Service', { exact: true }).selectOption('grooming');
-  await calculator.getByLabel('Pet type', { exact: true }).selectOption('cat');
+  await chooseCalculator(page, 'Service', 'grooming');
+  await chooseCalculator(page, 'Pet type', 'cat');
   await expect(calculator.locator('output')).toHaveCount(0);
   const catBath = rates.find(
     (rate) => rate.active && rate.kind === 'service' && rate.species === 'cat',
   )!;
-  await calculator.getByLabel('Listed service category', { exact: true }).selectOption(catBath.id);
+  await chooseCalculator(page, 'Listed service category', catBath.id);
   await expect(calculator.locator('output')).toHaveText('$95.00');
-  await calculator.getByLabel('Pet type', { exact: true }).selectOption('rabbit');
+  await chooseCalculator(page, 'Pet type', 'rabbit');
   await expect(calculator).toContainText('No published rate matches');
   await expect(calculator.locator('output')).toHaveCount(0);
   unavailable = true;
@@ -409,4 +423,166 @@ test('About icons are centered and Pricing and Services avoid repeated dividers'
         );
     }
   }
+});
+
+test('pricing reuses keyboard dropdowns and bounded calendars on desktop and phones', async ({
+  page,
+}) => {
+  for (const width of [1440, 390, 320]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/pricing/?lang=en#price-calculator');
+    const calculator = page.locator('#price-calculator');
+    const pet = calculator.getByRole('combobox', { name: 'Pet type', exact: true });
+    await chooseCalculator(page, 'Pet type', 'dog');
+    await pet.focus();
+    await pet.press('ArrowDown');
+    await expect(page.getByRole('listbox')).toBeVisible();
+    await pet.press('Enter');
+    await expect(pet).toHaveValue('Cat');
+    const arrival = calculator.getByRole('combobox', { name: 'Arrival date', exact: true });
+    await arrival.fill('2026-12-24');
+    await arrival.press('Escape');
+    await arrival.press('ArrowDown');
+    const calendar = page.getByRole('dialog', { name: 'Arrival date', exact: true });
+    await expect(calendar).toBeVisible();
+    const box = await calendar.boundingBox();
+    expect(box!.x).toBeGreaterThanOrEqual(0);
+    expect(box!.x + box!.width).toBeLessThanOrEqual(width);
+    await calendar.locator('[data-date="2026-12-25"]').click();
+    await expect(arrival).toHaveValue('2026-12-25');
+    const pickup = calculator.getByRole('combobox', { name: 'Pickup date', exact: true });
+    await pickup.fill('2026-12-26');
+    await pickup.press('Escape');
+    await pickup.press('ArrowDown');
+    const pickupCalendar = page.getByRole('dialog', { name: 'Pickup date', exact: true });
+    await expect(pickupCalendar.locator('[data-date="2026-12-24"]')).toBeDisabled();
+    await pickupCalendar.locator('[data-date="2026-12-27"]').click();
+    await expect(pickup).toHaveValue('2026-12-27');
+    await expect(page.getByRole('dialog')).toHaveCount(0);
+  }
+});
+
+test('marketing hovers stay still and service rows contain their artwork and arrows', async ({
+  page,
+}) => {
+  for (const width of [1440, 390, 320]) {
+    await page.setViewportSize({ width, height: width > 760 ? 1000 : 844 });
+    await page.goto('/home/?lang=en');
+    const button = page.locator('.hero-message .button').first();
+    await expect
+      .poll(() =>
+        button.evaluate((node) => {
+          let count = 0;
+          for (let current: Element | null = node; current; current = current.parentElement)
+            count += current
+              .getAnimations()
+              .filter((animation) => animation.playState === 'running').length;
+          return count;
+        }),
+      )
+      .toBe(0);
+    const before = await button.evaluate((node) => (node as HTMLElement).offsetTop);
+    await button.hover();
+    await expect(button).toHaveCSS('translate', 'none');
+    const after = await button.evaluate((node) => (node as HTMLElement).offsetTop);
+    expect(after).toBe(before);
+    if (width === 1440) {
+      const link = page.locator('.marketing-header nav > a').first();
+      await link.hover();
+      await expect(link).toHaveCSS('padding-left', '16px');
+      await expect(link).toHaveCSS('transition-duration', '0.16s, 0.16s, 0.16s, 0.16s');
+      expect(await link.evaluate((node) => getComputedStyle(node).backgroundColor)).not.toBe(
+        'rgba(0, 0, 0, 0)',
+      );
+    }
+    await page.locator('[data-cinema-next]').click();
+    await expect(page.locator('[data-cinema-enabled]')).toHaveAttribute('data-active-chapter', '1');
+    for (const row of await page.locator('.home-services .service-path').all()) {
+      await row.scrollIntoViewIfNeeded();
+      const result = await row.evaluate((node) => {
+        const outer = node.getBoundingClientRect();
+        const boxes = [...node.children].map((child) => child.getBoundingClientRect());
+        const art = node.querySelector('.service-illustration')!.getBoundingClientRect();
+        return {
+          contained: [...boxes, art].every(
+            (b) =>
+              b.left >= outer.left - 1 &&
+              b.right <= outer.right + 1 &&
+              b.top >= outer.top - 1 &&
+              b.bottom <= outer.bottom + 1,
+          ),
+          separated: boxes[0].right <= boxes[1].left && boxes[1].right <= boxes[2].left,
+        };
+      });
+      expect(result).toEqual({ contained: true, separated: true });
+      await row.hover();
+      await expect(row).toHaveCSS('text-decoration-line', 'none');
+    }
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(
+      true,
+    );
+  }
+});
+
+test('language uses the shared dropdown and primary hover stays evergreen', async ({ page }) => {
+  await page.goto('/pricing/?lang=en');
+  const signIn = page.locator('.marketing-header .sign-in-link');
+  await signIn.hover();
+  await expect(signIn).toHaveCSS('background-color', 'rgb(32, 86, 71)');
+  await expect(signIn).toHaveCSS('color', 'rgb(255, 255, 255)');
+  const language = page.locator('.marketing-language-menu [role=combobox]');
+  await language.click();
+  await expect(page.getByRole('listbox')).toBeVisible();
+  await page.getByRole('option', { name: '简体中文', exact: true }).click();
+  await expect(page).toHaveURL(/lang=zh/);
+  await expect(language).toHaveValue('简体中文');
+  for (const width of [1440, 390]) {
+    await page.setViewportSize({ width, height: 600 });
+    await page.goto('/home/?lang=en');
+    const panel = page.locator('.home-services');
+    if (await page.locator('[data-cinema-enabled]').count()) {
+      await page.locator('[data-cinema-next]').click();
+      await expect(page.locator('[data-cinema-enabled]')).toHaveAttribute(
+        'data-active-chapter',
+        '1',
+      );
+    }
+    const last = panel.locator('.service-path').last();
+    await last.scrollIntoViewIfNeeded();
+    const bounds = await last.boundingBox();
+    expect(bounds!.y).toBeGreaterThanOrEqual(0);
+    expect(bounds!.y + bounds!.height).toBeLessThanOrEqual(600);
+  }
+});
+
+test('navbar indicator follows pointer and keyboard, then returns to the current page', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  await page.goto('/pricing/?lang=en');
+  const nav = page.locator('.marketing-header nav');
+  const indicator = nav.locator('.nav-indicator');
+  const current = nav.locator(':scope > .nav-dropdown > a[aria-current]');
+  const contact = nav.locator(':scope > a').last();
+  await expect(indicator).toBeVisible();
+  await contact.hover();
+  await expect
+    .poll(async () =>
+      Math.abs((await indicator.boundingBox())!.x - (await contact.boundingBox())!.x),
+    )
+    .toBeLessThan(1);
+  await page.locator('h1').hover();
+  await expect
+    .poll(async () =>
+      Math.abs((await indicator.boundingBox())!.x - (await current.boundingBox())!.x),
+    )
+    .toBeLessThan(1);
+  await contact.focus();
+  await expect
+    .poll(async () =>
+      Math.abs((await indicator.boundingBox())!.x - (await contact.boundingBox())!.x),
+    )
+    .toBeLessThan(1);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await expect(indicator).toHaveCSS('transition-duration', '0s');
 });
