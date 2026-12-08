@@ -101,3 +101,75 @@ test('brand-card preference routes require verified current administrator and re
   assert.equal(actor, 'trusted-admin');
   assert.deepEqual(saved.json().order, payload.order);
 });
+
+test('owner card approvals are administrator-only, validate all fifty IDs and derive the actor from authentication', async (t) => {
+  const { initialCardApprovals, validateCardApprovals } =
+    await import('../apps/api/src/brand-cards.ts');
+  const { cardStyles } = await import('../packages/brand/render-card.mjs');
+  let calls = 0,
+    actor;
+  const app = buildApp({
+    store: {},
+    verify: async (token) => ({
+      uid: 'trusted-' + token,
+      admin: token === 'admin',
+      email_verified: true,
+      google: true,
+    }),
+    brandCards: {
+      read: async () => initialBrandCards(),
+      save: async () => initialBrandCards(),
+      readApprovals: async () => initialCardApprovals(),
+      saveApprovals: async (input, uid) => {
+        calls++;
+        actor = uid;
+        return { approved: input.approved, version: 1, updatedAt: new Date().toISOString() };
+      },
+    },
+  });
+  t.after(() => app.close());
+  const write = { approved: [...cardStyles], version: 0, operationId: randomUUID() };
+  validateCardApprovals(write);
+  assert.equal((await app.inject({ url: '/api/settings/brand-card-approvals' })).statusCode, 401);
+  for (const token of ['customer', 'employee'])
+    for (const method of ['GET', 'PUT'])
+      assert.equal(
+        (
+          await app.inject({
+            method,
+            url: '/api/settings/brand-card-approvals',
+            headers: { authorization: 'Bearer ' + token },
+            ...(method === 'PUT' ? { payload: write } : {}),
+          })
+        ).statusCode,
+        403,
+      );
+  for (const change of [
+    { approved: ['unknown'] },
+    { approved: ['classic', 'classic'] },
+    { version: -1 },
+    { operationId: 'bad' },
+    { actor: 'spoof' },
+  ])
+    assert.equal(
+      (
+        await app.inject({
+          method: 'PUT',
+          url: '/api/settings/brand-card-approvals',
+          headers: { authorization: 'Bearer admin' },
+          payload: { ...write, ...change },
+        })
+      ).statusCode,
+      400,
+    );
+  assert.equal(calls, 0);
+  const saved = await app.inject({
+    method: 'PUT',
+    url: '/api/settings/brand-card-approvals',
+    headers: { authorization: 'Bearer admin' },
+    payload: write,
+  });
+  assert.equal(saved.statusCode, 200);
+  assert.equal(saved.json().approved.length, 50);
+  assert.equal(actor, 'trusted-admin');
+});

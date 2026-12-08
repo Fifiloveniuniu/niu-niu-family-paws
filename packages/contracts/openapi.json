@@ -12,6 +12,8 @@
       }
     },
     "schemas": {
+      "BrandCardApprovals": {"type": "object", "additionalProperties": false, "required": ["approved", "version", "updatedAt"], "properties": {"approved": {"type": "array", "uniqueItems": true, "maxItems": 50, "items": {"type": "string", "enum": ["classic", "soft", "minimal", "illustrated", "artist", "portrait", "pop", "journey", "tangerine", "mosaic", "abstract", "confetti", "rosette", "modern", "cuddle", "atelier", "ribbon", "pebble", "pawpath", "window", "sunrise", "scallop", "postage", "keepsake", "brushwork", "bubblebath", "nightlight", "quilt", "playdate", "halo", "wavelet", "monogram", "terrace", "bowtie", "pocket", "gingham", "sketchbook", "sweetheart", "oval", "terrazzo", "spotlight", "gallery", "honey", "companion", "groomer", "feline", "comfort", "carousel", "folded", "cloudnine"]}}, "version": {"type": "integer", "minimum": 0, "maximum": 1000000000}, "updatedAt": {"type": "string", "format": "date-time", "nullable": true}}},
+      "BrandCardApprovalsWrite": {"type": "object", "additionalProperties": false, "required": ["approved", "version", "operationId"], "properties": {"approved": {"type": "array", "uniqueItems": true, "maxItems": 50, "items": {"type": "string", "enum": ["classic", "soft", "minimal", "illustrated", "artist", "portrait", "pop", "journey", "tangerine", "mosaic", "abstract", "confetti", "rosette", "modern", "cuddle", "atelier", "ribbon", "pebble", "pawpath", "window", "sunrise", "scallop", "postage", "keepsake", "brushwork", "bubblebath", "nightlight", "quilt", "playdate", "halo", "wavelet", "monogram", "terrace", "bowtie", "pocket", "gingham", "sketchbook", "sweetheart", "oval", "terrazzo", "spotlight", "gallery", "honey", "companion", "groomer", "feline", "comfort", "carousel", "folded", "cloudnine"]}}, "version": {"type": "integer", "minimum": 0, "maximum": 1000000000}, "operationId": {"type": "string", "format": "uuid"}}},
       "BrandCardPreferences": {
         "type": "object",
         "additionalProperties": false,
@@ -1402,6 +1404,7 @@
     }
   ],
   "paths": {
+    "/api/settings/brand-card-approvals": {"get": {"security": [{"firebase": []}], "responses": {"200": {"description": "Business owner approved card designs", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/BrandCardApprovals"}}}}, "403": {"description": "Administrator required"}}}, "put": {"security": [{"firebase": []}], "requestBody": {"required": true, "content": {"application/json": {"schema": {"$ref": "#/components/schemas/BrandCardApprovalsWrite"}}}}, "responses": {"200": {"description": "Saved business owner approvals", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/BrandCardApprovals"}}}}, "400": {"description": "Invalid fields"}, "403": {"description": "Administrator required"}, "409": {"description": "Version or operation conflict"}}}},
     "/api/settings/brand-cards": {
       "get": {
         "security": [
