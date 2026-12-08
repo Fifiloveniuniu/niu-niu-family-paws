@@ -652,3 +652,10 @@ Ask “Change our WeChat on the website and card to …” or “把网站和名
 `magicoder10@gmail.com` stays an administrator in the local demo. Starting the local website, API or emulator commands restores this account automatically, and a running local supervisor repairs access after emulator resets or local role changes. Existing other roles and records are preserved. This setting never changes production Google/Firebase permissions.
 
 `magicoder10@gmail.com` 在本地演示中始终保留管理员权限。本地服务启动及运行期间会自动恢复该账号的管理员权限，模拟器重置后也可恢复。不会改变正式网站的权限。
+
+
+## Choosing favorite cards / 选择喜欢的名片
+
+In Branding → Business card, choose **Rank & manage cards**. Move a card up to rank it higher; the first card is your favorite. Delete hides a design, and Restore brings it back. These choices are saved for the business and remain after reloading. Preview at actual size and download editable SVGs in the selected language. Warm Welcome now leaves extra space to the right of its logo panel.
+
+在“品牌 → 名片”中点击“排序与管理名片”。向上移动可提高排名，第一款为首选。删除会隐藏款式，可随时恢复。这些选择会为商家保存，刷新后仍保留。可按实际尺寸预览，并下载当前语言的可编辑 SVG。“温暖欢迎”款的标志区域右侧已增加留白。

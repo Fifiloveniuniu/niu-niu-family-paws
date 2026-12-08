@@ -41,7 +41,7 @@
   font-weight: 600;
   color: var(--md-on-surface-variant);
 }
-.branding-card-grid img {
+.branding-card-face > svg {
   display: block;
   width: 3.5in;
   height: 2in;
@@ -206,4 +206,64 @@
   margin: 6px 0 0;
   color: var(--md-on-surface-variant);
   font-size: 13px;
+}
+.branding-design-list {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+.branding-design-list li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border: 1px solid var(--md-outline-variant);
+  border-radius: var(--component-radius);
+}
+.branding-design-rank {
+  font-weight: 700;
+  font-size: 20px;
+  min-width: 24px;
+}
+.branding-design-preview {
+  display: grid;
+  gap: 4px;
+  flex: 1;
+  text-align: left;
+  border: 0;
+  background: transparent;
+  color: var(--md-on-surface);
+  cursor: pointer;
+  font: inherit;
+  padding: 4px;
+}
+.branding-design-preview small {
+  color: var(--md-on-surface-variant);
+}
+.branding-design-actions {
+  display: flex;
+  gap: 4px;
+}
+.branding-rank-up,
+.branding-rank-down {
+  transform: rotate(90deg);
+}
+.branding-deleted-designs {
+  margin-top: 24px;
+}
+.branding-deleted-designs > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-block: 12px;
+}
+@media (max-width: 480px) {
+  .branding-design-list li {
+    flex-wrap: wrap;
+  }
+  .branding-design-actions {
+    margin-left: auto;
+  }
 }
