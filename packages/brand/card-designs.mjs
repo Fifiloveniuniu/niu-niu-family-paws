@@ -20,6 +20,7 @@ function design({
   nameInk = ink,
   serviceInk = ink,
   elements = {},
+  titleOffsetY = {},
 }) {
   return {
     palette: { front, back, frontInk: ink, backInk: cocoa, accent: peach },
@@ -49,6 +50,7 @@ function design({
     positions,
     artwork,
     backLayout,
+    titleOffsetY,
   };
 }
 const sweep = '<path d="M0 0H175C410 0 526 95 526 270S472 515 612 600H0Z" fill="#fbe9dd"/>';

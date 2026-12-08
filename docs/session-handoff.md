@@ -1,3 +1,11 @@
+## Latest art direction and next work — 2026-12-08
+
+Gentle Wave illustration/logo are raised and enlarged over the curve, preserving the wider centered icon row. Mouse Hideaway name/logo are closer, logo centered horizontally over its illustration and icons aligned with it. Warm Halo title uses per-language optical Y offsets measured from actual glyph ink, centering the approved two-line/single-line localized names with the logo in all six languages. Build,118 units,API/format,all nine full Chrome journeys and an extra six-language optical-center check pass; Poppler review of the affected PDF pages passes. Owner asked which cards suit white: recommended white fronts for Bubble Bath, Bubble Scallops, Cuddle Corner, Soft Pebble, Brush Buddy, Pet Art Gallery and Grooming Spotlight; most already white. Grooming Spotlight is still Cream because the question did not authorize applying that additional color change.
+
+Previous card/export stack PR237/238/239 merged as verified dc9e1b1b4c99f850bbaf1d30ceb9d1faef5e0109. Automatic release48059365759 succeeded; exact hosted/public/API/protected-access verification passed. Latest local art-direction change will form a focused next layer.
+
+New owner export request still pending: every PDF card page must have the same numbered design title/order as the PNG contact sheet, including localized labels. After that, continue the authorized path-routing/sign-in/unsigned-template cleanup below. Signed-out local development preview in portal.tsx explicitly renders HouseCalendar fixtures; remove this branch rather than exposing samples before authentication. No routing/auth implementation has been made yet. Keep all local services running and preserve the two unrelated deleted marketing photos.
+
 ## Final collection centering pass — 2026-12-08
 
 Latest owner comments in `design/center-card-compositions`: center shared QR/art rows across all applicable backs, accounting for PNG transparent margins/native SVG silhouettes; preserve the balanced QR/contact-column layouts. `back-row-bounds.mjs` stores measured visible artwork bounds; `card-backs.mjs` applies one shared offset to QR and art so spacing stays intact. Chrome independently measures native/PNG-alpha geometry and checks all17 row compositions across six languages and desktop/phone widths.

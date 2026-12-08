@@ -160,9 +160,15 @@ for (const width of [1440, 390, 320]) {
             const bounds = rim.getBBox();
             const id = face.getAttribute('data-card-style');
             const mark = rim.getBoundingClientRect();
-            const reference = ['feline', 'bubblebath', 'brushwork', 'pocket', 'gallery'].includes(
-              id ?? '',
-            )
+            const reference = [
+              'feline',
+              'bubblebath',
+              'brushwork',
+              'pocket',
+              'gallery',
+              'bowtie',
+              'wavelet',
+            ].includes(id ?? '')
               ? face.querySelector('[data-card-illustration]')
               : id === 'atelier'
                 ? face.querySelector('[data-card-artwork] rect')
@@ -171,7 +177,7 @@ for (const width of [1440, 390, 320]) {
                   : null;
             if (reference) {
               const target = reference.getBoundingClientRect();
-              const horizontal = id === 'brushwork';
+              const horizontal = id === 'brushwork' || id === 'bowtie';
               const delta = horizontal
                 ? (mark.left + mark.right - target.left - target.right) / 2
                 : (mark.top + mark.bottom - target.top - target.bottom) / 2;
@@ -205,6 +211,26 @@ for (const width of [1440, 390, 320]) {
                 issues.push(id + ': logo misses graphic horizontal center');
               if (Math.abs((icons.top + icons.bottom - graphic.top - graphic.bottom) / 2) > 1)
                 issues.push(id + ': icons miss graphic vertical center');
+            }
+            if (id === 'halo') {
+              const context = document.createElement('canvas').getContext('2d')!;
+              const ink = [
+                ...face.querySelectorAll<SVGTextElement>(
+                  '[data-card-element="frontName"] text, [data-card-element="frontSuffix"] text',
+                ),
+              ].map((node) => {
+                context.font = `${node.getAttribute('font-weight')} ${node.getAttribute('font-size')}px ${node.getAttribute('font-family')}`;
+                const metrics = context.measureText(node.textContent ?? '');
+                const baseline = Number(node.getAttribute('y'));
+                return {
+                  top: baseline - metrics.actualBoundingBoxAscent,
+                  bottom: baseline + metrics.actualBoundingBoxDescent,
+                };
+              });
+              const center =
+                (Math.min(...ink.map((b) => b.top)) + Math.max(...ink.map((b) => b.bottom))) / 2;
+              if (Math.abs(center - Number(rim.getAttribute('cy'))) > 1)
+                issues.push('halo: title ink misses logo vertical center');
             }
             if (
               bounds.x < 35 ||

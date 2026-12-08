@@ -373,6 +373,10 @@ export function renderBusinessCard(
         ? words.slice(1).join(' ')
         : words.slice(2).join(' ');
   const design = cardDesigns[style];
+  // Optical offsets use the actual ink bounds of each approved localized title.
+  const titleOffset = design.titleOffsetY?.[language] ?? 0;
+  elements.frontName.y += titleOffset;
+  elements.frontSuffix.y += titleOffset;
   const artwork = (face) =>
     face === 'front' && design.artwork
       ? `<g data-card-artwork="${style}" aria-hidden="true">${design.artwork}</g>`
