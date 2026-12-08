@@ -1126,3 +1126,60 @@ body:has(.marketing-site) :is(.custom-select-options, .custom-date-options) {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* Stable white controls on a translucent black surface, across every chapter. */
+.marketing-site .home-story[data-cinema-enabled] .cinema-controls {
+  background: var(--marketing-scrim);
+  border-color: color-mix(in srgb, var(--marketing-white) 20%, transparent);
+  color: var(--marketing-white);
+}
+.marketing-site .home-story[data-cinema-enabled] .cinema-controls :is(a, span),
+.marketing-site .home-story[data-cinema-enabled] .cinema-controls [data-scene-ink] {
+  color: var(--marketing-white);
+  -webkit-text-fill-color: currentColor;
+  background-image: none;
+  mask-image: none;
+}
+.marketing-site .home-story[data-cinema-enabled] .cinema-progress {
+  background: color-mix(in srgb, var(--marketing-white) 30%, transparent);
+}
+.marketing-site .home-story[data-cinema-enabled] .cinema-progress > span {
+  background: var(--marketing-white);
+}
+.marketing-site .home-story[data-cinema-enabled] .cinema-controls a:is(:hover, :focus-visible) {
+  color: var(--marketing-white);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
+  outline-color: var(--marketing-white);
+}
+
+/* Restore scroll-linked motion to the current line icons, keeping their new artwork. */
+@media (prefers-reduced-motion: no-preference) {
+  .marketing-site[data-scroll-enabled] .service-title-mark .care-symbol {
+    transform-origin: center;
+    transform: rotate(calc(var(--sway, 0) * 4deg));
+  }
+  .marketing-site[data-scroll-enabled] .service-guide-art .service-illustration {
+    transform: translateY(calc(var(--sway, 0) * -5px));
+  }
+  .marketing-site[data-scroll-enabled] :is(.service-scissor-upper, .service-scissor-lower) {
+    transform-origin: 12px 12px;
+  }
+  .marketing-site[data-scroll-enabled] .service-scissor-upper {
+    transform: rotate(calc(var(--sway, 0) * 12deg));
+  }
+  .marketing-site[data-scroll-enabled] .service-scissor-lower {
+    transform: rotate(calc(var(--sway, 0) * -12deg));
+  }
+  .marketing-site[data-scroll-enabled] .care-symbol-academy > g > g > path:nth-child(2) {
+    transform-origin: 22px 10px;
+    transform: rotate(calc(var(--sway, 0) * 10deg));
+  }
+  .marketing-site[data-scroll-enabled] .care-symbol-walk > g > g > path:nth-child(odd) {
+    transform: translateY(calc(var(--sway, 0) * -1px));
+  }
+  .marketing-site[data-scroll-enabled] .preparation-number > svg {
+    transform: scale(calc(1 + var(--sway, 0) * 0.06));
+  }
+}

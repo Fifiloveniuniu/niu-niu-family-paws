@@ -15,7 +15,11 @@ export function createSceneContrast(stage: HTMLElement) {
       ...root.querySelectorAll<HTMLElement>(selector),
     ] as HTMLElement[];
     for (const element of candidates) {
-      if (known.has(element) || element.closest('.button,.world-note,.service-path,svg')) continue;
+      if (
+        known.has(element) ||
+        element.closest('.button,.world-note,.service-path,.cinema-controls,svg')
+      )
+        continue;
       if (
         element.parentElement?.closest('[data-scene-ink]') &&
         !element.matches('.path-arrow,.text-link > span')

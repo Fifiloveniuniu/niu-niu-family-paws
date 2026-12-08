@@ -673,6 +673,10 @@ test('pricing tables are centered and estimate headings stay outside the scrolli
     const dialog = page.locator('.public-estimate-dialog');
     const close = dialog.getByRole('button', { name: 'Close', exact: true });
     const initial = await close.boundingBox();
+    const form = await dialog.locator('.estimate-form-scroll').boundingBox();
+    const receipt = await dialog.locator('.estimate-live-receipt').boundingBox();
+    expect(receipt!.y).toBeGreaterThanOrEqual(form!.y + form!.height - 1);
+    expect(Math.abs(receipt!.x - form!.x)).toBeLessThan(2);
     await dialog.getByLabel('Weight', { exact: true }).fill('8');
     await dialog.getByLabel('Arrival date', { exact: true }).fill('2030-01-01');
     await dialog.getByLabel('Pickup date', { exact: true }).fill('2030-01-03');
@@ -681,7 +685,7 @@ test('pricing tables are centered and estimate headings stay outside the scrolli
     await expect(dialog.locator('.estimate-live-receipt dd > span')).toHaveText(
       await dialog.locator('.estimate-grand-total output').textContent(),
     );
-    await dialog.locator('.estimate-form-scroll').evaluate((node) => {
+    await dialog.locator('.estimate-dialog-content').evaluate((node) => {
       node.scrollTop = node.scrollHeight;
     });
     await expect(close).toBeVisible();
@@ -693,4 +697,30 @@ test('pricing tables are centered and estimate headings stay outside the scrolli
     expect(bounds!.x + bounds!.width).toBeLessThanOrEqual(width);
     await close.click();
   }
+});
+
+test('chapter controls retain white paint and service icons articulate with scroll', async ({
+  page,
+}) => {
+  await page.goto('/home/?lang=en');
+  const controls = page.locator('.cinema-controls');
+  await expect(controls).toHaveCSS('color', 'rgb(255, 255, 255)');
+  expect(await controls.evaluate((node) => getComputedStyle(node).backgroundColor)).toMatch(
+    /^rgba\(0, 0, 0, 0\.72/,
+  );
+  await expect(controls.locator('.cinema-progress > span')).toHaveCSS(
+    'background-color',
+    'rgb(255, 255, 255)',
+  );
+  await controls.locator('[data-cinema-next]').click();
+  await expect(controls.locator('a').last()).toHaveCSS('color', 'rgb(255, 255, 255)');
+  await page.goto('/services/?lang=en#grooming');
+  const blade = page.locator('.service-scissor-upper');
+  const before = await blade.evaluate((node) => getComputedStyle(node).transform);
+  await page.mouse.wheel(0, 350);
+  await expect
+    .poll(() => blade.evaluate((node) => getComputedStyle(node).transform))
+    .not.toBe(before);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await expect(blade).toHaveCSS('transform', 'none');
 });

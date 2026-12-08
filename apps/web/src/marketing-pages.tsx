@@ -71,8 +71,22 @@ export function ServiceSymbol({
         strokeWidth="1.5"
         strokeLinecap="round"
         strokeLinejoin="round"
-        dangerouslySetInnerHTML={{ __html: cardIcons[icon as keyof typeof cardIcons] }}
-      />
+      >
+        {kind === 'grooming' ? (
+          <>
+            <g className="service-scissor-upper">
+              <circle cx="6" cy="6" r="3" />
+              <path d="M8.12 8.12 12 12M14.8 14.8 20 20" />
+            </g>
+            <g className="service-scissor-lower">
+              <path d="M20 4 8.12 15.88" />
+              <circle cx="6" cy="18" r="3" />
+            </g>
+          </>
+        ) : (
+          <g dangerouslySetInnerHTML={{ __html: cardIcons[icon as keyof typeof cardIcons] }} />
+        )}
+      </g>
     </svg>
   );
 }
@@ -119,8 +133,8 @@ export function ServicesPage() {
       </nav>
       <div className="service-guide-grid">
         {serviceContent().map((service, index) => (
-          <article key={service.id} id={service.id}>
-            <div className="service-guide-art" data-icon-scene>
+          <article key={service.id} id={service.id} data-icon-scene>
+            <div className="service-guide-art">
               <ServiceArtwork kind={service.kind} />
             </div>
             <div className="service-guide-copy">

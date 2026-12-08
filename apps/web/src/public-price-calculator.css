@@ -395,3 +395,48 @@
   font-size: 12px;
   color: var(--marketing-muted);
 }
+
+/* A single reading order: service form, then the grouped itemized estimate. */
+.marketing-site .estimate-entry {
+  flex-direction: column-reverse;
+  text-align: center;
+  gap: 20px;
+  align-items: center;
+}
+.marketing-site .estimate-entry h2 {
+  justify-content: center;
+}
+.public-estimate-dialog .estimate-dialog-content {
+  display: block;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scroll-padding-block: 24px;
+}
+.public-estimate-dialog .estimate-form-scroll {
+  overflow: visible;
+}
+.public-estimate-dialog .estimate-live-receipt {
+  overflow: visible;
+  max-height: none;
+  border-left: 0;
+  border-top: 1px solid var(--marketing-border);
+  border-bottom: 0;
+  padding: 24px;
+}
+@media (max-width: 560px) {
+  .public-estimate-dialog .estimate-live-receipt {
+    padding: 20px 16px;
+  }
+}
+.public-estimate-dialog.app-dialog {
+  width: min(760px, calc(100vw - 32px));
+  max-width: 760px;
+}
+.public-estimate-dialog .price-calculator-fields {
+  grid-template-columns: minmax(0, 1fr);
+}
+@media (max-width: 560px) {
+  .public-estimate-dialog.app-dialog {
+    width: calc(100vw - 16px);
+  }
+}
