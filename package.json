@@ -14,9 +14,9 @@
     "dev:api": "node --watch apps/api/src/server.ts",
     "check:api": "tsc --project apps/api/tsconfig.json",
     "test:store": "firebase emulators:exec --only auth,firestore --project demo-niu-niu --config firebase.test.json \"node --test --test-concurrency=1 tests/*integration.mjs\"",
-    "dev:local": "FAMILY_PAWS_LOCAL_DEMO=true vite --mode test --host localhost --port 4180 --strictPort",
-    "dev:local:api": "FAMILY_PAWS_EMULATORS=true GCLOUD_PROJECT=demo-niu-niu FIREBASE_AUTH_EMULATOR_HOST=127.0.0.1:9099 FIRESTORE_EMULATOR_HOST=127.0.0.1:8085 PORT=8081 node --watch apps/api/src/server.ts",
-    "dev:local:emulators": "firebase emulators:start --only auth,firestore --project demo-niu-niu --config firebase.test.json",
+    "dev:local": "node scripts/local-demo.mjs web",
+    "dev:local:api": "node scripts/local-demo.mjs api",
+    "dev:local:emulators": "node scripts/local-demo.mjs emulators",
     "seed:local:photos": "GCLOUD_PROJECT=demo-niu-niu FIREBASE_AUTH_EMULATOR_HOST=127.0.0.1:9099 FIRESTORE_EMULATOR_HOST=127.0.0.1:8085 node scripts/seed-local-photo-pets.mjs",
     "format": "prettier --write \"apps/**/*.{ts,tsx,css}\" \"scripts/*.mjs\" \"tests/**/*.{ts,mjs}\" \"*.{json,ts}\"",
     "format:check": "prettier --check \"apps/**/*.{ts,tsx,css}\" \"scripts/*.mjs\" \"tests/**/*.{ts,mjs}\" \"*.{json,ts}\"",
@@ -26,7 +26,8 @@
     "test:local:browser": "playwright test --config playwright.local.config.ts",
     "check:local:access": "node scripts/check-local-access.mjs",
     "test:prototype:browser": "playwright test --config playwright.prototype.config.ts",
-    "design:card": "node scripts/business-card.mjs"
+    "design:card": "node scripts/business-card.mjs",
+    "local:owner-admin": "FAMILY_PAWS_EMULATORS=true GCLOUD_PROJECT=demo-niu-niu FIREBASE_AUTH_EMULATOR_HOST=127.0.0.1:9099 FIRESTORE_EMULATOR_HOST=127.0.0.1:8085 node scripts/local-owner-admin.mjs"
   },
   "dependencies": {
     "@fastify/rate-limit": "^11.2.1",
