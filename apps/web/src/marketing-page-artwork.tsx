@@ -1,0 +1,163 @@
+import tokens from '../../../packages/brand/marketing-tokens.json';
+/** Original web compositions assembled from approved brand illustrations and editable vectors. */
+export default function MarketingPageArtwork({
+  kind,
+}: {
+  kind: 'about' | 'pricing' | 'faq' | 'contact';
+}) {
+  const c = tokens.colors;
+  return (
+    <svg
+      className={'marketing-page-artwork marketing-page-artwork-' + kind}
+      viewBox="0 0 480 360"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <g stroke={c.cocoa} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        {kind === 'about' && (
+          <>
+            <path d="M65 305V148a175 175 0 0 1 350 0v157Z" fill={c.roseMist} stroke="none" />
+            <path d="M94 309q148-38 294 0" stroke={c.gold} fill="none" />
+            <image
+              href="/images/marketing/illustrations/careHands.webp"
+              x="45"
+              y="38"
+              width="390"
+              height="280"
+            />
+            <path
+              d="M67 88q-19-29-36-10t36 47q53-28 36-47T67 88Z"
+              fill={c.peach}
+              stroke={c.primary}
+            />
+            <path d="m408 91 5-16 5 16 16 5-16 5-5 16-5-16-16-5Z" fill={c.butter} stroke={c.gold} />
+            <path d="m387 281 9-11m8 20 14-3" stroke={c.gold} />
+          </>
+        )}
+        {kind === 'pricing' && (
+          <>
+            <rect x="35" y="35" width="410" height="290" rx="82" fill={c.butter} stroke="none" />
+            <g transform="rotate(-8 220 180)">
+              <path
+                d="M94 64h234v229l-18-10-18 10-18-10-18 10-18-10-18 10-18-10-18 10-18-10-18 10-18-10-18 10Z"
+                fill={c.white}
+                stroke={c.gold}
+              />
+              <path d="M126 97h108m-108 20h144" stroke={c.sand} strokeWidth="5" />
+            </g>
+            <image
+              href="/images/marketing/illustrations/sleepySpaniel.webp"
+              x="73"
+              y="112"
+              width="292"
+              height="182"
+            />
+            <path d="m348 94 63 36-37 65-64-36 4-48Z" fill={c.peach} stroke={c.primary} />
+            <circle cx="332" cy="119" r="5" fill={c.cream} />
+            <path d="m345 145 24 14m-31-2 18 10" stroke={c.primary} />
+            <path d="m386 267 5-14 5 14 14 5-14 5-5 14-5-14-14-5Z" fill={c.white} stroke={c.gold} />
+          </>
+        )}
+        {kind === 'faq' && (
+          <>
+            <rect x="35" y="42" width="410" height="282" rx="100" fill={c.lavender} stroke="none" />
+            <path
+              d="M83 44h153a25 25 0 0 1 25 25v48a25 25 0 0 1-25 25h-77l-34 26v-26H83a25 25 0 0 1-25-25V69a25 25 0 0 1 25-25Z"
+              fill={c.white}
+              stroke={c.plum}
+            />
+            <path
+              d="M143 80c0-21 33-21 33 0 0 14-17 11-17 25m0 15v1"
+              stroke={c.plum}
+              fill="none"
+              strokeWidth="4"
+            />
+            <path
+              d="M289 102h96a24 24 0 0 1 24 24v29a24 24 0 0 1-24 24h-22v22l-27-22h-47a24 24 0 0 1-24-24v-29a24 24 0 0 1 24-24Z"
+              fill={c.roseMist}
+              stroke={c.primary}
+            />
+            <path d="m312 141 14 13 27-28" stroke={c.primary} strokeWidth="4" fill="none" />
+            <image
+              href="/images/marketing/illustrations/kittenYarn.webp"
+              x="60"
+              y="146"
+              width="220"
+              height="180"
+            />
+            <image
+              href="/images/marketing/illustrations/rabbitCare.webp"
+              x="235"
+              y="177"
+              width="185"
+              height="150"
+            />
+          </>
+        )}
+        {kind === 'contact' && (
+          <>
+            <ellipse cx="248" cy="194" rx="209" ry="142" fill={c.sky} stroke="none" />
+            <path
+              d="M48 255C-2 111 151 20 286 65s191 165 100 233"
+              stroke={c.gold}
+              strokeDasharray="6 9"
+              fill="none"
+            />
+            <image
+              href="/images/marketing/illustrations/puppyMail.webp"
+              x="55"
+              y="67"
+              width="360"
+              height="260"
+            />
+            <g transform="rotate(-14 88 104)">
+              <rect
+                x="34"
+                y="69"
+                width="108"
+                height="71"
+                rx="10"
+                fill={c.cream}
+                stroke={c.primary}
+              />
+              <path d="m36 72 51 40 53-40" fill="none" stroke={c.primary} />
+            </g>
+            <path
+              d="M370 76q-17-24-31-8t31 41q45-25 31-41t-31 8Z"
+              fill={c.peach}
+              stroke={c.primary}
+            />
+          </>
+        )}
+      </g>
+    </svg>
+  );
+}
+
+export function MarketingDetailIcon({
+  kind,
+}: {
+  kind: 'heart' | 'phone' | 'chat' | 'tag' | 'question';
+}) {
+  const paths = {
+    heart: 'M12 21C-3 12 4 1 12 8c8-7 15 4 0 13Z',
+    phone: 'M6 3 3 6c-1 8 7 16 15 15l3-3-5-4-3 3-6-6 3-3Z',
+    chat: 'M21 11a9 9 0 0 1-9 9H8l-5 2 1-6a9 9 0 1 1 17-5ZM8 11h.01M12 11h.01M16 11h.01',
+    tag: 'M3 3h9l9 9-9 9-9-9ZM8 8h.01',
+    question: 'M9 8a3 3 0 1 1 4 3c-1 1-1 2-1 3m0 4h.01M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z',
+  };
+  return (
+    <svg
+      className="marketing-detail-icon"
+      viewBox="0 0 24 24"
+      aria-hidden="true"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.7"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <path d={paths[kind]} />
+    </svg>
+  );
+}

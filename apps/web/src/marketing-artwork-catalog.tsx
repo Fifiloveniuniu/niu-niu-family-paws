@@ -1,0 +1,57 @@
+/** Original site artwork. Exported from the components used by the public pages. */
+import { createElement, type ReactNode } from 'react';
+import HomeIllustration from './home-illustration';
+import { GardenArch, GardenBranch, GardenBlossom, GardenFlower, GardenTrail } from './garden-art';
+import StoryLandscape, { CareSymbol } from './story-landscape';
+import { PetPortrait } from './marketing-sections';
+import { ServiceSymbol, CareHomeArtwork } from './marketing-pages';
+import { MetricArtwork } from './marketing-home-sections';
+import { NavIcon, navIcons } from './marketing-shell';
+import './i18n';
+import MarketingPageArtwork, { MarketingDetailIcon } from './marketing-page-artwork';
+import Icon from './icons';
+import { AccountArtwork } from './site-account-link';
+
+export const marketingArtwork: { id: string; node: ReactNode }[] = [
+  ...(['heart', 'phone', 'chat', 'tag', 'question'] as const).map((kind) => ({
+    id: 'detail-' + kind,
+    node: <MarketingDetailIcon kind={kind} />,
+  })),
+  ...(['about', 'pricing', 'faq', 'contact'] as const).map((kind) => ({
+    id: 'page-' + kind,
+    node: <MarketingPageArtwork kind={kind} />,
+  })),
+  { id: 'trail', node: <GardenTrail /> },
+  { id: 'account', node: <AccountArtwork /> },
+  ...(['menu', 'close', 'globe', 'chevron-down'] as const).map((name) => ({
+    id: 'control-' + name,
+    node: <Icon name={name} />,
+  })),
+  { id: 'hero', node: <HomeIllustration /> },
+  { id: 'arch', node: <GardenArch /> },
+  { id: 'branch', node: <GardenBranch /> },
+  { id: 'blossom', node: <GardenBlossom /> },
+  { id: 'flower', node: <GardenFlower /> },
+  { id: 'landscape', node: <StoryLandscape /> },
+  { id: 'care-home', node: <CareHomeArtwork /> },
+  ...(['dog', 'cat', 'rabbit'] as const).map((species) => ({
+    id: 'portrait-' + species,
+    node: <PetPortrait species={species} />,
+  })),
+  ...(['day', 'night', 'grooming', 'academy', 'visit', 'walk'] as const).map((kind) => ({
+    id: 'service-' + kind,
+    node: <ServiceSymbol kind={kind} />,
+  })),
+  ...(['heart', 'orbit', 'check'] as const).map((kind) => ({
+    id: 'care-' + kind,
+    node: <CareSymbol kind={kind} />,
+  })),
+  ...(['petsCaredFor', 'groomingAppointments', 'groomersTrained'] as const).map((kind) => ({
+    id: 'metric-' + kind,
+    node: <MetricArtwork kind={kind} />,
+  })),
+  ...Object.keys(navIcons).map((kind) => ({
+    id: 'navigation-' + kind,
+    node: createElement(NavIcon, { kind }),
+  })),
+];

@@ -33,3 +33,12 @@ output/pdf/
 # Raw design-review captures; curated contact sheets live in docs/review.
 docs/review/card-gallery-*.png
 test-results-fifty-followup/
+
+test-results-marketing/
+
+# Raw marketing review captures; keep the curated page overviews and color examples.
+docs/review/marketing-system/*.png
+!docs/review/marketing-system/overview-1440.png
+!docs/review/marketing-system/overview-390.png
+!docs/review/marketing-system/colors-1440.png
+!docs/review/marketing-system/colors-390.png

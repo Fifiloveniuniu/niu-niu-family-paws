@@ -6,7 +6,7 @@ import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
 import { useTranslation } from 'react-i18next';
 import { usePublicMarketingContent, type StatKey } from './public-marketing-content';
 import { StoryQuotes } from './marketing-galleries';
-import { ServiceSymbol } from './marketing-pages';
+import { ServiceSymbol, ServiceArtwork } from './marketing-pages';
 function CountUp({ value }: { value?: number }) {
   const element = useRef<HTMLSpanElement>(null);
   const [display, setDisplay] = useState(0);
@@ -130,7 +130,7 @@ export function HomeSpaces() {
     </section>
   );
 }
-function MetricArtwork({ kind }: { kind: StatKey }) {
+export function MetricArtwork({ kind }: { kind: StatKey }) {
   return (
     <span className={`metric-art metric-art-${kind}`} aria-hidden="true">
       {kind === 'petsCaredFor' ? (
@@ -265,6 +265,7 @@ export function HomeServiceExtras() {
       ].map((service) => (
         <a className="service-path" href={service.href} key={service.id} data-scroll-object="rise">
           <span className="service-path-icon" aria-hidden="true">
+            <ServiceArtwork kind={service.kind} />
             <ServiceSymbol kind={service.kind} />
           </span>
           <span>

@@ -1,3 +1,4 @@
+import tokens from '../../../packages/brand/marketing-tokens.json';
 import { sceneField, fieldGradient, mixInk } from './scene-field';
 const isDark = (color: number[]) => color[0] * 0.2126 + color[1] * 0.7152 + color[2] * 0.0722 < 140;
 let gradientId = 0;
@@ -21,7 +22,7 @@ export function createSceneContrast(stage: HTMLElement) {
       )
         continue;
       let ink = getComputedStyle(element).color;
-      if (element.closest('.home-contact,.cinema-controls,.cinema-rail')) ink = 'rgb(43, 79, 61)';
+      if (element.closest('.home-contact,.cinema-controls,.cinema-rail')) ink = tokens.colors.cocoa;
       element.setAttribute('data-scene-ink', '');
       known.add(element);
       inks.push({ element, ink });
@@ -121,8 +122,8 @@ export function createSceneContrast(stage: HTMLElement) {
             bounds.left - rect.left,
             bounds.top - rect.top,
             bounds.height,
-            baseDark ? '#fffaf0' : ink,
-            nextDark ? '#fffaf0' : ink,
+            baseDark ? tokens.colors.cream : ink,
+            nextDark ? tokens.colors.cream : ink,
           ),
         );
         if (!element.closest('.cinema-controls,.cinema-rail'))
@@ -139,8 +140,8 @@ export function createSceneContrast(stage: HTMLElement) {
           `matrix(${local.a} ${local.b} ${local.c} ${local.d} ${local.e} ${local.f})`,
         );
         gradient.setAttribute('r', String(Math.max(0.001, field.outer)));
-        const a = baseDark ? '#fffaf0' : ink,
-          b = nextDark ? '#fffaf0' : ink;
+        const a = baseDark ? tokens.colors.cream : ink,
+          b = nextDark ? tokens.colors.cream : ink;
         const center = mixInk(a, b, inkField.strength);
         // WebKit can discard a near-zero radial paint server. Uniform scenes
         // need only a solid color; restore the gradient during an actual reveal.
@@ -157,8 +158,8 @@ export function createSceneContrast(stage: HTMLElement) {
       fills.forEach((element, index) => {
         const { bounds, width } = fillBounds[index],
           scale = bounds.width / width || 1;
-        const a = baseDark ? '#fffaf0' : '#2b4f3d',
-          b = nextDark ? '#fffaf0' : '#2b4f3d';
+        const a = baseDark ? tokens.colors.cream : tokens.colors.cocoa,
+          b = nextDark ? tokens.colors.cream : tokens.colors.cocoa;
         const x = (rect.left + field.cx - bounds.left) / scale,
           y = rect.top + field.cy - bounds.top;
         const r = Math.max(0.001, field.outer);
@@ -173,8 +174,8 @@ export function createSceneContrast(stage: HTMLElement) {
             box.left + 18.5 - rect.left,
             box.top + (parseFloat(rail.style.getPropertyValue('--rail-offset')) || 0) - rect.top,
             23,
-            baseDark ? '#fffaf0' : '#2b4f3d',
-            nextDark ? '#fffaf0' : '#2b4f3d',
+            baseDark ? tokens.colors.cream : tokens.colors.cocoa,
+            nextDark ? tokens.colors.cream : tokens.colors.cocoa,
           ),
         );
       }

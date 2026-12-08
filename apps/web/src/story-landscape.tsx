@@ -14,9 +14,9 @@ export default function StoryLandscape() {
         aria-hidden="true"
         focusable="false"
       >
-        <path data-journey-hill="back" fill="#c9cfb5" opacity=".17" />
-        <path data-journey-hill="front" fill="#cbbca3" opacity=".16" />
-        <path data-journey-thread fill="none" stroke="#a28a67" strokeWidth="1.5" opacity=".3" />
+        <path data-journey-hill="back" fill="#ead8bc" opacity=".17" />
+        <path data-journey-hill="front" fill="#f2c8ad" opacity=".16" />
+        <path data-journey-thread fill="none" stroke="#b6814f" strokeWidth="1.5" opacity=".3" />
       </svg>
       <div className="shared-flower" aria-hidden="true">
         <GardenBlossom />
@@ -78,7 +78,7 @@ export function CareSymbol({ kind }: { kind: 'day' | 'night' | 'heart' | 'orbit'
             pathLength="1"
             d="M44 37q-10 4-10 14"
             fill="none"
-            stroke="#fffaf0"
+            stroke="#fff8ef"
             strokeWidth="2.5"
             strokeLinecap="round"
           />

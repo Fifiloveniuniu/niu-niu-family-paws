@@ -1,0 +1,217 @@
+.marketing-design-guide > h3 {
+  margin: 36px 0 16px;
+}
+.marketing-design-guide > p,
+.marketing-design-guide li {
+  max-width: 82ch;
+  line-height: 1.7;
+}
+.marketing-palette {
+  grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+  gap: 20px 12px;
+}
+.marketing-palette span {
+  height: 64px;
+}
+.marketing-guide-specimen {
+  color: var(--marketing-ink);
+  background: var(--marketing-cream);
+  font-family: var(--marketing-font-body);
+  border-radius: var(--marketing-radius);
+  padding: 24px;
+}
+.marketing-guide-type {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+.marketing-guide-type figure {
+  margin: 0;
+  min-width: 0;
+}
+.marketing-guide-type p {
+  font-size: 28px;
+  line-height: 1.35;
+}
+.marketing-guide-type figcaption,
+.marketing-guide-type code {
+  font-size: 12px;
+}
+.marketing-guide-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  align-items: center;
+}
+.marketing-guide-layout h3 {
+  font: 400 clamp(28px, 3vw, 44px)/1.15 var(--marketing-font-heading);
+  margin: 12px 0;
+}
+.marketing-guide-layout img {
+  width: 100%;
+  max-height: 300px;
+}
+.marketing-guide-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 24px;
+}
+.marketing-guide-specimen .guide-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 12px 24px;
+  border-radius: 8px;
+  background: var(--marketing-primary);
+  color: var(--marketing-cream);
+}
+.marketing-guide-specimen .guide-primary:hover {
+  background: var(--marketing-night);
+}
+.marketing-guide-specimen .guide-secondary {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  border-bottom: 1px solid var(--marketing-terracotta);
+}
+.marketing-guide-specimen .guide-focus {
+  outline: 3px solid var(--marketing-terracotta);
+  outline-offset: 4px;
+  padding: 8px;
+  border-radius: 8px;
+}
+.marketing-guide-controls button {
+  padding: 12px 24px;
+  border-radius: 8px;
+  border: 1px solid var(--marketing-border);
+  color: var(--marketing-muted);
+  background: var(--marketing-sage);
+}
+.marketing-guide-controls details {
+  flex-basis: 100%;
+  border-top: 1px solid var(--marketing-border);
+  padding-top: 16px;
+}
+.marketing-guide-controls summary {
+  cursor: pointer;
+  min-height: 44px;
+}
+.marketing-guide-table {
+  overflow-x: auto;
+}
+.marketing-guide-table table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.marketing-guide-table th,
+.marketing-guide-table td {
+  padding: 16px 12px;
+  border-bottom: 1px solid var(--md-outline-variant);
+  text-align: left;
+  vertical-align: top;
+}
+.marketing-guide-table code {
+  display: block;
+  font-size: 12px;
+  font-weight: 400;
+}
+@media (max-width: 760px) {
+  .marketing-guide-type,
+  .marketing-guide-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .marketing-guide-specimen {
+    padding: 20px;
+  }
+}
+.marketing-color-inventory {
+  margin-top: 24px;
+}
+.marketing-color-inventory summary {
+  cursor: pointer;
+  min-height: 44px;
+}
+.marketing-color-inventory .marketing-palette {
+  padding-top: 16px;
+}
+.marketing-overview-links {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-block: 28px;
+}
+.marketing-overview-links a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 20px;
+  min-height: 72px;
+  border: 1px solid var(--md-outline-variant);
+  border-radius: 12px;
+}
+.marketing-overview-links a:hover {
+  background: var(--md-surface-container);
+  text-decoration: none;
+}
+.brand-doc-article .marketing-design-guide > header h2 {
+  text-align: left;
+  font-size: clamp(30px, 3.4vw, 44px);
+}
+.brand-doc-article .marketing-design-guide > header > p:first-child {
+  font-size: 12px;
+  color: var(--md-on-surface-variant);
+}
+.brand-doc-article .marketing-design-guide .branding-font-library {
+  margin-top: 40px;
+}
+@media (max-width: 600px) {
+  .marketing-overview-links {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.marketing-geometry-samples {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  margin-block: 24px;
+}
+.marketing-geometry-samples figure {
+  margin: 0;
+  text-align: center;
+}
+.marketing-geometry-samples figure > div {
+  width: 88px;
+  height: 72px;
+  border: 1px solid var(--marketing-primary);
+  background: var(--marketing-peach);
+}
+.marketing-geometry-samples figcaption {
+  margin-top: 12px;
+  font-size: 13px;
+}
+.marketing-spacing-samples {
+  display: grid;
+  gap: 16px;
+  padding-block: 24px;
+}
+.marketing-spacing-samples > div {
+  display: grid;
+  grid-template-columns: 70px 100px 1fr;
+  align-items: center;
+  gap: 16px;
+}
+.marketing-spacing-samples span {
+  display: block;
+  height: 24px;
+  border-radius: 4px;
+  background: #9c4c36;
+}
+@media (max-width: 500px) {
+  .marketing-spacing-samples > div {
+    grid-template-columns: 56px 90px minmax(0, 1fr);
+    gap: 8px;
+  }
+}

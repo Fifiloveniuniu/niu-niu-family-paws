@@ -1,0 +1,201 @@
+import { test, expect, type Page } from '@playwright/test';
+import { initializeApp, deleteApp } from 'firebase-admin/app';
+import { getAuth } from 'firebase-admin/auth';
+import assets from '../../packages/brand/marketing-assets.json' with { type: 'json' };
+import copy from '../../packages/brand/marketing-copy.json' with { type: 'json' };
+import inventory from '../../packages/brand/marketing-color-inventory.json' with { type: 'json' };
+import tokens from '../../packages/brand/marketing-tokens.json' with { type: 'json' };
+import { mkdir } from 'node:fs/promises';
+test.use({
+  trace: { mode: 'retain-on-failure', screenshots: false, snapshots: false, sources: false },
+});
+process.env.FIREBASE_AUTH_EMULATOR_HOST = '127.0.0.1:9099';
+const fixture = initializeApp({ projectId: 'demo-niu-niu' }, 'marketing-brand-review');
+const auth = getAuth(fixture);
+let uid = '';
+const email = `marketing-review-${Date.now()}@example.test`;
+test.beforeAll(async () => {
+  const user = await auth.createUser({ email, emailVerified: true });
+  uid = user.uid;
+  await auth.setCustomUserClaims(uid, { admin: true });
+  await mkdir('docs/review/marketing-system', { recursive: true });
+});
+test.afterAll(async () => {
+  if (uid) await auth.deleteUser(uid);
+  await deleteApp(fixture);
+});
+async function sign(page: Page) {
+  await page.goto('/app/branding/guide/?lang=en');
+  await page.evaluate(async (email) => {
+    // @ts-ignore Vite local-only helper.
+    const { auth } = await import('/apps/web/src/auth-client.ts');
+    if (auth.app.options.projectId !== 'demo-niu-niu' || auth.emulatorConfig?.port !== 9099)
+      throw Error('Demo only');
+    // @ts-ignore Vite local-only helper.
+    const { GoogleAuthProvider, signInWithCredential } =
+      await import('/tests/helpers/browser-auth.ts');
+    const token =
+      [
+        { alg: 'none', typ: 'JWT' },
+        {
+          iss: 'https://accounts.google.com',
+          aud: 'demo-test',
+          sub: email,
+          email,
+          email_verified: true,
+          name: '[TEST] Marketing design review',
+        },
+      ]
+        .map((value) =>
+          btoa(JSON.stringify(value)).replaceAll('+', '-').replaceAll('/', '_').replaceAll('=', ''),
+        )
+        .join('.') + '.';
+    await signInWithCredential(auth, GoogleAuthProvider.credential(token));
+  }, email);
+}
+test('complete localized guide and every editable website asset render on desktop and phone', async ({
+  page,
+}) => {
+  test.setTimeout(180_000);
+  await sign(page);
+  for (const width of [1440, 390, 320]) {
+    await page.setViewportSize({ width, height: 1000 });
+    for (const lang of ['en', 'zh', 'es', 'tl', 'vi', 'ko'] as const) {
+      await page.goto(`/app/branding/guide/?lang=${lang}`);
+      const guide = page.locator('.brand-doc-article');
+      await expect(
+        guide.getByRole('heading', { name: copy[lang].overview, exact: true }),
+      ).toBeVisible();
+      for (const topic of [
+        'colors',
+        'typography',
+        'layout',
+        'geometry',
+        'spacing',
+        'components',
+        'pages',
+        'imagery',
+        'logo',
+        'print',
+      ]) {
+        await page.goto(`/app/branding/guide/${topic}/?lang=${lang}`);
+        await expect(page.locator('.brand-doc-sidebar a[aria-current=page]')).toHaveCount(1);
+        expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(
+          true,
+        );
+        if (topic === 'colors') {
+          const swatches = page.locator('.marketing-palette').first();
+          await expect(swatches.locator('code')).toHaveCount(
+            new Set([
+              ...Object.values(tokens.colors),
+              ...Object.values(tokens.brandPalette),
+              ...Object.values(tokens.webPalette),
+              ...inventory,
+            ]).size,
+          );
+          await expect(swatches.locator('span').first()).toHaveCSS('width', '80px');
+          await expect(swatches.locator('span').first()).toHaveCSS('height', '40px');
+        }
+        if (topic === 'typography')
+          await expect(page.locator('.branding-font-card')).toHaveCount(12);
+        if (topic === 'pages')
+          await expect(guide.locator('.marketing-guide-table tbody tr')).toHaveCount(9);
+        if (lang === 'en' && ['colors', 'components', 'imagery'].includes(topic))
+          await page.screenshot({
+            path: `docs/review/marketing-system/${topic}-${width}.png`,
+            fullPage: true,
+          });
+      }
+    }
+  }
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  await page.goto('/app/branding/guide/colors/?lang=en');
+  const firstGroup = page.locator('.brand-doc-sidebar nav section').first();
+  await expect(firstGroup.locator('a')).toHaveCount(8);
+  const links = await firstGroup.locator('a').evaluateAll((nodes) =>
+    nodes.map((node) => {
+      const b = node.getBoundingClientRect();
+      return { top: b.top, bottom: b.bottom };
+    }),
+  );
+  expect(links[1].top - links[0].bottom).toBe(6);
+  const gap = await page.locator('.brand-documentation').evaluate((root) => {
+    const sidebar = root.querySelector('.brand-doc-sidebar')!.getBoundingClientRect();
+    const article = root.querySelector('.brand-doc-article')!.getBoundingClientRect();
+    return article.left - sidebar.right;
+  });
+  expect(gap).toBe(24);
+  expect(
+    await page
+      .locator('.brand-doc-article')
+      .evaluate((node) => parseFloat(getComputedStyle(node).paddingLeft)),
+  ).toBeGreaterThanOrEqual(16);
+  await page.goto('/app/branding/assets/?lang=en');
+  for (const path of Object.values(assets)) {
+    const img = page.locator(`.branding-asset img[src="${path}"]`);
+    await expect(img).toHaveCount(1);
+    await expect
+      .poll(() => img.evaluate((node: HTMLImageElement) => node.complete && node.naturalWidth > 0))
+      .toBe(true);
+    const response = await page.request.get(path);
+    expect(response.status()).toBe(200);
+    const source = await response.text();
+    expect(source).toContain('xmlns="http://www.w3.org/2000/svg"');
+    expect(source).not.toContain('href="/images/');
+  }
+  const asset = page
+    .locator(`.branding-asset`)
+    .filter({ has: page.locator(`img[src="${assets.hero}"]`) });
+  await asset.locator('button').click();
+  await expect(page.getByRole('dialog')).toBeVisible();
+  const download = page.waitForEvent('download');
+  await page
+    .getByRole('dialog')
+    .getByRole('link', { name: /Download/ })
+    .click();
+  expect((await download).suggestedFilename()).toBe('hero.svg');
+});
+
+test('all public pages use shared readable typography and responsive composition', async ({
+  page,
+}) => {
+  test.setTimeout(180_000);
+  const errors: string[] = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  for (const width of [1440, 390, 320]) {
+    await page.setViewportSize({ width, height: 950 });
+    for (const lang of ['en', 'zh', 'es', 'tl', 'vi', 'ko']) {
+      for (const route of [
+        'home',
+        'services',
+        'about',
+        'pricing',
+        'faqs',
+        'spaces',
+        'academy',
+        'contact',
+        '404',
+      ]) {
+        await page.goto(`/${route}/?lang=${lang}`);
+        await page.evaluate(() => document.fonts.ready);
+        await expect(page.locator('main h1')).toHaveCount(1);
+        await expect(page.locator('main')).toHaveCSS('font-family', /Paws Nunito/);
+        await expect(page.locator('main h1')).toHaveCSS(
+          'font-family',
+          route === 'home' ? /Paws Caveat/ : /Paws Lora/,
+        );
+        expect(
+          await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
+          `${route}/${lang}/${width}`,
+        ).toBe(true);
+        expect(await page.locator('main').innerText()).not.toMatch(/undefined|ui\.marketing/);
+        if (lang === 'en' && width !== 320)
+          await page.screenshot({
+            path: `docs/review/marketing-system/${route}-${width}.png`,
+            fullPage: route !== 'home',
+          });
+      }
+    }
+  }
+  expect(errors).toEqual([]);
+});

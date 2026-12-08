@@ -1,3 +1,6 @@
+import MarketingPageArtwork, { MarketingDetailIcon } from './marketing-page-artwork';
+import Icon from './icons';
+import marketingTokens from '../../../packages/brand/marketing-tokens.json';
 import business from './business-brand';
 import { DialogRouteErrors } from './dialog-routing';
 import { setAppearanceScope } from './theme-preferences';
@@ -33,6 +36,8 @@ import { initReactI18next, useTranslation } from 'react-i18next';
 import './style.css';
 import './marketing.css';
 import './marketing-system.css';
+import './marketing-tokens.css';
+import './marketing-consistency.css';
 import './material-theme.css';
 import './theme-presets.css';
 import './theme-components.css';
@@ -175,7 +180,7 @@ export function App({ initialPath = '/' }: { initialPath?: string } = {}) {
     ) : null;
   return (
     <>
-      <style>{`:root:not([data-ui-style]) { --md-primary: ${business.colors.forest}; --md-surface-container-low: ${business.colors.cream}; }`}</style>
+      <style>{`:root:not([data-ui-style]) { --md-primary: ${marketingTokens.colors.primary}; --md-surface-container-low: ${marketingTokens.colors.cream}; }`}</style>
       <DialogRouteErrors />
       {portal}
       {!appVisible && (
@@ -194,15 +199,24 @@ export function App({ initialPath = '/' }: { initialPath?: string } = {}) {
             {page === 'services' && <PetCareStories />}
             {page === 'about' && (
               <section data-scroll-scene id="about" className="about">
-                <div>
-                  <p className="eyebrow">{t('aboutLabel')}</p>
-                  <SectionHeading>{t('approach')}</SectionHeading>
-                  <p>{t('aboutBody')}</p>
+                <div className="marketing-illustrated-heading">
+                  <div>
+                    <p className="eyebrow">{t('aboutLabel')}</p>
+                    <SectionHeading>{t('approach')}</SectionHeading>
+                    <p className="page-lead">{t('aboutBody')}</p>
+                  </div>
+                  <MarketingPageArtwork kind="about" />
                 </div>
                 <ol>
                   {[1, 2, 3].map((n) => (
                     <li data-scroll-object="rise" key={n}>
-                      <span>0{n}</span>
+                      <span className="about-step-symbol">
+                        {n === 1 ? (
+                          <MarketingDetailIcon kind="heart" />
+                        ) : (
+                          <Icon name={n === 2 ? 'calendar' : 'check'} />
+                        )}
+                      </span>
                       <div>
                         <h3>{t('step' + n)}</h3>
                         <p>{t('step' + n + 'Body')}</p>
@@ -218,14 +232,20 @@ export function App({ initialPath = '/' }: { initialPath?: string } = {}) {
             {page === 'services' && <StayPlanning />}
             {page === 'faqs' && (
               <section data-scroll-scene id="faq" className="faq">
-                <div>
-                  <p className="eyebrow">{t('faqLabel')}</p>
-                  <SectionHeading>{t('questions')}</SectionHeading>
+                <div className="marketing-illustrated-heading">
+                  <div>
+                    <p className="eyebrow">{t('faqLabel')}</p>
+                    <SectionHeading>{t('questions')}</SectionHeading>
+                  </div>
+                  <MarketingPageArtwork kind="faq" />
                 </div>
                 <div>
                   {[1, 2, 3, 4, 5, 6, 7, 8].map((n) => (
                     <details data-scroll-object="rise" key={n}>
-                      <summary>{t('q' + n)}</summary>
+                      <summary>
+                        <MarketingDetailIcon kind="question" />
+                        {t('q' + n)}
+                      </summary>
                       <p>{t('a' + n)}</p>
                     </details>
                   ))}

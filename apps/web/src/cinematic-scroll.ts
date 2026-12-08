@@ -1,3 +1,6 @@
+import tokens from '../../../packages/brand/marketing-tokens.json';
+const brandRgb = (hex: string) =>
+  [1, 3, 5].map((index) => parseInt(hex.slice(index, index + 2), 16));
 import { chapterReveal, sceneField } from './scene-field';
 import { createSceneContrast } from './scene-contrast';
 import { easeOutExpo } from './marketing-easing';
@@ -8,15 +11,15 @@ const ease = (value: number) => value * value * (3 - 2 * value);
 const interpolate = (a: number[], b: number[], mix: number) =>
   a.map((value, index) => value + (b[index] - value) * mix);
 const scenePoses: Record<string, { color: number[]; flower: number[] }> = {
-  main: { color: [250, 248, 242], flower: [0.58, 0.12, 110, -15] },
-  experience: { color: [246, 248, 243], flower: [1.16, 0.3, 100, 35] },
-  services: { color: [250, 248, 242], flower: [1.18, 0.03, 90, 95] },
-  about: { color: [250, 248, 242], flower: [1.2, 0.5, 120, 155] },
-  spaces: { color: [248, 247, 242], flower: [1.18, 0.16, 84, 200] },
-  numbers: { color: [246, 248, 243], flower: [1.16, 0.6, 110, 245] },
-  stories: { color: [250, 248, 242], flower: [1.18, 0.45, 180, 290] },
-  faq: { color: [250, 248, 242], flower: [0.21, 0.35, 180, 335] },
-  contact: { color: [43, 79, 61], flower: [0.5, 0.1, 100, 395] },
+  main: { color: brandRgb(tokens.colors.cream), flower: [0.58, 0.12, 110, -15] },
+  experience: { color: brandRgb(tokens.colors.cream), flower: [1.16, 0.3, 100, 35] },
+  services: { color: brandRgb(tokens.colors.cream), flower: [1.18, 0.03, 90, 95] },
+  about: { color: brandRgb(tokens.colors.cream), flower: [1.2, 0.5, 120, 155] },
+  spaces: { color: brandRgb(tokens.colors.cream), flower: [1.18, 0.16, 84, 200] },
+  numbers: { color: brandRgb(tokens.colors.cream), flower: [1.16, 0.6, 110, 245] },
+  stories: { color: brandRgb(tokens.colors.cream), flower: [1.18, 0.45, 180, 290] },
+  faq: { color: brandRgb(tokens.colors.cream), flower: [0.21, 0.35, 180, 335] },
+  contact: { color: brandRgb(tokens.colors.cocoa), flower: [0.5, 0.1, 100, 395] },
 };
 type ObjectPose = Map<Element, Map<string, string>>;
 const poseNumber = /-?(?:\d*\.)?\d+(?:e[-+]?\d+)?/gi;
@@ -179,7 +182,7 @@ export function installCinematicStory(story: HTMLElement) {
     const from = Math.min(panels.length - 1, Math.floor(value));
     const to = Math.min(panels.length - 1, from + 1);
     const mix = ease(value - from);
-    color = [250, 248, 242];
+    color = brandRgb(tokens.colors.cream);
     flowerPose = travel
       ? interpolate(travel.state.flower, flowerFor(travel.state.target), travel.mix)
       : interpolate(flowerFor(from), flowerFor(to), mix);
@@ -200,7 +203,7 @@ export function installCinematicStory(story: HTMLElement) {
           travel.mix,
         )[0]
       : clamp(value - (panels.length - 2));
-    const gold = interpolate([185, 162, 110], [245, 226, 172], dark);
+    const gold = interpolate(brandRgb(tokens.colors.gold), brandRgb(tokens.colors.sand), dark);
     sun?.style.setProperty('color', `rgb(${gold.map(Math.round).join(',')})`);
     sun?.style.setProperty('--orb-strength', String(0.4 + dark * 0.6));
     const sunProgress = ease(progress);
@@ -392,7 +395,7 @@ export function installCinematicStory(story: HTMLElement) {
           amount = initial * (1 - clamp((gate - startGate) / Math.max(0.001, 1 - startGate)));
         }
       }
-      // The last chapter keeps its green field while the stage scrolls toward the footer.
+      // The last chapter keeps its cocoa field while the stage scrolls toward the footer.
       // Backward chapter transitions still use the reversible reveal above.
       if (!travel && index === panels.length - 1 && phase < 0) amount = 1;
       backgroundAmounts[index] = amount;
@@ -411,7 +414,7 @@ export function installCinematicStory(story: HTMLElement) {
       const coverage = ease(clamp((greenField.outer - distance) / Math.max(40, size)));
       const amount = coverage * greenField.strength;
       flower.style.setProperty('--flower-green', String(amount));
-      flower.style.color = `rgb(${interpolate([201, 139, 104], [255, 255, 255], amount).join(',')})`;
+      flower.style.color = `rgb(${interpolate(brandRgb(tokens.colors.gold), brandRgb(tokens.colors.cream), amount).join(',')})`;
     }
     const paintedPanel = layers[green].outer > 0 ? green : revealingPanel;
     const field = layers[paintedPanel];

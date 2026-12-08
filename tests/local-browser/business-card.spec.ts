@@ -8,10 +8,12 @@ import es from '../../apps/web/src/locales/es.json' with { type: 'json' };
 import tl from '../../apps/web/src/locales/tl.json' with { type: 'json' };
 import vi from '../../apps/web/src/locales/vi.json' with { type: 'json' };
 import ko from '../../apps/web/src/locales/ko.json' with { type: 'json' };
+import siteAssets from '../../packages/brand/marketing-assets.json' with { type: 'json' };
 import fonts from '../../packages/brand/fonts.json' with { type: 'json' };
 import { cardDesigns } from '../../packages/brand/card-designs.mjs';
 import { cardIcons } from '../../packages/brand/card-icons.mjs';
 const vectorCount =
+  Object.keys(siteAssets).length +
   Object.keys(cardIcons).length +
   Object.values(cardDesigns).reduce((n, d) => n + Number(!!d.artwork) + Number(!!d.backArtwork), 0);
 const catalogs = { en, zh, es, tl, vi, ko };
@@ -554,15 +556,19 @@ test('brand guide, business info and font library work across languages and phon
       ).toHaveAttribute('aria-selected', 'true');
       await expect(page.getByText(business.legalName, { exact: true })).toBeVisible();
       await page.getByRole('tab', { name: catalog['ui.branding.guide'], exact: true }).click();
+      await page.goto(`/app/branding/guide/typography/?lang=${language}`);
       await expect(page.locator('.branding-font-card')).toHaveCount(fonts.length);
-      await expect(page.locator('.brand-palette-ribbon')).toContainText('#9c4c36');
-      await expect(page.locator('.brand-palette-ribbon')).toContainText(
+      await page.goto(`/app/branding/guide/colors/?lang=${language}`);
+      await expect(page.locator('.marketing-palette').first()).toContainText('#9c4c36');
+      await expect(page.locator('.marketing-palette').first()).toContainText(
         catalog['ui.branding.tangerine'],
       );
+      await page.goto(`/app/branding/guide/logo/?lang=${language}`);
       await expect(page.locator('.brand-logo-specimen image')).toHaveAttribute(
         'href',
         business.logo,
       );
+      await page.goto(`/app/branding/guide/typography/?lang=${language}`);
       await expect(page.locator('[role=tab]').first()).toHaveText(catalog['ui.branding.info']);
       await page.evaluate(() => document.fonts.ready);
       await expect(

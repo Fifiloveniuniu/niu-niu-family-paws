@@ -8,7 +8,7 @@ import { useTranslation } from 'react-i18next';
 import MarketingLanguageMenu from './marketing-language-menu';
 import SiteAccountLink from './site-account-link';
 
-const navIcons: Record<string, string> = {
+export const navIcons: Record<string, string> = {
   home: 'M3 10 12 3l9 7M5 9v12h5v-7h4v7h5V9',
   services: 'M8 14c-2 1-4 4-2 6s4 0 6 0 4 2 6 0 0-5-2-6-6-1-8 0ZM6 7v2m5-5v3m5-3v3m4 0v2',
   spaces: 'M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6M9 9h.01M15 9h.01',
@@ -19,7 +19,7 @@ const navIcons: Record<string, string> = {
   contact: 'M3 5h18v14H3ZM3 5l9 8 9-8',
 };
 
-function NavIcon({ kind }: { kind: string }) {
+export function NavIcon({ kind }: { kind: string }) {
   return (
     <svg
       className="nav-icon"
@@ -179,7 +179,7 @@ export function MarketingHeader({
       >
         {open ? uiText('ui.marketingShell.close') : uiText('ui.marketingShell.menu')}{' '}
         <span aria-hidden="true">
-          {page === 'app' ? <Icon name={open ? 'close' : 'menu'} /> : open ? '×' : '☰'}
+          <Icon name={open ? 'close' : 'menu'} />
         </span>
       </button>
       <div id="marketing-menu" className="marketing-menu">

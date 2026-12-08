@@ -691,3 +691,13 @@ Every PDF design page uses the same number and localized title as the PNG contac
 Open an app link and sign in with Google to enter your workspace. After sign-in, the original page opens automatically. Signing out closes the workspace.
 
 打开应用链接后，请先使用 Google 登录；登录成功后会自动进入原来要打开的页面。退出登录后工作区会关闭。
+
+## Design system and Assets / 设计系统与素材
+
+Open Branding → **Design system**. Choose a topic on the left to inspect colors, fonts, spacing, corners/borders, graphics, components or page patterns. On a phone, open the topic selector above the article. Colors contains one combined palette. The narrower swatches show the actual values used by the website and brand.
+
+Open **Assets**, then choose **All, Web, Photos, Art or Cards**. Preview an item and download its original file/composition. The new website graphics use the same approved pet illustration library as the cards; About us, Pricing, FAQs and Contact us each have a dedicated composition and inline symbols. The logo stays in Design system.
+
+在“品牌 → 设计系统”中，从左侧选择配色、字体、间距、圆角与边框、图形、组件或页面模式。手机端点击文章上方的主题选择器。配色集中在同一套色板中。
+
+在“素材”中选择“全部、网页、照片、插画、名片”，点击素材预览并下载。网站采用与名片一致的已批准插画库；关于我们、价格、常见问题和联系我们均有专属图形及行内图标。标志保留在设计系统中。
