@@ -1,5 +1,6 @@
 import { PDFDocument } from 'pdf-lib';
 import { raster } from './card-downloads';
+import { addCardPairPage } from '../../../packages/brand/card-downloads.mjs';
 
 type Entry = { name: string; files: Record<string, string> };
 export async function downloadCardCollection(
@@ -30,11 +31,11 @@ export async function downloadCardCollection(
     ctx.textAlign = 'center';
     ctx.font = 'bold 18px sans-serif';
     ctx.fillText(`${index + 1}. ${entry.name}`, x + 210, y + 28, 400);
+    const pair: Uint8Array[] = [];
     for (const [side, key] of ['front.svg', 'back.svg'].entries()) {
       const png = await raster(entry.files[key]);
       if (pdf) {
-        const image = await pdf.embedPng(png);
-        pdf.addPage([252, 144]).drawImage(image, { x: 0, y: 0, width: 252, height: 144 });
+        pair.push(png);
       } else {
         const bitmap = await createImageBitmap(
           new Blob([new Uint8Array(png)], { type: 'image/png' }),
@@ -42,9 +43,14 @@ export async function downloadCardCollection(
         ctx.font = '14px sans-serif';
         ctx.fillText(faces[side], x + 210, y + 54 + side * 230);
         ctx.drawImage(bitmap, x + 42, y + 65 + side * 230, 336, 192);
+        ctx.strokeStyle = '#b9a18d';
+        ctx.lineWidth = 2;
+        // Draw outside the trim area so the artwork and QR quiet space stay intact.
+        ctx.strokeRect(x + 41, y + 64 + side * 230, 338, 194);
         bitmap.close();
       }
     }
+    if (pdf) await addCardPairPage(pdf, pair);
     index++;
   }
   const blob = pdf

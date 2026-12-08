@@ -2,9 +2,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import sharp from 'sharp';
 import { unzipSync, strFromU8 } from 'fflate';
-import { PDFDocument } from 'pdf-lib';
+import { PDFDocument, PDFName, PDFDict } from 'pdf-lib';
 import { printPng, zipCardPair, pdfCardPair } from '../packages/brand/card-downloads.mjs';
-test('paired downloads retain two localized images, 300ppi metadata and exact two-page card dimensions', async () => {
+test('paired downloads retain two localized images, 300ppi metadata and one paired page at actual card size', async () => {
   const raw = await sharp({
     create: { width: 1050, height: 600, channels: 3, background: '#fff8ef' },
   })
@@ -35,14 +35,13 @@ test('paired downloads retain two localized images, 300ppi metadata and exact tw
     );
     assert.equal(strFromU8(svgs[sides[1] + '.svg']), '<svg>back</svg>');
     const pdf = await PDFDocument.load(await pdfCardPair([png, png], 'Niu Niu', language));
-    assert.equal(pdf.getPageCount(), 2);
+    assert.equal(pdf.getPageCount(), 1);
     assert.deepEqual(
       pdf.getPages().map((page) => page.getSize()),
-      [
-        { width: 252, height: 144 },
-        { width: 252, height: 144 },
-      ],
+      [{ width: 288, height: 342 }],
     );
+    const images = pdf.getPage(0).node.Resources().lookup(PDFName.of('XObject'), PDFDict);
+    assert.equal(images.keys().length, 2, 'Both card images share the same page');
   }
   await assert.rejects(pdfCardPair([png], 'Niu Niu', 'en'), /both sides/);
   await assert.rejects(zipCardPair([png], 'en', 'png'), /both sides/);

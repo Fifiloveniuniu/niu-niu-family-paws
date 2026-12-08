@@ -61,16 +61,32 @@ export async function zipCardPair(pair, language, extension) {
     { level: 6 },
   );
 }
+// One review page per design; each face remains 3.5 x 2 inches at actual size.
+// Quarter-inch outer margins and gap keep the two trim areas distinct.
+export async function addCardPairPage(pdf, pair) {
+  if (pair.length !== 2) throw Error('A card download must contain both sides');
+  const { rgb } = await import('pdf-lib');
+  const page = pdf.addPage([288, 342]);
+  for (const [index, png] of pair.entries()) {
+    const image = await pdf.embedPng(png);
+    const y = index === 0 ? 180 : 18;
+    page.drawImage(image, { x: 18, y, width: 252, height: 144 });
+    page.drawRectangle({
+      x: 17.5,
+      y: y - 0.5,
+      width: 253,
+      height: 145,
+      borderWidth: 0.5,
+      borderColor: rgb(185 / 255, 161 / 255, 141 / 255),
+    });
+  }
+}
 export async function pdfCardPair(pair, title, language) {
   if (pair.length !== 2) throw Error('A card download must contain both sides');
   const { PDFDocument } = await import('pdf-lib');
   const pdf = await PDFDocument.create();
   pdf.setTitle(title);
   pdf.setLanguage(language);
-  for (const png of pair) {
-    const image = await pdf.embedPng(png);
-    const page = pdf.addPage([252, 144]); // 3.5 x 2 inches; front then back.
-    page.drawImage(image, { x: 0, y: 0, width: 252, height: 144 });
-  }
+  await addCardPairPage(pdf, pair);
   return pdf.save();
 }

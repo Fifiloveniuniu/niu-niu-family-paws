@@ -664,7 +664,7 @@ In Branding → Business card, choose **Rank & manage cards**. Move a card up to
 
 Administrators can open Branding, then choose Business card, Marketing assets, Business info or Brand guide. Business info shows the approved full company name and contact details. Brand guide contains warm print colors, logo/layout guidance and eleven font families with live samples, Google Fonts links, font downloads and licenses. Two Simplified Chinese families are included. These are design options; existing cards retain their established fonts. Marketing assets offers previews and downloads of the original logo, existing approved graphics and four original conceptual campaign images. The campaign images do not show the actual business premises.
 
-All fourteen existing business-card designs remain visible on the page. Select the download icon beneath a design to choose a two-page PDF, a ZIP containing both PNG faces, or a ZIP containing both editable SVG faces. Both sides always download together. Language follows the selected website language. Ranking and management controls have been removed as requested.
+All fourteen existing business-card designs remain visible on the page. Select the download icon beneath a design to choose a PDF with both faces on one page, a ZIP containing both PNG faces, or a ZIP containing both editable SVG faces. Both sides always download together. Language follows the selected website language. Ranking and management controls have been removed as requested.
 
 ## Business card collection and exports — 2026-12-08
 
@@ -672,4 +672,7 @@ Branding is for administrators. Business info is the first tab; Style guide cont
 
 All shows the fifty designs; Approved shows the business's saved choices. The check icon approves a card; its highlighted X icon removes approval. Choices are shared with other administrators. Changing the navbar language updates all cards and download names in English, Simplified Chinese, Spanish, Tagalog, Vietnamese or Korean without moving your scroll position.
 
-Each card's download icon offers both sides together as PDF, PNG ZIP or editable SVG ZIP. Export all offers a single PDF containing all 100 faces at 3.5 × 2 inches, or one labeled PNG contact sheet for design comparison and AI review. It always includes all fifty designs, including when the Approved filter is selected. Keep card backs free of repeated company names and special QR panels; preserve the clear space around every QR.
+Each card's download icon offers both sides together as PDF, PNG ZIP or editable SVG ZIP. Export all offers a 50-page PDF with each design’s front and back together on one page, front above back (each face remains 3.5 × 2 inches), or one labeled PNG contact sheet with a border around every face for design comparison and AI review. It always includes all fifty designs, including when the Approved filter is selected. Keep card backs free of repeated company names and special QR panels; preserve the clear space around every QR.
+
+
+PDF 现将同一款名片的正反面放在同一页（正面在上、背面在下），每面仍为 3.5 × 2 英寸。“导出全部”生成 50 页 PDF；PNG 对照图为每个名片面添加边框，浅色卡面也能看清边缘。
