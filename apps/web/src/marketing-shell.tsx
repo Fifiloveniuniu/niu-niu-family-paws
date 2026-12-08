@@ -198,15 +198,17 @@ export function MarketingHeader({
           >
             <span className="nav-indicator" aria-hidden="true" />
             {link('/home/', t('home'), 'home')}
-            {submenu(
-              'services',
-              '/services/',
-              t('services'),
-              serviceContent().map((service) => [`/services/#${service.id}`, service.name]),
-            )}
+            {submenu('services', '/services/', t('services'), [
+              ...serviceContent().map((service) => [`/services/#${service.id}`, service.name]),
+              ['/services/#prepare', t('prepareTitle')],
+              ['/services/#pet-routines', t('petsTitle')],
+            ])}
             {submenu('pricing', '/pricing/', uiText('ui.marketingShell.pricing'), [
               ['/pricing/#price-calculator', uiText('ui.publicCalculator.title')],
               ['/pricing/#service-prices', uiText('ui.publicPrices.boarding')],
+              ['/pricing/#dog-bath', uiText('ui.publicPrices.dogBath')],
+              ['/pricing/#dog-grooming', uiText('ui.publicPrices.dogGrooming')],
+              ['/pricing/#cat-bath', uiText('ui.publicPrices.catBath')],
               ['/pricing/#boarding-packages', uiText('ui.publicPrices.packages')],
               ['/pricing/#cancellation-policy', uiText('ui.marketingPages.cancellationPolicy')],
             ])}

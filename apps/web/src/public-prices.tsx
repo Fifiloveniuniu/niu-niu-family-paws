@@ -101,7 +101,12 @@ export default function PublicPrices() {
                 ? 'service-prices'
                 : key === 'package'
                   ? 'boarding-packages'
-                  : undefined
+                  : {
+                      'price2.jpg': 'dog-bath',
+                      'price3.jpg': 'dog-grooming',
+                      'price4.jpg': 'cat-bath',
+                      other: 'other-care',
+                    }[key]
             }
             aria-label={t(label)}
           >

@@ -23,7 +23,12 @@ export function PetPortrait({ species }: { species: 'dog' | 'cat' | 'rabbit' }) 
 export function PetCareStories() {
   const { t } = useTranslation();
   return (
-    <section data-scroll-scene className="pet-stories" aria-labelledby="pet-stories-title">
+    <section
+      id="pet-routines"
+      data-scroll-scene
+      className="pet-stories"
+      aria-labelledby="pet-stories-title"
+    >
       <div className="section-heading">
         <p className="eyebrow">{t('petsLabel')}</p>
         <h2 id="pet-stories-title">{t('petsTitle')}</h2>

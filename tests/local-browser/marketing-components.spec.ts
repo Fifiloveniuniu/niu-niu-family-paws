@@ -851,6 +851,8 @@ test('Services shows two items per desktop row and one on phones without overflo
         }),
       );
       expect(rows).toHaveLength(5);
+      await expect(grid.locator('.service-title-mark > span')).toHaveCount(0);
+      await expect(grid.locator('.service-title-mark svg')).toHaveCount(5);
       const images = grid.locator('.service-illustration');
       await expect(images).toHaveCount(5);
       expect(
@@ -1051,7 +1053,7 @@ test('every navigation dropdown label matches its destination section in all lan
   for (const lang of ['en', 'zh', 'es', 'tl', 'vi', 'ko']) {
     await page.goto(`/services/?lang=${lang}`);
     const links = page.locator('.marketing-header .nav-submenu a');
-    await expect(links).toHaveCount(14);
+    await expect(links).toHaveCount(19);
     const items = await links.evaluateAll((nodes) =>
       nodes.map((node) => ({
         href: (node as HTMLAnchorElement).href,
@@ -1073,6 +1075,27 @@ test('every navigation dropdown label matches its destination section in all lan
       await expect(page.locator('.marketing-header .nav-submenu a')).toHaveText(
         items.map((item) => item.label),
       );
+      if (['/services/', '/pricing/', '/spaces/', '/about/'].includes(route)) {
+        // Every page section heading, including individual rate groups, has a menu destination.
+        const headings = page.locator('main h2');
+        for (const heading of await headings.all()) {
+          const sectionId = await heading.evaluate((node) => {
+            let parent: Element | null = node;
+            while (parent && parent.tagName !== 'MAIN') {
+              if (parent.id && !parent.matches('h1,h2,h3')) return parent.id;
+              parent = parent.parentElement;
+            }
+            return null;
+          });
+          expect(sectionId).toBeTruthy();
+          expect(
+            items.some((item) => {
+              const url = new URL(item.href);
+              return url.pathname === route && url.hash === '#' + sectionId;
+            }),
+          ).toBe(true);
+        }
+      }
       for (const item of items.filter((entry) => new URL(entry.href).pathname === route)) {
         const url = new URL(item.href);
         expect(url.searchParams.get('lang')).toBe(lang);
