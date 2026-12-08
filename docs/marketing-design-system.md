@@ -87,3 +87,5 @@ FAQ expansion uses shared AnimatedDisclosure: native details/summary semantics,2
 ### Multi-pet estimates
 
 Pricing uses one illustrated entry and the shared accessible modal, selects and date picker. Pet details are entered once; each pet can have multiple itemized services with separate date ranges and optional preferred times. A persistent combined total and per-pet subtotals use existing published rates. Incomplete lines withhold the total. Configured holiday dates are explicit; time preferences never imply availability or hourly rates. White surfaces, subtle separators and shared evergreen actions keep the form readable without nested decorative boxes.
+
+The experience chapter gives original pet portraits180–210px desktop presence,100px on phones and84px on narrow/short screens. Matching grid columns preserve the text gap; the garden and cinematic controls remain unchanged.

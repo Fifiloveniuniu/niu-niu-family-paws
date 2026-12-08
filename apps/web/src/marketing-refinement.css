@@ -976,3 +976,27 @@ body:has(.marketing-site) :is(.custom-select-options, .custom-date-options) {
 .animated-disclosure-content {
   display: flow-root;
 }
+
+/* Give the chapter's original pet portraits more presence without crowding copy. */
+.marketing-site .home-story .experience-portraits .experience-pet {
+  width: clamp(180px, 15vw, 210px);
+  max-width: 100%;
+}
+@media (max-width: 760px) {
+  .marketing-site .home-story .experience-portraits > li {
+    grid-template-columns: 100px minmax(0, 1fr);
+    gap: 16px;
+  }
+  .marketing-site .home-story .experience-portraits .experience-pet {
+    width: 100px;
+  }
+}
+@media (max-width: 380px), (max-width: 760px) and (max-height: 809px) {
+  .marketing-site .home-story .experience-portraits > li {
+    grid-template-columns: 84px minmax(0, 1fr);
+    gap: 12px;
+  }
+  .marketing-site .home-story .experience-portraits .experience-pet {
+    width: 84px;
+  }
+}
