@@ -1,3 +1,7 @@
+## Removed duplicate homepage Pricing action — local, 2026-12-08
+
+Removed the secondary Pricing text link beside Explore our care from the homepage hero, in every locale. Main navigation retains Pricing. Local build/format pass; actual localhost Chrome accessibility review confirms the hero only has Explore our care. Delivery restriction and unrelated photo deletions remain unchanged.
+
 ## Opening scenery and section rhythm — local, 2026-12-08
 
 Branch `design/opening-scene-and-section-rhythm` follows centered headings653f0e9. Opening artwork uses the existing sky, white, mint and peach tokens, a smaller sun and quieter outlines/leaves, preserving the puppy and cinematic sequence. Removed service-guide dividers. Pricing calculator artwork now follows its text/action at120×90 so it does not sit directly beside the introductory artwork. Home “Kind words from our families” heading, introduction, preview and link center on the full section width. Build and scoped formatting pass. Actual localhost Chrome visibly confirmed the opening palette; jumping to family stories timed out, so final family-section paint review remains pending. No submission-boundary browser regression yet. Preserve unrelated deleted photos and running servers; pushes/PRs deferred during09:00–17:00 PST.

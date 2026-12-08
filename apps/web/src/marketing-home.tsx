@@ -62,9 +62,6 @@ export default function MarketingHome() {
                 <a className="button" href="#services">
                   {t('homeDiscover')} <span aria-hidden="true">↓</span>
                 </a>
-                <a className="text-link" href="/pricing/">
-                  {uiText('ui.marketingShell.pricing')} <span aria-hidden="true">↗</span>
-                </a>
               </div>
             </div>
             <div className="hero-world" aria-hidden="true">
