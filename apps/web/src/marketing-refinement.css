@@ -1379,3 +1379,29 @@ body:has(.marketing-site) :is(.custom-select-options, .custom-date-options) {
   text-align: center;
   margin-inline: auto;
 }
+
+.marketing-site.public-page #family-stories > :is(h2, .eyebrow) {
+  width: 100%;
+  max-width: none;
+  margin-inline: auto;
+  text-align: center;
+}
+.marketing-site.public-page #about .marketing-illustrated-heading .eyebrow {
+  margin-bottom: 8px;
+}
+.marketing-site.public-page #about .marketing-illustrated-heading h1 {
+  margin-top: 0;
+}
+.marketing-site.public-page .care-story .eyebrow {
+  margin-bottom: 8px;
+}
+.marketing-site.public-page .care-story h2 {
+  margin-top: 0;
+}
+
+.marketing-site .preparation-list .preparation-artwork {
+  width: 180px;
+  height: 130px;
+  flex: none;
+  margin: 0 auto;
+}

@@ -110,3 +110,7 @@ Centered public-page heading containers span the full shared content width, avoi
 ### Opening scenery and section alignment
 
 The opening arch uses Sky with White and Mint hills and a smaller Peach sun; original pet art remains the focus. Family-story headings and supporting links share the section center. Service entries rely on whitespace rather than dividers. Pricing's compact calculator artwork follows the estimate copy and action, separating it from the page-introduction artwork.
+
+### Preparation and estimate panels
+
+Preparation uses four original editable scenes: food and bowl, care notes, blanket and toy, and arrival carrier. All paints come from shared tokens; each scene is downloadable in Assets. Family-story headings center across the content width. The estimate dialog is capped at1080px, with services left and costs right on desktop; phones stack and reveal costs after adding. Service-specific forms share the published price groups and never infer unpublished rates.

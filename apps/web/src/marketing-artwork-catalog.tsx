@@ -11,11 +11,16 @@ import './i18n';
 import MarketingPageArtwork, {
   MarketingDetailIcon,
   PricingCalculatorArtwork,
+  PreparationArtwork,
 } from './marketing-page-artwork';
 import Icon from './icons';
 import { AccountArtwork } from './site-account-link';
 
 export const marketingArtwork: { id: string; node: ReactNode }[] = [
+  ...['food', 'notes', 'comfort', 'arrival'].map((name, index) => ({
+    id: 'prepare-' + name,
+    node: <PreparationArtwork kind={index + 1} />,
+  })),
   { id: 'calculator-scale', node: <PricingCalculatorArtwork /> },
   ...(['heart', 'phone', 'chat', 'tag', 'question'] as const).map((kind) => ({
     id: 'detail-' + kind,

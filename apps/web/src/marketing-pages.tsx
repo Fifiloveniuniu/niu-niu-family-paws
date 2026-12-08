@@ -223,11 +223,6 @@ export function ContactPage() {
           </div>
         ))}
       </dl>
-      <div className="contact-options">
-        <a href="/services/">{uiText('ui.marketingPages.careForMyPet')} ↗</a>
-        <a href="/academy/">{uiText('ui.marketingPages.learnToGroom')} ↗</a>
-        <a href="/services/#prepare">{uiText('ui.marketingPages.prepareForAFirstVisit')} ↗</a>
-      </div>
     </section>
   );
 }
