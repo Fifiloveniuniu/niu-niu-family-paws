@@ -1,3 +1,12 @@
+## Marketing PR stack submitted — 2026-12-08
+
+Signed, GitHub-verified implementation commits `89db12a` and `221783a` are submitted as stack248 targeting main above merged244:
+
+- https://github.com/Fifiloveniuniu/niu-niu-family-paws/pull/246 — unified Design system / Assets and original marketing artwork.
+- https://github.com/Fifiloveniuniu/niu-niu-family-paws/pull/247 — white-first whole-site refinement, preserved cinematic garden, reordered navigation/content and live pricing with matched-table highlights.
+
+All independent local validation is complete (build,124 units,API,format,12 marketing journeys and16 existing card/path/sign-in journeys, with the corrected typography-download test rerun). Both GitHub build checks are running. Merge the validated stack through the normal protected flow and verify the exact automatic hosted release. Do not change the repository's disabled auto-merge setting. Frontend4180/API8081/Auth9099/Firestore8085 stay running. Only unrelated coat-care/gentle-wash deletions remain outside commits. Customer booking/holds/demand counters remain the authorized follow-up, pending the two policy answers recorded below; automatic customer confirmation is already decided.
+
 ## Marketing delivery validation complete — 2026-12-08
 
 Final local build,124 units,API types and formatting pass. All12 dedicated marketing Chrome journeys pass; all16 existing card/app-path/sign-in journeys pass across the full run plus the corrected typography-download rerun. Browser work is headless Chrome, with actual native Chrome localhost walkthroughs of Home/Services/Pricing. Updated desktop/phone public-page overviews are in docs/review/marketing-system and were opened in Preview. Corrected retired Assets tab labels and made the font-download test open Typography explicitly; card geometry/QR/export assertions remain intact in all six languages. English per-card captures avoid 300 redundant PNGs; all-language geometry assertions still run.
