@@ -30,16 +30,19 @@ export function expandedCardDesigns(design) {
       },
       image('carePets', 550, 266, 450, 270),
     ),
-    atelier: make(
-      {
-        name: [525, 164, 118, 'middle'],
-        suffix: [525, 229, 50, 'middle'],
-        logo: [70, 280, 240],
-        positions: vertical(918, 180, 76),
-        artwork: rect(367, 286, 450, 264, S, 65),
-      },
-      image('gentleGrooming', 418, 300, 350, 235),
-    ),
+    atelier: make({
+      name: [525, 164, 118, 'middle'],
+      suffix: [525, 229, 50, 'middle'],
+      logo: [70, 280, 240],
+      positions: vertical(918, 180, 76),
+      artwork:
+        rect(367, 286, 450, 264, S, 65) +
+        path('M475 380L645 465M475 465L645 380', 'none', G, 12) +
+        circle(465, 373, 25, W) +
+        circle(465, 473, 25, W) +
+        rect(710, 335, 30, 150, P, 12) +
+        path('M685 350H710M685 375H710M685 400H710M685 425H710M685 450H710', 'none', G, 7),
+    }),
     ribbon: make(
       {
         front: W,
@@ -103,20 +106,20 @@ export function expandedCardDesigns(design) {
           S,
         ),
       },
-      image('bubblePoodle', 660, 295, 340, 260),
+      image('bubblePoodle', 660, 320, 340, 240),
     ),
     postage: make(
       {
-        name: [410, 184, 124],
-        suffix: [418, 255, 52],
-        logo: [62, 70, 270],
-        positions: row(420, 416, 112),
+        name: [453, 184, 124],
+        suffix: [461, 255, 52],
+        logo: [62, 78, 240],
+        positions: row(453, 416, 108),
         artwork:
           rect(44, 44, 962, 512, W) +
           path('M360 72V528', 'none', P, 3) +
           path('M694 70Q800 110 970 70M694 95Q800 135 970 95', 'none', S, 5),
       },
-      image('kittenYarn', 70, 355, 275, 182),
+      image('kittenYarn', 65, 355, 245, 182),
     ),
     keepsake: make({
       front: '#ffffff',
@@ -236,8 +239,10 @@ export function expandedCardDesigns(design) {
         logo: [742, 65, 235],
         positions: row(84, 446),
         artwork:
-          path('M649 332L710 306Q720 302 730 306L791 332Q800 335 800 344V351Q800 360 790 364L730 382Q720 386 710 382L650 364Q640 360 640 351V344Q640 335 649 332Z', P) +
-          circle(720, 345, 15, G),
+          path(
+            'M649 332L710 306Q720 302 730 306L791 332Q800 335 800 344V351Q800 360 790 364L730 382Q720 386 710 382L650 364Q640 360 640 351V344Q640 335 649 332Z',
+            P,
+          ) + circle(720, 345, 15, G),
       },
       image('mouseCare', 650, 368, 340, 180),
     ),
@@ -304,10 +309,10 @@ export function expandedCardDesigns(design) {
       image('tinyTeam', 402, 265, 440, 265),
     ),
     terrazzo: make({
-      name: [76, 198, 126],
-      suffix: [84, 266, 52],
-      logo: [740, 95, 250],
-      positions: row(84, 448),
+      name: [410, 246, 126],
+      suffix: [418, 316, 52],
+      logo: [92, 156, 250],
+      positions: row(414, 435, 110),
       artwork:
         path('M0 40L127 4Q140 0 146 13L174 62Q180 75 168 83L93 128Q80 135 71 123Z', P) +
         path('M866 600L962 511Q972 500 984 511L1050 570V600Z', S) +
@@ -318,13 +323,13 @@ export function expandedCardDesigns(design) {
     spotlight: make(
       {
         front: W,
-        name: [76, 412, 128],
-        suffix: [84, 481, 52],
-        logo: [740, 320, 235],
-        positions: row(530, 125, 93),
-        artwork: circle(279, 164, 142, P) + path('M35 326H505', 'none', S, 3),
+        name: [76, 177, 128],
+        suffix: [84, 247, 52],
+        logo: [102, 290, 225],
+        positions: row(416, 477, 116),
+        artwork: rect(575, 54, 405, 360, L, 120),
       },
-      image('groomingTools', 90, 60, 390, 250),
+      image('groomingTools', 585, 88, 385, 290),
     ),
     gallery: make(
       {
@@ -343,7 +348,10 @@ export function expandedCardDesigns(design) {
         suffix: [84, 253, 52],
         logo: [750, 52, 230],
         positions: row(84, 451),
-        artwork: path('M658 377L774 318Q790 310 806 318L922 377Q938 385 938 403V497Q938 513 922 518L806 554Q790 560 774 554L658 518Q642 513 642 497V403Q642 385 658 377Z', S),
+        artwork: path(
+          'M658 377L774 318Q790 310 806 318L922 377Q938 385 938 403V497Q938 513 922 518L806 554Q790 560 774 554L658 518Q642 513 642 497V403Q642 385 658 377Z',
+          S,
+        ),
       },
       image('rabbitCare', 660, 355, 265, 185),
     ),
@@ -380,16 +388,17 @@ export function expandedCardDesigns(design) {
       },
       image('threeCats', 360, 290, 620, 180),
     ),
-    comfort: make(
-      {
-        name: [430, 158, 122],
-        suffix: [438, 227, 50],
-        logo: [65, 60, 260],
-        positions: row(450, 447, 107),
-        artwork: path('M430 332H954', 'none', G, 3),
-      },
-      image('sleepySpaniel', 55, 350, 325, 190),
-    ),
+    comfort: make({
+      name: [430, 158, 122],
+      suffix: [438, 227, 50],
+      logo: [65, 60, 260],
+      positions: row(450, 447, 107),
+      artwork:
+        path('M430 332H954', 'none', G, 3) +
+        rect(85, 410, 270, 115, P, 52) +
+        path('M105 450Q220 390 335 450M115 485Q220 455 325 485', 'none', G, 5) +
+        heart(220, 375, 0.7),
+    }),
     carousel: make({
       front: W,
       name: [525, 175, 130, 'middle'],
@@ -407,31 +416,37 @@ export function expandedCardDesigns(design) {
         circle(140, 105, 23, S) +
         circle(918, 100, 13, G),
     }),
-    folded: make(
-      {
-        front: W,
-        name: [76, 184, 126],
-        suffix: [84, 254, 52],
-        logo: [750, 67, 235],
-        positions: row(84, 452),
-        artwork: rect(628, 322, 365, 225, L, 10) + path('M642 338Q810 455 980 338', 'none', G, 3),
-      },
-      image('puppyMail', 700, 310, 235, 235),
-    ),
-    cloudnine: make(
-      {
-        front: W,
-        name: [525, 165, 124, 'middle'],
-        suffix: [525, 235, 52, 'middle'],
-        logo: [70, 333, 210],
-        positions: row(370, 490, 116),
-        artwork:
-          circle(535, 344, 91, L) +
-          circle(669, 320, 112, L) +
-          circle(805, 354, 88, L) +
-          rect(470, 350, 397, 102, L, 35),
-      },
-      image('kittenYarn', 430, 273, 420, 180),
-    ),
+    folded: make({
+      front: W,
+      name: [76, 184, 126],
+      suffix: [84, 254, 52],
+      logo: [750, 67, 235],
+      positions: row(84, 452),
+      artwork: rect(628, 322, 365, 225, L, 10) + path('M642 338Q810 455 980 338', 'none', G, 3),
+    }),
+    cloudnine: make({
+      front: W,
+      name: [525, 165, 124, 'middle'],
+      suffix: [525, 235, 52, 'middle'],
+      logo: [70, 333, 210],
+      positions: row(370, 490, 116),
+      artwork:
+        circle(535, 344, 91, L) +
+        circle(669, 320, 112, L) +
+        circle(805, 354, 88, L) +
+        rect(470, 350, 397, 102, L, 35) +
+        path(
+          'M550 361Q535 315 560 290L580 320Q615 305 650 320L674 290Q695 320 680 361Q654 400 615 392Q576 401 550 361Z',
+          W,
+          G,
+          4,
+        ) +
+        path(
+          'M580 349Q588 358 596 349M634 349Q642 358 650 349M609 365Q615 373 621 365',
+          'none',
+          G,
+          4,
+        ),
+    }),
   };
 }
