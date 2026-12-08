@@ -31,7 +31,9 @@ export function PhotoGallery({ student = false }: { student?: boolean }) {
   const entries: (PublicPhoto & { credit?: string; url?: string; sample: boolean })[] =
     actual.length
       ? actual.map((photo) => ({ ...photo, sample: false }))
-      : suppliedPhotos.map((photo) => ({ ...photo, sample: false }));
+      : student
+        ? []
+        : suppliedPhotos.map((photo) => ({ ...photo, sample: false }));
   const [selected, setSelected] = useDialogState<number | null>(
     student ? 'student-photo' : 'photo',
     null,
@@ -58,12 +60,8 @@ export function PhotoGallery({ student = false }: { student?: boolean }) {
           ? uiText('ui.marketingGalleries.aCraftWorthACloserLook')
           : uiText('ui.marketingGalleries.theLittleDetailsOfCare')}
       </h2>
-      {student && !actual.length && !marketingPreview && (
-        <p className="sample-explanation">
-          {student
-            ? uiText('ui.marketingGalleries.aLookAtGroomingAndCoatCareStudentWork')
-            : uiText('ui.marketingGalleries.groomingInspirationShownWithStockPhotosTheseAreNot')}
-        </p>
+      {student && !actual.length && (
+        <p className="sample-explanation">{uiText('ui.marketingGalleries.studentPhotosPending')}</p>
       )}
       <div className="photo-grid">
         {entries.map((photo, index) => (

@@ -83,11 +83,26 @@ export default function PublicPrices() {
       )}
       {groups.map(([key, label]) => {
         const rows = rates.filter((rate) => rate.active && belongs(rate, key));
-        if (!rows.length) return null;
+        if (!rows.length)
+          return key === 'package' && status === 'ready' ? (
+            <section key={key} id="boarding-packages" aria-label={t(label)}>
+              <h2>
+                <MarketingDetailIcon kind="tag" />
+                {t(label)}
+              </h2>
+              <p>{t('packagesPending')}</p>
+            </section>
+          ) : null;
         return (
           <section
             key={key}
-            id={key === 'boarding' ? 'service-prices' : undefined}
+            id={
+              key === 'boarding'
+                ? 'service-prices'
+                : key === 'package'
+                  ? 'boarding-packages'
+                  : undefined
+            }
             aria-label={t(label)}
           >
             <h2>

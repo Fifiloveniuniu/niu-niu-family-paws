@@ -25,7 +25,6 @@ export function PetCareStories() {
       <div className="section-heading">
         <p className="eyebrow">{t('petsLabel')}</p>
         <h2 id="pet-stories-title">{t('petsTitle')}</h2>
-        <p>{t('petsIntro')}</p>
       </div>
       <div className="pet-story-grid">
         {(['dog', 'cat', 'rabbit'] as const).map((species, index) => (
@@ -100,24 +99,9 @@ export function VisitPreparation() {
           </li>
         ))}
       </ol>
-    </section>
-  );
-}
-
-export function StayPlanning() {
-  const { t } = useTranslation();
-  return (
-    <section data-scroll-scene className="stay-planning" aria-labelledby="planning-title">
-      <div data-scroll-object="rise">
-        <p className="eyebrow">{t('planningLabel')}</p>
-        <h2 id="planning-title">{t('planningTitle')}</h2>
-      </div>
-      <div data-scroll-object="rise">
-        <p>{t('planningBody')}</p>
-        <a className="text-link" href="/cancellation-policy/">
-          {t('planningLink')} <span aria-hidden="true">↗</span>
-        </a>
-      </div>
+      <a className="text-link" href="/pricing/#cancellation-policy">
+        {t('planningLink')} <span aria-hidden="true">↗</span>
+      </a>
     </section>
   );
 }

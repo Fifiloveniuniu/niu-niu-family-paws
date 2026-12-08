@@ -1,6 +1,6 @@
 import MarketingPageArtwork, { MarketingDetailIcon } from './marketing-page-artwork';
 import { cardIcons, cardIconLicense } from '../../../packages/brand/card-icons.mjs';
-import business, { businessContacts, brandText } from './business-brand';
+import business, { businessContacts } from './business-brand';
 import PublicPrices from './public-prices';
 import { localeFor, publicText, uiText, uiValue } from './i18n.ts';
 import { marketingPreview } from './marketing-preview';
@@ -163,10 +163,6 @@ export function PricingPage() {
           <a href="#cancellation-policy">{uiText('ui.marketingShell.cancellationPolicy')}</a>
         </nav>
         <PublicPrices />
-        <aside id="boarding-packages" className="package-note">
-          <h2>{uiText('ui.marketingPages.boardingPackages')}</h2>
-          <p>{uiText('ui.publicPrices.packagesPending')}</p>
-        </aside>
       </section>
       <section
         className="editorial-page cancellation-section"
@@ -222,7 +218,6 @@ export function ContactPage() {
           </div>
         ))}
       </dl>
-      <p>{brandText(business.card.services, i18n.language)}</p>
       <div className="contact-options">
         <a href="/services/">{uiText('ui.marketingPages.careForMyPet')} ↗</a>
         <a href="/academy/">{uiText('ui.marketingPages.learnToGroom')} ↗</a>
@@ -331,9 +326,6 @@ export function AcademyPage() {
         </p>
         <StoryQuotes stories={content.studentStories} student />
       </section>
-      <a className="text-link" href="/pricing/">
-        {uiText('ui.marketingPages.pricingUsefulDetails2')} ↗
-      </a>
     </section>
   );
 }

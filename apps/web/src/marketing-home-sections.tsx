@@ -5,7 +5,6 @@ import { marketingPreview } from './marketing-preview';
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import { useTranslation } from 'react-i18next';
 import { usePublicMarketingContent, type StatKey } from './public-marketing-content';
-import { StoryQuotes } from './marketing-galleries';
 import { ServiceSymbol, ServiceArtwork } from './marketing-pages';
 function CountUp({ value }: { value?: number }) {
   const element = useRef<HTMLSpanElement>(null);
@@ -101,9 +100,6 @@ export function HomeSpaces() {
         <a className="text-link" href="/spaces/">
           {uiText('ui.marketingHomeSections.exploreOurSpaces')} ↗
         </a>
-        <a className="text-link" href="/academy/">
-          {uiText('ui.marketingHomeSections.meetTheAcademy')} ↗
-        </a>
       </div>
       <div className="home-photo-pair">
         <figure data-space-photo="left">
@@ -191,10 +187,9 @@ export function HomeNumbers() {
             </div>
             <div className="metric-copy">
               <h3>{label}</h3>
-              <p>
-                {marketingPreview
-                  ? uiText('ui.marketingHomeSections.littleMomentsGrowingStories')
-                  : content.stats[key]
+              {!marketingPreview && (
+                <p>
+                  {content.stats[key]
                     ? uiText('ui.marketingHomeSections.verifiedAsOf') +
                       new Intl.DateTimeFormat(localeFor(i18n.language), {
                         year: 'numeric',
@@ -202,19 +197,18 @@ export function HomeNumbers() {
                         day: 'numeric',
                       }).format(new Date(content.stats[key]!.asOf))
                     : uiText('ui.marketingHomeSections.verifiedTotalsComingSoon')}
-              </p>
+                </p>
+              )}
             </div>
           </article>
         ))}
       </div>
-      <p className="cute-note">{uiText('ui.marketingHomeSections.smallPawsAGrowingStory')}</p>
     </section>
   );
 }
 export function HomeStories() {
   const { i18n } = useTranslation();
   const zh = i18n.language === 'zh';
-  const content = usePublicMarketingContent();
   return (
     <section
       id="stories"
@@ -230,14 +224,17 @@ export function HomeStories() {
         </h2>
         <p>{uiText('ui.marketingHomeSections.theLittleMomentsToldByThePeopleWhoKnow')}</p>
       </div>
-      <StoryQuotes stories={content.testimonials.slice(0, 1)} preview />
-      {content.testimonials.length > 0 && (
-        <a className="text-link" href="/about/#family-stories">
-          {uiText('ui.marketingHomeSections.moreFamilyStories')} ↗
-        </a>
-      )}
-      <a className="text-link" href="/academy/">
-        {uiText('ui.marketingHomeSections.exploreGroomingAcademy')} ↗
+      <div className="home-story-preview" aria-hidden="true">
+        <img
+          src="/images/marketing/illustrations/careHands.webp"
+          alt=""
+          width="240"
+          height="180"
+          loading="lazy"
+        />
+      </div>
+      <a className="text-link" href="/about/#family-stories">
+        {uiText('ui.marketingHomeSections.moreFamilyStories')} ↗
       </a>
     </section>
   );

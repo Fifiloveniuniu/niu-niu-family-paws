@@ -18,7 +18,7 @@ import {
 import { marketingPreview, previewMessages } from './marketing-preview';
 import { FamilyStories } from './marketing-galleries';
 import MarketingHome from './marketing-home';
-import { CareStory, PetCareStories, VisitPreparation, StayPlanning } from './marketing-sections';
+import { CareStory, PetCareStories, VisitPreparation } from './marketing-sections';
 import useRoute from './use-route';
 import {
   scrollMarketingTarget,
@@ -83,6 +83,15 @@ export function App({ initialPath = '/' }: { initialPath?: string } = {}) {
     if (appVisible) setVisitedApp(true);
   }, [appVisible]);
   const SectionHeading = 'h1';
+  const faqLinks: Record<number, { href: string; label: string }> = {
+    1: { href: '/contact/', label: t('contact') },
+    2: { href: '/pricing/', label: uiText('ui.main.pricing') },
+    3: { href: '/services/#prepare', label: t('prepareLink') },
+    5: { href: '/pricing/#cancellation-policy', label: t('planningLink') },
+    6: { href: '/services/#prepare', label: t('prepareLink') },
+    7: { href: '/services/#grooming', label: uiText('ui.marketingShell.petGrooming') },
+    8: { href: '/academy/', label: uiText('ui.main.groomingAcademy') },
+  };
   React.useEffect(() => {
     document.documentElement.lang = htmlLanguage(i18n.language);
     const names: Record<string, string> = {
@@ -209,28 +218,10 @@ export function App({ initialPath = '/' }: { initialPath?: string } = {}) {
                   </div>
                   <MarketingPageArtwork kind="about" />
                 </div>
-                <ol>
-                  {[1, 2, 3].map((n) => (
-                    <li data-scroll-object="rise" key={n}>
-                      <span className="about-step-symbol">
-                        {n === 1 ? (
-                          <MarketingDetailIcon kind="heart" />
-                        ) : (
-                          <Icon name={n === 2 ? 'calendar' : 'check'} />
-                        )}
-                      </span>
-                      <div>
-                        <h3>{t('step' + n)}</h3>
-                        <p>{t('step' + n + 'Body')}</p>
-                      </div>
-                    </li>
-                  ))}
-                </ol>
               </section>
             )}
             {page === 'about' && <CareStory />}
             {page === 'about' && <FamilyStories />}
-            {page === 'services' && <StayPlanning />}
             {page === 'faqs' && (
               <section data-scroll-scene id="faq" className="faq">
                 <div className="marketing-illustrated-heading">
@@ -248,6 +239,11 @@ export function App({ initialPath = '/' }: { initialPath?: string } = {}) {
                         {t('q' + n)}
                       </summary>
                       <p>{t('a' + n)}</p>
+                      {faqLinks[n] && (
+                        <a className="text-link faq-answer-link" href={faqLinks[n].href}>
+                          {faqLinks[n].label} ↗
+                        </a>
+                      )}
                     </details>
                   ))}
                 </div>

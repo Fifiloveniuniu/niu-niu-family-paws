@@ -74,3 +74,8 @@ FAQ rows use charcoal18px/16px semibold questions,22px evergreen icons and align
 Desktop navbar dropdowns align exactly with the navbar’s bottom edge. A transparent pointer bridge spans the natural space below the indicator. The indicator stays under the parent item throughout its dropdown, including keyboard focus; compact navigation retains its existing placement.
 
 Homepage chapter controls are38px tall on desktop and46px on phones, with no vertical container padding. Previous/next targets remain44px tall on touch layouts; the progress track stays thin.
+
+
+## Content ownership and concise navigation
+
+Home retains all nine cinematic chapters as brief introductions. Full family quotes belong to About; Home links to them using original decorative art. About explains the care approach without repeating the booking/preparation checklist. Services holds the preparation checklist and unique species guidance, with one link to cancellation terms. Pricing owns published rates, estimates, package availability and cancellation terms; package information appears once and never says “pending” beside configured package prices. FAQs provide concise answers with links to canonical details. Contact focuses on approved contact methods; Academy owns course information and only shows actual class photographs rather than repeating the Spaces gallery. Shared navigation and necessary field/table labels remain available on each page.

@@ -153,12 +153,9 @@ test('all editorial pages have matched artwork and details keep deliberate spaci
       else expect(geometry.art.top).toBeGreaterThanOrEqual(geometry.copy.bottom + 15);
     }
     await page.goto('/services/?lang=en');
-    const clearance = await page.locator('.stay-planning').evaluate((node) => {
-      const eyebrow = node.querySelector('.eyebrow')!.getBoundingClientRect();
-      const title = node.querySelector('h2')!.getBoundingClientRect();
-      return title.top - eyebrow.bottom;
-    });
-    expect(clearance).toBeGreaterThanOrEqual(19);
+    await expect(page.locator('.stay-planning')).toHaveCount(0);
+    await expect(page.locator('#prepare .preparation-list > li')).toHaveCount(4);
+    await expect(page.locator('#prepare a[href*="cancellation-policy"]')).toHaveCount(1);
   }
 });
 
@@ -386,25 +383,14 @@ test('Contact us keeps a visible label before hover, on hover and with keyboard 
   }
 });
 
-test('About icons are centered and Pricing and Services avoid repeated dividers', async ({
+test('preparation stays on Services and Pricing avoids repeated package sections and dividers', async ({
   page,
 }) => {
   for (const width of [1440, 390]) {
     await page.setViewportSize({ width, height: 1000 });
     await page.goto('/about/?lang=en');
-    for (const icon of await page.locator('.about-step-symbol').all()) {
-      await expect(icon).toHaveCSS('background-color', 'rgb(250, 249, 246)');
-      const offset = await icon.evaluate((node) => {
-        const outer = node.getBoundingClientRect();
-        const inner = node.querySelector('svg')!.getBoundingClientRect();
-        return {
-          x: Math.abs((outer.left + outer.right - inner.left - inner.right) / 2),
-          y: Math.abs((outer.top + outer.bottom - inner.top - inner.bottom) / 2),
-        };
-      });
-      expect(offset.x).toBeLessThan(1);
-      expect(offset.y).toBeLessThan(1);
-    }
+    await expect(page.locator('.about-step-symbol')).toHaveCount(0);
+    await expect(page.locator('#care-approach')).toBeVisible();
     for (const route of ['services', 'pricing']) {
       await page.goto('/' + route + '/?lang=en');
       const topics = page.locator('.marketing-topic-links');
@@ -412,6 +398,7 @@ test('About icons are centered and Pricing and Services avoid repeated dividers'
       await expect(topics).toHaveCSS('border-bottom-width', '0px');
       if (route === 'pricing') {
         await expect(page.locator('.price-list')).toHaveCount(0);
+        await expect(page.locator('#boarding-packages')).toHaveCount(1);
         await expect(page.locator('.public-source-prices table').first()).toBeVisible();
         for (const category of await page.locator('.public-source-prices > section').all())
           await expect(category).toHaveCSS('border-top-width', '0px');
