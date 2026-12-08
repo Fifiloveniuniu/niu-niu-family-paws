@@ -1,3 +1,4 @@
+import { brandGuideTopics, brandAssetCategories } from './brand-documentation-topics.ts';
 const origin = 'https://family-paws.invalid';
 const dialogMarker = '/dialogs/';
 const dialogKey = /^dialog\.([a-z0-9-]+)$/;
@@ -40,10 +41,24 @@ export function readAppUrl(input: string) {
     const brand = basePath.match(
       /^\/app\/branding\/(cards|info|assets|guide)\/(?:([a-z0-9-]+)\/)?$/,
     );
-    if (brand && (brand[1] === 'cards' || !brand[2])) {
+    if (
+      brand &&
+      (brand[1] === 'cards' ||
+        !brand[2] ||
+        (brand[1] === 'guide' && (brandGuideTopics as readonly string[]).includes(brand[2])) ||
+        (brand[1] === 'assets' && (brandAssetCategories as readonly string[]).includes(brand[2])))
+    ) {
       basePath = '/app/branding/';
       params.set('brand', brand[1] === 'cards' ? 'card' : brand[1]);
-      if (brand[2]) params.set('cardStyle', brand[2]);
+      if (brand[2])
+        params.set(
+          brand[1] === 'cards'
+            ? 'cardStyle'
+            : brand[1] === 'guide'
+              ? 'guideTopic'
+              : 'assetCategory',
+          brand[2],
+        );
     }
     const pricing = basePath.match(/^\/app\/pricing\/(boarding|package|service|addon)\/$/);
     if (pricing) {
@@ -85,6 +100,24 @@ export function canonicalAppUrl(input: string) {
     path += section + '/';
     const style = params.get('cardStyle');
     if (section === 'cards' && style && /^[a-z0-9-]+$/.test(style)) path += style + '/';
+    const topic = params.get('guideTopic');
+    const category = params.get('assetCategory');
+    if (
+      section === 'guide' &&
+      topic &&
+      topic !== 'overview' &&
+      (brandGuideTopics as readonly string[]).includes(topic)
+    )
+      path += topic + '/';
+    if (
+      section === 'assets' &&
+      category &&
+      category !== 'all' &&
+      (brandAssetCategories as readonly string[]).includes(category)
+    )
+      path += category + '/';
+    params.delete('guideTopic');
+    params.delete('assetCategory');
     params.delete('brand');
     params.delete('cardStyle');
   }

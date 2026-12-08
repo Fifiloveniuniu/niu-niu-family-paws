@@ -1,3 +1,5 @@
+import MarketingPageArtwork, { MarketingDetailIcon } from './marketing-page-artwork';
+import { cardIcons, cardIconLicense } from '../../../packages/brand/card-icons.mjs';
 import business, { businessContacts, brandText } from './business-brand';
 import PublicPrices from './public-prices';
 import { localeFor, publicText, uiText, uiValue } from './i18n.ts';
@@ -52,84 +54,50 @@ export function ServiceSymbol({
 }: {
   kind: 'day' | 'night' | 'grooming' | 'academy' | 'visit' | 'walk';
 }) {
-  if (kind === 'visit' || kind === 'walk')
-    return (
-      <svg className={`care-symbol care-symbol-${kind}`} viewBox="0 0 100 100" aria-hidden="true">
-        <g
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2.5"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        >
-          {kind === 'visit' ? (
-            <>
-              <path d="m16 44 34-28 34 28M24 38v44h52V38" />
-              <path d="M50 68c-19-11-13-25-4-20l4 4 4-4c9-5 15 9-4 20Z" />
-            </>
-          ) : (
-            <>
-              <path d="M18 72h64M28 68V48l10-10 12 10h18l8 10v10M38 38V26l12 6v16M28 52l-10-8M40 58v10m22-10v10M50 32q20 0 20-16" />
-              <circle cx="42" cy="34" r="1" />
-            </>
-          )}
-        </g>
-      </svg>
-    );
-  if (kind === 'day' || kind === 'night') return <CareSymbol kind={kind} />;
+  const icon = {
+    day: 'house',
+    night: 'house',
+    grooming: 'scissors',
+    academy: 'graduation-cap',
+    visit: 'hand-heart',
+    walk: 'footprints',
+  }[kind];
   return (
-    <svg className={`care-symbol care-symbol-${kind}`} viewBox="0 0 100 100" aria-hidden="true">
+    <svg className={'care-symbol care-symbol-' + kind} viewBox="-2 -2 28 28" aria-hidden="true">
+      <metadata>{cardIconLicense}</metadata>
       <g
         fill="none"
         stroke="currentColor"
-        strokeWidth="2.5"
+        strokeWidth="1.5"
         strokeLinecap="round"
         strokeLinejoin="round"
-      >
-        {kind === 'grooming' ? (
-          <>
-            <g className="grooming-blade">
-              <circle cx="30" cy="72" r="10" />
-              <path d="m36 64 38-46" />
-            </g>
-            <g className="grooming-blade reverse">
-              <circle cx="70" cy="72" r="10" />
-              <path d="m64 64-38-46" />
-            </g>
-            <g className="grooming-tuft" strokeWidth="2">
-              <path d="M44 15q-2 7 0 14" />
-              <path d="M50 13q-2 8 0 16" />
-              <path d="M56 15q-2 7 0 14" />
-            </g>
-            <circle cx="50" cy="48" r="3" />
-            <path
-              className="symbol-star"
-              d="m87 37 1.5 4.5 4.5 1.5-4.5 1.5-1.5 4.5-1.5-4.5-4.5-1.5 4.5-1.5Z"
-            />
-          </>
-        ) : (
-          <>
-            <g className="academy-book">
-              <g className="academy-page-left">
-                <path d="M50 30q-15-13-34-8v52q20-4 34 8Z" />
-                <path className="academy-lines" pathLength="1" d="m25 36 15 5m-15 8 15 5" />
-              </g>
-              <g className="academy-page-right">
-                <path d="M50 30q15-13 34-8v52q-20-4-34 8Z" />
-                <path className="academy-lines" pathLength="1" d="m60 41 15-5m-15 18 15-5" />
-              </g>
-              <path className="academy-spine" d="M50 30v52" />
-              <path
-                className="academy-turning-page"
-                d="M50 30q15-13 34-8v52q-20-4-34 8Z"
-                fill="#faf8f2"
-              />
-            </g>
-            <path className="symbol-star" d="m50 5 2 5 6 2-6 2-2 6-2-6-6-2 6-2Z" />
-          </>
-        )}
-      </g>
+        dangerouslySetInnerHTML={{ __html: cardIcons[icon as keyof typeof cardIcons] }}
+      />
     </svg>
+  );
+}
+export function ServiceArtwork({
+  kind,
+}: {
+  kind: 'day' | 'night' | 'grooming' | 'academy' | 'visit' | 'walk';
+}) {
+  const image = {
+    day: 'playfulFriends',
+    night: 'sleepySpaniel',
+    grooming: 'gentleGrooming',
+    academy: 'academyPup',
+    visit: 'careHands',
+    walk: 'walkTime',
+  }[kind];
+  return (
+    <img
+      className="service-illustration"
+      src={'/images/marketing/illustrations/' + image + '.webp'}
+      alt=""
+      width="480"
+      height="320"
+      loading="lazy"
+    />
   );
 }
 export function ServicesPage() {
@@ -146,6 +114,7 @@ export function ServicesPage() {
         {serviceContent().map((service, index) => (
           <article key={service.id} id={service.id}>
             <div className="service-guide-art" data-icon-scene>
+              <ServiceArtwork kind={service.kind} />
               <ServiceSymbol kind={service.kind} />
               <span>0{index + 1}</span>
             </div>
@@ -171,14 +140,21 @@ export function PricingPage() {
   return (
     <>
       <section className="editorial-page pricing-page" data-scroll-scene>
-        <p className="eyebrow">{uiText('ui.marketingPages.aLittleClarityBeforeYouPlan')}</p>
-        <h1>{uiText('ui.marketingPages.goodPlansStartWithClarity')}</h1>
-        <p className="page-lead">{uiText('ui.publicPrices.intro')}</p>
+        <div className="marketing-illustrated-heading">
+          <div>
+            <p className="eyebrow">{uiText('ui.marketingPages.aLittleClarityBeforeYouPlan')}</p>
+            <h1>{uiText('ui.marketingPages.goodPlansStartWithClarity')}</h1>
+            <p className="page-lead">{uiText('ui.publicPrices.intro')}</p>
+          </div>
+          <MarketingPageArtwork kind="pricing" />
+        </div>
         <PublicPrices />
         <div id="service-prices" className="price-list">
           {serviceContent().map((service, index) => (
             <article key={service.id}>
-              <span className="row-number">0{index + 1}</span>
+              <span className="row-number">
+                <ServiceSymbol kind={service.kind} />
+              </span>
               <div>
                 <h2>{service.name}</h2>
                 <p>{service.note}</p>
@@ -237,16 +213,21 @@ export function ContactPage() {
   const zh = i18n.language === 'zh';
   return (
     <section className="editorial-page contact-page" data-scroll-scene>
-      <div className="contact-page-flower">
-        <GardenBlossom />
+      <div className="marketing-illustrated-heading">
+        <div>
+          <p className="eyebrow">{uiText('ui.marketingPages.everyGoodStoryStartsWithHello')}</p>
+          <h1>{uiText('ui.marketingPages.letSTalkAboutYourLittleOne')}</h1>
+          <p className="page-lead">{uiText('ui.marketingPages.tellUsAboutYourPetTheCareYouRe')}</p>
+        </div>
+        <MarketingPageArtwork kind="contact" />
       </div>
-      <p className="eyebrow">{uiText('ui.marketingPages.everyGoodStoryStartsWithHello')}</p>
-      <h1>{uiText('ui.marketingPages.letSTalkAboutYourLittleOne')}</h1>
-      <p className="page-lead">{uiText('ui.marketingPages.tellUsAboutYourPetTheCareYouRe')}</p>
       <dl className="contact-details">
         {businessContacts(i18n.language).map(({ kind, label, value, href }) => (
           <div key={kind}>
-            <dt>{label}</dt>
+            <dt>
+              <MarketingDetailIcon kind={kind === 'phone' ? 'phone' : 'chat'} />
+              {label}
+            </dt>
             <dd>{href ? <a href={href}>{value}</a> : value}</dd>
           </div>
         ))}
@@ -268,6 +249,18 @@ export function ContactPage() {
     </section>
   );
 }
+export function CareHomeArtwork() {
+  return (
+    <svg viewBox="0 0 400 260" aria-hidden="true">
+      <image
+        href="/images/marketing/illustrations/cozyReading.webp"
+        width="400"
+        height="260"
+        preserveAspectRatio="xMidYMid meet"
+      />
+    </svg>
+  );
+}
 export function SpacesPage() {
   const { i18n } = useTranslation();
   const zh = i18n.language === 'zh';
@@ -283,12 +276,7 @@ export function SpacesPage() {
       <div className="space-previews">
         <article id="care-homes">
           <div className="space-illustration" aria-hidden="true">
-            <svg viewBox="0 0 400 260">
-              <path d="m50 120 150-100 150 100v120H50Z" fill="#dae4d2" />
-              <path d="M155 240V135a45 45 0 0 1 90 0v105" fill="#f8f1df" />
-              <path d="M80 143h45v45H80Zm195 0h45v45h-45Z" fill="#c4b28d" />
-              <path d="M0 240q200-50 400 0v20H0" fill="#91af96" />
-            </svg>
+            <CareHomeArtwork />
           </div>
           <p className="cute-note">{uiText('ui.marketingPages.aHomeAwayFeeling')}</p>
           <h2>{uiText('ui.marketingPages.ourCareHomes')}</h2>
@@ -300,7 +288,7 @@ export function SpacesPage() {
         </article>
         <article id="grooming-shop">
           <div className="space-illustration" aria-hidden="true">
-            <ServiceSymbol kind="grooming" />
+            <ServiceArtwork kind="grooming" />
           </div>
           <p className="cute-note">{uiText('ui.marketingPages.aPlaceForALittlePolish')}</p>
           <h2>{uiText('ui.marketingPages.theGroomingShopEquipment')}</h2>
@@ -333,7 +321,7 @@ export function AcademyPage() {
       </p>
       <div className="academy-intro">
         <div className="academy-symbol">
-          <ServiceSymbol kind="academy" />
+          <ServiceArtwork kind="academy" />
         </div>
         <div>
           <p className="cute-note">{uiText('ui.marketingPages.everyExpertStartsSomewhere')}</p>

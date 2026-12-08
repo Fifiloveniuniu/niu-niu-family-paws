@@ -1,0 +1,50 @@
+# Unified brand design system and website refresh
+
+The website now extends the existing business-card identity: the original logo, Cocoa, Cream, Peach, Sand, Gold and Tangerine, licensed font library, original pet illustrations and service icons remain the foundation. Web-specific colors and component rules belong to this same Design system, rather than a second guide.
+
+## Organization
+
+Branding → **Design system** uses a searchable topic navigator, one focused article at a time, an article outline on wide screens and a collapsible navigator on phones. This follows the information hierarchy of the owner's [Apple HIG reference](https://developer.apple.com/design/human-interface-guidelines/playing-video), without copying Apple's text or artwork.
+
+Foundations covers Overview, Logo, Colors, Typography, Layout, Corners & borders, Spacing and Art. Components documents navigation, menus, headings, actions, service cards, pricing, accordions, galleries, contact, sign-in and feedback. Page patterns cover every public route plus the existing business-card compositions and print specifications.
+
+**Colors is one palette**, including the existing print colors, the energetic supporting accents, functional colors, vector paints and a snapshot of actual rendered colors. Values are deduplicated. Photographic/painted image pixels are preserved in their source files; a palette inventory is not an enumeration of every raster pixel or every intermediate animation color.
+
+Branding → **Assets** uses the same navigation model. Group names are **All, Web, Photos, Art, Cards**, translated in all six supported languages. The logo remains in Design system. Every website composition is previewable/downloadable, alongside the original approved illustrations/photos and existing card artwork. Topic and group paths support reload, Back/Forward and routed asset dialogs.
+
+## Website changes and composition plan
+
+| Page | Composition and illustration |
+| --- | --- |
+| Home | Warm cream, a golden puppy from the approved library, brighter garden accents, shared service compositions and readable nine-chapter navigation |
+| Services | Consistent service cards, approved boarding/grooming/visit/walking/academy illustrations, shared service icons, aligned lower actions |
+| About us | Copy and original caring-hands composition on one centered row; three aligned white principle cards with inline symbols |
+| Pricing | Copy and original pet/ticket composition; white pricing cards, colored edges, inline category/service icons and aligned amounts |
+| FAQs | Copy and original animal/conversation composition; white question cards with inline question icons and clear expanded answers |
+| Contact us | Copy and original puppy-mail composition; white contact cards with inline phone/chat icons and clear next steps |
+| Spaces | Clearly decorative care-home/grooming compositions and the supplied photo gallery |
+| Academy | Approved academy illustration, shared editorial spacing and truthful gallery/story states |
+| Not found | Shared typography, page gutters, action and color rules |
+
+Cream/Cocoa unify the site; sunny yellow, apricot, coral, fresh green, sky and lavender bring energy to illustration and supporting surfaces. Deep terracotta is the action color. White gives pricing, FAQ answers and contact cards clean reading surfaces. No business information, rates, service policy, photo attribution or testimonials were invented.
+
+Controls use 8px corners, cards 16px and illustration frames 24px; deliberate circular/organic artwork keeps its original silhouette. Borders, focus rings and all measured corner/border variants are documented. The spacing scale covers inline elements, labels, groups, cards, headings and sections. Left navigation items have a 6px gap; the documentation divider and article have an explicit gutter and inner padding. Palette swatches remain 80 × 40px.
+
+## Sources and maintenance
+
+- `packages/brand/business.json`: existing approved identity, print palette, contacts and original illustration paths.
+- `packages/brand/marketing-tokens.json`: website roles, supporting colors, typography, geometry and spacing extensions.
+- `apps/web/src/marketing-consistency.css`: common public page/component rules; named app themes remain separate.
+- `apps/web/src/marketing-page-artwork.tsx`: original About/Pricing/FAQ/Contact compositions and inline symbols.
+- `apps/web/src/marketing-artwork-catalog.tsx`: website artwork export registry.
+- `npm run design:marketing`: regenerate optimized illustrations, standalone SVG compositions, token CSS and the source/paint inventory. Build runs this automatically.
+- `npm run design:colors`: read-only headless Chrome audit against running localhost:4180. Captures actual UI/vector colors and corner/border values, including interaction states. Run before regenerating exports when colors or geometry change.
+- `npm run test:marketing:browser`: headless Chrome review against the existing local demo plus a separate public-page dev server. It never resets the owner's database.
+
+SVG compositions that contain an approved painted illustration embed that image; surrounding vectors remain editable. These are not misleadingly described as fully vector-redrawn paintings. Existing vector icon license notices are retained.
+
+## Validation boundary
+
+Review every public route in six languages at desktop/390/320px, documentation topics and asset exports, focused menus/dialogs, keyboard FAQ controls, pricing scroll, artwork centering, preparation-heading spacing and reduced motion. Existing business-card export/access checks must continue to pass. Legacy prototype marketing tests still assume retired daycare and pre-language URLs; the current review suite exercises the delivered route/content contracts.
+
+Local services remain localhost:4180 (web), localhost:8081 (API), Auth9099 and Firestore8085. Preserve the pre-existing coat-care/gentle-wash photo deletions outside this PR.

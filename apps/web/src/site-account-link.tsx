@@ -57,19 +57,7 @@ export default function SiteAccountLink({ app = false }: { app?: boolean }) {
           }
         }}
       >
-        <svg
-          className="account-link-icon"
-          viewBox="0 0 24 24"
-          aria-hidden="true"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.7"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        >
-          <circle cx="12" cy="8" r="4" />
-          <path d="M4 21v-2a8 8 0 0 1 16 0v2" />
-        </svg>
+        <AccountArtwork />
         {signedIn
           ? uiText('ui.siteAccountLink.openApp', {}, i18n.language)
           : uiText('ui.siteAccountLink.signIn', {}, i18n.language)}
@@ -104,5 +92,23 @@ export default function SiteAccountLink({ app = false }: { app?: boolean }) {
           document.body,
         )}
     </>
+  );
+}
+
+export function AccountArtwork() {
+  return (
+    <svg
+      className="account-link-icon"
+      viewBox="0 0 24 24"
+      aria-hidden="true"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.7"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <circle cx="12" cy="8" r="4" />
+      <path d="M4 21v-2a8 8 0 0 1 16 0v2" />
+    </svg>
   );
 }

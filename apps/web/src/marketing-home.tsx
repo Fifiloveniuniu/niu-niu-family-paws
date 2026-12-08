@@ -1,3 +1,4 @@
+import { ServiceArtwork, ServiceSymbol } from './marketing-pages';
 import { uiText } from './i18n.ts';
 import { HomeSpaces, HomeNumbers, HomeStories, HomeServiceExtras } from './marketing-home-sections';
 import { useTranslation } from 'react-i18next';
@@ -6,7 +7,7 @@ import './cinematic-story.css';
 import HomeIllustration from './home-illustration';
 import StoryLandscape, { CareSymbol } from './story-landscape';
 import { PetPortrait } from './marketing-sections';
-import { GardenArch, GardenBranch, GardenBlossom, GardenFlower } from './garden-art';
+import { GardenArch, GardenBranch, GardenBlossom, GardenFlower, GardenTrail } from './garden-art';
 
 export default function MarketingHome() {
   const { t, i18n } = useTranslation();
@@ -72,9 +73,7 @@ export default function MarketingHome() {
               <div className="garden-flower hero-flower" data-scroll-object="bloom">
                 <GardenBlossom />
               </div>
-              <svg className="world-trail" viewBox="0 0 600 540" aria-hidden="true">
-                <path pathLength="1" d="M60 170C110 20 440 20 520 180S570 470 430 470" />
-              </svg>
+              <GardenTrail />
               <div className="world-dog" data-scroll-object="hero-pet">
                 <HomeIllustration />
               </div>
@@ -158,7 +157,8 @@ export default function MarketingHome() {
           </div>
           <a className="service-path" href="/services/#boarding" data-scroll-object="rise">
             <span className="service-path-icon" aria-hidden="true">
-              <CareSymbol kind="night" />
+              <ServiceArtwork kind="night" />
+              <ServiceSymbol kind="night" />
             </span>
             <span>
               <span className="eyebrow">{t('homeNightLabel')}</span>

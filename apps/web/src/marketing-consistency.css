@@ -1,0 +1,723 @@
+/* Public website rules. App workspaces keep their own theme and controls. */
+.marketing-site,
+.marketing-header:not([data-app-header]),
+.marketing-footer {
+  --paws-heading: var(--marketing-font-heading);
+  --paws-body: var(--marketing-font-body);
+  --paws-cute: var(--marketing-font-note);
+  --component-radius: var(--marketing-controlRadius);
+  color: var(--marketing-ink);
+  font-family: var(--marketing-font-body);
+}
+.marketing-site {
+  max-width: var(--marketing-width);
+  background: var(--marketing-cream);
+}
+.marketing-site .home-story {
+  --ink: var(--marketing-ink);
+  --muted: var(--marketing-muted);
+  --peach: var(--marketing-peach);
+}
+.marketing-site.public-page
+  > :is(
+    .editorial-page,
+    .service-guide,
+    .about,
+    .faq,
+    .public-policy,
+    .pet-stories,
+    .visit-preparation,
+    .care-story,
+    .stay-planning,
+    .family-stories
+  ) {
+  width: 100%;
+  max-width: var(--marketing-width);
+  padding: var(--marketing-section) var(--marketing-gutter);
+  margin: 0 auto;
+}
+.marketing-site.public-page :is(h1, h2, h3) {
+  font-family: var(--marketing-font-heading);
+  font-weight: 400;
+  text-wrap: balance;
+}
+.marketing-site.public-page h1 {
+  font-size: clamp(38px, 5.8vw, 72px);
+  line-height: 1.14;
+  letter-spacing: -0.04em;
+  margin: 18px 0 24px;
+}
+.marketing-site.public-page h2 {
+  font-size: clamp(28px, 3.5vw, 44px);
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+}
+.marketing-site.public-page
+  :is(.page-lead, .section-heading > p:not(.eyebrow), .about > div > p:not(.eyebrow)) {
+  font-size: clamp(16px, 1.5vw, 18px);
+  line-height: 1.8;
+  max-width: var(--marketing-reading);
+  color: var(--marketing-muted);
+}
+.marketing-site.public-page :is(.section-heading, .editorial-page > .page-lead) {
+  margin-bottom: 40px;
+}
+.marketing-site.public-page
+  :is(.service-guide-grid, .space-previews, .policy-milestones, .photo-grid) {
+  gap: var(--marketing-gap);
+}
+.marketing-site .service-guide-grid article {
+  padding: 28px;
+  border: 1px solid var(--marketing-border);
+  border-radius: var(--marketing-radius);
+  background: var(--marketing-creamPrint);
+}
+.marketing-site .service-guide-grid h2 {
+  margin: 16px 0;
+}
+.marketing-site .service-guide-art {
+  color: var(--marketing-primary);
+}
+.marketing-site
+  :is(
+    .space-illustration,
+    .academy-symbol,
+    .student-stories,
+    .package-note,
+    .public-source-prices > section
+  ) {
+  border-radius: var(--marketing-radius);
+}
+.marketing-site .space-illustration {
+  background: var(--marketing-sage);
+  color: var(--marketing-terracotta);
+}
+.marketing-site .public-source-prices > section {
+  box-shadow: none;
+  background: var(--marketing-creamPrint);
+  border-color: var(--marketing-border);
+}
+.marketing-site .public-source-prices td:nth-child(2) {
+  color: var(--marketing-primary);
+}
+.marketing-site .public-source-prices :is(th, td) {
+  border-color: var(--marketing-border);
+}
+.marketing-site .button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 12px 24px;
+  background: var(--marketing-primary);
+  border: 1px solid var(--marketing-primary);
+  color: var(--marketing-cream);
+  border-radius: 8px;
+  font-family: var(--marketing-font-body);
+  font-size: 16px;
+  line-height: 1.4;
+  font-weight: 700;
+}
+.marketing-site .button:hover {
+  background: var(--marketing-night);
+  color: var(--marketing-cream);
+  border-color: var(--marketing-night);
+}
+.marketing-site .text-link {
+  display: inline-block;
+  min-height: 44px;
+  font-family: var(--marketing-font-body);
+  font-weight: 700;
+  text-underline-offset: 5px;
+}
+.marketing-site :is(a, button, summary):focus-visible,
+.marketing-header:not([data-app-header]) :is(a, button, summary):focus-visible,
+.marketing-footer a:focus-visible {
+  outline: 3px solid var(--marketing-terracotta);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+.marketing-site .faq details {
+  border-color: var(--marketing-border);
+}
+.marketing-site .faq summary {
+  min-height: 48px;
+  font-family: var(--marketing-font-body);
+  font-weight: 700;
+}
+.marketing-site .faq details > p {
+  max-width: var(--marketing-reading);
+  color: var(--marketing-muted);
+  line-height: 1.8;
+}
+.marketing-site .photo-open {
+  border-radius: var(--marketing-radius);
+  background: var(--marketing-sage);
+}
+.marketing-footer {
+  background: var(--marketing-cream);
+  color: var(--marketing-primary);
+}
+@media (max-width: 760px) {
+  .marketing-site .service-guide-grid article {
+    padding: 24px;
+  }
+  .marketing-site.public-page
+    :is(.service-guide-grid, .space-previews, .academy-intro, .policy-milestones) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .marketing-site .contact-options {
+    align-items: center;
+    flex-direction: column;
+    gap: 12px;
+  }
+}
+.marketing-sign-in,
+.photo-dialog {
+  background: var(--marketing-cream);
+  color: var(--marketing-ink);
+  font-family: var(--marketing-font-body);
+}
+.marketing-sign-in .sign-in-flower {
+  color: var(--marketing-terracotta);
+}
+.marketing-sign-in .button {
+  background: var(--marketing-primary);
+  color: var(--marketing-cream);
+  min-height: 44px;
+}
+.marketing-header .marketing-menu-toggle > svg {
+  width: 24px;
+  height: 24px;
+  flex: none;
+}
+
+.marketing-site .home-photo-pair img {
+  border-radius: var(--marketing-radius);
+}
+/* Existing brand illustrations now lead every public service composition. */
+.marketing-site .service-illustration {
+  display: block;
+  width: 100%;
+  max-width: 320px;
+  height: 180px;
+  object-fit: contain;
+}
+.marketing-site .service-guide-art {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 16px;
+  align-items: center;
+}
+.marketing-site .service-guide-art .service-illustration {
+  grid-column: 1 / -1;
+  justify-self: center;
+  max-width: 360px;
+  height: 220px;
+}
+.marketing-site .service-guide-art .care-symbol {
+  width: 36px;
+  height: 36px;
+}
+.marketing-site .service-guide-art > span {
+  justify-self: end;
+}
+.marketing-site .space-illustration > .service-illustration {
+  width: 90%;
+  height: 90%;
+  max-width: none;
+  margin: auto;
+}
+.marketing-site .academy-symbol {
+  background: var(--marketing-peach);
+  padding: 24px;
+}
+.marketing-site .academy-symbol .service-illustration {
+  max-width: none;
+  width: 100%;
+  height: 280px;
+}
+.marketing-site .home-services .service-path {
+  position: relative;
+}
+.marketing-site .home-services .service-path > .service-illustration {
+  width: 88px;
+  height: 76px;
+}
+.marketing-site .home-services .service-path > .care-symbol {
+  display: none;
+}
+.marketing-header:not([data-app-header]) {
+  background: var(--marketing-cream);
+  border-color: var(--marketing-border);
+  color: var(--marketing-cocoa);
+}
+.marketing-header:not([data-app-header]) .nav-submenu a:hover,
+.marketing-header:not([data-app-header]) .language-menu-options button:hover {
+  background: var(--marketing-peach);
+}
+.marketing-footer .footer-brand .brand,
+.marketing-footer nav h2 {
+  color: var(--marketing-cocoa);
+}
+@media (max-width: 760px) {
+  .marketing-site .service-guide-art .service-illustration {
+    height: 180px;
+  }
+  .marketing-site .academy-symbol .service-illustration {
+    height: 220px;
+  }
+}
+/* Supporting pastels create distinct chapters while cocoa remains the reading ink. */
+.marketing-site .marketing-page-artwork {
+  display: block;
+  width: 100%;
+  max-width: 420px;
+  height: auto;
+  margin: 0 auto 24px;
+}
+.marketing-site .marketing-illustrated-heading {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(240px, 0.85fr);
+  align-items: center;
+  gap: 32px;
+  margin-bottom: 40px;
+}
+.marketing-site .marketing-illustrated-heading h1 {
+  font-size: clamp(38px, 5.2vw, 66px);
+}
+.marketing-site .marketing-illustrated-heading .marketing-page-artwork {
+  margin: 0;
+}
+.marketing-site .service-guide-grid article:nth-child(5n + 1) {
+  background: color-mix(in srgb, var(--marketing-butter) 60%, var(--marketing-cream));
+}
+.marketing-site .service-guide-grid article:nth-child(5n + 2) {
+  background: color-mix(in srgb, var(--marketing-roseMist) 60%, var(--marketing-cream));
+}
+.marketing-site .service-guide-grid article:nth-child(5n + 3) {
+  background: color-mix(in srgb, var(--marketing-sageMist) 60%, var(--marketing-cream));
+}
+.marketing-site .service-guide-grid article:nth-child(5n + 4) {
+  background: color-mix(in srgb, var(--marketing-sky) 60%, var(--marketing-cream));
+}
+.marketing-site .service-guide-grid article:nth-child(5n + 5) {
+  background: color-mix(in srgb, var(--marketing-lavender) 60%, var(--marketing-cream));
+}
+.marketing-site .about-step-symbol {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  background: var(--marketing-roseMist);
+  color: var(--marketing-primary);
+  border-radius: 50%;
+}
+.marketing-site .about-step-symbol svg {
+  width: 22px;
+  height: 22px;
+}
+.marketing-site .faq details[open] {
+  background: color-mix(in srgb, var(--marketing-lavender) 40%, var(--marketing-cream));
+  border-radius: 12px;
+  padding-inline: 16px;
+}
+.marketing-site .public-source-prices > section:nth-of-type(3n + 1) {
+  background: color-mix(in srgb, var(--marketing-butter) 48%, var(--marketing-cream));
+}
+.marketing-site .public-source-prices > section:nth-of-type(3n + 2) {
+  background: color-mix(in srgb, var(--marketing-roseMist) 48%, var(--marketing-cream));
+}
+.marketing-site .public-source-prices > section:nth-of-type(3n) {
+  background: color-mix(in srgb, var(--marketing-sageMist) 48%, var(--marketing-cream));
+}
+@media (max-width: 760px) {
+  .marketing-site .marketing-illustrated-heading {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+  .marketing-site .marketing-illustrated-heading .marketing-page-artwork {
+    max-width: 300px;
+    justify-self: center;
+  }
+  .marketing-site .about > div > .marketing-page-artwork,
+  .marketing-site .faq > div > .marketing-page-artwork {
+    max-width: 280px;
+  }
+}
+.marketing-site .marketing-detail-icon {
+  display: inline-block;
+  width: 22px;
+  height: 22px;
+  margin-right: var(--marketing-space-inline);
+  vertical-align: -4px;
+  color: var(--marketing-primary);
+  flex: none;
+}
+.marketing-site .price-list .row-number .care-symbol {
+  width: 32px;
+  height: 32px;
+  color: var(--marketing-primary);
+}
+.marketing-site .contact-details dt {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.marketing-site .contact-details dt .marketing-detail-icon {
+  margin: 0;
+}
+.marketing-site.public-page .stay-planning .eyebrow {
+  display: block;
+  margin-bottom: 20px;
+}
+.marketing-site.public-page .stay-planning h2 {
+  margin-top: 0;
+}
+/* Shared text baselines, artwork centers and action edges across all page patterns. */
+.marketing-site.public-page :is(.about, .faq) {
+  display: block;
+}
+.marketing-site .marketing-illustrated-heading > div {
+  min-width: 0;
+  text-align: left;
+}
+.marketing-site .marketing-illustrated-heading :is(h1, h2) {
+  margin-top: 16px;
+  margin-bottom: 24px;
+}
+.marketing-site .marketing-illustrated-heading .page-lead {
+  margin: 0;
+}
+.marketing-site .marketing-illustrated-heading > .marketing-page-artwork {
+  justify-self: center;
+  align-self: center;
+}
+.marketing-site .about > ol {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  padding: 0;
+  margin: 48px 0 0;
+  list-style: none;
+}
+.marketing-site .about > ol > li {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 24px 0;
+  border-top: 1px solid var(--marketing-border);
+}
+.marketing-site .about > ol > li > .about-step-symbol {
+  flex: none;
+}
+.marketing-site .about > ol h3 {
+  margin: 4px 0 12px;
+  font-size: 24px;
+}
+.marketing-site .about > ol p {
+  margin: 0;
+  color: var(--marketing-muted);
+}
+.marketing-site .faq > div:last-child {
+  width: 100%;
+  max-width: none;
+}
+.marketing-site .faq details {
+  padding-block: 20px;
+}
+.marketing-site .faq details > p {
+  margin-block: 8px 0;
+  padding-left: 32px;
+}
+.marketing-site .service-guide-grid article {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+.marketing-site .service-guide-grid article > .text-link {
+  margin-top: auto;
+  align-self: flex-start;
+}
+.marketing-site .service-guide-art {
+  flex: none;
+}
+.marketing-site .photo-grid {
+  align-items: start;
+}
+.marketing-site .photo-grid figcaption {
+  margin-top: 16px;
+  line-height: 1.6;
+}
+.marketing-site .contact-page {
+  text-align: left;
+}
+.marketing-site .contact-page > p {
+  margin-inline: 0;
+  max-width: var(--marketing-reading);
+}
+.marketing-site .contact-details {
+  max-width: none;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  margin: 32px 0;
+}
+.marketing-site .contact-details > div {
+  min-width: 0;
+  padding: 24px;
+  border: 1px solid var(--marketing-border);
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--marketing-sky) 36%, var(--marketing-cream));
+}
+.marketing-site .contact-details dt {
+  justify-content: flex-start;
+  margin-bottom: 12px;
+}
+.marketing-site .contact-details dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.marketing-site .contact-options {
+  justify-content: flex-start;
+  align-items: flex-start;
+  gap: 24px;
+}
+.marketing-site .public-source-prices h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.marketing-site .public-source-prices h2 .marketing-detail-icon {
+  margin: 0;
+}
+.marketing-site .policy-milestones article {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+@media (max-width: 760px) {
+  .marketing-site .about > ol,
+  .marketing-site .contact-details {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .marketing-site .about > ol {
+    margin-top: 32px;
+    gap: 8px;
+  }
+  .marketing-site .contact-options {
+    flex-direction: column;
+    gap: 12px;
+  }
+}
+
+/* Final shared component spacing and paint. */
+.marketing-site .service-guide-grid article,
+.marketing-site .public-source-prices > section {
+  padding: var(--marketing-space-content);
+}
+.marketing-site .public-source-prices :is(th, td) {
+  padding: var(--marketing-space-group) var(--marketing-space-label);
+}
+.marketing-site .public-source-prices td {
+  color: var(--marketing-ink);
+}
+.marketing-site :is(.page-lead, .policy-note, .sample-explanation),
+.marketing-footer :is(p, .footer-bottom) {
+  color: var(--marketing-muted);
+}
+.marketing-sign-in,
+.photo-dialog {
+  border-radius: var(--marketing-cardRadius);
+  border: var(--marketing-borderWidth) solid var(--marketing-border);
+}
+.marketing-sign-in,
+.photo-dialog > div {
+  padding: var(--marketing-space-content);
+}
+.marketing-site .text-link {
+  color: var(--marketing-primary);
+}
+.marketing-site .text-link:hover {
+  color: var(--marketing-cocoa);
+}
+.marketing-site .contact-options a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  gap: var(--marketing-space-inline);
+  color: var(--marketing-primary);
+}
+.marketing-site .contact-details > div {
+  border-radius: var(--marketing-cardRadius);
+}
+.marketing-site .faq details[open] {
+  border-radius: var(--marketing-feedbackRadius);
+}
+.marketing-site .photo-open {
+  border-radius: var(--marketing-cardRadius);
+}
+.marketing-site .space-illustration,
+.marketing-site .academy-symbol {
+  border: var(--marketing-borderWidth) solid var(--marketing-border);
+}
+.marketing-site .service-guide-art > span {
+  color: var(--marketing-primary);
+}
+
+.marketing-site,
+.marketing-header:not([data-app-header]),
+.marketing-footer,
+.marketing-sign-in,
+.photo-dialog {
+  --md-primary: var(--marketing-primary);
+  --md-on-surface: var(--marketing-ink);
+  --md-on-surface-variant: var(--marketing-muted);
+  --md-surface: var(--marketing-white);
+  --md-outline: var(--marketing-border);
+  --md-outline-variant: var(--marketing-border);
+}
+.marketing-site .pet-story {
+  border-radius: var(--marketing-cardRadius);
+  border-color: var(--marketing-border);
+  padding: var(--marketing-space-content);
+  background: var(--marketing-butter);
+}
+.marketing-site .pet-story-cat {
+  background: var(--marketing-lavender);
+}
+.marketing-site .pet-story-rabbit {
+  background: var(--marketing-sageMist);
+}
+.marketing-site .pet-story :is(p, h3),
+.marketing-site .care-story p:not(.eyebrow),
+.marketing-site .stay-planning p:not(.eyebrow) {
+  color: var(--marketing-muted);
+}
+.marketing-site .pet-story h3 {
+  font-family: var(--marketing-font-heading);
+  color: var(--marketing-cocoa);
+}
+.marketing-site .service-detail {
+  border-color: var(--marketing-gold);
+}
+.marketing-site .care-story {
+  background: var(--marketing-apricot);
+  border-radius: var(--marketing-cardRadius);
+}
+.marketing-site :is(.visit-preparation, .stay-planning) {
+  gap: var(--marketing-space-layout);
+}
+.marketing-site .stay-planning {
+  background: var(--marketing-sageMist);
+}
+.marketing-site .preparation-list li {
+  border-color: var(--marketing-border);
+  gap: var(--marketing-space-group);
+  padding-block: var(--marketing-space-content);
+}
+.marketing-site .preparation-number,
+.marketing-site .story-flower {
+  color: var(--marketing-primary);
+}
+.marketing-site .preparation-list p {
+  color: var(--marketing-muted);
+}
+.marketing-site .home-story.cinematic-story .home-services .service-path[href] {
+  border-radius: var(--marketing-cardRadius);
+}
+.marketing-sign-in .button:hover {
+  background: var(--marketing-cocoa);
+}
+.marketing-sign-in .icon-button,
+.photo-dialog .icon-button {
+  border-color: var(--marketing-border);
+  background: var(--marketing-cream);
+  color: var(--marketing-primary);
+}
+/* White reading surfaces balance the brighter illustration and section colors. */
+.marketing-site .public-source-prices > section {
+  background: var(--marketing-white);
+  border-top: 4px solid var(--marketing-sunshine);
+}
+.marketing-site .public-source-prices > section:nth-of-type(3n + 2) {
+  background: var(--marketing-white);
+  border-top-color: var(--marketing-coral);
+}
+.marketing-site .public-source-prices > section:nth-of-type(3n) {
+  background: var(--marketing-white);
+  border-top-color: var(--marketing-mint);
+}
+.marketing-site.public-page .faq details {
+  background: var(--marketing-white);
+  border: 1px solid var(--marketing-border);
+  border-radius: var(--marketing-cardRadius);
+  padding: 20px 24px;
+  margin-bottom: 12px;
+}
+.marketing-site.public-page .faq details[open] {
+  background: var(--marketing-white);
+  border-left: 4px solid var(--marketing-lavender);
+  padding-left: 21px;
+}
+.marketing-site .contact-details > div {
+  background: var(--marketing-white);
+  border-top: 4px solid var(--marketing-sky);
+}
+.marketing-site .contact-details > div:nth-child(2n) {
+  border-top-color: var(--marketing-coral);
+}
+.marketing-site .about > ol > li {
+  background: var(--marketing-white);
+  border: 1px solid var(--marketing-border);
+  padding: 24px;
+  border-radius: var(--marketing-cardRadius);
+}
+.marketing-header:not([data-app-header]) .sign-in-link:hover {
+  background: var(--marketing-cocoa);
+}
+.marketing-site .pet-story .pet-portrait {
+  color: var(--marketing-primary);
+}
+.marketing-site .public-source-prices > section:nth-of-type(3n + 1) {
+  background: var(--marketing-white);
+}
+@media (max-width: 600px) {
+  .marketing-site .public-source-prices table:not(:has(th:nth-child(3))) {
+    min-width: 0;
+  }
+  .marketing-site .public-source-prices :is(th, td) {
+    padding: 12px 6px;
+    font-size: 14px;
+  }
+  .marketing-site .public-source-prices td:nth-child(2) {
+    font-size: 16px;
+  }
+  .marketing-site .public-source-prices td:first-child {
+    overflow-wrap: anywhere;
+  }
+}
+/* Content pages stay white; illustration color carries the energy. */
+body:has(.marketing-site.public-page) {
+  background: #fff;
+}
+.marketing-site.public-page {
+  background: var(--marketing-white);
+}
+body:has(.marketing-site.public-page) .marketing-header:not([data-app-header]) {
+  background: var(--marketing-white);
+}
+.marketing-site .service-guide-grid article:nth-child(n) {
+  background: var(--marketing-white);
+  border-top: 4px solid var(--marketing-sunshine);
+}
+.marketing-site .service-guide-grid article:nth-child(2n) {
+  border-top-color: var(--marketing-coral);
+}
+.marketing-site .service-guide-art .service-illustration {
+  border-radius: var(--marketing-feedbackRadius);
+  background: color-mix(in srgb, var(--marketing-butter) 35%, var(--marketing-white));
+}
+.marketing-site .service-guide-grid article:nth-child(2n) .service-illustration {
+  background: color-mix(in srgb, var(--marketing-roseMist) 45%, var(--marketing-white));
+}

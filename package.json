@@ -27,7 +27,11 @@
     "check:local:access": "node scripts/check-local-access.mjs",
     "test:prototype:browser": "playwright test --config playwright.prototype.config.ts",
     "design:card": "node scripts/business-card.mjs",
-    "local:owner-admin": "FAMILY_PAWS_EMULATORS=true GCLOUD_PROJECT=demo-niu-niu FIREBASE_AUTH_EMULATOR_HOST=127.0.0.1:9099 FIRESTORE_EMULATOR_HOST=127.0.0.1:8085 node scripts/local-owner-admin.mjs"
+    "local:owner-admin": "FAMILY_PAWS_EMULATORS=true GCLOUD_PROJECT=demo-niu-niu FIREBASE_AUTH_EMULATOR_HOST=127.0.0.1:9099 FIRESTORE_EMULATOR_HOST=127.0.0.1:8085 node scripts/local-owner-admin.mjs",
+    "design:marketing": "node scripts/marketing-brand-assets.mjs",
+    "prebuild": "npm run design:marketing",
+    "design:colors": "node scripts/audit-marketing-colors.mjs",
+    "test:marketing:browser": "playwright test --config playwright.marketing.config.ts"
   },
   "dependencies": {
     "@fastify/rate-limit": "^11.2.1",

@@ -99,3 +99,26 @@ test('pricing and balance tabs round-trip through paths with filters and dialogs
   assert.equal(parseRoute('/app/pricing/unknown/').kind, 'not-found');
   assert.equal(parseRoute('/app/balances/unknown/').kind, 'not-found');
 });
+
+test('design-system topics and asset groups have stable paths and preserve dialogs', () => {
+  for (const [key, section, values] of [
+    [
+      'guideTopic',
+      'guide',
+      ['colors', 'typography', 'layout', 'components', 'pages', 'imagery', 'logo', 'print'],
+    ],
+    ['assetCategory', 'assets', ['site', 'photos', 'illustrations', 'print']],
+  ]) {
+    for (const value of values) {
+      const path = `/app/branding/${section}/${value}/?lang=zh`;
+      assert.equal(canonicalUrl(`/app/branding/?brand=${section}&${key}=${value}&lang=zh`), path);
+      assert.equal(new URLSearchParams(parseRoute(path).search).get(key), value);
+      assert.equal(safeReturnTo(path), path);
+      const dialog = dialogUrl(path, 'dialog.brand-asset', 'site:hero');
+      assert.equal(readAppUrl(dialog).params.get(key), value);
+      assert.equal(dialogUrl(dialog, 'dialog.brand-asset', null), path);
+    }
+  }
+  assert.equal(parseRoute('/app/branding/guide/no-such-topic/').kind, 'not-found');
+  assert.equal(parseRoute('/app/branding/assets/no-such-group/').kind, 'not-found');
+});

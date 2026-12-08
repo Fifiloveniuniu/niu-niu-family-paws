@@ -18,12 +18,17 @@ import Modal from './modal';
 import { useDialogState } from './dialog-routing';
 import './branding.css';
 import BrandGuide from './brand-guide';
+import BrandDocumentation from './brand-documentation';
+import { brandAssetCategories } from './brand-documentation-topics';
 import useCardApprovals from './card-approvals';
+import marketingAssets from '../../../packages/brand/marketing-assets.json';
+import { marketingGuideCopy } from './marketing-brand-guide';
 import type { CardDownloadFormat } from './card-downloads';
 import { vectorAssets, vectorAssetLabel } from './brand-vector-assets';
 
 const text = (key: string) => uiText('ui.branding.' + key);
 const files: Record<string, string> = {
+  ...Object.fromEntries(Object.entries(marketingAssets).map(([id, path]) => ['site:' + id, path])),
   ...business.graphics,
   ...business.marketingArtwork,
   ...vectorAssets,
@@ -48,8 +53,14 @@ async function dataUrl(path: string, signal: AbortSignal) {
 export default function Branding() {
   const { i18n } = useTranslation();
   const assetLabel = (key: string) =>
-    key.includes(':') ? vectorAssetLabel(key, i18n.language) : text(key);
+    key.startsWith('site:')
+      ? marketingGuideCopy(i18n.language).title + ' · ' + key.slice(5).replaceAll('-', ' ')
+      : key.includes(':')
+        ? vectorAssetLabel(key, i18n.language)
+        : text(key);
+  const assetCopy = marketingGuideCopy(i18n.language);
   const query = new URLSearchParams(currentRoute().search);
+  const assetFilter = query.get('assetCategory') ?? 'all';
   const requested = query.get('brand');
   const styleChoice = query.get('cardStyle');
   const activeStyles = cardStyles;
@@ -378,32 +389,71 @@ export default function Branding() {
         )}
         {section === 'assets' && (
           <>
-            <p className="branding-guide-intro">{text('assetNote')}</p>
-            <div className="branding-assets">
-              {(Object.entries(files) as [Asset, string][]).map(([kind, src]) => (
-                <article className="branding-asset" key={kind}>
-                  <button
-                    className="branding-asset-preview"
-                    aria-label={text('preview') + ': ' + assetLabel(kind)}
-                    onClick={() => setSelected(kind)}
-                  >
-                    <img src={src} alt={assetLabel(kind)} />
-                  </button>
-                  <div className="branding-asset-caption">
-                    <h2>{assetLabel(kind)}</h2>
-                    <a
-                      className="language"
-                      href={src}
-                      download={kind.includes(':') ? kind.replaceAll(':', '-') + '.svg' : true}
-                      aria-label={text('download') + ': ' + assetLabel(kind)}
-                    >
-                      <Icon name="download" />
-                      {text('download')}
-                    </a>
-                  </div>
-                </article>
-              ))}
-            </div>
+            <BrandDocumentation
+              section="assets"
+              selected={assetFilter}
+              groups={[
+                {
+                  label: text('assets'),
+                  items: brandAssetCategories.map((id, index) => ({
+                    id,
+                    label: assetCopy.assetGroups[index],
+                  })),
+                },
+              ]}
+            >
+              <header>
+                <p>{text('assets')}</p>
+                <h2>
+                  {assetCopy.assetGroups[
+                    brandAssetCategories.indexOf(
+                      assetFilter as (typeof brandAssetCategories)[number],
+                    )
+                  ] ?? assetCopy.assetGroups[0]}
+                </h2>
+                <p className="brand-doc-lead">{assetCopy.assets}</p>
+              </header>
+              <p className="brand-doc-asset-intro">
+                {assetFilter === 'photos' ? assetCopy.photoRule : assetCopy.artRule}
+              </p>
+              <div className="branding-assets">
+                {(Object.entries(files) as [Asset, string][])
+                  .filter(
+                    ([kind]) =>
+                      assetFilter === 'all' ||
+                      (assetFilter === 'site'
+                        ? kind.startsWith('site:')
+                        : assetFilter === 'photos'
+                          ? Object.hasOwn(business.graphics, kind)
+                          : assetFilter === 'illustrations'
+                            ? Object.hasOwn(business.marketingArtwork, kind)
+                            : kind.startsWith('art:') || kind.startsWith('icon:')),
+                  )
+                  .map(([kind, src]) => (
+                    <article className="branding-asset" key={kind}>
+                      <button
+                        className="branding-asset-preview"
+                        aria-label={text('preview') + ': ' + assetLabel(kind)}
+                        onClick={() => setSelected(kind)}
+                      >
+                        <img src={src} alt={assetLabel(kind)} />
+                      </button>
+                      <div className="branding-asset-caption">
+                        <h2>{assetLabel(kind)}</h2>
+                        <a
+                          className="language"
+                          href={src}
+                          download={kind.includes(':') ? kind.replaceAll(':', '-') + '.svg' : true}
+                          aria-label={text('download') + ': ' + assetLabel(kind)}
+                        >
+                          <Icon name="download" />
+                          {text('download')}
+                        </a>
+                      </div>
+                    </article>
+                  ))}
+              </div>
+            </BrandDocumentation>
           </>
         )}
         {section === 'info' && (

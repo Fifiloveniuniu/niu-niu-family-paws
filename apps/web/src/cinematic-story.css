@@ -8,7 +8,7 @@
   position: relative;
   --stage-height: calc(100svh - var(--marketing-header-height, 69px));
   height: calc(var(--stage-height) + var(--chapter-gaps) * 115svh);
-  background: var(--cinema-color, #f7f6eb);
+  background: var(--cinema-color, var(--marketing-cream));
 }
 .home-story.cinematic-story[data-cinema-enabled] .cinema-markers {
   display: block;
@@ -30,7 +30,7 @@
   height: var(--stage-height);
   overflow: clip;
   isolation: isolate;
-  background: var(--cinema-color, #f7f6eb);
+  background: var(--cinema-color, var(--marketing-cream));
 }
 .home-story.cinematic-story[data-cinema-enabled] [data-cinematic-panel] {
   --sticky-scene: 0;
@@ -185,7 +185,7 @@
   position: relative;
   flex: 1;
   height: 1px;
-  background: #83967b50;
+  background: #b6814f50;
 }
 .cinema-progress > span {
   display: block;
@@ -206,7 +206,7 @@
 }
 .cinematic-story[data-dark-scene='true'] .cinema-controls,
 .cinematic-story[data-dark-scene='true'] .cinema-rail {
-  color: #fff4d8;
+  color: #f6ead4;
 }
 @media (max-width: 760px) {
   .home-story.cinematic-story[data-cinema-enabled] .cinema-rail {
@@ -658,7 +658,7 @@
   display: block;
   position: absolute;
   z-index: 3;
-  color: #c98b68;
+  color: var(--marketing-terracotta);
   pointer-events: none;
   transform-origin: center;
 }
@@ -710,16 +710,16 @@
   gap: 20px;
 }
 .cinematic-story[data-active-chapter] .home-contact {
-  color: #fffaf0;
+  color: var(--marketing-cream);
 }
 .cinematic-story .home-contact :is(h2, p, .contact-status, .eyebrow) {
-  color: #fffaf0;
+  color: var(--marketing-cream);
 }
 .cinematic-story .home-contact .contact-status {
-  border-color: #fffaf060;
+  border-color: #fff8ef60;
 }
 .cinematic-story[data-dark-scene='true'] :is(.cinema-controls, .cinema-rail) {
-  color: #fffaf0;
+  color: var(--marketing-cream);
 }
 @media (max-width: 760px) {
   .home-story.cinematic-story[data-cinema-enabled] .cinema-controls {
@@ -872,7 +872,7 @@
   height: 100%;
   overflow: visible;
   fill: none;
-  stroke: #a4ae91;
+  stroke: #cc8d87;
   stroke-width: 1.2;
   stroke-dasharray: 0.015 0.02;
   pointer-events: none;
@@ -889,7 +889,7 @@
 /* Calm paper tones let the illustrations carry the middle chapters. */
 .home-story .experience-scene,
 .home-story .home-numbers {
-  background-color: #f6f8f3;
+  background-color: var(--marketing-cream);
 }
 .home-story.cinematic-story[data-cinema-enabled] :is(.experience-scene, .home-numbers) {
   background-color: transparent;
@@ -1096,7 +1096,7 @@
   left: 50%;
   top: 50%;
   translate: -50% -50%;
-  color: #c2876a;
+  color: var(--marketing-terracotta);
 }
 
 .home-story[data-cinema-enabled] .question-flower-dock {
@@ -1126,7 +1126,7 @@
   transform: none;
 }
 .garden-center {
-  fill: color-mix(in srgb, #b28353 calc((1 - var(--flower-green, 0)) * 100%), white);
+  fill: color-mix(in srgb, var(--marketing-gold) calc((1 - var(--flower-green, 0)) * 100%), white);
   opacity: calc(0.65 + var(--flower-green, 0) * 0.35);
 }
 

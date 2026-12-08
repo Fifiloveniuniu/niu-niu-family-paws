@@ -1,3 +1,4 @@
+import { MarketingDetailIcon } from './marketing-page-artwork';
 import { priceName } from './price-label';
 import Button from './button';
 import React from 'react';
@@ -75,7 +76,10 @@ export default function PublicPrices() {
         if (!rows.length) return null;
         return (
           <section key={key} aria-label={t(label)}>
-            <h2>{t(label)}</h2>
+            <h2>
+              <MarketingDetailIcon kind="tag" />
+              {t(label)}
+            </h2>
             <div className="public-price-scroll">
               <table>
                 <thead>
