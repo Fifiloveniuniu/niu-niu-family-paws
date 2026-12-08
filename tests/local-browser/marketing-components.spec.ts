@@ -394,8 +394,10 @@ test('preparation stays on Services and Pricing avoids repeated package sections
     for (const route of ['services', 'pricing']) {
       await page.goto('/' + route + '/?lang=en');
       const topics = page.locator('.marketing-topic-links');
-      await expect(topics).toHaveCSS('border-top-width', '0px');
-      await expect(topics).toHaveCSS('border-bottom-width', '0px');
+      if (route === 'services') {
+        await expect(topics).toHaveCSS('border-top-width', '0px');
+        await expect(topics).toHaveCSS('border-bottom-width', '0px');
+      } else await expect(topics).toHaveCount(0);
       if (route === 'pricing') {
         await expect(page.locator('.price-list')).toHaveCount(0);
         await expect(page.locator('#boarding-packages')).toHaveCount(1);
@@ -501,7 +503,10 @@ test('marketing hovers stay still and service rows contain their artwork and arr
               b.top >= outer.top - 1 &&
               b.bottom <= outer.bottom + 1,
           ),
-          separated: boxes[0].right <= boxes[1].left && boxes[1].right <= boxes[2].left,
+          separated:
+            getComputedStyle(node).gridTemplateColumns.split(' ').length === 1
+              ? boxes[0].bottom <= boxes[1].top && boxes[1].bottom <= boxes[2].top
+              : boxes[0].right <= boxes[1].left && boxes[1].right <= boxes[2].left,
         };
       });
       expect(result).toEqual({ contained: true, separated: true });

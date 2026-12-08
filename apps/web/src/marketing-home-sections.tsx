@@ -266,7 +266,6 @@ export function HomeServiceExtras() {
             <ServiceSymbol kind={service.kind} />
           </span>
           <span>
-            <span className="eyebrow">{uiText('ui.marketingHomeSections.aNewChapter')}</span>
             <h3>{service.name}</h3>
             <p>{service.tag}</p>
           </span>

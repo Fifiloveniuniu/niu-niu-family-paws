@@ -156,12 +156,6 @@ export function PricingPage() {
           </div>
           <MarketingPageArtwork kind="pricing" />
         </div>
-        <nav className="marketing-topic-links" aria-label={uiText('ui.marketingShell.pricing')}>
-          <a href="#price-calculator">{uiText('ui.publicCalculator.componentName')}</a>
-          <a href="#service-prices">{uiText('ui.marketingShell.servicePrices')}</a>
-          <a href="#boarding-packages">{uiText('ui.marketingShell.boardingPackages')}</a>
-          <a href="#cancellation-policy">{uiText('ui.marketingShell.cancellationPolicy')}</a>
-        </nav>
         <PublicPrices />
       </section>
       <section

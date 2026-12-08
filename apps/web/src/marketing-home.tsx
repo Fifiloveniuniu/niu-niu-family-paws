@@ -116,7 +116,6 @@ export default function MarketingHome() {
               <ServiceSymbol kind="night" />
             </span>
             <span>
-              <span className="eyebrow">{t('homeNightLabel')}</span>
               <h3>{t('night')}</h3>
               <p>{t('homeNightBody')}</p>
             </span>

@@ -1,3 +1,5 @@
+import Icon from './icons';
+import { MarketingDetailIcon } from './marketing-page-artwork';
 import { useTranslation } from 'react-i18next';
 
 /** Decorative, original vector portraits; never presented as customer photos. */
@@ -90,7 +92,11 @@ export function VisitPreparation() {
         {[1, 2, 3, 4].map((number) => (
           <li data-scroll-object="rise" key={number}>
             <span className="preparation-number" aria-hidden="true">
-              0{number}
+              {number === 2 ? (
+                <MarketingDetailIcon kind="heart" />
+              ) : (
+                <Icon name={number === 1 ? 'calendar' : number === 3 ? 'house' : 'check'} />
+              )}
             </span>
             <div>
               <h3>{t('prepare' + number)}</h3>
