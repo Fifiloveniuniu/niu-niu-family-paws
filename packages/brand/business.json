@@ -15,7 +15,7 @@
   },
   "contact": {
     "wechat": "Ilikesunflower2017",
-    "phone": "",
+    "phone": "408-596-3152",
     "email": "",
     "address": ""
   },
@@ -34,6 +34,58 @@
       "en": "Website",
       "zh": "网站",
       "es": "Sitio web"
+    },
+    "serviceIcons": [
+      {
+        "id": "boarding",
+        "icon": "house",
+        "label": {
+          "en": "Pet boarding",
+          "zh": "过夜寄养",
+          "es": "Alojamiento para mascotas"
+        }
+      },
+      {
+        "id": "drop-in",
+        "icon": "hand-heart",
+        "label": {
+          "en": "Drop-in visits",
+          "zh": "上门照护",
+          "es": "Visitas a domicilio"
+        }
+      },
+      {
+        "id": "walking",
+        "icon": "footprints",
+        "label": {
+          "en": "Dog walking",
+          "zh": "遛狗服务",
+          "es": "Paseos de perros"
+        }
+      },
+      {
+        "id": "grooming",
+        "icon": "scissors",
+        "label": {
+          "en": "Pet grooming",
+          "zh": "宠物美容",
+          "es": "Peluquería para mascotas"
+        }
+      },
+      {
+        "id": "academy",
+        "icon": "graduation-cap",
+        "label": {
+          "en": "Grooming Academy",
+          "zh": "美容师成长课堂",
+          "es": "Academia de Peluquería"
+        }
+      }
+    ],
+    "smsLabel": {
+      "en": "Text message",
+      "zh": "短信",
+      "es": "Mensaje de texto"
     }
   },
   "contactLabels": {

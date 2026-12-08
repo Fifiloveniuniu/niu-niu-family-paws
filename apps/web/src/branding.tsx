@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import business, { brandText, businessContacts } from './business-brand';
 import { uiText } from './i18n';
 import { currentRoute, updateQuery } from './routing';
-import { renderBusinessCard } from '../../../packages/brand/render-card.mjs';
+import { renderBusinessCard, cardStyles } from '../../../packages/brand/render-card.mjs';
 import SegmentedTabs from './segmented-tabs';
 import Button from './button';
 import CustomSelect from './custom-select';
@@ -11,11 +11,11 @@ import Icon from './icons';
 import Modal from './modal';
 import { useDialogState } from './dialog-routing';
 import './branding.css';
+import { useCardPreferences, CardPreferencesDialog } from './card-preferences';
 
 const text = (key: string) => uiText('ui.branding.' + key);
 const files = { logo: business.logo, ...business.graphics };
 type Asset = keyof typeof files;
-const svgUrl = (svg: string) => 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
 
 async function readAsset(path: string, signal: AbortSignal) {
   const response = await fetch(path, { signal });
@@ -37,7 +37,13 @@ export default function Branding() {
   const query = new URLSearchParams(currentRoute().search);
   const requested = query.get('brand');
   const styleChoice = query.get('cardStyle');
-  const style = styleChoice === 'soft' || styleChoice === 'minimal' ? styleChoice : 'classic';
+  const preferences = useCardPreferences();
+  const activeStyles = preferences.value?.order ?? cardStyles;
+  const style =
+    styleChoice && activeStyles.includes(styleChoice)
+      ? styleChoice
+      : (activeStyles[0] ?? 'classic');
+  const [manageDesigns, setManageDesigns] = useDialogState('brand-designs', false);
   const section = requested === 'assets' || requested === 'details' ? requested : 'card';
   const [generated, setGenerated] = React.useState<{
     language: string;
@@ -67,10 +73,12 @@ export default function Branding() {
       dataUrl(business.logo, signal),
       dataUrl('/fonts/lora.ttf', signal),
       dataUrl('/fonts/nunito.ttf', signal),
+      dataUrl('/fonts/caveat.ttf', signal),
       readAsset('/fonts/Lora-OFL.txt', signal).then((value) => value.text()),
       readAsset('/fonts/Nunito-Sans-OFL.txt', signal).then((value) => value.text()),
+      readAsset('/fonts/Caveat-OFL.txt', signal).then((value) => value.text()),
     ])
-      .then(([logo, lora, nunito, loraLicense, nunitoLicense]) => {
+      .then(([logo, lora, nunito, caveat, loraLicense, nunitoLicense, caveatLicense]) => {
         if (!signal.aborted)
           setGenerated({
             language,
@@ -81,7 +89,8 @@ export default function Branding() {
                 logo,
                 lora: lora.split(',')[1],
                 nunito: nunito.split(',')[1],
-                licenses: loraLicense + '\n\n' + nunitoLicense,
+                caveat: caveat.split(',')[1],
+                licenses: loraLicense + '\n\n' + nunitoLicense + '\n\n' + caveatLicense,
               },
               language,
               style,
@@ -131,7 +140,7 @@ export default function Branding() {
                       })
                     }
                   >
-                    {['classic', 'soft', 'minimal'].map((value) => (
+                    {activeStyles.map((value) => (
                       <option key={value} value={value}>
                         {text('style' + value)}
                       </option>
@@ -144,13 +153,20 @@ export default function Branding() {
                 </div>
               </div>
               <div className="branding-actions">
-                <Button icon="download" disabled={!assets} onClick={() => download('front.svg')}>
+                <Button variant="secondary" icon="settings" onClick={() => setManageDesigns(true)}>
+                  {text('manageDesigns')}
+                </Button>
+                <Button
+                  icon="download"
+                  disabled={!assets || activeStyles.length === 0}
+                  onClick={() => download('front.svg')}
+                >
                   {text('downloadFront')}
                 </Button>
                 <Button
                   icon="download"
                   variant="secondary"
-                  disabled={!assets}
+                  disabled={!assets || activeStyles.length === 0}
                   onClick={() => download('back.svg')}
                 >
                   {text('downloadBack')}
@@ -158,14 +174,24 @@ export default function Branding() {
                 <Button
                   icon="download"
                   variant="secondary"
-                  disabled={!assets}
+                  disabled={!assets || activeStyles.length === 0}
                   onClick={() => download('preview.svg')}
                 >
                   {text('downloadBoth')}
                 </Button>
               </div>
             </div>
-            {failed ? (
+            {preferences.error && (
+              <p role="alert">
+                {text(preferences.error)}{' '}
+                <Button variant="secondary" onClick={() => void preferences.load()}>
+                  {text('reloadDesigns')}
+                </Button>
+              </p>
+            )}
+            {activeStyles.length === 0 ? (
+              <p>{text('noDesigns')}</p>
+            ) : failed ? (
               <div role="alert">
                 <p>{text('error')}</p>
                 <Button variant="secondary" onClick={() => setAttempt((value) => value + 1)}>
@@ -179,7 +205,11 @@ export default function Branding() {
                 {['front', 'back'].map((side) => (
                   <figure key={side}>
                     <figcaption>{text(side)}</figcaption>
-                    <img src={svgUrl(assets[side + '.svg'])} alt={text(side)} />
+                    {/* Only our XML-escaped, asset-backed SVG renderer supplies this markup. */}
+                    <div
+                      className="branding-card-face"
+                      dangerouslySetInnerHTML={{ __html: assets[side + '.svg'] }}
+                    />
                   </figure>
                 ))}
               </div>
@@ -267,6 +297,16 @@ export default function Branding() {
           </div>
         )}
       </div>
+      {manageDesigns && (
+        <CardPreferencesDialog
+          state={preferences}
+          onClose={() => setManageDesigns(false)}
+          onPreview={(id) => {
+            setManageDesigns(false);
+            updateQuery({ cardStyle: id === 'classic' ? null : id });
+          }}
+        />
+      )}
       {selected && (
         <Modal
           title={text(selected)}

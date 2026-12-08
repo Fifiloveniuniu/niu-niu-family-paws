@@ -35,7 +35,6 @@ test('config changes regenerate contact text and QR destination with safe XML es
   const assets = await businessCardAssets(changed);
   assert.match(assets['back.svg'], /care\+test@example.com/);
   assert.match(assets['back.svg'], /Example &lt;&amp;&gt; &quot;contact&quot;/);
-  assert.match(assets['front.svg'], /Care &amp; love/);
   assert.match(assets['front.svg'], /Happy Paws/);
   assert.doesNotMatch(assets['front.svg'], />Niu Niu</);
   const { data, info } = await sharp(Buffer.from(assets['back.svg']))
@@ -50,18 +49,13 @@ test('config changes regenerate contact text and QR destination with safe XML es
 test('card text follows the selected language while preserving the brand and working QR', async () => {
   for (const language of ['en', 'zh', 'es']) {
     const assets = await businessCardAssets(undefined, language);
-    assert.ok(
-      [...assets['front.svg'].matchAll(/<text[^>]*>(.*?)<\/text>/g)]
-        .map((match) => match[1])
-        .join(' ')
-        .includes(business.card.services[language]),
-    );
-    assert.ok(assets['front.svg'].includes(business.tagline[language]));
+    assert.ok(assets['front.svg'].includes(business.card.services[language]));
     assert.ok(assets['back.svg'].includes(business.contactLabels.wechat[language]));
     const backText = [...assets['back.svg'].matchAll(/<text[^>]*>(.*?)<\/text>/g)]
       .map((match) => match[1])
       .join(' ');
-    assert.ok(backText.includes(business.card.scan[language]));
+    assert.ok(!assets['back.svg'].includes('data-qr-background'));
+    assert.ok(!backText.includes(business.card.scan[language]));
     if (language !== 'zh')
       assert.doesNotMatch(assets['front.svg'] + assets['back.svg'], /[\u3400-\u9fff]/);
     const { data, info } = await sharp(Buffer.from(assets['back.svg']))
@@ -76,7 +70,7 @@ test('card text follows the selected language while preserving the brand and wor
   }
 });
 
-test('both faces are opaque and the logo has a uniform circular brand-colored border', async () => {
+test('both faces have fully opaque backgrounds', async () => {
   const assets = await businessCardAssets();
   for (const side of ['front', 'back']) {
     const { data, info } = await sharp(Buffer.from(assets[side + '.svg']))
@@ -85,20 +79,12 @@ test('both faces are opaque and the logo has a uniform circular brand-colored bo
       .raw()
       .toBuffer({ resolveWithObject: true });
     for (let i = 3; i < data.length; i += 4) assert.equal(data[i], 255);
-    if (side === 'front')
-      for (let angle = 0; angle < Math.PI * 2; angle += Math.PI / 4) {
-        const x = Math.round(254 + 402 * 0.43 * Math.cos(angle)),
-          y = Math.round(268 + 402 * 0.43 * Math.sin(angle));
-        const offset = (y * info.width + x) * 4;
-        for (const [channel, value] of [49, 89, 76].entries())
-          assert.ok(Math.abs(data[offset + channel] - value) < 4);
-      }
   }
 });
 
 test('each card style preserves print dimensions, opaque backgrounds and a scannable QR', async () => {
   const fills = new Set();
-  for (const style of ['classic', 'soft', 'minimal']) {
+  for (const style of ['classic', 'soft', 'minimal', 'illustrated']) {
     const assets = await businessCardAssets(undefined, 'en', style);
     assert.match(assets['front.svg'], /width="3.5in" height="2in"/);
     assert.ok(assets['back.svg'].includes(`data-card-style="${style}"`));
@@ -114,16 +100,16 @@ test('each card style preserves print dimensions, opaque backgrounds and a scann
     );
     for (let i = 3; i < data.length; i += 4) assert.equal(data[i], 255);
   }
-  assert.equal(fills.size, 3);
+  assert.equal(fills.size, 4);
 });
 
 test('all design palettes keep print text readable against its background', async () => {
   const { getCardElements, colorContrast } = await import('../packages/brand/render-card.mjs');
-  for (const style of ['classic', 'soft', 'minimal']) {
+  for (const style of ['classic', 'soft', 'minimal', 'illustrated']) {
     const items = getCardElements(business, style);
     for (const [id, item] of Object.entries(items)) {
-      if (item.type !== 'text') continue;
-      assert.ok(item.fontSize >= 34, style + ': ' + id + ' is too small');
+      if (item.type !== 'text' || !item.visible) continue;
+      assert.ok(item.fontSize >= 42, style + ': ' + id + ' is too small');
       assert.ok(
         colorContrast(item.fill, items[item.face + 'Background'].fill) >= 4.5,
         style + ': ' + id + ' needs more contrast',
@@ -144,10 +130,22 @@ test('all design palettes keep print text readable against its background', asyn
   }
 });
 
-test('every design replaces the original logo rim with an even vector circle', async () => {
+test('optional original logos retain an even vector border in every design', async () => {
   const { getCardElements } = await import('../packages/brand/render-card.mjs');
-  for (const style of ['classic', 'soft', 'minimal']) {
-    const assets = await businessCardAssets(undefined, 'en', style);
+  for (const style of ['classic', 'soft', 'minimal', 'illustrated']) {
+    const { renderBusinessCard } = await import('../packages/brand/render-card.mjs');
+    const logo =
+      'data:image/png;base64,' +
+      (await readFile(new URL('../public/images/marketing/logo.png', import.meta.url))).toString(
+        'base64',
+      );
+    const assets = renderBusinessCard(
+      business,
+      { logo, lora: '', nunito: '', licenses: '' },
+      'en',
+      style,
+      { logo: { visible: true } },
+    );
     const mark = getCardElements(business, style).logo;
     const { data, info } = await sharp(Buffer.from(assets['front.svg']))
       .resize(1050)
@@ -158,8 +156,40 @@ test('every design replaces the original logo rim with an even vector circle', a
       const x = Math.round(mark.x + mark.size * 0.5 + mark.size * 0.43 * Math.cos(angle));
       const y = Math.round(mark.y + mark.size * 0.505 + mark.size * 0.43 * Math.sin(angle));
       const offset = (y * info.width + x) * 4;
-      for (const [channel, value] of [49, 89, 76].entries())
+      for (const [channel, value] of mark.borderColor
+        .slice(1)
+        .match(/../g)
+        .map((value) => parseInt(value, 16))
+        .entries())
         assert.ok(Math.abs(data[offset + channel] - value) < 5, style + ': circular border');
     }
   }
+});
+
+test('clean QR remains readable under reduced size, desaturation and mild blur', async () => {
+  const assets = await businessCardAssets();
+  assert.ok(!assets['back.svg'].includes('data-qr-background'));
+  for (const width of [1050, 525, 350]) {
+    const { data, info } = await sharp(Buffer.from(assets['back.svg']))
+      .resize(width)
+      .modulate({ saturation: 0, brightness: 0.85 })
+      .blur(0.3)
+      .ensureAlpha()
+      .raw()
+      .toBuffer({ resolveWithObject: true });
+    assert.equal(
+      jsQR(new Uint8ClampedArray(data), info.width, info.height)?.data,
+      business.website,
+    );
+  }
+  const illustrated = await businessCardAssets(undefined, 'en', 'illustrated');
+  assert.ok(illustrated['front.svg'].includes('data-card-element="logo"'));
+  assert.ok(!illustrated['front.svg'].includes('data-card-element="careIllustration"'));
+  assert.ok(!illustrated['back.svg'].includes('data-card-element="qrCaption"'));
+  assert.ok(!illustrated['back.svg'].includes('data-card-element="websiteLabel"'));
+  assert.ok(!illustrated['back.svg'].includes('data-card-element="website"'));
+  assert.ok(illustrated['back.svg'].includes('408-596-3152'));
+  const { getCardElements } = await import('../packages/brand/render-card.mjs');
+  const elements = getCardElements(business, 'illustrated');
+  assert.equal(elements.qr.background, elements.backBackground.fill);
 });

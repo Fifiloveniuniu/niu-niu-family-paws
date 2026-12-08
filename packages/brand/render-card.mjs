@@ -1,10 +1,11 @@
 import QRCode from 'qrcode';
+import { cardIcons } from './card-icons.mjs';
 const xml = (value) =>
   String(value).replace(
     /[&<>"']/g,
     (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;' })[c],
   );
-const fonts = ['CardSerif', 'CardSans', 'Arial', 'Georgia'];
+const fonts = ['CardSerif', 'CardSans', 'CardCute', 'Arial', 'Georgia'];
 const numberRanges = {
   x: [0, 1050],
   y: [0, 600],
@@ -21,7 +22,7 @@ const numberRanges = {
   textWidth: [0, 800],
   wrapAt: [0, 60],
 };
-export const cardStyles = ['classic', 'soft', 'minimal'];
+export const cardStyles = ['classic', 'soft', 'minimal', 'illustrated'];
 export function colorContrast(a, b) {
   const luminance = (color) => {
     const channels = color
@@ -36,12 +37,34 @@ export function colorContrast(a, b) {
   return (Math.max(first, second) + 0.05) / (Math.min(first, second) + 0.05);
 }
 function defaults(business, selectedStyle) {
-  const { forest, cream, blush } = business.colors;
+  const { cream: brandCream } = business.colors;
+  const ink = '#30241f',
+    cream = '#fffaf4',
+    blush = '#b47d48';
   const style = cardStyles.includes(selectedStyle) ? selectedStyle : 'classic';
   const palette = {
-    classic: { front: cream, back: forest, backInk: cream, accent: blush },
-    soft: { front: cream, back: blush, backInk: forest, accent: forest },
-    minimal: { front: forest, back: '#ffffff', backInk: forest, accent: forest },
+    classic: { front: '#ffffff', back: cream, frontInk: ink, backInk: ink, accent: '#b88952' },
+    soft: {
+      front: '#ffffff',
+      back: '#fff4ed',
+      frontInk: '#a65440',
+      backInk: '#30241f',
+      accent: '#e8b79e',
+    },
+    minimal: {
+      front: ink,
+      back: '#f7f1e9',
+      frontInk: cream,
+      backInk: ink,
+      accent: '#b88952',
+    },
+    illustrated: {
+      front: '#ffffff',
+      back: '#fffbf6',
+      frontInk: '#30241f',
+      backInk: '#30241f',
+      accent: '#d8a780',
+    },
   }[style];
   const text = (face, x, y, fontSize, fill, extra = {}) => ({
     type: 'text',
@@ -82,110 +105,159 @@ function defaults(business, selectedStyle) {
       x: 53,
       y: 65,
       size: 402,
-      fill: cream,
-      borderColor: forest,
+      fill: brandCream,
+      borderColor: palette.frontInk,
       borderWidth: 4,
       rotation: 0,
       opacity: 1,
       visible: true,
     },
-    frontName: text('front', 492, 208, 82, forest, { fontFamily: 'CardSerif', fontWeight: 600 }),
-    frontSuffix: text('front', 495, 270, 48, forest, { letterSpacing: 2 }),
+    frontName: text('front', 492, 208, 82, palette.frontInk, {
+      fontFamily: 'CardSans',
+      fontWeight: 650,
+    }),
+    frontSuffix: text('front', 495, 270, 48, palette.frontInk, { letterSpacing: 2 }),
     frontAccent: rect('front', 495, 300, 94, 5, palette.accent),
-    services: text('front', 495, 352, 40, forest, { wrapAt: 19, lineHeight: 48 }),
-    frontTagline: text('front', 525, 525, 40, forest, { align: 'middle' }),
+    services: text('front', 495, 352, 42, palette.frontInk, { wrapAt: 19, lineHeight: 48 }),
+    frontTagline: text('front', 525, 455, 42, palette.frontInk, {
+      align: 'middle',
+      visible: false,
+    }),
     backBackground: { type: 'background', face: 'back', fill: palette.back },
     backName: text('back', 68, 94, 50, palette.backInk, {
-      fontFamily: 'CardSerif',
-      fontWeight: 600,
+      fontFamily: 'CardSans',
+      fontWeight: 650,
     }),
-    backTagline: text('back', 68, 147, 38, palette.backInk),
-    divider: rect('back', 68, 177, 914, 1, palette.accent, 0.55),
+    backTagline: text('back', 68, 147, 38, palette.backInk, { visible: false }),
+    divider: rect('back', 68, 155, 914, 1, palette.accent, 0.55),
     qr: {
       type: 'qr',
       face: 'back',
-      x: 700,
-      y: 206,
-      size: 286,
-      fill: '#000000',
-      background: '#ffffff',
+      x: 676,
+      y: 170,
+      size: 324,
+      fill: palette.backInk,
+      background: palette.back,
       rotation: 0,
       visible: true,
     },
-    qrCaption: text('back', 843, 537, 36, palette.backInk, {
+    qrCaption: text('back', 843, 529, 38, palette.backInk, {
       align: 'middle',
       wrapAt: 16,
-      lineHeight: 40,
+      lineHeight: 42,
+      visible: false,
     }),
-    websiteLabel: text('back', 68, 481, 36, palette.backInk, { fontWeight: 650 }),
-    website: text('back', 68, 531, 38, palette.backInk),
+    websiteLabel: text('back', 68, 481, 38, palette.backInk, { fontWeight: 650, visible: false }),
+    website: text('back', 156, 550, 42, palette.backInk, { visible: false }),
   };
   const contacts = Object.entries(business.contact).filter(([, value]) => value.trim());
   if (contacts.length > 4) throw Error('Card supports up to four contact fields.');
   contacts.forEach(([kind, value], index) => {
-    const y = (contacts.length === 1 ? 280 : contacts.length === 2 ? 247 : 220) + index * 65;
-    items[kind + 'Label'] = text('back', 68, y, 36, palette.backInk, { fontWeight: 650 });
-    items[kind + 'Value'] = text(
-      'back',
-      68,
-      y + 48,
-      contacts.length <= 2 ? 46 : 36,
-      palette.backInk,
-      { textWidth: value.length > 30 ? 600 : 0 },
-    );
+    const y =
+      contacts.length === 1 ? 350 : contacts.length === 2 ? 280 + index * 120 : 225 + index * 76;
+    items[kind + 'Label'] = text('back', 68, y, 42, palette.backInk, {
+      fontWeight: 650,
+      visible: false,
+    });
+    items[kind + 'Value'] = text('back', 156, y, contacts.length <= 2 ? 46 : 42, palette.backInk, {
+      textWidth: value.length > 24 ? 480 : 0,
+    });
   });
+  if (style === 'classic') {
+    Object.assign(items.logo, { x: 405, y: 10, size: 240 });
+    Object.assign(items.frontName, {
+      x: 525,
+      y: 330,
+      align: 'middle',
+      fontFamily: 'CardCute',
+      fontSize: 104,
+    });
+    Object.assign(items.frontSuffix, { x: 525, y: 390, fontSize: 48, align: 'middle' });
+    Object.assign(items.frontAccent, { x: 485, y: 449, width: 80, height: 3, fill: ink });
+    Object.assign(items.services, { x: 525, y: 520, fontSize: 42, align: 'middle', wrapAt: 0 });
+    items.frontAccent.visible = false;
+  }
   if (style === 'soft') {
-    Object.assign(items.logo, { x: 660, y: 65, size: 310, borderWidth: 4 });
-    Object.assign(items.frontName, { x: 74, y: 180, fontSize: 100 });
-    Object.assign(items.frontSuffix, { x: 80, y: 245, fontSize: 50, letterSpacing: 4 });
-    Object.assign(items.frontAccent, { x: 80, y: 285, width: 480, height: 6, fill: forest });
-    Object.assign(items.services, { x: 80, y: 355, fontSize: 44, wrapAt: 24 });
+    Object.assign(items.logo, { x: 675, y: 145, size: 320, borderWidth: 4 });
+    Object.assign(items.frontName, { x: 74, y: 205, fontSize: 112, fontFamily: 'CardCute' });
+    Object.assign(items.frontSuffix, { x: 80, y: 270, fontSize: 50, letterSpacing: 4 });
+    Object.assign(items.frontAccent, { x: 80, y: 285, width: 480, height: 6, fill: ink });
+    Object.assign(items.services, { x: 80, y: 405, fontSize: 44, wrapAt: 19 });
     Object.assign(items.frontTagline, {
       x: 80,
-      y: 510,
+      y: 340,
       align: 'start',
       fontSize: 42,
-      wrapAt: 37,
+      wrapAt: 22,
       lineHeight: 48,
     });
-    Object.assign(items.qr, { x: 68, y: 211 });
+    Object.assign(items.qr, { x: 68, y: 170 });
     Object.assign(items.qrCaption, { x: 211, y: 529 });
     for (const [id, item] of Object.entries(items)) {
       if (
         item.face === 'back' &&
         item.type === 'text' &&
-        !['backName', 'backTagline', 'qrCaption'].includes(id)
+        !['backName', 'backTagline', 'qrCaption', 'website', 'websiteLabel'].includes(id)
       )
-        item.x = 408;
+        item.x = id.endsWith('Value') ? 510 : 428;
     }
-    items.website.fontSize = 34;
+    items.website.fontSize = 42;
+    Object.assign(items.frontAccent, {
+      visible: false,
+      x: 80,
+      y: 320,
+      width: 90,
+      height: 4,
+      fill: '#b47d48',
+    });
   }
   if (style === 'minimal') {
     for (const id of ['frontName', 'frontSuffix', 'frontTagline']) items[id].fill = cream;
     items.services.fill = cream;
     items.frontAccent.fill = blush;
-    Object.assign(items.logo, { x: 740, y: 53, size: 220, borderWidth: 4 });
+    Object.assign(items.logo, { x: 675, y: 140, size: 320, borderWidth: 4, borderColor: ink });
     Object.assign(items.frontName, {
       x: 70,
-      y: 200,
+      y: 230,
       fontSize: 116,
-      fontFamily: 'CardSans',
-      fontWeight: 850,
+      fontFamily: 'CardCute',
+      fontWeight: 600,
     });
     Object.assign(items.frontSuffix, {
       x: 76,
-      y: 280,
+      y: 310,
       fontSize: 64,
       letterSpacing: 0,
-      fontWeight: 750,
+      fontWeight: 650,
     });
-    Object.assign(items.frontAccent, { x: 76, y: 328, width: 890, height: 10 });
-    Object.assign(items.services, { x: 76, y: 403, fontSize: 44, wrapAt: 0 });
-    Object.assign(items.frontTagline, { x: 76, y: 529, align: 'start', fontSize: 40 });
-    Object.assign(items.backName, { fontFamily: 'CardSans', fontWeight: 850, fontSize: 52 });
+    Object.assign(items.frontAccent, { x: 76, y: 366, width: 430, height: 6, visible: false });
+    Object.assign(items.services, { x: 76, y: 460, fontSize: 44, wrapAt: 0 });
+    Object.assign(items.frontTagline, { x: 76, y: 540, align: 'start', fontSize: 42 });
+    Object.assign(items.backName, { fontFamily: 'CardSans', fontWeight: 650, fontSize: 52 });
     Object.assign(items.divider, { height: 8, opacity: 1 });
-    Object.assign(items.qr, { x: 700, y: 220 });
+    Object.assign(items.qr, { x: 676, y: 170 });
     Object.assign(items.qrCaption, { y: 529 });
+  }
+  if (style === 'illustrated') {
+    Object.assign(items.logo, { x: 640, y: 90, size: 330 });
+    Object.assign(items.frontName, { x: 76, y: 240, fontSize: 104, fontFamily: 'CardCute' });
+    Object.assign(items.frontSuffix, { x: 80, y: 305, fontSize: 48, letterSpacing: 2 });
+    items.frontAccent.visible = false;
+    items.services.visible = false;
+    Object.assign(items.frontTagline, {
+      x: 76,
+      y: 375,
+      align: 'start',
+      wrapAt: 22,
+      lineHeight: 50,
+    });
+    Object.assign(items.backName, { x: 525, y: 90, align: 'middle' });
+    items.divider.visible = false;
+    Object.assign(items.qr, { x: 363, y: 140 });
+    contacts.forEach(([kind], index) => {
+      Object.assign(items[kind + 'Label'], { x: 68 + index * 532, y: 535 });
+      Object.assign(items[kind + 'Value'], { x: 148 + index * 532, y: 535 });
+    });
   }
   return items;
 }
@@ -238,7 +310,7 @@ export function getCardElements(business, style = 'classic', overrides = {}) {
 }
 export function renderBusinessCard(
   business,
-  { logo, lora, nunito, licenses },
+  { logo, lora, nunito, caveat, licenses },
   selectedLanguage = 'en',
   selectedStyle = 'classic',
   overrides = {},
@@ -248,7 +320,7 @@ export function renderBusinessCard(
   const localized = (value) => value[language] ?? value.en;
   const website = new URL(business.website);
   const elements = getCardElements(business, style, overrides);
-  const styles = `<style>@font-face{font-family:CardSerif;font-weight:400 700;src:url(data:font/ttf;base64,${lora})}@font-face{font-family:CardSans;font-weight:100 900;src:url(data:font/ttf;base64,${nunito})}</style>`;
+  const styles = `<style>@font-face{font-family:CardSerif;font-weight:400 700;src:url(data:font/ttf;base64,${lora})}@font-face{font-family:CardSans;font-weight:100 900;src:url(data:font/ttf;base64,${nunito})}${caveat ? `@font-face{font-family:CardCute;font-weight:400 700;src:url(data:font/ttf;base64,${caveat})}` : ''}</style>`;
   const wrap = (value, limit) => {
     if (!limit) return [value];
     const lines = [''];
@@ -280,30 +352,61 @@ export function renderBusinessCard(
   const logoGraphic = mark.visible
     ? `<g data-card-element="logo" opacity="${mark.opacity}" ${rotation(mark, cx, cy)}><defs><clipPath id="logo-circle"><circle cx="${cx}" cy="${cy}" r="${mark.size * 0.42}"/></clipPath></defs><circle cx="${cx}" cy="${cy}" r="${mark.size * 0.43}" fill="${mark.fill}"/><image x="${mark.x}" y="${mark.y}" width="${mark.size}" height="${mark.size}" href="${logo}" clip-path="url(#logo-circle)"/><circle cx="${cx}" cy="${cy}" r="${mark.size * 0.43}" fill="none" stroke="${mark.borderColor}" stroke-width="${mark.borderWidth}"/></g>`
     : '';
-  const qr = QRCode.create(business.website, { errorCorrectionLevel: 'M' });
-  let path = '';
-  for (let y = 0; y < qr.modules.size; y++)
-    for (let x = 0; x < qr.modules.size; x++)
-      if (qr.modules.get(y, x)) path += `M${x + 4},${y + 4}h1v1h-1z`;
+  const qr = QRCode.create(business.website, { errorCorrectionLevel: 'Q' });
   const code = elements.qr,
-    qrSize = qr.modules.size + 8;
+    moduleCount = qr.modules.size,
+    qrSize = moduleCount + 8;
+  const finders = [
+    [0, 0],
+    [moduleCount - 7, 0],
+    [0, moduleCount - 7],
+  ];
+  let modules = '';
+  for (let y = 0; y < moduleCount; y++)
+    for (let x = 0; x < moduleCount; x++) {
+      if (
+        !qr.modules.get(y, x) ||
+        finders.some(([fx, fy]) => x >= fx && x < fx + 7 && y >= fy && y < fy + 7)
+      )
+        continue;
+      // Preserve full timing/alignment modules; soften only ordinary data modules.
+      const radius = qr.modules.reservedBit[y * moduleCount + x] ? 0 : 0.14;
+      modules += `<rect x="${x + 4}" y="${y + 4}" width="1" height="1" rx="${radius}"/>`;
+    }
+  const eyes = finders
+    .map(
+      ([x, y]) =>
+        `<g transform="translate(${x + 4} ${y + 4})"><rect width="7" height="7" rx="0.8" fill="${code.fill}"/><rect x="1" y="1" width="5" height="5" rx="0.4" fill="${code.background}"/><rect x="2" y="2" width="3" height="3" rx="0.25" fill="${code.fill}"/></g>`,
+    )
+    .join('');
   const qrGraphic = code.visible
-    ? `<g data-card-element="qr" ${rotation(code, code.x + code.size / 2, code.y + code.size / 2)}><svg x="${code.x}" y="${code.y}" width="${code.size}" height="${code.size}" viewBox="0 0 ${qrSize} ${qrSize}" shape-rendering="crispEdges"><rect width="${qrSize}" height="${qrSize}" fill="${code.background}"/><path d="${path}" fill="${code.fill}"/></svg></g>`
+    ? `<g data-card-element="qr" ${rotation(code, code.x + code.size / 2, code.y + code.size / 2)}><svg x="${code.x}" y="${code.y}" width="${code.size}" height="${code.size}" viewBox="0 0 ${qrSize} ${qrSize}"><rect width="${qrSize}" height="${qrSize}" fill="${code.background}"/><g fill="${code.fill}">${modules}</g>${eyes}</svg></g>`
     : '';
   const words = business.name.split(' ');
   const artwork = (face) => {
-    const ink = face === 'front' ? elements.frontName.fill : elements.backName.fill;
-    const accent = business.colors.blush;
-    const leaf = (x, y, scale = 1) =>
-      `<g transform="translate(${x} ${y}) scale(${scale})" fill="none" stroke="${ink}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M0 148C12 98 48 58 55 0M19 101C-10 101 -23 81 -19 58C7 59 22 74 19 101ZM34 71C61 73 82 56 84 30C59 30 39 44 34 71ZM48 39C25 35 13 18 18 -4C42 0 52 18 48 39Z"/><path d="M19 101L-9 70M34 71L73 41M48 39L25 7" opacity="0.45"/></g>`;
-    const sprig = (x, y, scale = 1) =>
-      `<g transform="translate(${x} ${y}) scale(${scale})" fill="none" stroke="${ink}" stroke-width="2.5" stroke-linecap="round"><path d="M0 100Q36 55 22 0"/><path d="M18 65Q-12 60 -10 36Q17 37 18 65ZM24 42Q52 34 48 12Q23 16 24 42ZM22 18Q-1 11 3 -9Q23 -4 22 18Z"/></g>`;
+    const accent = '#f6e0d5';
     if (style === 'minimal')
-      return `<g aria-hidden="true" opacity="0.65"><path d="M36 132V36H168M882 564H1014V468" fill="none" stroke="${ink}" stroke-width="2"/><circle cx="1050" cy="600" r="118" fill="${accent}" opacity="0.22"/><g opacity="0.65">${leaf(975, 446, 0.65)}</g></g>`;
-    if (style === 'soft')
-      return `<g aria-hidden="true"><path d="M0 0H420C365 66 350 99 260 92S97 126 0 180Z" fill="${accent}" opacity="${face === 'front' ? '0.65' : '0.3'}"/><path d="M1050 600H680Q765 557 861 574T1050 489Z" fill="${face === 'front' ? accent : business.colors.cream}" opacity="0.7"/>${face === 'front' ? `<ellipse cx="828" cy="231" rx="192" ry="206" fill="${accent}" opacity="0.5"/><g opacity="0.55">${leaf(940, 341, 0.8)}</g>` : sprig(990, 43, 0.65)}</g>`;
-    return `<g aria-hidden="true"><path d="M0 0H28V600H0Z" fill="${accent}"/><path d="M40 36H1014V564H40Z" fill="none" stroke="${ink}" stroke-width="1.5" opacity="0.3"/>${sprig(985, 55, 0.55)}${face === 'front' ? `<g opacity="0.5">${leaf(48, 378, 0.65)}</g>` : ''}<circle cx="960" cy="42" r="5" fill="${accent}"/></g>`;
+      return face === 'front'
+        ? `<path aria-hidden="true" d="M1050 0H938C742 0 622 141 622 300S741 600 938 600H1050Z" fill="${business.colors.cream}"/>`
+        : '';
+    if (style === 'illustrated')
+      return face === 'front'
+        ? `<path aria-hidden="true" d="M615 600V245C615 98 690 35 798 35S982 98 982 245V600Z" fill="#f1e7da"/>`
+        : '';
+    if (style === 'soft') {
+      if (face === 'front')
+        return `<g aria-hidden="true"><rect x="640" width="410" height="600" fill="${accent}"/><circle cx="835" cy="307" r="152" fill="${business.colors.cream}"/></g>`;
+      return '';
+    }
+    return '';
   };
+  const servicePosition = {
+    classic: [319, 465],
+    soft: [80, 380],
+    minimal: [76, 430],
+    illustrated: [80, 420],
+  }[style];
+  const serviceIcons = `<g data-card-element="services" transform="translate(${servicePosition[0]} ${servicePosition[1]})" fill="none" stroke="${elements.services.fill}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><title>${xml(localized(business.card.services))}</title>${business.card.serviceIcons.map((service, index) => `<g data-card-service="${service.id}" transform="translate(${index * 90} 0) scale(2.333)" aria-label="${xml(localized(service.label))}"><title>${xml(localized(service.label))}</title>${cardIcons[service.icon]}</g>`).join('')}</g>`;
   const front =
     rect('frontBackground') +
     artwork('front') +
@@ -311,28 +414,52 @@ export function renderBusinessCard(
     text('frontName', words.slice(0, 2).join(' ')) +
     text('frontSuffix', words.slice(2).join(' ')) +
     rect('frontAccent') +
-    text('services', localized(business.card.services)) +
+    serviceIcons +
     text('frontTagline', localized(business.tagline));
+  const contactIcon = (kind) => {
+    const label = elements[kind + 'Label'],
+      value = elements[kind + 'Value'];
+    const iconLabel =
+      kind === 'phone'
+        ? localized(business.card.smsLabel)
+        : localized(business.contactLabels[kind]);
+    if (!['wechat', 'phone'].includes(kind))
+      return text(kind + 'Label', localized(business.contactLabels[kind]));
+    return `<g data-card-element="${kind}Icon" transform="translate(${label.x} ${value.y - 48}) scale(2.667)" fill="${kind === 'wechat' ? value.fill : 'none'}" stroke="${kind === 'wechat' ? 'none' : value.fill}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-label="${xml(iconLabel)}"><title>${xml(iconLabel)}</title>${cardIcons[kind === 'phone' ? 'sms' : kind]}</g>`;
+  };
   const contacts = Object.entries(business.contact)
     .filter(([, value]) => value.trim())
-    .map(
-      ([kind, value]) =>
-        text(kind + 'Label', localized(business.contactLabels[kind])) + text(kind + 'Value', value),
-    )
+    .map(([kind, value]) => contactIcon(kind) + text(kind + 'Value', value))
     .join('');
   const back =
     rect('backBackground') +
     artwork('back') +
     text('backName', business.name) +
     text('backTagline', localized(business.tagline)) +
-    rect('divider') +
     contacts +
     qrGraphic +
     text('qrCaption', localized(business.card.scan)) +
     text('websiteLabel', localized(business.card.website)) +
     text('website', website.hostname);
-  const svg = (body, title, dimensions = 'width="3.5in" height="2in" viewBox="0 0 1050 600"') =>
-    `<svg xmlns="http://www.w3.org/2000/svg" xml:lang="${language}" data-card-style="${style}" ${dimensions} role="img" aria-labelledby="title"><title id="title">${xml(title)}</title>${styles}<metadata>${xml(licenses)}</metadata>${body}</svg>`;
+  const svg = (body, title, dimensions = 'width="3.5in" height="2in" viewBox="0 0 1050 600"') => {
+    const titleId =
+      'card-title-' +
+      style +
+      '-' +
+      language +
+      '-' +
+      (title.endsWith(': front') ? 'front' : title.endsWith(': back') ? 'back' : 'preview');
+    const faceNames = {
+      en: ['Front', 'Back', 'Front and back'],
+      zh: ['正面', '背面', '正反面'],
+      es: ['Anverso', 'Reverso', 'Anverso y reverso'],
+    }[language];
+    const accessibleTitle =
+      business.name +
+      ': ' +
+      faceNames[title.endsWith(': front') ? 0 : title.endsWith(': back') ? 1 : 2];
+    return `<svg xmlns="http://www.w3.org/2000/svg" xml:lang="${language}" data-card-style="${style}" ${dimensions} role="img" aria-labelledby="${titleId}"><title id="${titleId}">${xml(accessibleTitle)}</title>${styles}<metadata>${xml(licenses)}</metadata>${body}</svg>`;
+  };
   return {
     'front.svg': svg(front, business.name + ': front'),
     'back.svg': svg(back, business.name + ': back'),

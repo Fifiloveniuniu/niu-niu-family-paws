@@ -18,7 +18,13 @@ export function getCardElements(
 ): Record<string, CardElement>;
 export function renderBusinessCard(
   business: unknown,
-  assets: { logo: string; lora: string; nunito: string; licenses: string },
+  assets: {
+    logo: string;
+    lora: string;
+    nunito: string;
+    caveat?: string;
+    licenses: string;
+  },
   language?: string,
   style?: string,
   overrides?: CardOverrides,

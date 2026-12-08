@@ -25,19 +25,19 @@ export async function businessCardAssets(config, language = 'en', style = 'class
   }[extname(logoPath).toLowerCase()];
   if (!mime) throw Error('Unsupported logo format.');
   const logo = `data:${mime};base64,${(await readFile(logoPath)).toString('base64')}`;
-  const [lora, nunito] = await Promise.all(
-    ['lora', 'nunito'].map(async (name) =>
+  const [lora, nunito, caveat] = await Promise.all(
+    ['lora', 'nunito', 'caveat'].map(async (name) =>
       (await readFile(resolve(publicRoot, `fonts/${name}.ttf`))).toString('base64'),
     ),
   );
   const licenses = (
     await Promise.all(
-      ['Lora-OFL.txt', 'Nunito-Sans-OFL.txt'].map((name) =>
+      ['Lora-OFL.txt', 'Nunito-Sans-OFL.txt', 'Caveat-OFL.txt'].map((name) =>
         readFile(resolve(publicRoot, 'fonts', name), 'utf8'),
       ),
     )
   ).join('\n\n');
-  return renderBusinessCard(business, { logo, lora, nunito, licenses }, language, style);
+  return renderBusinessCard(business, { logo, lora, nunito, caveat, licenses }, language, style);
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
