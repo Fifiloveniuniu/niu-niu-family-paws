@@ -646,3 +646,9 @@ Administrators open **Branding** in the app to review the business card, marketi
 Ask “Change our WeChat on the website and card to …” or “把网站和名片上的微信改成……”. We handle the change and check both; no terminal or code editing is needed. Newly downloaded cards reflect released changes. Already printed cards keep their original information; their QR opens the website.
 
 管理员在应用中点击“品牌”，即可预览并下载名片正反面的 SVG，查看标志、美容和洗护照片，以及网站与名片共用的颜色和公开联系方式。点击素材可放大预览或下载原图。客户、员工和代客户查看模式无法进入该页面。需要修改时直接告诉我们，无需操作代码；发布后重新下载名片即可。已经印刷的名片不会自动改变。
+
+## Permanent local administrator / 固定本地管理员
+
+`magicoder10@gmail.com` stays an administrator in the local demo. Starting the local website, API or emulator commands restores this account automatically, and a running local supervisor repairs access after emulator resets or local role changes. Existing other roles and records are preserved. This setting never changes production Google/Firebase permissions.
+
+`magicoder10@gmail.com` 在本地演示中始终保留管理员权限。本地服务启动及运行期间会自动恢复该账号的管理员权限，模拟器重置后也可恢复。不会改变正式网站的权限。
