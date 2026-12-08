@@ -684,6 +684,9 @@ test('pricing tables are centered and estimate headings stay outside the scrolli
       expect(receipt!.y).toBeGreaterThanOrEqual(form!.y + form!.height - 1);
       expect(Math.abs(receipt!.x - form!.x)).toBeLessThan(2);
     }
+    await dialog.getByRole('button', { name: 'Add to estimate', exact: true }).click();
+    await expect(dialog.locator('#estimate-add-error')).toBeVisible();
+    await expect(dialog.locator('#estimate-add-error')).toBeFocused();
     await dialog.getByLabel('Weight', { exact: true }).fill('8');
     await dialog.getByLabel('Arrival date', { exact: true }).fill('2030-01-01');
     await dialog.getByLabel('Pickup date', { exact: true }).fill('2030-01-03');

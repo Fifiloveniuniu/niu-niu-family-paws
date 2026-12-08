@@ -38,6 +38,7 @@ export default function PublicPriceCalculator({
   const [pets, setPets] = useState<EstimatePet[]>([]);
   const [draft, setDraft] = useState<EstimatePet>(() => newEstimatePet('pet-1'));
   const [selectedPetId, setSelectedPetId] = useState('');
+  const [addAttempted, setAddAttempted] = useState(false);
   const sequence = useRef(2);
   const visit = estimatePublicVisit(config, pets);
   const existing = pets.find((pet) => pet.id === selectedPetId);
@@ -71,7 +72,14 @@ export default function PublicPriceCalculator({
       ),
     }));
   const addPet = () => {
-    if (draftLine.totalCents === null) return;
+    if (draftLine.totalCents === null) {
+      setAddAttempted(true);
+      requestAnimationFrame(() => {
+        document.querySelector<HTMLElement>('#estimate-add-error')?.focus();
+      });
+      return;
+    }
+    setAddAttempted(false);
     setPets((current) =>
       existing
         ? current.map((pet) =>
@@ -493,10 +501,26 @@ export default function PublicPriceCalculator({
                   type="button"
                   icon="plus"
                   onClick={addPet}
-                  disabled={draftLine.totalCents === null}
+                  aria-describedby={
+                    addAttempted && draftLine.issue ? 'estimate-add-error' : undefined
+                  }
                 >
                   {t('addBundle')}
                 </Button>
+                {addAttempted && draftLine.issue && (
+                  <p
+                    id="estimate-add-error"
+                    className="price-calculator-message"
+                    role="alert"
+                    tabIndex={-1}
+                  >
+                    {t(
+                      draftLine.issue === 'fill' && selectedPetId && draft.weight
+                        ? 'fillDates'
+                        : draftLine.issue,
+                    )}
+                  </p>
+                )}
               </div>
               <p className="price-calculator-note">{t('estimateRules')}</p>
             </div>
