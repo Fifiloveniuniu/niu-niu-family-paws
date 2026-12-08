@@ -106,7 +106,7 @@ export function GardenFlower() {
         />
         <path
           d="M120 218Q49 219 51 161q67 3 69 57ZM120 253q70-4 69-62-65 5-69 62Z"
-          fill={tokens.colors.coral}
+          fill={tokens.colors.leaf}
         />
         <path
           d="m120 218-46-35m46 70 46-39"

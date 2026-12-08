@@ -1,3 +1,7 @@
+## Green garden leaves — local, 2026-12-08
+
+Branch `fix/green-garden-leaves` stacks on local dropdown fix291c6d6. GardenFlower leaves now use the existing leaf-green token instead of coral, retaining evergreen stems/veins and white petals. The reusable source updates static and cinematic appearances plus the exported flower SVG. Build/format pass; actual localhost Chrome FAQ chapter visibly confirms green leaves. Pending focused local delivery layers: link/FAQ2657a88 → About curvec932926 → dropdown291c6d6 → this leaf correction. No pushes/new PRs during09:00–17:00 PST; run submission-boundary headless Chrome checks and deliver afterward. Preserve the unrelated photo deletions and running local services.
+
 ## Dropdown spacing and hover — local, 2026-12-08
 
 Branch `fix/navigation-dropdown-gap` stacks on local About fixc932926. Desktop dropdowns now sit12px below the sliding indicator, with a13px transparent pointer bridge to keep menus open across the gap. Explicit submenu hover/focus uses6% evergreen on white and dark evergreen text, replacing inherited red/warm fills. Main navbar links retain transparent hover backgrounds. Local build/format pass; actual localhost Chrome keyboard walkthrough confirmed the visible gap and green submenu item feedback. Publishing remains deferred under09:00–17:00 PST rules. Keep pending local layers and both original photo deletions intact.
