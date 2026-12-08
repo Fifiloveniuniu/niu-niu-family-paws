@@ -133,108 +133,175 @@ for (const width of [1440, 390, 320]) {
       await page.goto('/app/branding/?lang=' + language);
       await expect(page.locator('[data-card-design]')).toHaveCount(cardStyles.length);
       await page.evaluate(() => document.fonts.ready);
-      const problems = await page.evaluate(() => {
-        const issues: string[] = [];
-        const ids = [...document.querySelectorAll('.branding-design-gallery [id]')].map(
-          (n) => n.id,
-        );
-        if (new Set(ids).size !== ids.length) issues.push('duplicate SVG identifiers');
-        for (const text of document.querySelectorAll<SVGTextElement>(
-          '.branding-card-face > svg text',
-        )) {
-          const b = text.getBBox();
-          if (b.x < 35 || b.y < 30 || b.x + b.width > 1015 || b.y + b.height > 570)
-            issues.push(
-              text.closest('[data-card-design]')?.getAttribute('data-card-design') +
-                ': ' +
-                text.textContent,
-            );
-        }
-        for (const face of document.querySelectorAll<SVGSVGElement>('.branding-card-face > svg')) {
-          const logo = face.querySelector<SVGGElement>('[data-card-element="logo"]');
-          if (!logo) continue;
-          const rim = logo.querySelector<SVGCircleElement>(':scope > circle:last-child')!;
-          const bounds = rim.getBBox();
-          const id = face.getAttribute('data-card-style');
-          const mark = rim.getBoundingClientRect();
-          const reference = ['feline', 'bubblebath', 'brushwork', 'pocket'].includes(id ?? '')
-            ? face.querySelector('[data-card-illustration]')
-            : id === 'atelier'
-              ? face.querySelector('[data-card-artwork] rect')
-              : ['gallery', 'halo', 'cloudnine'].includes(id ?? '')
-                ? face
-                : null;
-          if (reference) {
-            const target = reference.getBoundingClientRect();
-            const horizontal = id === 'brushwork';
-            const delta = horizontal
-              ? (mark.left + mark.right - target.left - target.right) / 2
-              : (mark.top + mark.bottom - target.top - target.bottom) / 2;
-            if (Math.abs(delta) > 1)
+      const problems = await page.evaluate(
+        async (rowIds: string[]) => {
+          const issues: string[] = [];
+          const ids = [...document.querySelectorAll('.branding-design-gallery [id]')].map(
+            (n) => n.id,
+          );
+          if (new Set(ids).size !== ids.length) issues.push('duplicate SVG identifiers');
+          for (const text of document.querySelectorAll<SVGTextElement>(
+            '.branding-card-face > svg text',
+          )) {
+            const b = text.getBBox();
+            if (b.x < 35 || b.y < 30 || b.x + b.width > 1015 || b.y + b.height > 570)
               issues.push(
-                id +
-                  ': logo misses requested ' +
-                  (horizontal ? 'horizontal' : 'vertical') +
-                  ' center',
+                text.closest('[data-card-design]')?.getAttribute('data-card-design') +
+                  ': ' +
+                  text.textContent,
               );
           }
-          if (['honey', 'folded', 'gingham', 'pebble', 'brushwork'].includes(id ?? '')) {
-            const graphic = face
-              .querySelector(id === 'folded' ? '[data-card-artwork]' : '[data-card-illustration]')!
-              .getBoundingClientRect();
-            const icons = face
+          for (const face of document.querySelectorAll<SVGSVGElement>(
+            '.branding-card-face > svg',
+          )) {
+            const logo = face.querySelector<SVGGElement>('[data-card-element="logo"]');
+            if (!logo) continue;
+            const rim = logo.querySelector<SVGCircleElement>(':scope > circle:last-child')!;
+            const bounds = rim.getBBox();
+            const id = face.getAttribute('data-card-style');
+            const mark = rim.getBoundingClientRect();
+            const reference = ['feline', 'bubblebath', 'brushwork', 'pocket', 'gallery'].includes(
+              id ?? '',
+            )
+              ? face.querySelector('[data-card-illustration]')
+              : id === 'atelier'
+                ? face.querySelector('[data-card-artwork] rect')
+                : ['halo', 'cloudnine'].includes(id ?? '')
+                  ? face
+                  : null;
+            if (reference) {
+              const target = reference.getBoundingClientRect();
+              const horizontal = id === 'brushwork';
+              const delta = horizontal
+                ? (mark.left + mark.right - target.left - target.right) / 2
+                : (mark.top + mark.bottom - target.top - target.bottom) / 2;
+              if (Math.abs(delta) > 1)
+                issues.push(
+                  id +
+                    ': logo misses requested ' +
+                    (horizontal ? 'horizontal' : 'vertical') +
+                    ' center',
+                );
+            }
+            if (
+              ['honey', 'folded', 'gingham', 'pebble', 'brushwork', 'scallop'].includes(id ?? '')
+            ) {
+              const graphic = face
+                .querySelector(
+                  id === 'folded'
+                    ? '[data-card-artwork]'
+                    : id === 'scallop'
+                      ? '[data-card-artwork] rect'
+                      : '[data-card-illustration]',
+                )!
+                .getBoundingClientRect();
+              const icons = face
+                .querySelector('[data-card-element="services"]')!
+                .getBoundingClientRect();
+              if (
+                ['honey', 'folded'].includes(id ?? '') &&
+                Math.abs((mark.left + mark.right - graphic.left - graphic.right) / 2) > 1
+              )
+                issues.push(id + ': logo misses graphic horizontal center');
+              if (Math.abs((icons.top + icons.bottom - graphic.top - graphic.bottom) / 2) > 1)
+                issues.push(id + ': icons miss graphic vertical center');
+            }
+            if (
+              bounds.x < 35 ||
+              bounds.y < 30 ||
+              bounds.x + bounds.width > 1015 ||
+              bounds.y + bounds.height > 570
+            )
+              issues.push(id + ': logo outside print margins');
+            for (const element of face.querySelectorAll<SVGGraphicsElement>(
+              '[data-card-element="frontName"], [data-card-element="frontSuffix"], [data-card-service]',
+            )) {
+              const a = rim.getBoundingClientRect();
+              const b = element.getBoundingClientRect();
+              if (
+                Math.min(a.right, b.right) > Math.max(a.left, b.left) &&
+                Math.min(a.bottom, b.bottom) > Math.max(a.top, b.top)
+              )
+                issues.push(
+                  id +
+                    ': logo overlaps ' +
+                    (element.getAttribute('data-card-element') ??
+                      element.getAttribute('data-card-service')),
+                );
+            }
+          }
+          for (const id of rowIds) {
+            const back = document.querySelector(
+              `[data-card-design="${id}"] .branding-card-grid > figure:last-child svg`,
+            )!;
+            const qr = back.querySelector('[data-card-element="qr"]')!.getBoundingClientRect();
+            const imageNode = back.querySelector<SVGImageElement>('[data-card-illustration]');
+            let left: number, right: number;
+            if (imageNode) {
+              const image = new Image();
+              image.src = imageNode.getAttribute('href')!;
+              await image.decode();
+              const canvas = document.createElement('canvas');
+              canvas.width = image.naturalWidth;
+              canvas.height = image.naturalHeight;
+              const context = canvas.getContext('2d')!;
+              context.drawImage(image, 0, 0);
+              const pixels = context.getImageData(0, 0, canvas.width, canvas.height).data;
+              let min = canvas.width,
+                max = 0;
+              for (let y = 0; y < canvas.height; y++)
+                for (let x = 0; x < canvas.width; x++)
+                  if (pixels[(y * canvas.width + x) * 4 + 3] > 16) {
+                    min = Math.min(min, x);
+                    max = Math.max(max, x);
+                  }
+              const frame = imageNode.getBoundingClientRect();
+              const scale = Math.min(frame.width / canvas.width, frame.height / canvas.height);
+              left = frame.left + (frame.width - canvas.width * scale) / 2 + min * scale;
+              right = left + (max - min + 1) * scale;
+            } else {
+              const art = back.querySelector('[data-card-back-artwork]')!.getBoundingClientRect();
+              left = art.left;
+              right = art.right;
+            }
+            const face = back.getBoundingClientRect();
+            const center = (Math.min(left, qr.left) + Math.max(right, qr.right)) / 2;
+            if (Math.abs(center - (face.left + face.right) / 2) > 1)
+              issues.push(id + ': back QR/art row misses horizontal center');
+          }
+          for (const id of ['gallery', 'wavelet']) {
+            const front = document.querySelector(
+              `[data-card-design="${id}"] .branding-card-face > svg`,
+            )!;
+            const icons = front
               .querySelector('[data-card-element="services"]')!
               .getBoundingClientRect();
-            if (
-              ['honey', 'folded'].includes(id ?? '') &&
-              Math.abs((mark.left + mark.right - graphic.left - graphic.right) / 2) > 1
-            )
-              issues.push(id + ': logo misses graphic horizontal center');
-            if (Math.abs((icons.top + icons.bottom - graphic.top - graphic.bottom) / 2) > 1)
-              issues.push(id + ': icons miss graphic vertical center');
+            const face = front.getBoundingClientRect();
+            if (Math.abs((icons.left + icons.right - face.left - face.right) / 2) > 1)
+              issues.push(id + ': icon row misses card horizontal center');
           }
-          if (
-            bounds.x < 35 ||
-            bounds.y < 30 ||
-            bounds.x + bounds.width > 1015 ||
-            bounds.y + bounds.height > 570
-          )
-            issues.push(id + ': logo outside print margins');
-          for (const element of face.querySelectorAll<SVGGraphicsElement>(
-            '[data-card-element="frontName"], [data-card-element="frontSuffix"], [data-card-service]',
-          )) {
-            const a = rim.getBoundingClientRect();
-            const b = element.getBoundingClientRect();
-            if (
-              Math.min(a.right, b.right) > Math.max(a.left, b.left) &&
-              Math.min(a.bottom, b.bottom) > Math.max(a.top, b.top)
-            )
-              issues.push(
-                id +
-                  ': logo overlaps ' +
-                  (element.getAttribute('data-card-element') ??
-                    element.getAttribute('data-card-service')),
-              );
+          const foldedBack = document.querySelector(
+            '[data-card-design="folded"] .branding-card-grid > figure:last-child .branding-card-face > svg',
+          );
+          if (foldedBack) {
+            const card = foldedBack.getBoundingClientRect();
+            const parts = [
+              ...foldedBack.querySelectorAll(
+                '[data-card-back-artwork], [data-card-element="wechatIcon"], [data-card-element="phoneIcon"], [data-card-element="wechatValue"], [data-card-element="phoneValue"]',
+              ),
+            ].map((n) => n.getBoundingClientRect());
+            if (parts.length !== 5) issues.push('folded: incomplete back contact/envelope group');
+            const middle =
+              (Math.min(...parts.map((b) => b.top)) + Math.max(...parts.map((b) => b.bottom))) / 2;
+            if (Math.abs(middle - (card.top + card.bottom) / 2) > 1)
+              issues.push('folded: back contact/envelope group misses vertical center');
           }
-        }
-        const foldedBack = document.querySelector(
-          '[data-card-design="folded"] .branding-card-grid > figure:last-child .branding-card-face > svg',
-        );
-        if (foldedBack) {
-          const card = foldedBack.getBoundingClientRect();
-          const parts = [
-            ...foldedBack.querySelectorAll(
-              '[data-card-back-artwork], [data-card-element="wechatIcon"], [data-card-element="phoneIcon"], [data-card-element="wechatValue"], [data-card-element="phoneValue"]',
-            ),
-          ].map((n) => n.getBoundingClientRect());
-          if (parts.length !== 5) issues.push('folded: incomplete back contact/envelope group');
-          const middle =
-            (Math.min(...parts.map((b) => b.top)) + Math.max(...parts.map((b) => b.bottom))) / 2;
-          if (Math.abs(middle - (card.top + card.bottom) / 2) > 1)
-            issues.push('folded: back contact/envelope group misses vertical center');
-        }
-        return issues;
-      });
+          return issues;
+        },
+        Object.entries(cardDesigns)
+          .filter(([, design]) => design.backRowAlignment)
+          .map(([id]) => id),
+      );
       expect(problems, language + ' print-safe text and unique inline SVG definitions').toEqual([]);
       for (const id of cardStyles) {
         const card = page.locator('[data-card-design="' + id + '"]');

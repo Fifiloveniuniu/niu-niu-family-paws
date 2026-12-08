@@ -1,4 +1,5 @@
 import { backArtwork, backIllustrations } from './back-artwork.mjs';
+import { backRowBounds } from './back-row-bounds.mjs';
 // Contact compositions coordinate with their front; QR surfaces remain uninterrupted.
 const layouts = {
   classic: 'right',
@@ -119,6 +120,22 @@ export function coordinateCardBacks(designs) {
       y = 260 - size / 2;
     } else if (design.backLayout === 'portraitLabel') {
       y = 250 - size / 2;
+    }
+    const rowBounds = backRowBounds[id];
+    if (rowBounds) {
+      // Center the scannable QR area together with the actual artwork silhouette.
+      const left = Math.min(x, rowBounds.x);
+      const right = Math.max(x + size, rowBounds.x + rowBounds.width);
+      const offset = 525 - (left + right) / 2;
+      x += offset;
+      if (design.backIllustration)
+        design.backIllustration = {
+          ...design.backIllustration,
+          x: design.backIllustration.x + offset,
+        };
+      else if (design.backArtwork)
+        design.backArtwork = `<g transform="translate(${offset} 0)">${design.backArtwork}</g>`;
+      design.backRowAlignment = { ...rowBounds, x: rowBounds.x + offset };
     }
     design.elements.qr = {
       ...design.elements.qr,

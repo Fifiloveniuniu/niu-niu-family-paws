@@ -1,3 +1,15 @@
+## Final collection centering pass — 2026-12-08
+
+Latest owner comments in `design/center-card-compositions`: center shared QR/art rows across all applicable backs, accounting for PNG transparent margins/native SVG silhouettes; preserve the balanced QR/contact-column layouts. `back-row-bounds.mjs` stores measured visible artwork bounds; `card-backs.mjs` applies one shared offset to QR and art so spacing stays intact. Chrome independently measures native/PNG-alpha geometry and checks all17 row compositions across six languages and desktop/phone widths.
+
+Lowered Warm Halo/Patchwork Picnic titles again; aligned Learning Terrace, Cozy Gingham and Soft Pebble titles with their logos. Cuddle Corner title moved down and centered over its icon row. Play Date header/icons have more horizontal clearance and a shared vertical center. Pet Art Gallery logo aligns to illustration center and its icon row is centered across the card. Grooming Spotlight logo/illustration gap reduced; Cloud Nine logo nudged right. Bubble Scallops retains a Cream illustration backing (latest instruction supersedes the brief removal request), with icons aligned to its vertical center. Gentle Wave has a wider centered icon row and separate illustration/logo area, avoiding crowded icons.
+
+Build,118 units,API/format checks and all nine final headless Chrome journeys pass (2.5m). Rerendered all50 paired PDF pages with Poppler and reviewed all100 faces, plus localized lower-title examples; no clipping or overlap. Stack layers: signed local fb82903 (all earlier composition/color comments), 8eedbfb (one-page PDF pairs/50-page collection/bordered PNG), then this final centering layer. Route/sign-in follow-up remains queued below and is explicitly authorized after card delivery.
+
+## Queued after card comments — owner instruction, 2026-12-08
+
+After completing every card/export comment, prefer path segments over query parameters for app routing. `/app` must require sign-in and must not expose hard-coded workspace/UI template data to signed-out visitors. Investigate current routing/auth behavior, preserve legitimate sign-in return paths and existing working workflows, and deliver as a separate validated signed PR after the card revisions. This work is explicitly authorized and still pending.
+
 ## Paired-page PDF and bordered contact sheet — 2026-12-08
 
 Owner requested each card's two PDF faces on the same page and borders/shadows on every contact-sheet PNG face. `design/paired-page-card-exports` stacks on signed local `design/card-color-and-composition` commit fb82903, which includes all owner card/color/alignment comments and passed build,118 units,API/format and all nine headless Chrome journeys before this export change. Latest owner instruction is a complete cross-check of all fifty designs/both sides against all comments.
