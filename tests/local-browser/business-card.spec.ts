@@ -150,6 +150,36 @@ for (const width of [1440, 390, 320]) {
                 text.textContent,
             );
         }
+        for (const face of document.querySelectorAll<SVGSVGElement>('.branding-card-face > svg')) {
+          const logo = face.querySelector<SVGGElement>('[data-card-element="logo"]');
+          if (!logo) continue;
+          const rim = logo.querySelector<SVGCircleElement>('circle:last-child')!;
+          const bounds = rim.getBBox();
+          const id = face.getAttribute('data-card-style');
+          if (
+            bounds.x < 35 ||
+            bounds.y < 30 ||
+            bounds.x + bounds.width > 1015 ||
+            bounds.y + bounds.height > 570
+          )
+            issues.push(id + ': logo outside print margins');
+          for (const element of face.querySelectorAll<SVGGraphicsElement>(
+            '[data-card-element="frontName"], [data-card-element="frontSuffix"], [data-card-service]',
+          )) {
+            const a = rim.getBoundingClientRect();
+            const b = element.getBoundingClientRect();
+            if (
+              Math.min(a.right, b.right) > Math.max(a.left, b.left) &&
+              Math.min(a.bottom, b.bottom) > Math.max(a.top, b.top)
+            )
+              issues.push(
+                id +
+                  ': logo overlaps ' +
+                  (element.getAttribute('data-card-element') ??
+                    element.getAttribute('data-card-service')),
+              );
+          }
+        }
         return issues;
       });
       expect(problems, language + ' print-safe text and unique inline SVG definitions').toEqual([]);
