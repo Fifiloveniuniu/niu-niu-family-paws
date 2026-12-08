@@ -1854,5 +1854,6 @@
   "ui.publicCalculator.endTime": "结束时间（选填）",
   "ui.publicCalculator.timeInvalid": "请填写开始和结束时间，结束时间不得早于开始时间。",
   "ui.publicCalculator.overlap": "这只宠物的寄养日期重叠，请选择分开的日期范围。",
-  "ui.publicCalculator.estimateRules": "仅供参考。寄养计入住和接回当天，其他已列服务按次计费。时间为意向，不改变这些费率；空位和最终价格需另行确认。"
+  "ui.publicCalculator.estimateRules": "仅供参考。寄养计入住和接回当天，其他已列服务按次计费。时间为意向，不改变这些费率；空位和最终价格需另行确认。",
+  "ui.publicCalculator.itemized": "费用明细"
 }

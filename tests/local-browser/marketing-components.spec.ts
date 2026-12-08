@@ -656,3 +656,38 @@ test('estimate dialog combines pets and separate service ranges without duplicat
   await expect(dialog.locator('.estimate-pet')).toHaveCount(2);
   await expect.poll(amount).toBe(base * 2);
 });
+
+test('pricing tables are centered and estimate headings stay outside the scrolling form', async ({
+  page,
+}) => {
+  for (const width of [1440, 390, 320]) {
+    await page.setViewportSize({ width, height: 844 });
+    await page.goto('/pricing/?lang=en');
+    const group = page.locator('#service-prices');
+    const parent = await page.locator('.public-source-prices').boundingBox();
+    const table = await group.locator('table').boundingBox();
+    expect(Math.abs(table!.x + table!.width / 2 - parent!.x - parent!.width / 2)).toBeLessThan(2);
+    await page.getByRole('button', { name: 'Build estimate', exact: true }).click();
+    const dialog = page.locator('.public-estimate-dialog');
+    const close = dialog.getByRole('button', { name: 'Close', exact: true });
+    const initial = await close.boundingBox();
+    await dialog.getByLabel('Weight', { exact: true }).fill('8');
+    await dialog.getByLabel('Arrival date', { exact: true }).fill('2030-01-01');
+    await dialog.getByLabel('Pickup date', { exact: true }).fill('2030-01-03');
+    await expect(dialog.locator('.estimate-live-receipt')).toContainText('3 days');
+    await expect(dialog.locator('.estimate-live-receipt dd')).toHaveText(
+      await dialog.locator('.estimate-grand-total output').textContent(),
+    );
+    await dialog.locator('.estimate-form-scroll').evaluate((node) => {
+      node.scrollTop = node.scrollHeight;
+    });
+    await expect(close).toBeVisible();
+    const after = await close.boundingBox();
+    expect(Math.abs(after!.y - initial!.y)).toBeLessThan(2);
+    expect(await dialog.evaluate((node) => node.scrollTop)).toBe(0);
+    const bounds = await dialog.boundingBox();
+    expect(bounds!.x).toBeGreaterThanOrEqual(0);
+    expect(bounds!.x + bounds!.width).toBeLessThanOrEqual(width);
+    await close.click();
+  }
+});

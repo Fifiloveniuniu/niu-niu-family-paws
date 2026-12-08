@@ -1860,5 +1860,6 @@
   "ui.publicCalculator.endTime": "Hora final (opcional)",
   "ui.publicCalculator.timeInvalid": "Indica ambas horas; el final no puede ser anterior al inicio.",
   "ui.publicCalculator.overlap": "Las fechas de alojamiento se solapan para esta mascota. Elige rangos separados.",
-  "ui.publicCalculator.estimateRules": "Estimación. El alojamiento incluye llegada y salida; los demás servicios se cobran por visita. Las horas son preferencias y no cambian estas tarifas. Confirma disponibilidad y precio final por separado."
+  "ui.publicCalculator.estimateRules": "Estimación. El alojamiento incluye llegada y salida; los demás servicios se cobran por visita. Las horas son preferencias y no cambian estas tarifas. Confirma disponibilidad y precio final por separado.",
+  "ui.publicCalculator.itemized": "Desglose de costos"
 }

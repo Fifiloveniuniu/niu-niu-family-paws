@@ -91,3 +91,5 @@ Pricing uses one illustrated entry and the shared accessible modal, selects and 
 The experience chapter gives original pet portraits180–210px desktop presence,100px on phones and84px on narrow/short screens. Matching grid columns preserve the text gap; the garden and cinematic controls remain unchanged.
 
 Services entries use transparent original illustrations on white throughout. Sequence number and28px service icon form a compact mark within the heading, with8px internal spacing and14px before the title; wrapping titles keep the mark together.
+
+Pricing rate groups center in a760px column. Warm-white table headings,16px row insets and subtle separators support scanning; amounts align right. The estimate modal keeps its title, close control and combined total outside its scrolling form. A live itemized receipt uses a260px desktop rail and a bounded140px phone summary, preserving room for fields and fixed controls.

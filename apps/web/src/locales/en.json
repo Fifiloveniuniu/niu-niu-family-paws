@@ -1860,5 +1860,6 @@
   "ui.publicCalculator.endTime": "End time (optional)",
   "ui.publicCalculator.timeInvalid": "Enter both times, with the end on or after the start.",
   "ui.publicCalculator.overlap": "Boarding dates overlap for this pet. Use separate date ranges.",
-  "ui.publicCalculator.estimateRules": "Estimate only. Boarding counts arrival and pickup days; other listed services are per visit. Times are preferences and do not change these rates. Confirm availability and final pricing separately."
+  "ui.publicCalculator.estimateRules": "Estimate only. Boarding counts arrival and pickup days; other listed services are per visit. Times are preferences and do not change these rates. Confirm availability and final pricing separately.",
+  "ui.publicCalculator.itemized": "Itemized costs"
 }

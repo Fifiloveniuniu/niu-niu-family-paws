@@ -1860,5 +1860,6 @@
   "ui.publicCalculator.endTime": "Huling oras (opsyonal)",
   "ui.publicCalculator.timeInvalid": "Ilagay ang dalawang oras; hindi maaaring mas maaga ang huli kaysa simula.",
   "ui.publicCalculator.overlap": "Nagkakapatong ang mga petsa ng boarding ng alagang ito. Pumili ng magkahiwalay na saklaw.",
-  "ui.publicCalculator.estimateRules": "Tantiya lamang. Kasama sa boarding ang araw ng dating at pagkuha; bawat pagbisita ang ibang serbisyo. Kahilingan lamang ang oras at hindi nito binabago ang mga presyo. Kumpirmahin nang hiwalay ang availability at huling presyo."
+  "ui.publicCalculator.estimateRules": "Tantiya lamang. Kasama sa boarding ang araw ng dating at pagkuha; bawat pagbisita ang ibang serbisyo. Kahilingan lamang ang oras at hindi nito binabago ang mga presyo. Kumpirmahin nang hiwalay ang availability at huling presyo.",
+  "ui.publicCalculator.itemized": "Mga detalye ng gastos"
 }

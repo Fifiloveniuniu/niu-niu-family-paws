@@ -1860,5 +1860,6 @@
   "ui.publicCalculator.endTime": "Giờ kết thúc (tùy chọn)",
   "ui.publicCalculator.timeInvalid": "Nhập cả hai giờ; giờ kết thúc không được trước giờ bắt đầu.",
   "ui.publicCalculator.overlap": "Ngày lưu trú của thú cưng này bị trùng. Chọn các khoảng ngày riêng.",
-  "ui.publicCalculator.estimateRules": "Giá tham khảo. Lưu trú tính cả ngày đến và đón; dịch vụ khác tính theo lần. Giờ chỉ là mong muốn, không đổi mức giá này. Cần xác nhận riêng chỗ trống và giá cuối cùng."
+  "ui.publicCalculator.estimateRules": "Giá tham khảo. Lưu trú tính cả ngày đến và đón; dịch vụ khác tính theo lần. Giờ chỉ là mong muốn, không đổi mức giá này. Cần xác nhận riêng chỗ trống và giá cuối cùng.",
+  "ui.publicCalculator.itemized": "Chi tiết chi phí"
 }

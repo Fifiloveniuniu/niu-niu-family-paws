@@ -1035,3 +1035,50 @@ body:has(.marketing-site) :is(.custom-select-options, .custom-date-options) {
   margin: 0;
   flex: none;
 }
+
+/* Center the complete rate groups; keep labels and amounts easy to scan. */
+.marketing-site .pricing-page .public-source-prices {
+  justify-items: center;
+  gap: 56px;
+}
+.marketing-site .pricing-page .public-source-prices > section:nth-of-type(n) {
+  width: min(100%, 760px);
+  margin-inline: auto;
+}
+.marketing-site .pricing-page .public-source-prices > section > h2 {
+  justify-content: center;
+  text-align: center;
+  margin-bottom: 24px;
+}
+.marketing-site .pricing-page .public-source-prices .public-price-scroll {
+  width: 100%;
+  margin-inline: auto;
+}
+.marketing-site .pricing-page .public-source-prices table {
+  width: 100%;
+  table-layout: auto;
+}
+.marketing-site .pricing-page .public-source-prices th {
+  padding: 12px 16px;
+  background: var(--marketing-surface);
+  border-bottom: 1px solid var(--marketing-border);
+}
+.marketing-site .pricing-page .public-source-prices tbody td {
+  padding: 16px;
+}
+.marketing-site .pricing-page .public-source-prices tbody tr + tr td {
+  border-top: 1px solid color-mix(in srgb, var(--marketing-border) 55%, transparent);
+}
+.marketing-site .pricing-page .public-source-prices td:nth-child(2) {
+  font-size: 16px;
+  font-weight: 600;
+}
+.marketing-site .pricing-page .public-source-prices > section > p {
+  margin-top: 16px;
+  line-height: 1.65;
+}
+@media (max-width: 560px) {
+  .marketing-site .pricing-page .public-source-prices :is(th, tbody td) {
+    padding: 12px 8px;
+  }
+}
