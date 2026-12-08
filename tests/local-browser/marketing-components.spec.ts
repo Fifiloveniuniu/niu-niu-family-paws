@@ -1,4 +1,4 @@
-import { test, expect, type Page } from '@playwright/test';
+import { test, expect, type Page, type Locator } from '@playwright/test';
 
 async function chooseCalculator(page: Page, label: string, value: string) {
   const field = page
@@ -616,4 +616,43 @@ test('dropdowns meet the navbar edge and retain their parent indicator', async (
       Math.abs((await indicator.boundingBox())!.x - (await parent.boundingBox())!.x),
     )
     .toBeLessThan(1);
+});
+
+test('estimate dialog combines pets and separate service ranges without duplicating pet details', async ({
+  page,
+}) => {
+  await page.goto('/pricing/?lang=en');
+  const opener = page.getByRole('button', { name: 'Build estimate', exact: true });
+  await opener.click();
+  const dialog = page.locator('.public-estimate-dialog');
+  const fillStay = async (scope: Locator, start: string, end: string) => {
+    await scope.getByLabel('Arrival date', { exact: true }).fill(start);
+    await scope.getByLabel('Pickup date', { exact: true }).fill(end);
+  };
+  const first = dialog.locator('.estimate-pet').first();
+  await first.getByLabel('Weight', { exact: true }).fill('8');
+  await fillStay(first, '2030-01-01', '2030-01-01');
+  const total = dialog.locator('.estimate-grand-total output');
+  const amount = async () => Number((await total.textContent())!.replace(/[^0-9.]/g, ''));
+  const base = await amount();
+  await first.getByRole('button', { name: 'Add service', exact: true }).click();
+  await expect(first.getByLabel('Weight', { exact: true })).toHaveCount(1);
+  const secondService = first.locator('.estimate-service').nth(1);
+  await fillStay(secondService, '2030-01-02', '2030-01-02');
+  await expect.poll(amount).toBe(base * 2);
+  await dialog.getByRole('button', { name: 'Add pet', exact: true }).click();
+  const second = dialog.locator('.estimate-pet').nth(1);
+  await second.getByLabel('Weight', { exact: true }).fill('8');
+  await fillStay(second, '2030-01-01', '2030-01-01');
+  await expect.poll(amount).toBe(base * 3);
+  await secondService.getByLabel('Arrival date', { exact: true }).fill('2030-01-01');
+  await expect(total).toHaveCount(0);
+  await expect(first).toContainText('Boarding dates overlap');
+  await first.getByRole('button', { name: 'Remove service 2', exact: true }).click();
+  await expect.poll(amount).toBe(base * 2);
+  await dialog.getByRole('button', { name: 'Done', exact: true }).click();
+  await expect(opener).toBeFocused();
+  await opener.click();
+  await expect(dialog.locator('.estimate-pet')).toHaveCount(2);
+  await expect.poll(amount).toBe(base * 2);
 });
