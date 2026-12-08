@@ -1,3 +1,7 @@
+## Softer Services backdrop — local, 2026-12-08
+
+Owner requested a better color and shape. Replaced Services' Sage Mist rounded rectangle with an asymmetric pebble-shaped Sky#d4ecfa backdrop, using existing tokens and preserving the approved pets/accents. Updated exported page-services.svg, design-system note and mobile review screenshot. Production build, formatting and headless Chrome Playwright editorial checks pass across1440/390px (all five illustrated introductions, root White and Services SVG export). Log /tmp/services-pebble-playwright.log. Keep Playwright-first testing, local servers, unrelated photo deletions and daytime publishing restriction.
+
 ## Playwright-first verification and final introduction consistency — local, 2026-12-08
 
 Owner now requests all UI testing in Playwright. Use headless Chrome for ongoing UI validation, including intermediate changes; this supersedes the earlier instruction reserving browser runs for PR submission. Keep local servers running; routine tests no longer need native Chrome automation.

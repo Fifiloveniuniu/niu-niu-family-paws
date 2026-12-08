@@ -167,13 +167,11 @@ test('all editorial pages have matched artwork and details keep deliberate spaci
       await expect(hero).toBeVisible();
       await expect(hero.locator('.marketing-page-artwork-' + kind)).toBeVisible();
       if (kind === 'services')
-        await expect(
-          hero.locator('.marketing-page-artwork-services > g > rect').first(),
-        ).toHaveAttribute('fill', '#d6edc3');
+        await expect(hero.locator('.services-art-backdrop')).toHaveAttribute('fill', '#d4ecfa');
       if (kind === 'services') {
         const asset = await page.request.get('/images/marketing/vectors/page-services.svg');
         expect(asset.ok()).toBe(true);
-        expect(await asset.text()).toContain('#d6edc3');
+        expect(await asset.text()).toContain('#d4ecfa');
         await hero.screenshot({ path: `docs/review/marketing-system/services-intro-${width}.png` });
       }
       const geometry = await hero.evaluate((node) => {

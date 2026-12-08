@@ -16,7 +16,12 @@ export default function MarketingPageArtwork({
       <g stroke={c.cocoa} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
         {kind === 'services' && (
           <>
-            <rect x="35" y="42" width="410" height="282" rx="100" fill={c.sageMist} stroke="none" />
+            <path
+              className="services-art-backdrop"
+              d="M62 176C40 106 96 51 172 48C232 14 350 28 395 87C455 112 465 203 427 266C391 329 301 334 233 318C162 343 71 313 54 253C42 221 49 197 62 176Z"
+              fill={c.sky}
+              stroke="none"
+            />
             <image
               href="/images/marketing/illustrations/playfulFriends.webp"
               x="40"
