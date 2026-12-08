@@ -78,7 +78,7 @@ export const backArtwork = {
   gingham: heart(292, 480, 0.8) + spark(390, 504, 25),
   sketchbook:
     paw(310, 497, 0.95) + p('M260 467Q310 441 360 467M254 452Q310 425 366 452', 'none', P, 7),
-  sweetheart: heart(570, 222, 1.8),
+  sweetheart: heart(710, 194, 1.8),
   oval: '',
   terrazzo: c(671, 502, 25, S) + spark(757, 492, 30) + c(834, 517, 13, P),
   spotlight: spark(714, 500, 35) + spark(809, 482, 17),
@@ -88,7 +88,7 @@ export const backArtwork = {
   groomer: pet('dog', 680, 504, 0.72) + brush(798, 482),
   feline: '',
   comfort: p('M687 470A42 42 0 1 0 720 526A34 34 0 0 1 687 470Z', G, 'none') + heart(779, 477, 0.7),
-  carousel: `<g transform="translate(550 255)">${p('M-80-60Q0-145 80-60Z', L, G, 4)}${p('M-65-54V65M65-54V65M-80 68Q0 100 80 68M0-96V-118', 'none', G, 5)}${paw(0, 8, 0.85)}</g>`,
+  carousel: `<g transform="translate(710 267)">${p('M-80-60Q0-145 80-60Z', L, G, 4)}${p('M-65-54V65M65-54V65M-80 68Q0 100 80 68M0-96V-118', 'none', G, 5)}${paw(0, 8, 0.85)}</g>`,
   folded:
     r(76, 444, 490, 114, L, 24) +
     p('M94 461L296 522Q320 537 344 522L548 461', 'none', G, 3) +

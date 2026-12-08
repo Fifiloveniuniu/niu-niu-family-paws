@@ -24,16 +24,16 @@ export function expandedCardDesigns(design) {
       {
         name: [76, 177, 126],
         suffix: [84, 246, 52],
-        logo: [756, 54, 220],
+        logo: [710, 55, 300],
         positions: row(84, 460),
-        artwork: circle(800, 420, 230, L),
+        artwork: circle(815, 455, 165, L),
       },
-      image('carePets', 550, 266, 450, 270),
+      image('carePets', 655, 365, 310, 185),
     ),
     atelier: make({
       name: [525, 164, 118, 'middle'],
       suffix: [525, 229, 50, 'middle'],
-      logo: [70, 280, 240],
+      logo: [70, 179, 240],
       positions: vertical(918, 180, 76),
       artwork:
         rect(367, 286, 450, 264, S, 65) +
@@ -56,13 +56,13 @@ export function expandedCardDesigns(design) {
     ),
     pebble: make(
       {
-        name: [76, 417, 128],
-        suffix: [84, 488, 50],
-        logo: [748, 320, 230],
-        positions: row(532, 125, 90),
-        artwork: rect(50, 50, 440, 230, L, 40),
+        name: [450, 220, 128],
+        suffix: [458, 290, 50],
+        logo: [68, 80, 330],
+        positions: row(458, 385, 108),
+        artwork: rect(70, 420, 315, 130, L, 40),
       },
-      image('sleepySpaniel', 73, 72, 405, 204),
+      image('sleepySpaniel', 85, 415, 285, 135),
     ),
     pawpath: make(
       {
@@ -97,23 +97,23 @@ export function expandedCardDesigns(design) {
     ),
     scallop: make(
       {
-        name: [76, 196, 128],
-        suffix: [84, 267, 52],
-        logo: [735, 45, 240],
-        positions: row(84, 463),
+        name: [76, 216, 128],
+        suffix: [84, 287, 52],
+        logo: [735, 55, 240],
+        positions: row(84, 365),
         artwork: path(
-          'M640 600V325Q680 245 720 325Q760 245 800 325Q840 245 880 325Q920 245 960 325Q1000 245 1050 325V600Z',
+          'M660 600V430Q699 370 738 430Q777 370 816 430Q855 370 894 430Q933 370 972 430Q1011 370 1050 430V600Z',
           S,
         ),
       },
-      image('bubblePoodle', 660, 320, 340, 240),
+      image('bubblePoodle', 710, 412, 250, 150),
     ),
     postage: make(
       {
         name: [453, 184, 124],
         suffix: [461, 255, 52],
         logo: [62, 78, 240],
-        positions: row(453, 416, 108),
+        positions: row(453, 345, 108),
         artwork:
           rect(44, 44, 962, 512, W) +
           path('M360 72V528', 'none', P, 3) +
@@ -131,13 +131,13 @@ export function expandedCardDesigns(design) {
     }),
     brushwork: make(
       {
-        name: [530, 174, 124, 'middle'],
-        suffix: [530, 242, 52, 'middle'],
-        logo: [62, 65, 190],
-        positions: row(490, 448, 110),
-        artwork: rect(65, 332, 270, 198, L, 44) + circle(953, 95, 34, S),
+        name: [76, 190, 124],
+        suffix: [84, 260, 52],
+        logo: [735, 60, 245],
+        positions: row(84, 365, 106),
+        artwork: rect(635, 350, 345, 205, L, 44) + circle(650, 86, 24, S),
       },
-      image('brushBuddy', 82, 343, 236, 175),
+      image('brushBuddy', 665, 363, 285, 185),
     ),
     bubblebath: make(
       {
@@ -266,20 +266,20 @@ export function expandedCardDesigns(design) {
     gingham: make(
       {
         front: W,
-        name: [76, 173, 125],
-        suffix: [84, 242, 52],
-        logo: [750, 64, 230],
-        positions: row(284, 492, 110),
-        artwork: rect(325, 305, 400, 140, L, 48),
+        name: [440, 205, 125],
+        suffix: [448, 275, 52],
+        logo: [80, 95, 300],
+        positions: row(448, 375, 108),
+        artwork: rect(85, 423, 290, 125, L, 40),
       },
-      image('cozyReading', 350, 285, 350, 170),
+      image('cozyReading', 100, 403, 260, 145),
     ),
     sketchbook: make({
       front: W,
-      name: [76, 218, 132],
-      suffix: [84, 288, 52],
-      logo: [745, 80, 235],
-      positions: row(84, 443),
+      name: [160, 238, 132],
+      suffix: [168, 308, 52],
+      logo: [600, 90, 260],
+      positions: row(168, 410),
       artwork:
         path(
           'M680 365Q790 320 890 370M690 394Q800 349 900 399M710 421Q820 376 920 426',
@@ -312,7 +312,7 @@ export function expandedCardDesigns(design) {
       name: [410, 246, 126],
       suffix: [418, 316, 52],
       logo: [92, 156, 250],
-      positions: row(414, 435, 110),
+      positions: row(418, 380, 110),
       artwork:
         path('M0 40L127 4Q140 0 146 13L174 62Q180 75 168 83L93 128Q80 135 71 123Z', P) +
         path('M866 600L962 511Q972 500 984 511L1050 570V600Z', S) +
@@ -358,13 +358,13 @@ export function expandedCardDesigns(design) {
     companion: make(
       {
         front: W,
-        name: [76, 188, 126],
-        suffix: [84, 258, 52],
-        logo: [755, 64, 225],
-        positions: row(84, 460, 105),
-        artwork: rect(610, 350, 390, 204, P, 44),
+        name: [440, 170, 126],
+        suffix: [448, 240, 52],
+        logo: [70, 149, 300],
+        positions: row(448, 490, 108),
+        artwork: rect(440, 300, 535, 165, P, 44),
       },
-      image('quietFriends', 634, 374, 342, 156, 20),
+      image('quietFriends', 460, 305, 495, 150, 20),
     ),
     groomer: make(
       {
@@ -382,19 +382,19 @@ export function expandedCardDesigns(design) {
         front: W,
         name: [525, 151, 124, 'middle'],
         suffix: [525, 220, 52, 'middle'],
-        logo: [70, 333, 210],
+        logo: [70, 194, 210],
         positions: row(365, 493, 117),
         artwork: rect(335, 275, 655, 205, L, 38),
       },
       image('threeCats', 360, 290, 620, 180),
     ),
     comfort: make({
-      name: [430, 158, 122],
-      suffix: [438, 227, 50],
+      name: [430, 210, 122],
+      suffix: [438, 280, 50],
       logo: [65, 60, 260],
-      positions: row(450, 447, 107),
+      positions: row(438, 375, 107),
       artwork:
-        path('M430 332H954', 'none', G, 3) +
+        path('M438 326H954', 'none', G, 3) +
         rect(85, 410, 270, 115, P, 52) +
         path('M105 450Q220 390 335 450M115 485Q220 455 325 485', 'none', G, 5) +
         heart(220, 375, 0.7),
@@ -418,17 +418,30 @@ export function expandedCardDesigns(design) {
     }),
     folded: make({
       front: W,
-      name: [76, 184, 126],
-      suffix: [84, 254, 52],
-      logo: [750, 67, 235],
-      positions: row(84, 452),
-      artwork: rect(628, 322, 365, 225, L, 10) + path('M642 338Q810 455 980 338', 'none', G, 3),
+      name: [155, 215, 126],
+      suffix: [163, 285, 52],
+      logo: [620, 85, 260],
+      positions: row(163, 375, 102),
+      artwork:
+        rect(735, 380, 245, 165, L, 16) +
+        path('M747 393Q858 480 968 393', 'none', G, 3) +
+        path(
+          'M826 433Q800 450 802 420Q805 398 827 414M888 433Q914 450 912 420Q909 398 887 414',
+          P,
+          G,
+          3,
+        ) +
+        circle(857, 437, 33, W) +
+        circle(845, 432, 3, C) +
+        circle(869, 432, 3, C) +
+        path('M852 446Q857 452 862 446M857 450V456', 'none', C, 3) +
+        paw(857, 505, 0.45),
     }),
     cloudnine: make({
       front: W,
       name: [525, 165, 124, 'middle'],
       suffix: [525, 235, 52, 'middle'],
-      logo: [70, 333, 210],
+      logo: [70, 194, 210],
       positions: row(370, 490, 116),
       artwork:
         circle(535, 344, 91, L) +

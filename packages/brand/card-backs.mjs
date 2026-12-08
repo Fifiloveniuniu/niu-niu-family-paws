@@ -90,7 +90,7 @@ const positions = {
   pocket: [64, 180, 326],
   gingham: [710, 265, 270],
   sketchbook: [680, 191, 310],
-  sweetheart: [80, 152, 300],
+  sweetheart: [260, 100, 300],
   oval: [512, 142, 324],
   terrazzo: [76, 194, 310],
   spotlight: [65, 220, 300],
@@ -100,7 +100,7 @@ const positions = {
   groomer: [68, 220, 296],
   feline: [210, 145, 320],
   comfort: [72, 196, 312],
-  carousel: [82, 156, 292],
+  carousel: [260, 104, 292],
   folded: [704, 264, 274],
   cloudnine: [64, 220, 300],
 };

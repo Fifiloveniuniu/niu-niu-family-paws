@@ -133,7 +133,7 @@ test('all design palettes keep print text readable against its background', asyn
   }
 });
 
-test('optional original logos retain an even vector border in every design', async () => {
+test('original logo vector borders stay even independently of typography', async () => {
   const { getCardElements } = await import('../packages/brand/render-card.mjs');
   for (const style of cardStyles) {
     const { renderBusinessCard } = await import('../packages/brand/render-card.mjs');
@@ -147,7 +147,9 @@ test('optional original logos retain an even vector border in every design', asy
       { logo, lora: '', nunito: '', licenses: '' },
       'en',
       style,
-      { logo: { visible: true } },
+      // Isolate the vector rim from unrelated system-font fallback text.
+      // Real embedded-font text/logo clearance is covered by Chrome in six languages.
+      { logo: { visible: true }, frontName: { visible: false }, frontSuffix: { visible: false } },
     );
     const mark = getCardElements(business, style).logo;
     const { data, info } = await sharp(Buffer.from(assets['front.svg']))
