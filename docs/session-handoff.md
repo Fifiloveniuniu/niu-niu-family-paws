@@ -1,3 +1,9 @@
+## Sign-in gate implemented — local, 2026-12-08
+
+`auth/require-app-sign-in` removes the DEV signed-out HouseCalendar preview entry (and its lazy import), so public visitors never render fixture calendars/workspaces. Known app routes including `/app` redirect to `/app/sign-in/` once Firebase confirms signed-out state, preserving a safe return destination. Existing verified admin/customer/employee role handling is unchanged; explicit logout removes the workspace. Build and six localhost headless Chrome cases pass:12 protected paths with a DOM mutation leak check/no private record reads, all six languages on phone, signed-in deep return/logout, and four sign-in busy/recovery themes. Capture:docs/review/signed-out-app-390.png. Path-based app view/dialog routing is next and still pending.
+
+Card layers below (bc89010 and391b669) are locally signed and fully validated but not yet submitted; plan is a focused stack with this auth layer and the path-routing layer, followed by protected merge/automatic release verification. Keep frontend/API/emulators running; preserve unrelated marketing-photo deletions.
+
 ## Numbered PDF design titles — 2026-12-08
 
 Latest owner export request implemented locally: every individual/collection PDF page has the same global design number and localized design name as the PNG contact sheet. Shared formatter/font choice prevents drift; individual download captures language before async work, and collection metadata lists all50 labels in order. Page is now288 ×366 points (extra header space); both faces remain252 ×144 points with18-point margins/gap. PDF/PNG output labels support all six languages. Build,118 units and all nine Chrome journeys pass; six localized pairs rendered with Poppler and visually checked. Final50-page labeled collection and all100 faces rendered/reviewed with Poppler; API/format pass. Signed delivery pending; proceed with the authorized routing/sign-in work now that all card comments are addressed.
