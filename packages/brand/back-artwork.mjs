@@ -42,8 +42,8 @@ export const backArtwork = {
   illustrated: heart(720, 474, 1.1) + spark(812, 502, 18),
   artist: paw(705, 500, 1.15) + spark(805, 483, 20),
   portrait:
-    `<circle cx="752" cy="257" r="92" fill="none" stroke="${G}" stroke-width="3"/>` +
-    pet('cat', 752, 270, 1.5),
+    `<circle cx="712" cy="250" r="92" fill="none" stroke="${G}" stroke-width="3"/>` +
+    pet('cat', 712, 263, 1.5),
   pop: pet('dog', 330, 260, 1.65),
   journey: pet('dog', 720, 500, 0.85) + spark(825, 482, 22),
   tangerine: c(310, 497, 28, P) + spark(380, 497, 23),

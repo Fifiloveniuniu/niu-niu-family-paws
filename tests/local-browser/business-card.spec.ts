@@ -153,9 +153,31 @@ for (const width of [1440, 390, 320]) {
         for (const face of document.querySelectorAll<SVGSVGElement>('.branding-card-face > svg')) {
           const logo = face.querySelector<SVGGElement>('[data-card-element="logo"]');
           if (!logo) continue;
-          const rim = logo.querySelector<SVGCircleElement>('circle:last-child')!;
+          const rim = logo.querySelector<SVGCircleElement>(':scope > circle:last-child')!;
           const bounds = rim.getBBox();
           const id = face.getAttribute('data-card-style');
+          const mark = rim.getBoundingClientRect();
+          const reference = ['feline', 'bubblebath', 'brushwork'].includes(id ?? '')
+            ? face.querySelector('[data-card-illustration]')
+            : id === 'atelier'
+              ? face.querySelector('[data-card-artwork] rect')
+              : ['pocket', 'gallery', 'halo', 'cloudnine'].includes(id ?? '')
+                ? face
+                : null;
+          if (reference) {
+            const target = reference.getBoundingClientRect();
+            const horizontal = id === 'brushwork';
+            const delta = horizontal
+              ? (mark.left + mark.right - target.left - target.right) / 2
+              : (mark.top + mark.bottom - target.top - target.bottom) / 2;
+            if (Math.abs(delta) > 1)
+              issues.push(
+                id +
+                  ': logo misses requested ' +
+                  (horizontal ? 'horizontal' : 'vertical') +
+                  ' center',
+              );
+          }
           if (
             bounds.x < 35 ||
             bounds.y < 30 ||
