@@ -1,3 +1,11 @@
+## Concise marketing titles and editorial polish — local, 2026-12-08
+
+Shortened marketing page/section titles across all six locales (Pricing, Our services, Family stories, Before your visit, Student gallery, Contact us); retained service/rate qualifiers. Navigation section labels reuse actual heading keys. Services dropdown now shares serviceContent with page sections, including Training; restored translated structural service IDs/kinds in es/tl/vi/ko to canonical values so artwork/anchors and the five offered sections stay consistent.
+
+About quotes now have larger inline opening/closing marks, existing licensed Lora medium italic type (upright Chinese/Korean), Caveat attribution and balanced responsive spacing. Quote typography is documented in Design system with a shared token. Language choices use decorative country flags aligned with native language names. Removed Experience portrait backdrops per latest owner request. Gallery introductions and Contact details center; service Pricing links are concise without arrows.
+
+Production build, formatting and diff checks pass. Four focused headless Chrome Playwright cases pass: responsive quotes, unboxed Experience portraits, all14 dropdown destinations across8pages/six languages, gallery/contact centering and Pricing links. Earlier active-batch flags and quote Design system checks also pass (see /tmp/marketing-quote-menu-final-playwright.log). Actual localhost4180 Playwright walkthrough verifies all eight public routes at1440/390 with no horizontal overflow; review images concise-{pricing,contact,about}-{1440,390}.png under docs/review/marketing-system. Keep local servers and unrelated deleted photos. No push/new PR during09:00–17:00 PST; these changes are local and hosted release remains unchanged.
+
 ## Distinct backdrops, rounded About and paired Services — local, 2026-12-08
 
 Owner requires unique illustration backdrops and found blush/orange too close. Final mapping: Home Butter Light#fff4d6; Services Sky#d4ecfa; About Rose Mist#ffdfd4; Pricing Sand#ead8bc; FAQ Lavender#e6d6f6; Contact Mint#bfe2cf. Page artwork shares one mapping; exported SVGs updated. Pricing's small tag stays white for separation. About's arch now rounds its lower corners with the existing24-unit Art radius while retaining its arched top. No new colors/business facts.

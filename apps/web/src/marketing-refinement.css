@@ -1460,3 +1460,149 @@ body:has(.marketing-site) :is(.custom-select-options, .custom-date-options) {
     height: 132px;
   }
 }
+
+/* Family voices use a quiet editorial serif from the licensed brand font library. */
+.marketing-site.public-page .story-quotes {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 40px 64px;
+  max-width: 1040px;
+  margin: 40px auto 0;
+}
+.marketing-site.public-page .story-quotes figure {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0;
+  text-align: center;
+  min-width: 0;
+}
+.marketing-site.public-page .story-quote-mark {
+  display: inline;
+  color: var(--marketing-furShade);
+  font-family: inherit;
+  font-size: 1em;
+  line-height: inherit;
+}
+.marketing-site.public-page .story-quotes blockquote {
+  font-family: var(--marketing-font-quote);
+  font-size: clamp(22px, 2.1vw, 28px);
+  font-weight: 500;
+  font-style: italic;
+  line-height: 1.65;
+  letter-spacing: -0.015em;
+  color: var(--marketing-ink);
+  max-width: 34ch;
+  padding: 0;
+  border: 0;
+  margin: 12px 0 0;
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+.marketing-site.public-page .story-quotes figcaption {
+  font-family: var(--marketing-font-note);
+  font-size: 24px;
+  font-weight: 500;
+  color: var(--marketing-furShade);
+  line-height: 1.25;
+  padding-top: 16px;
+  margin-top: auto;
+}
+.marketing-site.public-page .story-quotes figure:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+  width: calc((100% - 64px) / 2);
+  justify-self: center;
+}
+.marketing-site.public-page .story-quotes figure:only-child {
+  width: min(100%, 680px);
+}
+.marketing-site.public-page #family-stories .story-awaiting {
+  margin-inline: auto;
+  text-align: center;
+}
+.marketing-site.public-page #family-stories .story-empty-detail {
+  margin-inline: auto;
+}
+@media (max-width: 760px) {
+  .marketing-site.public-page .story-quotes {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 40px;
+    margin-top: 32px;
+  }
+  .marketing-site.public-page .story-quotes figure:last-child:nth-child(odd) {
+    width: 100%;
+  }
+}
+
+/* Original pet illustrations sit directly on the chapter surface. */
+.marketing-site .home-story .experience-portraits .experience-pet {
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.marketing-site .home-story .experience-pet svg > ellipse {
+  display: none;
+}
+
+.marketing-site.public-page:lang(zh) .story-quotes blockquote,
+.marketing-site.public-page:lang(ko) .story-quotes blockquote {
+  font-style: normal;
+}
+.marketing-header .marketing-language-menu .language-flag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 24px;
+  height: 24px;
+  vertical-align: middle;
+  font-family: 'Apple Color Emoji', 'Segoe UI Emoji', sans-serif;
+  font-size: 20px;
+  line-height: 1;
+}
+.marketing-language-menu .custom-select-options [role='option'] > span:first-child {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.marketing-language-menu .custom-select-rich-value > span:last-child,
+.marketing-language-menu
+  .custom-select-options
+  [role='option']
+  > span:first-child
+  > span:last-child {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+
+.marketing-site.public-page .photo-gallery > :is(.eyebrow, h2, .sample-explanation) {
+  width: 100%;
+  max-width: none;
+  margin-inline: auto;
+  text-align: center;
+}
+.marketing-site.public-page .contact-page .contact-details {
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 640px;
+  margin: 32px auto;
+  gap: 16px;
+  text-align: center;
+}
+.marketing-site.public-page .contact-details > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: transparent;
+  border: 0;
+  padding: 16px 0;
+}
+.marketing-site.public-page .contact-details dt {
+  justify-content: center;
+  text-align: center;
+}
+.marketing-site.public-page .contact-details dd {
+  width: 100%;
+  margin-inline: auto;
+  text-align: center;
+}

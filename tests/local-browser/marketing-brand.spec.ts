@@ -197,3 +197,22 @@ test('all public pages use shared readable typography and responsive composition
   }
   expect(errors).toEqual([]);
 });
+
+test('quote typography is documented in every language without crowding the guide', async ({
+  page,
+}) => {
+  await sign(page);
+  for (const width of [1440, 390, 320]) {
+    await page.setViewportSize({ width, height: 1000 });
+    for (const lang of ['en', 'zh', 'es', 'tl', 'vi', 'ko']) {
+      await page.goto(`/app/branding/guide/typography/?lang=${lang}`);
+      const specimens = page.locator('.marketing-guide-type figure');
+      await expect(specimens).toHaveCount(4);
+      await expect(specimens.last().locator('p')).toHaveCSS('font-family', /Paws Lora/);
+      await expect(specimens.last().locator('figcaption')).not.toContainText('ui.');
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(
+        true,
+      );
+    }
+  }
+});

@@ -1,8 +1,9 @@
+import { serviceContent } from './marketing-services';
 import MarketingPageArtwork, { MarketingDetailIcon } from './marketing-page-artwork';
 import { cardIcons, cardIconLicense } from '../../../packages/brand/card-icons.mjs';
 import business, { businessContacts } from './business-brand';
 import PublicPrices from './public-prices';
-import { localeFor, publicText, uiText, uiValue } from './i18n.ts';
+import { localeFor, publicText, uiText } from './i18n.ts';
 import { marketingPreview } from './marketing-preview';
 import { PhotoGallery, StoryQuotes } from './marketing-galleries';
 import { usePublicMarketingContent } from './public-marketing-content';
@@ -10,45 +11,6 @@ import { useTranslation } from 'react-i18next';
 import { CareSymbol } from './story-landscape';
 import { GardenBlossom } from './garden-art';
 
-export function serviceContent() {
-  const services: {
-    id: string;
-    name: string;
-    tag: string;
-    body: string;
-    note: string;
-    kind: 'day' | 'night' | 'grooming' | 'academy' | 'visit' | 'walk';
-  }[] = uiValue('ui.marketingPages.content1') as {
-    id: string;
-    name: string;
-    tag: string;
-    body: string;
-    note: string;
-    kind: 'day' | 'night' | 'grooming' | 'academy' | 'visit' | 'walk';
-  }[];
-  const offered = services.filter((service) => service.id !== 'daycare');
-  offered.splice(
-    2,
-    0,
-    {
-      id: 'drop-in',
-      name: uiText('ui.marketingPages.dropInVisits'),
-      tag: uiText('ui.marketingPages.aLittleCareRightAtHome'),
-      body: uiText('ui.marketingPages.visitsToProvideCareForYourPetsInTheir'),
-      note: uiText('ui.marketingPages.confirmCareTasksServiceAreaVisitLengthAvailabilityAnd'),
-      kind: 'visit' as const,
-    },
-    {
-      id: 'dog-walking',
-      name: uiText('ui.marketingPages.dogWalking'),
-      tag: uiText('ui.marketingPages.aWalkAndALittleCompany'),
-      body: uiText('ui.marketingPages.walksForYourDogWithCompanyAlongTheWay'),
-      note: uiText('ui.marketingPages.confirmYourDogSNeedsServiceAreaWalkLength'),
-      kind: 'walk' as const,
-    },
-  );
-  return offered;
-}
 export function ServiceSymbol({
   kind,
 }: {
@@ -145,10 +107,14 @@ export function ServicesPage() {
               <p>{service.body}</p>
               <p className="service-detail">{service.note}</p>
               <a className="text-link" href={service.id === 'training' ? '/academy/' : '/pricing/'}>
-                {service.id === 'training'
-                  ? uiText('ui.marketingPages.exploreTheAcademy')
-                  : uiText('ui.marketingPages.pricingUsefulDetails')}{' '}
-                ↗
+                {service.id === 'training' ? (
+                  <>
+                    {uiText('ui.marketingPages.exploreTheAcademy')}{' '}
+                    <span aria-hidden="true">↗</span>
+                  </>
+                ) : (
+                  uiText('ui.marketingShell.pricing')
+                )}
               </a>
             </div>
           </article>

@@ -131,11 +131,15 @@ export function StoryQuotes({
       {stories.map((story, index) => (
         <figure key={index}>
           <blockquote>
-            “
+            <span className="story-quote-mark" aria-hidden="true">
+              “
+            </span>
             {preview && publicText(story.quote, lang).length > 200
               ? publicText(story.quote, lang).slice(0, 200).trimEnd() + '…'
               : publicText(story.quote, lang)}
-            ”
+            <span className="story-quote-mark story-quote-mark-close" aria-hidden="true">
+              ”
+            </span>
           </blockquote>
           <figcaption>— {publicText(story.attribution, lang)}</figcaption>
         </figure>

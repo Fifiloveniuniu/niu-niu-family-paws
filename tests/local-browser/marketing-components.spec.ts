@@ -841,7 +841,7 @@ test('Services shows two items per desktop row and one on phones without overflo
 }) => {
   for (const width of [1440, 900, 390, 320]) {
     await page.setViewportSize({ width, height: 1000 });
-    for (const lang of ['en', 'zh']) {
+    for (const lang of ['en', 'zh', 'es', 'tl', 'vi', 'ko']) {
       await page.goto(`/services/?lang=${lang}`);
       const grid = page.locator('.service-guide-grid');
       const rows = await grid.locator(':scope > article').evaluateAll((nodes) =>
@@ -851,6 +851,13 @@ test('Services shows two items per desktop row and one on phones without overflo
         }),
       );
       expect(rows).toHaveLength(5);
+      const images = grid.locator('.service-illustration');
+      await expect(images).toHaveCount(5);
+      expect(
+        await images.evaluateAll((nodes) =>
+          nodes.every((node) => !node.getAttribute('src')?.includes('undefined')),
+        ),
+      ).toBe(true);
       if (width > 760) {
         expect(Math.abs(rows[0].y - rows[1].y)).toBeLessThan(2);
         expect(rows[1].x - rows[0].right).toBeGreaterThanOrEqual(39);
@@ -868,6 +875,249 @@ test('Services shows two items per desktop row and one on phones without overflo
       );
       if (lang === 'en' && [1440, 390].includes(width))
         await grid.screenshot({ path: `docs/review/marketing-system/services-grid-${width}.png` });
+    }
+  }
+});
+
+test('family quotes use a readable editorial serif with balanced responsive spacing', async ({
+  page,
+}) => {
+  // Isolated typography fixture; never publish sample testimonials to business content.
+  const quote = {
+    en: 'A test quote for checking readable lines, thoughtful spacing and a clear family attribution. '
+      .repeat(2)
+      .trim(),
+    zh: '这段测试引言用于检查字体、行距与署名的清晰度。'.repeat(4),
+  };
+  await page.route('**/marketing-content.json', (route) =>
+    route.fulfill({
+      json: {
+        version: 1,
+        stats: {},
+        studentStories: [],
+        spacePhotos: [],
+        studentPhotos: [],
+        testimonials: [1, 2, 3].map((number) => ({
+          approved: true,
+          quote,
+          attribution: { en: `Test family ${number}`, zh: `测试家庭 ${number}` },
+        })),
+      },
+    }),
+  );
+  for (const width of [1440, 390, 320]) {
+    await page.setViewportSize({ width, height: 1000 });
+    for (const lang of ['en', 'zh']) {
+      await page.goto(`/about/?lang=${lang}#family-stories`);
+      const stories = page.locator('#family-stories .story-quotes');
+      await expect(stories.locator('blockquote')).toHaveCount(3);
+      await page.evaluate(() => document.fonts.ready);
+      const first = stories.locator('blockquote').first();
+      await expect(first).toHaveCSS('font-family', /Paws Lora/);
+      await expect(first).toHaveCSS('font-style', lang === 'zh' ? 'normal' : 'italic');
+      await expect(first).toHaveCSS('font-weight', '500');
+      expect(
+        await first.evaluate((node) => parseFloat(getComputedStyle(node).fontSize)),
+      ).toBeGreaterThanOrEqual(22);
+      await expect(stories.locator('figcaption').first()).toHaveCSS('font-family', /Paws Caveat/);
+      await expect(first).toHaveText('“' + quote[lang as 'en' | 'zh'] + '”');
+      await expect(stories.locator('.story-quote-mark').first()).toHaveAttribute(
+        'aria-hidden',
+        'true',
+      );
+      for (const figure of await stories.locator('figure').all()) {
+        await expect(figure.locator('.story-quote-mark')).toHaveText(['“', '”']);
+        const alignment = await figure.locator('blockquote').evaluate((node) => {
+          const text = [...node.childNodes].find(
+            (child) => child.nodeType === Node.TEXT_NODE && child.textContent?.trim(),
+          )!;
+          const range = document.createRange();
+          range.setStart(text, 0);
+          range.setEnd(text, 1);
+          const firstTop = range.getBoundingClientRect().top;
+          const length = text.textContent!.length;
+          range.setStart(text, length - 1);
+          range.setEnd(text, length);
+          const lastTop = range.getBoundingClientRect().top;
+          const marks = [...node.querySelectorAll('.story-quote-mark')].map(
+            (mark) => mark.getBoundingClientRect().top,
+          );
+          return { firstTop, lastTop, marks };
+        });
+        expect(Math.abs(alignment.marks[0] - alignment.firstTop)).toBeLessThan(2);
+        expect(Math.abs(alignment.marks[1] - alignment.lastTop)).toBeLessThan(2);
+      }
+      const boxes = await stories.locator('figure').evaluateAll((nodes) =>
+        nodes.map((node) => {
+          const b = node.getBoundingClientRect();
+          return { left: b.left, right: b.right, top: b.top, bottom: b.bottom };
+        }),
+      );
+      if (width > 760) {
+        expect(Math.abs(boxes[0].top - boxes[1].top)).toBeLessThan(2);
+        const bounds = (await stories.boundingBox())!;
+        expect(
+          Math.abs((boxes[2].left + boxes[2].right) / 2 - bounds.x - bounds.width / 2),
+        ).toBeLessThan(2);
+      } else expect(boxes[1].top).toBeGreaterThan(boxes[0].bottom);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(
+        true,
+      );
+      if (lang === 'en' && [1440, 390].includes(width))
+        await page
+          .locator('#family-stories')
+          .screenshot({ path: `docs/review/marketing-system/family-quotes-${width}.png` });
+    }
+  }
+});
+
+test('experience portraits stay unboxed on the chapter surface', async ({ page }) => {
+  for (const width of [1440, 390, 320]) {
+    await page.setViewportSize({ width, height: 1000 });
+    await page.goto('/home/?lang=en#experience');
+    const scene = page.locator('.experience-scene');
+    await expect(page.locator('[data-cinema-enabled]')).toHaveAttribute('data-active-chapter', '2');
+    for (const species of ['dog', 'cat', 'rabbit']) {
+      const portrait = scene.locator('.experience-' + species);
+      await expect(portrait).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
+      await expect(portrait).toHaveCSS('border-top-width', '0px');
+      await expect(portrait.locator('svg > ellipse')).toHaveCSS('display', 'none');
+    }
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(
+      true,
+    );
+    if (width !== 320)
+      await page.screenshot({
+        path: `docs/review/marketing-system/experience-backdrops-${width}.png`,
+      });
+  }
+});
+
+test('language menu pairs every language name with its country flag', async ({ page }) => {
+  for (const width of [1440, 390]) {
+    await page.setViewportSize({ width, height: 1000 });
+    await page.goto('/pricing/?lang=en');
+    if (width < 760) await page.locator('.marketing-menu-toggle').click();
+    const menu = page.locator('.marketing-language-menu');
+    await expect(menu.locator('.custom-select-rich-value .language-flag')).toHaveText('🇺🇸');
+    const selectedCenters = await menu.locator('.custom-select-rich-value').evaluate((node) => {
+      const flag = node.querySelector('.language-flag')!.getBoundingClientRect();
+      const label = node
+        .querySelector('.language-flag')!
+        .nextElementSibling!.getBoundingClientRect();
+      return [flag.top + flag.height / 2, label.top + label.height / 2];
+    });
+    expect(Math.abs(selectedCenters[0] - selectedCenters[1])).toBeLessThan(1);
+    await menu.getByRole('combobox').click();
+    const choices = [
+      ['English', '🇺🇸'],
+      ['简体中文', '🇨🇳'],
+      ['Español', '🇪🇸'],
+      ['Tagalog', '🇵🇭'],
+      ['Tiếng Việt', '🇻🇳'],
+      ['한국어', '🇰🇷'],
+    ];
+    for (const [name, flag] of choices) {
+      const option = page.getByRole('option', { name, exact: true });
+      await expect(option.locator('.language-flag')).toHaveText(flag);
+      await expect(option.locator('.language-flag')).toHaveAttribute('aria-hidden', 'true');
+      const centers = await option
+        .locator('span')
+        .first()
+        .evaluate((node) => {
+          const flag = node.querySelector('.language-flag')!.getBoundingClientRect();
+          const label = node
+            .querySelector('.language-flag')!
+            .nextElementSibling!.getBoundingClientRect();
+          return [flag.top + flag.height / 2, label.top + label.height / 2];
+        });
+      expect(Math.abs(centers[0] - centers[1])).toBeLessThan(1);
+    }
+    await page.getByRole('option', { name: '简体中文', exact: true }).click();
+    await expect(page).toHaveURL(/lang=zh/);
+    if (width < 760 && !(await menu.isVisible()))
+      await page.locator('.marketing-menu-toggle').click();
+    await expect(menu.locator('.custom-select-rich-value .language-flag')).toBeVisible();
+    await expect(menu.locator('.custom-select-rich-value .language-flag')).toHaveText('🇨🇳');
+    await expect(menu.getByRole('combobox')).toHaveValue('简体中文');
+  }
+});
+
+test('every navigation dropdown label matches its destination section in all languages', async ({
+  page,
+}) => {
+  test.setTimeout(120_000);
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  for (const lang of ['en', 'zh', 'es', 'tl', 'vi', 'ko']) {
+    await page.goto(`/services/?lang=${lang}`);
+    const links = page.locator('.marketing-header .nav-submenu a');
+    await expect(links).toHaveCount(14);
+    const items = await links.evaluateAll((nodes) =>
+      nodes.map((node) => ({
+        href: (node as HTMLAnchorElement).href,
+        label: node.textContent!.replace(/\s+/g, ' ').trim(),
+      })),
+    );
+    const routes = [
+      '/home/',
+      '/services/',
+      '/pricing/',
+      '/spaces/',
+      '/about/',
+      '/faqs/',
+      '/contact/',
+      '/academy/',
+    ];
+    for (const route of routes) {
+      await page.goto(`${route}?lang=${lang}`);
+      await expect(page.locator('.marketing-header .nav-submenu a')).toHaveText(
+        items.map((item) => item.label),
+      );
+      for (const item of items.filter((entry) => new URL(entry.href).pathname === route)) {
+        const url = new URL(item.href);
+        expect(url.searchParams.get('lang')).toBe(lang);
+        const section = page.locator(url.hash);
+        await expect(section).toBeAttached();
+        await expect(section.locator('h1,h2').first()).toHaveAccessibleName(item.label);
+      }
+    }
+  }
+});
+
+test('gallery introductions and contact details center, and service pricing links stay concise', async ({
+  page,
+}) => {
+  for (const width of [1440, 390]) {
+    await page.setViewportSize({ width, height: 1000 });
+    for (const lang of ['en', 'zh']) {
+      for (const route of ['spaces', 'academy']) {
+        await page.goto(`/${route}/?lang=${lang}`);
+        const gallery = page.locator('.photo-gallery');
+        for (const title of await gallery.locator(':scope > .eyebrow, :scope > h2').all()) {
+          await expect(title).toHaveCSS('text-align', 'center');
+          const a = (await title.boundingBox())!;
+          const b = (await gallery.boundingBox())!;
+          expect(Math.abs(a.x + a.width / 2 - b.x - b.width / 2)).toBeLessThan(2);
+        }
+      }
+      await page.goto(`/contact/?lang=${lang}`);
+      const details = page.locator('.contact-details');
+      await expect(details).toHaveCSS('text-align', 'center');
+      for (const text of await details.locator('dt,dd').all())
+        await expect(text).toHaveCSS('text-align', 'center');
+      const list = (await details.boundingBox())!;
+      const content = (await page.locator('.contact-page').boundingBox())!;
+      expect(Math.abs(list.x + list.width / 2 - content.x - content.width / 2)).toBeLessThan(2);
+      await page.goto(`/services/?lang=${lang}`);
+      const pricing = (
+        await page.locator('.marketing-header nav .nav-dropdown > a[href^="/pricing/"]').innerText()
+      ).trim();
+      await expect(page.locator('.service-guide-copy a[href^="/pricing/"]')).toHaveText(
+        Array(4).fill(pricing),
+      );
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(
+        true,
+      );
     }
   }
 });

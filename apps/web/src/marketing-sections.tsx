@@ -1,3 +1,4 @@
+import { uiText } from './i18n';
 import { PreparationArtwork } from './marketing-page-artwork';
 import { useTranslation } from 'react-i18next';
 
@@ -63,7 +64,7 @@ export function CareStory() {
       </span>
       <div data-scroll-object="rise">
         <p className="eyebrow">{t('storyLabel')}</p>
-        <h2 id="care-story-title">{t('storyTitle')}</h2>
+        <h2 id="care-story-title">{uiText('ui.marketingShell.ourApproach')}</h2>
         <p>{t('storyBody')}</p>
       </div>
       <a className="text-link" href="/services/#prepare" data-scroll-object="rise">

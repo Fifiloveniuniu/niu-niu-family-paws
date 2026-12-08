@@ -53,6 +53,7 @@ body:has(.marketing-site) .custom-date-options {
   --marketing-font-body:
     -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
   --marketing-font-note: 'Paws Caveat', 'Kaiti SC', 'STKaiti', cursive;
+  --marketing-font-quote: 'Paws Lora', 'Songti SC', 'STSong', serif;
   --marketing-width: 1200px;
   --marketing-gutter: clamp(24px, 4vw, 48px);
   --marketing-section: clamp(48px, 7vw, 88px);

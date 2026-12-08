@@ -126,6 +126,21 @@ export default function MarketingBrandGuide({ topic = 'overview' }: { topic?: st
                 </code>
               </figure>
             ))}
+            <figure>
+              <figcaption>{uiText('ui.marketingTypography.quotes')}</figcaption>
+              <p
+                style={{
+                  fontFamily: tokens.fonts.quote,
+                  fontSize: '28px',
+                  lineHeight: 1.65,
+                  fontWeight: 500,
+                  fontStyle: ['zh', 'ko'].includes(i18n.language) ? 'normal' : 'italic',
+                }}
+              >
+                {c.sampleBody}
+              </p>
+              <code>22–28 px / 1.65 · 500 · italic / CJK upright</code>
+            </figure>
           </div>
           <p className="brand-visual-caption">
             {tokens.fonts.heading}
@@ -133,6 +148,8 @@ export default function MarketingBrandGuide({ topic = 'overview' }: { topic?: st
             {tokens.fonts.body}
             <br />
             {tokens.fonts.note}
+            <br />
+            {tokens.fonts.quote}
           </p>
         </>
       )}
