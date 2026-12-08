@@ -72,12 +72,22 @@ header.marketing-header:not([data-app-header]) {
   line-height: 1.6;
   margin-bottom: 28px;
 }
+.marketing-site .home-story .hero-message {
+  text-align: center;
+}
+.marketing-site .home-story .hero-message .home-lead {
+  margin-inline: auto;
+}
 .marketing-site .hero-actions {
   display: flex;
   align-items: center;
   justify-content: center;
   flex-wrap: wrap;
   gap: 12px 24px;
+  width: 100%;
+}
+.marketing-site .hero-actions > .button {
+  margin-inline: 0;
 }
 .marketing-site .hero-actions .text-link {
   display: inline-flex;

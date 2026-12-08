@@ -1,3 +1,7 @@
+## Corrected hero text/action center — local, 2026-12-08
+
+Owner clarified the button still looked right aligned. Centered the hero heading and introduction on the same axis as its action, gave the action row full column width, and cleared button inline margins. Build/format pass. Native Chrome preview remained on the owner's detached DevTools while they switched pages; final page paint review remains pending. Existing delivery restriction and unrelated deletions preserved.
+
 ## Centered homepage primary action — local, 2026-12-08
 
 Centered the sole Explore our care button within the hero introduction column at all widths. Build and scoped formatting pass. Local Chrome preview attempted; the active native window was the owner's detached DevTools, so final page paint review remains pending. Preserve delivery restriction, running servers and unrelated photo deletions.
