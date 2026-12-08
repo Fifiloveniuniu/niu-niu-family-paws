@@ -878,3 +878,22 @@ body:has(.marketing-site) :is(.custom-select-options, .custom-date-options) {
   color: var(--marketing-primaryHover);
   text-decoration: none;
 }
+
+/* Keep chapter navigation compact without reducing phone touch targets. */
+.marketing-site .home-story[data-cinema-enabled] .cinema-controls {
+  box-sizing: border-box;
+  height: 38px;
+  padding: 0 16px;
+}
+.marketing-site .home-story[data-cinema-enabled] .cinema-controls a {
+  min-height: 36px;
+}
+@media (max-width: 760px) {
+  .marketing-site .home-story[data-cinema-enabled] .cinema-controls {
+    height: 46px;
+    padding-inline: 8px;
+  }
+  .marketing-site .home-story[data-cinema-enabled] .cinema-controls a {
+    min-height: 44px;
+  }
+}

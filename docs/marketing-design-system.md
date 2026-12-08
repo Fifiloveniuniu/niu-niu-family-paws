@@ -72,3 +72,5 @@ Navbar hover uses transparent backgrounds, evergreen ink and the sliding indicat
 FAQ rows use charcoal18px/16px semibold questions,22px evergreen icons and aligned chevrons. Hover/open states change ink only; keyboard focus uses a2px evergreen outline. Answers align with question text, with1.7 line height and subtle separators.
 
 Desktop navbar dropdowns align exactly with the navbar’s bottom edge. A transparent pointer bridge spans the natural space below the indicator. The indicator stays under the parent item throughout its dropdown, including keyboard focus; compact navigation retains its existing placement.
+
+Homepage chapter controls are38px tall on desktop and46px on phones, with no vertical container padding. Previous/next targets remain44px tall on touch layouts; the progress track stays thin.

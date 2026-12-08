@@ -1,3 +1,7 @@
+## Compact homepage progress controls — local, 2026-12-08
+
+Branch `design/compact-home-progress` stacks on local navigation anchor2cb3173. Homepage chapter controls are now38px tall on desktop (previously58px) and46px on phones, with vertical padding removed. Phone previous/next targets retain44px height. Count, thin track, all chapters and cinematic movement remain. Build/format pass and actual localhost Chrome Next navigation visibly confirmed the compact bar. Pending delivery window rules and preserved original photo deletions are unchanged.
+
 ## Dropdown anchoring and indicator retention — local, 2026-12-08
 
 Branch `fix/navigation-dropdown-anchor` stacks on local rose-petal commit48970d2. Owner now wants dropdowns flush with the navbar bottom (supersedes the fixed12px menu offset) and the sliding indicator held under the parent while traversing its menu. Indicator targeting now resolves a dropdown ancestor for both pointer and keyboard targets. ResizeObserver measures the header edge and sets each desktop menu’s exact top/transparent pointer bridge; phone positioning is unchanged. Design system updated and a focused browser regression added for edge alignment and parent retention, pending the permitted submission boundary. Build/format pass; actual localhost Chrome keyboard walkthrough confirmed Services indicator stayed under Services when focused inside its dropdown and the dropdown meets the header edge. Keep all local focused layers; no pushes/new PRs09:00–17:00 PST. Preserve original photo deletions and running services.
