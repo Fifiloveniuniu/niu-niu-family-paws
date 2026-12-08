@@ -440,3 +440,13 @@
     width: calc(100vw - 16px);
   }
 }
+
+/* The calculator artwork follows its content, separated from the page's hero artwork. */
+.marketing-site .pricing-page .estimate-entry {
+  flex-direction: column;
+  gap: 24px;
+}
+.marketing-site .pricing-page .estimate-entry .pricing-calculator-artwork {
+  width: 120px;
+  height: 90px;
+}

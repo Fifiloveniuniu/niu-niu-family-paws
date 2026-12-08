@@ -106,3 +106,7 @@ Footer navigation is removed: the shared footer contains centered branding and c
 Progress controls use lighter scrim#00000073 (45% black opacity). The progress fill stays solid white and is excluded from cinematic inline gradient recoloring.
 
 Centered public-page heading containers span the full shared content width, avoiding residual left grid columns or left-aligned heading caps. Illustrated introductions stack text and artwork on that centerline. Paragraphs retain62ch reading widths with equal automatic margins; deliberately narrow pricing tables center independently.
+
+### Opening scenery and section alignment
+
+The opening arch uses Sky with White and Mint hills and a smaller Peach sun; original pet art remains the focus. Family-story headings and supporting links share the section center. Service entries rely on whitespace rather than dividers. Pricing's compact calculator artwork follows the estimate copy and action, separating it from the page-introduction artwork.

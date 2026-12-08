@@ -1323,3 +1323,48 @@ body:has(.marketing-site) :is(.custom-select-options, .custom-date-options) {
     width: min(100%, 260px);
   }
 }
+
+/* Airy opening scenery lets the warm original pet illustration be the focal point. */
+.marketing-site .home-story .hero-world .garden-leaves {
+  opacity: 0.78;
+}
+.marketing-site .home-story .hero-world .world-spark {
+  color: var(--marketing-primary);
+}
+.marketing-site .service-guide .section-heading,
+.marketing-site .service-guide-grid > article:nth-child(n) {
+  border: 0;
+}
+.marketing-site .service-guide .section-heading::before,
+.marketing-site .service-guide .section-heading::after {
+  border: 0;
+  background: none;
+}
+.marketing-site .home-story .home-stories .home-section-intro {
+  display: block;
+  grid-template-columns: minmax(0, 1fr);
+  width: 100%;
+  max-width: none;
+  text-align: center;
+  margin-inline: auto;
+}
+.marketing-site .home-story .home-stories .home-section-intro > :is(h2, p) {
+  text-align: center;
+  margin-inline: auto;
+}
+.marketing-site .home-story .home-stories .home-section-intro > h2 {
+  max-width: none;
+  width: 100%;
+}
+.marketing-site .home-story .home-stories .home-section-intro > p:not(.eyebrow) {
+  max-width: 62ch;
+}
+.marketing-site .home-story .home-stories .home-story-preview {
+  display: grid;
+  place-items: center;
+}
+.marketing-site .home-story .home-stories > .text-link {
+  justify-self: center;
+  text-align: center;
+  margin-inline: auto;
+}
