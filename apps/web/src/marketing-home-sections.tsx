@@ -1,3 +1,4 @@
+import business from './business-brand';
 import { localeFor, uiText } from './i18n.ts';
 import { easeOutExpo } from './marketing-easing';
 import { marketingPreview } from './marketing-preview';
@@ -107,7 +108,7 @@ export function HomeSpaces() {
       <div className="home-photo-pair">
         <figure data-space-photo="left">
           <img
-            src="/images/marketing/grooming.png"
+            src={business.graphics.grooming}
             alt={uiText('ui.marketingHomeSections.petGroomingAndCoatCare')}
             width="1049"
             height="1400"
@@ -117,7 +118,7 @@ export function HomeSpaces() {
         </figure>
         <figure data-space-photo="right">
           <img
-            src="/images/marketing/washing.png"
+            src={business.graphics.washing}
             alt={uiText('ui.marketingHomeSections.aGentleWashAndCoatCare')}
             width="1049"
             height="1400"

@@ -88,6 +88,7 @@ export function App({ initialPath = '/' }: { initialPath?: string } = {}) {
       operations: uiText('ui.operations.title'),
       'identity-access': uiText('ui.identityAccess.title'),
       'admin-pricing': uiText('ui.pricingAdmin.title'),
+      branding: uiText('ui.branding.tab'),
       'business-metrics': uiText('ui.metrics.title'),
       contact: t('contact'),
       spaces: uiText('ui.main.ourSpaces'),

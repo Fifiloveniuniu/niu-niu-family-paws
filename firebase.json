@@ -167,15 +167,6 @@
             "value": "no-store"
           }
         ]
-      },
-      {
-        "source": "/business-card/**",
-        "headers": [
-          {
-            "key": "Cache-Control",
-            "value": "no-cache"
-          }
-        ]
       }
     ],
     "rewrites": [

@@ -52,5 +52,9 @@
       "zh": "地址",
       "es": "Dirección"
     }
+  },
+  "graphics": {
+    "grooming": "/images/marketing/grooming.png",
+    "washing": "/images/marketing/washing.png"
   }
 }

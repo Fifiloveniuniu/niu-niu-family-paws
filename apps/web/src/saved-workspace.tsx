@@ -46,6 +46,8 @@ import './house-calendar.css';
 import './workspace.css';
 import './saved-workspace.css';
 import './tab-workspace.css';
+const Branding = React.lazy(() => import('./branding'));
+
 function WorkspaceClock({ zone, onChange }: { zone: string; onChange: (zone: string) => void }) {
   const t = useWorkspaceText();
   const zones = React.useMemo(
@@ -107,7 +109,7 @@ export default function SavedWorkspace({
     identityKey,
     scope,
     range,
-    active && view !== 'business-metrics',
+    active && view !== 'business-metrics' && view !== 'branding',
     view === 'balances' || view === 'admin-pricing',
   );
   const admin = data?.admin ?? initialAdmin;
@@ -282,6 +284,7 @@ export default function SavedWorkspace({
                   ? [
                       ['/app/pricing/', 'pricing', 'balance'],
                       ['/app/metrics/', 'businessMetrics', 'metrics'],
+                      ['/app/branding/', 'branding', 'palette'],
                     ]
                   : []),
                 ['/app/payments/', 'payments', 'balance'],
@@ -305,7 +308,11 @@ export default function SavedWorkspace({
                 >
                   <Icon name={icon as 'calendar' | 'balance' | 'customers' | 'metrics'} />
                   <span>
-                    {label === 'identity-access' ? uiText('ui.identityAccess.tab') : t(label)}
+                    {label === 'identity-access'
+                      ? uiText('ui.identityAccess.tab')
+                      : label === 'branding'
+                        ? uiText('ui.branding.tab')
+                        : t(label)}
                   </span>
                 </a>
               ))}
@@ -340,6 +347,14 @@ export default function SavedWorkspace({
                 <Profile onSaved={changed} />
               </div>
             )}
+            {view === 'branding' &&
+              (admin && !scope ? (
+                <React.Suspense fallback={<p role="status">{uiText('ui.branding.loading')}</p>}>
+                  <Branding />
+                </React.Suspense>
+              ) : (
+                <p role="alert">{t('denied')}</p>
+              ))}
             {view === 'identity-access' &&
               (admin && !scope ? <IdentityAccess /> : <p role="alert">{t('denied')}</p>)}
             {view === 'admin-pricing' &&
@@ -353,7 +368,8 @@ export default function SavedWorkspace({
             {view !== 'personal' &&
               view !== 'admin-pricing' &&
               view !== 'business-metrics' &&
-              view !== 'identity-access' && (
+              view !== 'identity-access' &&
+              view !== 'branding' && (
                 <>
                   {error && (
                     <div className="workspace-error" role="alert">

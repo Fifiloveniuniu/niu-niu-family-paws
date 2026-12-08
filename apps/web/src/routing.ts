@@ -17,6 +17,7 @@ export type RouteKind =
   | 'business-metrics'
   | 'identity-access'
   | 'admin-pricing'
+  | 'branding'
   | 'personal'
   | 'not-found';
 export type AppRoute = {
@@ -107,6 +108,7 @@ export function parseRoute(input: string): AppRoute {
     '/app/balances/': 'balances',
     '/app/payments/': 'payments',
     '/app/pricing/': 'admin-pricing',
+    '/app/branding/': 'branding',
     '/app/access/': 'identity-access',
     '/app/metrics/': 'business-metrics',
     '/app/account/profile/': 'personal',

@@ -1,31 +1,98 @@
-import { test, expect } from '@playwright/test';
+import { test, expect, type Page } from '@playwright/test';
+import { initializeApp, deleteApp } from 'firebase-admin/app';
+import { getAuth } from 'firebase-admin/auth';
 import business from '../../packages/brand/business.json' with { type: 'json' };
+import en from '../../apps/web/src/locales/en.json' with { type: 'json' };
+import zh from '../../apps/web/src/locales/zh.json' with { type: 'json' };
+import es from '../../apps/web/src/locales/es.json' with { type: 'json' };
 
+process.env.FIREBASE_AUTH_EMULATOR_HOST = '127.0.0.1:9099';
+const fixture = initializeApp({ projectId: 'demo-niu-niu' }, 'branding-browser-review');
+const auth = getAuth(fixture);
+const suffix = Date.now().toString(36);
+const identities = {
+  admin: `branding-admin-${suffix}@example.test`,
+  customer: `branding-customer-${suffix}@example.test`,
+  employee: `branding-employee-${suffix}@example.test`,
+};
+const uids: string[] = [];
+test.beforeAll(async () => {
+  for (const [role, email] of Object.entries(identities)) {
+    const user = await auth.createUser({ email, emailVerified: true });
+    uids.push(user.uid);
+    if (role !== 'customer') await auth.setCustomUserClaims(user.uid, { [role]: true });
+  }
+});
+test.afterAll(async () => {
+  await Promise.all(uids.map((uid) => auth.deleteUser(uid)));
+  await deleteApp(fixture);
+});
+async function sign(page: Page, email: string) {
+  await page.goto('/app/branding/?lang=en');
+  await page.evaluate(async (email) => {
+    // @ts-ignore Local Vite module.
+    const { auth } = await import('/apps/web/src/auth-client.ts');
+    if (auth.app.options.projectId !== 'demo-niu-niu' || auth.emulatorConfig?.port !== 9099)
+      throw Error('Demo only');
+    // @ts-ignore Local Vite helper.
+    const { GoogleAuthProvider, signInWithCredential } =
+      await import('/tests/helpers/browser-auth.ts');
+    const token =
+      [
+        { alg: 'none', typ: 'JWT' },
+        {
+          iss: 'https://accounts.google.com',
+          aud: 'demo-test',
+          sub: email,
+          email,
+          email_verified: true,
+          name: '[TEST] Branding review',
+        },
+      ]
+        .map((value) =>
+          btoa(JSON.stringify(value)).replaceAll('+', '-').replaceAll('/', '_').replaceAll('=', ''),
+        )
+        .join('.') + '.';
+    await signInWithCredential(auth, GoogleAuthProvider.credential(token));
+  }, email);
+}
 for (const width of [1440, 390]) {
-  test(`business card and shared contacts at ${width}px`, async ({ page }) => {
+  test(`administrator reviews and downloads branding at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 1000 });
     const errors: string[] = [];
     page.on('pageerror', (error) => errors.push(error.message));
-    await page.goto('/business-card/');
-    await expect(page.getByRole('heading', { level: 1 })).toContainText(business.name);
-    await expect(page.getByRole('img')).toHaveCount(2);
+    await sign(page, identities.admin);
+    await expect(page.locator('.branding-card-grid img')).toHaveCount(2);
     await page.waitForFunction(() =>
-      [...document.images].every((image) => image.complete && image.naturalWidth > 0),
+      [...document.querySelectorAll<HTMLImageElement>('.branding-card-grid img')].every(
+        (image) => image.complete && image.naturalWidth > 0,
+      ),
     );
+    if (width === 390) await page.locator('.marketing-menu-toggle').click();
+    await expect(page.getByRole('link', { name: 'Branding', exact: true })).toHaveAttribute(
+      'aria-current',
+      'page',
+    );
+    if (width === 390) await page.locator('.marketing-menu-toggle').click();
     const download = page.waitForEvent('download');
-    await page.getByRole('link', { name: 'Download back / 下载背面', exact: true }).click();
-    expect((await download).suggestedFilename()).toBe('back.svg');
-    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(
-      true,
-    );
+    await page.getByRole('button', { name: 'Download back SVG', exact: true }).click();
+    expect((await download).suggestedFilename()).toBe('niu-niu-business-card-back.svg');
     await page.screenshot({ path: `docs/review/business-card-${width}.png`, fullPage: true });
-    for (const language of ['en', 'zh', 'es']) {
-      await page.goto(`/contact/?lang=${language}`);
-      await expect(page.locator('.contact-details')).toContainText(business.contact.wechat);
-      await expect(page.locator('.brand-logo').first()).toHaveAttribute('src', business.logo);
-      await expect(page.locator('.cute-note').last()).toHaveText(
-        business.tagline[language as keyof typeof business.tagline],
-      );
+    await page.getByRole('tab', { name: 'Marketing assets', exact: true }).click();
+    await expect(page.locator('.branding-asset')).toHaveCount(3);
+    await page.getByRole('button', { name: 'Preview: Brand logo', exact: true }).click();
+    await expect(page.getByRole('dialog', { name: 'Brand logo', exact: true })).toBeVisible();
+    await page.reload();
+    await expect(page.getByRole('dialog', { name: 'Brand logo', exact: true })).toBeVisible();
+    await page.getByRole('dialog').getByRole('button', { name: 'Close', exact: true }).click();
+    await page.getByRole('tab', { name: 'Brand details', exact: true }).click();
+    await expect(page.locator('.branding-details')).toContainText(business.contact.wechat);
+    for (const [language, catalog] of Object.entries({ en, zh, es })) {
+      await page.goto(`/app/branding/?lang=${language}`);
+      await expect(
+        page.getByRole('tab', { name: catalog['ui.branding.card'], exact: true }),
+      ).toBeVisible();
+      await expect(page.locator('.branding-card-grid img')).toHaveCount(2);
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(
         true,
       );
@@ -33,3 +100,26 @@ for (const width of [1440, 390]) {
     expect(errors).toEqual([]);
   });
 }
+test('branding is unavailable to signed-out users, customers, employees and customer-view mode', async ({
+  page,
+}) => {
+  await page.goto('/app/branding/');
+  await expect(page.getByRole('link', { name: 'Sign in', exact: true })).toBeVisible();
+  await expect(page.locator('.branding-page')).toHaveCount(0);
+  for (const role of ['customer', 'employee'] as const) {
+    await sign(page, identities[role]);
+    await expect(page.locator('.saved-workspace, .portal-card').first()).toBeVisible();
+    await expect(page.locator('.branding-page')).toHaveCount(0);
+    await expect(page.getByRole('link', { name: 'Branding', exact: true })).toHaveCount(0);
+  }
+  await sign(page, identities.admin);
+  await expect(page.locator('.branding-page')).toBeVisible();
+  await page.goto('/app/branding/?asCustomer=branding-test-scope');
+  await expect(page.locator('.workspace-context')).toBeVisible();
+  await expect(page.locator('.branding-page')).toHaveCount(0);
+  await page.goto('/business-card/');
+  await expect(page.locator('.branding-page')).toHaveCount(0);
+  await expect(
+    page.getByRole('link', { name: 'Download front / 下载正面', exact: true }),
+  ).toHaveCount(0);
+});
