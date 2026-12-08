@@ -24,3 +24,5 @@ test-results-local/
 __pycache__/
 
 gha-creds-*.json
+
+output/business-card/

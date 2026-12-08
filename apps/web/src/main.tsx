@@ -1,3 +1,4 @@
+import business from './business-brand';
 import { DialogRouteErrors } from './dialog-routing';
 import { setAppearanceScope } from './theme-preferences';
 import useLanguageUrl from './use-language-url';
@@ -100,7 +101,7 @@ export function App({ initialPath = '/' }: { initialPath?: string } = {}) {
       login: uiText('ui.main.signIn'),
       'not-found': uiText('ui.main.pageNotFound'),
     };
-    document.title = names[page] + ' · Niu Niu Family Paws';
+    document.title = names[page] + ' · ' + business.name;
   }, [page, route.path, chinese, t]);
   React.useEffect(() => {
     const destination = route.path + (route.hash ?? '');
@@ -142,6 +143,7 @@ export function App({ initialPath = '/' }: { initialPath?: string } = {}) {
     ) : null;
   return (
     <>
+      <style>{`:root:not([data-ui-style]) { --md-primary: ${business.colors.forest}; --md-surface-container-low: ${business.colors.cream}; }`}</style>
       <DialogRouteErrors />
       {portal}
       {!appVisible && (

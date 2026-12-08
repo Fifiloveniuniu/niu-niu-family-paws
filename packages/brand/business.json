@@ -1,0 +1,56 @@
+{
+  "name": "Niu Niu Family Paws",
+  "legalName": "Niu Niu Family Paws Sitting LLC",
+  "website": "https://niu-niu-family-paws.web.app/home/",
+  "logo": "/images/marketing/logo.png",
+  "colors": {
+    "forest": "#31594c",
+    "cream": "#faf8f2",
+    "blush": "#ecc4b5"
+  },
+  "tagline": {
+    "en": "Little paws. A whole lot of love.",
+    "zh": "小小爪印，满满的爱。",
+    "es": "Patitas pequeñas. Muchísimo amor."
+  },
+  "contact": {
+    "wechat": "Ilikesunflower2017",
+    "phone": "",
+    "email": "",
+    "address": ""
+  },
+  "card": {
+    "services": {
+      "en": "Boarding · Grooming",
+      "zh": "宠物寄养 · 宠物美容",
+      "es": "Alojamiento · Peluquería"
+    },
+    "scan": {
+      "en": "Scan to visit our website",
+      "zh": "扫码访问网站",
+      "es": "Escanea para visitar la web"
+    }
+  },
+  "contactLabels": {
+    "wechat": {
+      "en": "WeChat",
+      "zh": "微信",
+      "es": "WeChat"
+    },
+    "phone": {
+      "en": "Phone",
+      "zh": "电话",
+      "es": "Teléfono"
+    },
+    "email": {
+      "en": "Email",
+      "zh": "邮箱",
+      "es": "Correo"
+    },
+    "address": {
+      "en": "Address",
+      "zh": "地址",
+      "es": "Dirección"
+    }
+  }
+}

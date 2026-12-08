@@ -3,6 +3,15 @@ import { createElement } from 'react';
 import { renderToString } from 'react-dom/server';
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 
+const business = JSON.parse(
+  await readFile(new URL('../packages/brand/business.json', import.meta.url), 'utf8'),
+);
+const htmlText = (value) =>
+  value.replace(
+    /[&<>"]/g,
+    (character) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[character],
+  );
+
 const publicPages = [
   ['/home/', 'Home'],
   ['/', 'Home'],
@@ -17,7 +26,10 @@ const publicPages = [
 ];
 
 function pageTitle(template, title) {
-  return template.replace(/<title>.*?<\/title>/, `<title>${title} · Niu Niu Family Paws</title>`);
+  return template.replace(
+    /<title>.*?<\/title>/,
+    `<title>${htmlText(title)} · ${htmlText(business.name)}</title>`,
+  );
 }
 
 function publicPageHtml(template, routePath, title, markup) {
