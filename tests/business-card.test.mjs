@@ -264,7 +264,10 @@ test('reverse contacts align with QR centers and QR uses the uninterrupted card 
       elements = getCardElements(business, id);
     assert.equal(elements.qr.background, design.palette.back, id + ' has no special QR field');
     if (['right', 'left', 'sideTitle', 'letterhead'].includes(design.backLayout)) {
-      const contactCenter = (elements.wechatValue.y + elements.phoneValue.y) / 2 - 16;
+      const contactCenter =
+        (elements.wechatValue.y + elements.phoneValue.y) / 2 -
+        16 -
+        (design.backContactOffsetY ?? 0);
       assert.equal(contactCenter, elements.qr.y + elements.qr.size / 2, id + ' vertical balance');
     }
     const rendered = await businessCardAssets(undefined, 'en', id);

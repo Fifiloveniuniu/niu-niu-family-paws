@@ -79,7 +79,7 @@ export const cardDesigns = {
     artwork: sweep,
   }),
   soft: design({
-    back: '#fbe9dd',
+    back: cream,
     ink: '#98513e',
     name: [525, 136, 96, 'middle'],
     suffix: [525, 190, 48, 'middle'],
@@ -141,7 +141,7 @@ export const cardDesigns = {
     artwork: '<path d="M0 0H92V600H0Z" fill="#ead8bc"/>',
   }),
   pop: design({
-    front: peach,
+    front: cream,
     back: '#ffffff',
     name: [525, 365, 130, 'middle'],
     suffix: [525, 432, 52, 'middle'],
@@ -170,7 +170,7 @@ export const cardDesigns = {
       '<path d="M0 65C215 30 421 99 440 298S280 567 0 528" fill="none" stroke="#b86549" stroke-width="44"/>',
   }),
   mosaic: design({
-    back: '#fbe9dd',
+    back: cream,
     name: [165, 207, 120],
     suffix: [173, 276, 52],
     logo: [570, 80, 250],
