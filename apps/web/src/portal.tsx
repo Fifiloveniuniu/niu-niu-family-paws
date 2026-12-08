@@ -3,7 +3,7 @@ import IconButton from './icon-button';
 import { englishCatalog, localeFor, type Language, uiText, uiValue } from './i18n.ts';
 import { useDropdownState } from './dropdown-state';
 import React from 'react';
-import { currentRoute, navigate, safeReturnTo } from './routing';
+import { currentRoute, navigate, safeReturnTo, routeUrl } from './routing';
 import {
   browserSessionPersistence,
   GoogleAuthProvider,
@@ -17,7 +17,6 @@ import { useTranslation } from 'react-i18next';
 import { apiJson, ApiError } from './api-client';
 import { auth } from './auth-client';
 import Customers from './customers';
-const HouseCalendar = React.lazy(() => import('./house-calendar'));
 const SavedWorkspace = React.lazy(() => import('./saved-workspace'));
 import './workspace.css';
 import Profile from './profile';
@@ -157,6 +156,11 @@ export default function Portal({
   }, [active]);
   const route = currentRoute();
   React.useEffect(() => {
+    if (!active || access !== 'signed-out' || route.kind === 'login') return;
+    const target = safeReturnTo(routeUrl());
+    navigate('/app/sign-in/' + (target ? '?returnTo=' + encodeURIComponent(target) : ''), true);
+  }, [active, access, route.path, route.search]);
+  React.useEffect(() => {
     if (active && access === 'employee' && !['login', 'personal'].includes(route.kind))
       navigate('/app/account/profile/', true);
   }, [access, route.path, active]);
@@ -184,8 +188,6 @@ export default function Portal({
     previewIdentity.current.adminUid = null;
   }
   if (access === 'admin') previewIdentity.current.adminUid = user?.uid || null;
-  const previewRoute =
-    import.meta.env.DEV && access === 'signed-out' && currentRoute().kind !== 'login';
   const [accountOpen, setAccountOpen] = useDropdownState(false);
   React.useEffect(() => {
     const outside = (event: PointerEvent) => {
@@ -238,37 +240,6 @@ export default function Portal({
         active={active}
         onLanguageChange={onLanguageChange}
         account={accountControls}
-      />
-    );
-  if (previewRoute)
-    return (
-      <HouseCalendar
-        identityEpoch={previewIdentity.current.epoch}
-        onLanguageChange={onLanguageChange}
-        account={
-          <a
-            className="hc-back"
-            href={
-              '/app/sign-in/?returnTo=' + encodeURIComponent(location.pathname + location.search)
-            }
-          >
-            {uiText('ui.portal.signIn')}
-          </a>
-        }
-        customers={
-          <section>
-            <h1>{uiText('ui.portal.customers')}</h1>
-            <p>{uiText('ui.portal.signInWithAnAdministratorAccountToManageCustomers')}</p>
-            <a
-              className="hc-manage"
-              href={
-                '/app/sign-in/?returnTo=' + encodeURIComponent(location.pathname + location.search)
-              }
-            >
-              {uiText('ui.portal.signIn')}
-            </a>
-          </section>
-        }
       />
     );
   return (

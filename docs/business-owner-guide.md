@@ -680,3 +680,8 @@ PDF 现将同一款名片的正反面放在同一页（正面在上、背面在�
 Every PDF design page uses the same number and localized title as the PNG contact sheet, in the same order. Individual PDFs retain the design’s collection number.
 
 每页 PDF 均显示与 PNG 对照图一致的款式编号和当前语言标题，顺序也保持一致。单独下载 PDF 时仍保留该款式在完整系列中的编号。
+
+
+Open an app link and sign in with Google to enter your workspace. After sign-in, the original page opens automatically. Signing out closes the workspace.
+
+打开应用链接后，请先使用 Google 登录；登录成功后会自动进入原来要打开的页面。退出登录后工作区会关闭。
