@@ -158,6 +158,16 @@ header.marketing-header:not([data-app-header]) {
   font-family: var(--marketing-font-body);
   font-weight: 600;
   font-size: 16px;
+  -webkit-text-fill-color: currentColor;
+}
+.marketing-site
+  .home-story.cinematic-story
+  .home-contact
+  .contact-status:is(:hover, :focus-visible) {
+  background: var(--marketing-primaryHover);
+  border-color: var(--marketing-primaryHover);
+  color: var(--marketing-white);
+  -webkit-text-fill-color: currentColor;
 }
 .marketing-site .home-story .home-contact .contact-bloom {
   color: var(--marketing-primary);
@@ -247,7 +257,7 @@ header.marketing-header:not([data-app-header]) {
   gap: 8px 24px;
   margin: 0 0 48px;
   padding: 16px 0;
-  border-block: 1px solid var(--marketing-border);
+  border: 0;
 }
 .marketing-site .marketing-topic-links a {
   display: inline-flex;
@@ -268,6 +278,53 @@ header.marketing-header:not([data-app-header]) {
   align-items: center;
   gap: clamp(32px, 6vw, 80px);
   padding: 48px 0;
+}
+.marketing-site .service-guide-grid > article:first-child {
+  border-top: 0;
+}
+.marketing-site .about-step-symbol {
+  display: grid;
+  place-items: center;
+  padding: 0;
+  background: var(--marketing-surface);
+  color: var(--marketing-primary);
+}
+.marketing-site .about-step-symbol > svg {
+  display: block;
+  width: 22px;
+  height: 22px;
+  margin: 0;
+  align-self: center;
+  justify-self: center;
+}
+.marketing-site :is(.trust-symbol, .metric-art) > svg {
+  display: block;
+  margin: 0;
+  justify-self: center;
+  align-self: center;
+}
+.marketing-site .pricing-page .public-source-prices > section:nth-of-type(n) {
+  border: 0;
+  padding-top: 16px;
+}
+.marketing-site .pricing-page .public-source-prices tbody td {
+  border-bottom: 0;
+}
+.marketing-site .pricing-page .price-calculator-result {
+  border-left: 0;
+  padding-left: 0;
+}
+.marketing-site .pricing-page .price-calculator-result dl > div {
+  border-bottom: 0;
+}
+.marketing-site .pricing-page .price-calculator-result dl > div:last-child {
+  border-top: 1px solid var(--marketing-border);
+  margin-top: 8px;
+  padding-top: 16px;
+  font-weight: 600;
+}
+.marketing-site .pricing-page .package-note {
+  border-top: 0;
 }
 .marketing-site .service-guide-grid .service-guide-art {
   width: 100%;
