@@ -151,7 +151,6 @@ export function PricingPage() {
       <section className="editorial-page pricing-page" data-scroll-scene>
         <div className="marketing-illustrated-heading">
           <div>
-            <p className="eyebrow">{uiText('ui.marketingPages.aLittleClarityBeforeYouPlan')}</p>
             <h1>{uiText('ui.marketingPages.goodPlansStartWithClarity')}</h1>
             <p className="page-lead">{uiText('ui.publicPrices.intro')}</p>
           </div>
@@ -165,9 +164,6 @@ export function PricingPage() {
         </nav>
         <PublicPrices />
         <aside id="boarding-packages" className="package-note">
-          <span className="cute-note">
-            {uiText('ui.marketingPages.forALittleMoreTimeTogether')}
-          </span>
           <h2>{uiText('ui.marketingPages.boardingPackages')}</h2>
           <p>{uiText('ui.publicPrices.packagesPending')}</p>
         </aside>
@@ -177,9 +173,7 @@ export function PricingPage() {
         id="cancellation-policy"
         data-scroll-scene
       >
-        <p className="eyebrow">{uiText('ui.marketingPages.whenPlansChange')}</p>
         <h2>{uiText('ui.marketingPages.cancellationPolicy')}</h2>
-        <p>{uiText('ui.marketingPages.theConfirmedBoardingCancellationTerms')}</p>
         <div className="policy-milestones">
           <article>
             <span className="policy-number">14</span>

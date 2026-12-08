@@ -37,7 +37,7 @@
   min-width: 0;
   color: var(--marketing-ink);
 }
-.marketing-site .price-calculator-fields :is(input, select) {
+.marketing-site .price-calculator-fields input:not(.custom-select-native) {
   display: block;
   width: 100%;
   min-width: 0;
@@ -50,7 +50,7 @@
   color: var(--marketing-ink);
   font: 400 16px/1.5 var(--marketing-font-body);
 }
-.marketing-site .price-calculator-fields :is(input, select):focus-visible {
+.marketing-site .price-calculator-fields input:not(.custom-select-native):focus-visible {
   outline: 3px solid var(--marketing-primary);
   outline-offset: 3px;
 }

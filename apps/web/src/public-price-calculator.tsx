@@ -1,4 +1,7 @@
 import './public-price-calculator.css';
+import Icon from './icons';
+import CustomSelect from './custom-select';
+import CustomDateInput from './custom-date-input';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { boardingRate, type PricingConfig } from '../../../packages/pricing/calculations';
@@ -68,6 +71,8 @@ export default function PublicPriceCalculator({
         : !selected
           ? t('categoryHelp')
           : null;
+  const holidayDates =
+    config?.holidays.filter((day) => quote && day >= arrival && day <= pickup).sort() ?? [];
   const matchedRateId =
     message || !config
       ? null
@@ -94,7 +99,7 @@ export default function PublicPriceCalculator({
         <div className="price-calculator-fields">
           <label>
             {t('pet')}
-            <select
+            <CustomSelect
               aria-label={t('pet')}
               value={species}
               onChange={(event) => {
@@ -107,18 +112,18 @@ export default function PublicPriceCalculator({
                   {speciesText(value)}
                 </option>
               ))}
-            </select>
+            </CustomSelect>
           </label>
           <label>
             {t('service')}
-            <select
+            <CustomSelect
               aria-label={t('service')}
               value={service}
               onChange={(event) => setService(event.target.value)}
             >
               <option value="boarding">{t('boarding')}</option>
               <option value="grooming">{t('grooming')}</option>
-            </select>
+            </CustomSelect>
           </label>
           {service === 'boarding' ? (
             <>
@@ -139,7 +144,7 @@ export default function PublicPriceCalculator({
               </label>
               <label>
                 {t('unit')}
-                <select
+                <CustomSelect
                   aria-label={t('unit')}
                   value={unit}
                   onChange={(event) => {
@@ -157,30 +162,27 @@ export default function PublicPriceCalculator({
                 >
                   <option value="lb">{t('pounds')}</option>
                   <option value="kg">{t('kilos')}</option>
-                </select>
+                </CustomSelect>
               </label>
               <label>
                 {t('arrival')}
-                <input
-                  type="date"
-                  value={arrival}
-                  onChange={(event) => setArrival(event.target.value)}
-                />
+                <CustomDateInput aria-label={t('arrival')} value={arrival} onChange={setArrival} />
               </label>
               <label>
                 {t('pickup')}
-                <input
-                  type="date"
+                <CustomDateInput
+                  aria-label={t('pickup')}
+                  placeholder="YYYY-MM-DD"
                   min={arrival || undefined}
                   value={pickup}
-                  onChange={(event) => setPickup(event.target.value)}
+                  onChange={setPickup}
                 />
               </label>
             </>
           ) : (
             <label className="price-calculator-wide">
               {t('category')}
-              <select
+              <CustomSelect
                 aria-label={t('category')}
                 value={selected?.id ?? ''}
                 onChange={(event) => setCategory(event.target.value)}
@@ -191,7 +193,7 @@ export default function PublicPriceCalculator({
                     {priceName(rate, i18n.language)}
                   </option>
                 ))}
-              </select>
+              </CustomSelect>
             </label>
           )}
         </div>
@@ -231,6 +233,22 @@ export default function PublicPriceCalculator({
                     </div>
                   ))}
                 </dl>
+              )}
+              {service === 'boarding' && holidayDates.length > 0 && (
+                <p className="price-calculator-holidays">
+                  <Icon name="calendar" />
+                  {t('holiday')}:{' '}
+                  {holidayDates
+                    .map((day) =>
+                      new Intl.DateTimeFormat(localeFor(i18n.language), {
+                        month: 'short',
+                        day: 'numeric',
+                        year: 'numeric',
+                        timeZone: 'UTC',
+                      }).format(new Date(day + 'T00:00:00Z')),
+                    )
+                    .join(' · ')}
+                </p>
               )}
               {service === 'grooming' && selected && <p>{priceName(selected, i18n.language)}</p>}
             </>
