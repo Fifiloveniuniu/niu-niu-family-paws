@@ -24,6 +24,8 @@ test('standalone SVG QR opens the configured website at print and reduced sizes'
   assert.match(assets['front.svg'], /width="3.5in" height="2in"/);
   assert.match(assets['front.svg'], /data:image\/png;base64,/);
   assert.match(assets['front.svg'], /data:font\/ttf;base64,/);
+  assert.match(assets['front.svg'], /ISC License/);
+  assert.match(assets['back.svg'], /Simple Icons/);
 });
 
 test('config changes regenerate contact text and QR destination with safe XML escaping', async () => {

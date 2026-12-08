@@ -309,11 +309,11 @@ export function expandedCardDesigns(design) {
       logo: [740, 95, 250],
       positions: row(84, 448),
       artwork:
-        path('M0 40L140 0L180 75L80 135Z', P) +
-        path('M866 600L972 500L1050 570V600Z', S) +
+        path('M0 40L127 4Q140 0 146 13L174 62Q180 75 168 83L93 128Q80 135 71 123Z', P) +
+        path('M866 600L962 511Q972 500 984 511L1050 570V600Z', S) +
         circle(40, 495, 16, G) +
         rect(680, 40, 48, 19, S, 9) +
-        path('M570 550L602 518L633 551Z', P),
+        path('M579 551Q570 550 577 542L595 523Q602 516 609 523L627 543Q634 551 624 551Z', P),
     }),
     spotlight: make(
       {

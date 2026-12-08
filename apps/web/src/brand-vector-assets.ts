@@ -1,10 +1,12 @@
 import { cardDesigns } from '../../../packages/brand/card-designs.mjs';
-import { cardIcons } from '../../../packages/brand/card-icons.mjs';
+import { cardIcons, cardIconLicense } from '../../../packages/brand/card-icons.mjs';
 import business from './business-brand';
 import { uiText, resolveLanguage } from './i18n';
 const uri = (body: string, viewBox: string) =>
   'data:image/svg+xml;charset=utf-8,' +
-  encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${viewBox}">${body}</svg>`);
+  encodeURIComponent(
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${viewBox}">${body}<metadata>${cardIconLicense.replaceAll('&', '&amp;').replaceAll('<', '&lt;')}</metadata></svg>`,
+  );
 export const vectorAssets: Record<string, string> = {};
 for (const [id, body] of Object.entries(cardIcons))
   vectorAssets['icon:' + id] = uri(
