@@ -273,57 +273,29 @@ export function PricingCalculatorArtwork() {
 /** Small preparation scenes, drawn with the shared brand palette. */
 export function PreparationArtwork({ kind }: { kind: number }) {
   const c = tokens.colors;
+  const scene = [
+    { image: 'sleepySpaniel', backdrop: c.butterLight },
+    { image: 'careHands', backdrop: c.sky },
+    { image: 'kittenYarn', backdrop: c.roseMist },
+    { image: 'puppyMail', backdrop: c.lavender },
+  ][kind - 1];
+  if (!scene) return null;
   return (
-    <svg viewBox="0 0 180 130" className="preparation-artwork" aria-hidden="true" focusable="false">
-      <ellipse cx="90" cy="116" rx="70" ry="7" fill={c.mint} opacity=".45" />
-      <g stroke={c.primary} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-        {kind === 1 && (
-          <>
-            <path d="M103 25h37l9 75h-55Z" fill={c.peach} />
-            <path d="M108 25v-8h27v8M103 41h37" fill="none" />
-            <path d="M113 64q8-13 16 0-8 14-16 0Z" fill={c.white} />
-            <path d="M25 85h76l-9 25H34Z" fill={c.sky} />
-            <ellipse cx="63" cy="85" rx="38" ry="8" fill={c.white} />
-            <path d="m44 84 6-4m9 6 5-6m10 5 6-4" stroke={c.cocoa} />
-            <path d="M33 60q-8-10 0-20m14 18q-7-9 0-17" fill="none" />
-          </>
-        )}
-        {kind === 2 && (
-          <>
-            <path d="m40 28 64-6 9 86-64 6Z" fill={c.sky} />
-            <rect x="56" y="20" width="66" height="91" rx="8" fill={c.white} />
-            <rect x="72" y="14" width="34" height="14" rx="5" fill={c.mint} />
-            <path d="M69 79h39M69 91h27" fill="none" />
-            <path d="M89 44q-13-13-18-2t18 25q28-16 18-25t-18 2Z" fill={c.peach} />
-            <path d="m130 66 9-3 14 38-9 3Z" fill={c.butter} />
-            <path d="m144 104 6 8 3-11" fill={c.white} />
-          </>
-        )}
-        {kind === 3 && (
-          <>
-            <path d="M29 65q5-12 19-12h85q19 0 19 17v35H29Z" fill={c.sky} />
-            <path d="M29 78h123M41 91h99" stroke={c.white} />
-            <path d="M49 53V35q0-13 13-13h57q13 0 13 13v18" fill={c.mint} />
-            <path d="m69 40 10-10 10 10-10 10Z" fill={c.white} />
-            <path
-              d="M57 101q-11-8-15 0t7 12q7 9 14 0l21-8q10 5 13-4t-9-12q-9-7-14 2Z"
-              fill={c.peach}
-            />
-            <path d="M120 29q7-17 17-10t-6 18" fill="none" />
-          </>
-        )}
-        {kind === 4 && (
-          <>
-            <rect x="31" y="46" width="119" height="65" rx="16" fill={c.peach} />
-            <path d="M69 46V34q0-14 15-14h15q15 0 15 14v12" fill="none" />
-            <path d="M49 111V75q0-16 20-16t20 16v36" fill={c.white} />
-            <path d="M59 72v27m10-27v27m10-27v27M105 66h25m-25 13h25" fill="none" />
-            <path d="m132 89 19 3-3 26-19-3Z" fill={c.sky} />
-            <circle cx="141" cy="98" r="2" fill={c.primary} stroke="none" />
-            <path d="M137 92q-8-16-15-13" fill="none" />
-          </>
-        )}
-      </g>
+    <svg viewBox="0 0 240 180" className="preparation-artwork" aria-hidden="true" focusable="false">
+      <path
+        d="M29 104C14 65 48 28 97 27c44-18 105 6 113 51 21 47-17 80-68 77-53 17-110-3-113-51Z"
+        fill={scene.backdrop}
+      />
+      <image
+        href={`/images/marketing/illustrations/${scene.image}.webp`}
+        x="18"
+        y="18"
+        width="204"
+        height="144"
+        preserveAspectRatio="xMidYMid meet"
+      />
+      <path d="m201 32 3 8 8 3-8 3-3 8-3-8-8-3 8-3Z" fill={c.gold} />
+      <circle cx="33" cy="137" r="4" fill={c.peach} />
     </svg>
   );
 }
