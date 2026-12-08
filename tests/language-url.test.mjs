@@ -18,13 +18,16 @@ test('language query parameters preserve filters, records and anchors', () => {
   assert.deepEqual(parseRoute(url), {
     kind: 'balances',
     path: '/app/balances/',
-    search: '?customer=c1&pet=Mochi',
+    search: '?panel=balances&customer=c1&pet=Mochi',
     hash: '#statement',
     language: 'zh',
   });
 });
 test('legacy and sign-in return links retain the URL language', () => {
-  assert.equal(canonicalUrl('/?lang=zh#/balances?pet=Mochi'), '/app/balances/?pet=Mochi&lang=zh');
+  assert.equal(
+    canonicalUrl('/?lang=zh#/balances?pet=Mochi'),
+    '/app/balances/current/?pet=Mochi&lang=zh',
+  );
   assert.equal(
     canonicalUrl('/?lang=zh#/cancellation-policy'),
     '/pricing/?lang=zh#cancellation-policy',

@@ -35,12 +35,13 @@ for (const [language, width, reason] of [
       );
     expect(links).toEqual([
       '/app/calendar/',
-      '/app/balances/',
+      '/app/balances/current/',
       '/app/customers/',
-      '/app/pricing/',
+      '/app/pricing/boarding/',
       '/app/metrics/',
       '/app/payments/',
-      '/app/access/',
+      '/app/access/accounts/',
+      '/app/branding/cards/',
     ]);
     await page.locator('.iam-account .iam-row-actions button').first().click();
     const field = page.getByRole('textbox', { name: reason, exact: true });

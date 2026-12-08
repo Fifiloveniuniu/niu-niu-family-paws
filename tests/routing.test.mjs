@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { canonicalUrl, parseRoute, safeReturnTo } from '../apps/web/src/routing.ts';
 test('canonical routes upgrade old public and app links without losing pet scope', () => {
-  assert.equal(canonicalUrl('/#/balances?pet=Mochi'), '/app/balances/?pet=Mochi');
+  assert.equal(canonicalUrl('/#/balances?pet=Mochi'), '/app/balances/current/?pet=Mochi');
   assert.equal(canonicalUrl('/#services'), '/home/#services');
   assert.equal(canonicalUrl('/home/#about'), '/home/#about');
   assert.equal(parseRoute('/home/#faq').hash, '#faq');
@@ -27,7 +27,7 @@ test('record paths resolve stable identifiers and reject unknown route shapes', 
   assert.equal(parseRoute('/services/').kind, 'services');
 });
 test('sign-in return destinations remain in known app routes', () => {
-  assert.equal(safeReturnTo('/app/balances/?pet=p123'), '/app/balances/?pet=p123');
+  assert.equal(safeReturnTo('/app/balances/?pet=p123'), '/app/balances/current/?pet=p123');
   for (const value of [
     'https://evil.test/',
     '//evil.test/',

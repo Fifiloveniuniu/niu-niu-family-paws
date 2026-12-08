@@ -1,3 +1,4 @@
+import { currentRoute, updateQuery } from './routing';
 import type { HolidayCatalog } from '../../../packages/pricing/holiday-catalog';
 import { useDialogState, DIALOG_PENDING } from './dialog-routing';
 import PriceNameEditor from './price-name-editor';
@@ -488,7 +489,13 @@ export default function AdminPricing() {
   const [config, setConfig] = React.useState<PricingConfig | null>(null),
     [loading, setLoading] = React.useState(true),
     [error, setError] = React.useState('');
-  const [kind, setKind] = React.useState<PriceRate['kind']>('boarding');
+  const requestedCategory = new URLSearchParams(currentRoute().search).get('category');
+  const kind: PriceRate['kind'] =
+    requestedCategory === 'package' ||
+    requestedCategory === 'service' ||
+    requestedCategory === 'addon'
+      ? requestedCategory
+      : 'boarding';
   const [editor, setEditor] = useDialogState<false | { existing?: PriceRate; holidays?: boolean }>(
     'price',
     false,
@@ -548,7 +555,7 @@ export default function AdminPricing() {
             <SegmentedTabs
               label={t('categories')}
               value={kind}
-              onChange={setKind}
+              onChange={(category) => updateQuery({ category })}
               items={(['boarding', 'package', 'service', 'addon'] as const).map((value) => ({
                 value,
                 label: t(value),

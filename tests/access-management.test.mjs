@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { projectAccess, accessKey } from '../apps/api/src/access-management.ts';
-import { parseRoute, safeReturnTo } from '../apps/web/src/routing.ts';
+import { parseRoute, safeReturnTo, canonicalUrl } from '../apps/web/src/routing.ts';
 const user = {
   uid: 'person',
   email: 'person@example.test',
@@ -49,6 +49,6 @@ test('access and invitation return links retain language and flags without crede
     '/app/access/?lang=zh&section=invitations',
     '/app/account/profile/?lang=es&dialog.access-accept=true',
   ])
-    assert.equal(safeReturnTo(path), path);
+    assert.equal(safeReturnTo(path), canonicalUrl(path));
   assert.equal(parseRoute('/app/access/').kind, 'identity-access');
 });

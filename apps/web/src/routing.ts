@@ -1,3 +1,4 @@
+import { canonicalAppUrl, readAppUrl } from './app-url-state.ts';
 import { urlLanguage, withLanguage, withoutLanguage } from './language-url.ts';
 export type RouteKind =
   | 'home'
@@ -66,28 +67,25 @@ export function canonicalUrl(input: string) {
   if (url.pathname.replace(/\/+$/, '') === '/cancellation-policy')
     return '/pricing/' + url.search + '#cancellation-policy';
   const path = url.pathname === '/' ? '/' : url.pathname.replace(/\/+$/, '') + '/';
-  return (
-    (path === '/app/operations/' ||
-    path === '/app/settings/' ||
-    path.startsWith('/app/settings/locations/')
-      ? '/app/calendar/'
-      : path === '/'
-        ? '/home/'
-        : path === '/app/'
-          ? '/app/calendar/'
-          : path) +
-    url.search +
-    url.hash
+  const state = readAppUrl(path + url.search + url.hash);
+  const retired =
+    state.basePath === '/app/operations/' ||
+    state.basePath === '/app/settings/' ||
+    state.basePath.startsWith('/app/settings/locations/');
+  if (retired) return canonicalAppUrl('/app/calendar/?' + state.params + state.hash);
+  return canonicalAppUrl(
+    (path === '/' ? '/home/' : path === '/app/' ? '/app/calendar/' : path) + url.search + url.hash,
   );
 }
 export function parseRoute(input: string): AppRoute {
   const url = new URL(canonicalUrl(input), 'https://family-paws.invalid');
   const language = urlLanguage(url.href);
-  url.searchParams.delete('lang');
-  const path = url.pathname;
+  const state = readAppUrl(url.href);
+  state.params.delete('lang');
+  const path = state.basePath;
   const base = {
     path,
-    search: url.search,
+    search: state.params.size ? '?' + state.params : '',
     ...(language ? { language } : {}),
     ...(url.hash ? { hash: url.hash } : {}),
   };
@@ -174,11 +172,15 @@ export function closeRecord(parent: string) {
   else navigate(parent, true);
 }
 export function updateQuery(values: Record<string, string | null | undefined>) {
-  const queryParameters = new URLSearchParams(location.search);
+  const state = readAppUrl(location.href);
+  const queryParameters = state.params;
   for (const [key, value] of Object.entries(values)) {
     if (value === null || value === undefined || value === '' || value === 'all')
       queryParameters.delete(key);
     else queryParameters.set(key, value);
   }
-  return navigate(location.pathname + (queryParameters.size ? '?' + queryParameters : ''), true);
+  return navigate(
+    state.basePath + (queryParameters.size ? '?' + queryParameters : '') + state.hash,
+    true,
+  );
 }

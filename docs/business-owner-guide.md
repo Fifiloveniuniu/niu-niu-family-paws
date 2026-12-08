@@ -1,3 +1,9 @@
+## Shareable app tabs — 2026-12-08
+
+App tabs now have direct paths. For example, Pricing → Services uses `/app/pricing/service/`, Balances → Activity uses `/app/balances/activity/`, and Branding → Style guide uses `/app/branding/guide/`. Refreshing or sharing a link preserves its tab. Older links still work. Language and search filters may remain after `?`. Signed-out visitors must sign in before seeing the workspace, then return to the requested page.
+
+应用内标签现在使用独立路径，例如服务价格 `/app/pricing/service/`、余额活动 `/app/balances/activity/`、品牌风格指南 `/app/branding/guide/`。刷新或分享链接会保留所选标签，旧链接仍可使用。语言和筛选条件可以保留在问号后。未登录时先登录，再返回原页面。
+
 ## Booking calendar controls — 2026-11-25
 
 In Add booking → Choose a room, **Hide unavailable rooms** is checked by default in the control row, after the timezone. Uncheck it to see unavailable rooms and their houses again. Your available selected room stays selected. The checkbox supports Tab and Space. Calendar corners remain rounded while scrolling, and the dates stay visible.

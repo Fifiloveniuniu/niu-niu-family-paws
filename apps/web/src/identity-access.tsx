@@ -843,7 +843,7 @@ function ShareInvitation({
         </p>
         <p>
           {text('shareDestination')}{' '}
-          <a href="/app/account/profile/?dialog.access-accept=true">{text('acceptInvitation')}</a>
+          <a href="/app/account/profile/dialogs/access-accept/true/">{text('acceptInvitation')}</a>
         </p>
         <div className="iam-actions">
           <Button

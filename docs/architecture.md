@@ -1,3 +1,9 @@
+## App view and dialog paths — 2026-12-08
+
+The shared `app-url-state.ts` codec moves app view and dialog context into canonical path segments. Branding uses `/app/branding/{cards|info|assets|guide}/` with optional card ID after cards; Access uses `/app/access/{accounts|invitations|history}/`; Pricing uses `/app/pricing/{boarding|package|service|addon}/`; Balances uses `/app/balances/{current|activity}/`. App dialogs append `/dialogs/<name>/<encoded record token>/` pairs. Legacy query links migrate while language, filters and scoped authorization context stay in the query. Public marketing dialogs retain their existing URLs.
+
+`parseRoute` exposes the base page path and decoded view/dialog state to existing components, preserving scroll and draft guards while the address bar uses the complete path. Pricing selection derives from accepted route state rather than component-only state. Dialog payloads contain identifiers/flags, never unsaved form drafts. Safe return destinations validate decoded app routes; signed-out visitors redirect to sign-in and no longer render development fixture workspaces.
+
 ## Shared administrator card preferences — 2026-12-07
 
 `GET/PUT /api/settings/brand-cards` requires the current verified administrator role. Firestore stores the complete ordered/deleted partition at `businessSettings/brandCards`. Version checks prevent lost updates; actor-bound operation receipts make uncertain retries idempotent, and immutable history records each change. The client retains the pending operation on unknown outcomes and offers retry/reload. No customer data or financial rules change.
