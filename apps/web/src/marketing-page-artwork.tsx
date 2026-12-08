@@ -16,7 +16,7 @@ export default function MarketingPageArtwork({
       <g stroke={c.cocoa} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
         {kind === 'about' && (
           <>
-            <path d="M65 305V148a175 175 0 0 1 350 0v157Z" fill={c.roseMist} stroke="none" />
+            <path d="M65 305V195a175 175 0 0 1 350 0v110Z" fill={c.roseMist} stroke="none" />
             <path d="M94 309q148-38 294 0" stroke={c.gold} fill="none" />
             <image
               href="/images/marketing/illustrations/careHands.webp"

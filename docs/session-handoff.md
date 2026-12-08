@@ -1,3 +1,7 @@
+## About artwork curve — local, 2026-12-08
+
+Branch `fix/about-artwork-curve` stacks on local signed hover/FAQ commit2657a88. The About arch previously reached y=-27 outside the0–360 SVG viewBox. Its175px-radius curve now starts at y=195, leaving20px above the complete arc; lower edges remain at305 and the kitten/heart/star composition is preserved. Build regenerated `public/images/marketing/vectors/page-about.svg`. Build/format pass and native localhost Chrome visually confirms the full rounded top. This focused fix is local only; push/PR remains deferred until after17:00 PST per AGENTS.md. Preserve the two original photo deletions and running services. Submit both focused local changes as a validated stack at the permitted delivery boundary.
+
 ## Link and FAQ hover correction — local, 2026-12-08
 
 Branch `fix/marketing-link-hover` starts on released8d06c89. Owner removed navbar hover fills (keep sliding indicator), requested visible text-link hover and cleaner FAQ styles. Navigation now keeps transparent hover/open backgrounds. Text links use explicit2px evergreen underline/solid hover ink, including cinematic links whose clipped gradient previously hid hover paint. FAQ uses charcoal questions, aligned evergreen22px icons/chevrons, transparent hover/open rows,2px evergreen keyboard focus (replaces orange), subtle separators and answers aligned with question text without inherited extra padding. No translations, artwork or workflows changed.
