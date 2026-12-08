@@ -90,7 +90,7 @@ export function ServicesPage() {
         </div>
       </div>
       <div className="service-guide-grid">
-        {serviceContent().map((service, index) => (
+        {serviceContent().map((service) => (
           <article key={service.id} id={service.id} data-icon-scene>
             <div className="service-guide-art">
               <ServiceArtwork kind={service.kind} />
@@ -99,7 +99,6 @@ export function ServicesPage() {
               <p className="cute-note">{service.tag}</p>
               <h2 className="service-guide-title">
                 <span className="service-title-mark" aria-hidden="true">
-                  <span>0{index + 1}</span>
                   <ServiceSymbol kind={service.kind} />
                 </span>
                 <span>{service.name}</span>

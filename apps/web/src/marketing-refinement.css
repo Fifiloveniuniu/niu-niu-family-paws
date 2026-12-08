@@ -1606,3 +1606,103 @@ body:has(.marketing-site) :is(.custom-select-options, .custom-date-options) {
   margin-inline: auto;
   text-align: center;
 }
+
+.marketing-site.public-page .cancellation-section {
+  text-align: center;
+}
+.marketing-site.public-page .cancellation-section > :is(h2, .policy-note),
+.marketing-site.public-page .policy-milestones article > :is(h3, p) {
+  margin-inline: auto;
+}
+.marketing-site.public-page .cancellation-section > h2 {
+  width: 100%;
+  max-width: none;
+}
+
+.marketing-site .home-story.cinematic-story .home-services > .home-section-intro {
+  width: 100%;
+  max-width: none;
+  grid-column: 1 / -1;
+  text-align: center;
+}
+.marketing-site .home-story.cinematic-story .home-services > .home-section-intro > :is(h2, p) {
+  margin-inline: auto;
+  text-align: center;
+}
+.marketing-site .home-story.cinematic-story .home-services > .home-section-intro > h2 {
+  width: 100%;
+  max-width: none;
+}
+
+/* Home chapters share a centered editorial axis; scenery keeps its own coordinates. */
+.marketing-site .home-story.cinematic-story > section {
+  text-align: center;
+}
+.marketing-site .home-story.cinematic-story :is(.home-section-intro, .experience-heading),
+.marketing-site .home-story.cinematic-story .home-spaces > div:first-child,
+.marketing-site .home-story.cinematic-story .home-questions > div:not(.question-art) {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: none;
+  grid-column: 1 / -1;
+  text-align: center;
+}
+.marketing-site .home-story.cinematic-story :is(.home-trust, .home-spaces, .home-questions) {
+  grid-template-columns: minmax(0, 1fr);
+}
+.marketing-site
+  .home-story.cinematic-story
+  :is(.home-section-intro, .experience-heading)
+  > :is(h2, p),
+.marketing-site .home-story.cinematic-story .home-spaces > div:first-child > :is(h2, p),
+.marketing-site .home-story.cinematic-story .home-questions > div:not(.question-art) > :is(h2, p),
+.marketing-site .home-story.cinematic-story .home-contact > :is(h2, p) {
+  margin-inline: auto;
+  text-align: center;
+}
+.marketing-site .home-story.cinematic-story :is(.home-section-intro, .experience-heading) > h2,
+.marketing-site .home-story.cinematic-story .home-spaces > div:first-child > h2,
+.marketing-site .home-story.cinematic-story .home-questions h2,
+.marketing-site .home-story.cinematic-story .home-contact > h2 {
+  width: 100%;
+  max-width: none;
+}
+.marketing-site .home-story.cinematic-story .home-spaces a {
+  margin-inline: 0;
+}
+.marketing-site .home-story.cinematic-story .question-art {
+  margin-inline: auto;
+}
+.marketing-site .home-story.cinematic-story .trust-principles article {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.marketing-site .home-story.cinematic-story .trust-principles p {
+  margin-inline: auto;
+}
+.marketing-site .home-story.cinematic-story [data-cinematic-panel] {
+  text-align: center;
+}
+
+.marketing-site.public-page .photo-gallery {
+  width: 100%;
+  margin-inline: auto;
+  text-align: center;
+}
+.marketing-site.public-page .photo-gallery .photo-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.marketing-site.public-page .photo-gallery .photo-grid > figure {
+  flex: 0 1 calc((100% - 64px) / 3);
+}
+@media (max-width: 760px) {
+  .marketing-site.public-page .photo-gallery .photo-grid > figure {
+    flex-basis: 100%;
+  }
+}
