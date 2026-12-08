@@ -1,3 +1,7 @@
+## Consistent service artwork and title groups — local, 2026-12-08
+
+Branch `fix/service-title-consistency` stacks onddf9db1. Removed alternating rose illustration backplates across all five Services entries, keeping original transparent artwork on white. Sequence number and shared service icon now form a compact mark directly within each h2 rather than sitting below the artwork. Artwork containers center a single image; localized titles wrap naturally beside the fixed mark. Build/format pass; native localhost Chrome boarding/grooming preview confirms white artwork backgrounds and grouped headings. No business changes. Delivery remains deferred09:00–17:00 PST; preserve original photo deletions and servers.
+
 ## Larger experience artwork — local, 2026-12-08
 
 Owner requested larger graphics in02 / A GENTLE BEGINNING. Branch `design/larger-experience-artwork` follows estimate956099f and compact-dialog follow-upa1a87d4. Original dog/cat/rabbit portraits grow from140px to180–210px desktop,76px to100px phone, and64px to84px on narrow/short screens, with matching text columns. Native localhost Chrome visibly reviewed enlarged portraits, three-column service discovery, animated FAQ expansion and the combined multi-pet/service estimate. Build/format checks pass; submission-boundary headless Chrome remains pending under09:00–17:00 PST delivery restriction. Existing hosted250 unchanged; preserve original deleted photos and running servers.

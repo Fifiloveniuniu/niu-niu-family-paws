@@ -1000,3 +1000,38 @@ body:has(.marketing-site) :is(.custom-select-options, .custom-date-options) {
     width: 84px;
   }
 }
+
+/* Every service uses unboxed artwork and one compact, identifiable title. */
+.marketing-site .service-guide-grid > article:nth-child(n) .service-guide-art {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  place-items: center;
+}
+.marketing-site .service-guide-grid > article:nth-child(n) .service-illustration {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+}
+.marketing-site .service-guide-copy .service-guide-title {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.marketing-site .service-title-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+  color: var(--marketing-primary);
+}
+.marketing-site .service-title-mark > span {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+.marketing-site .service-title-mark .care-symbol {
+  width: 28px;
+  height: 28px;
+  margin: 0;
+  flex: none;
+}

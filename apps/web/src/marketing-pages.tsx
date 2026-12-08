@@ -122,12 +122,16 @@ export function ServicesPage() {
           <article key={service.id} id={service.id}>
             <div className="service-guide-art" data-icon-scene>
               <ServiceArtwork kind={service.kind} />
-              <ServiceSymbol kind={service.kind} />
-              <span>0{index + 1}</span>
             </div>
             <div className="service-guide-copy">
               <p className="cute-note">{service.tag}</p>
-              <h2>{service.name}</h2>
+              <h2 className="service-guide-title">
+                <span className="service-title-mark" aria-hidden="true">
+                  <span>0{index + 1}</span>
+                  <ServiceSymbol kind={service.kind} />
+                </span>
+                <span>{service.name}</span>
+              </h2>
               <p>{service.body}</p>
               <p className="service-detail">{service.note}</p>
               <a className="text-link" href={service.id === 'training' ? '/academy/' : '/pricing/'}>
