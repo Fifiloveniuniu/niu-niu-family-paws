@@ -22,8 +22,8 @@ export function expandedCardDesigns(design) {
   return {
     cuddle: make(
       {
-        name: [76, 177, 126],
-        suffix: [84, 246, 52],
+        name: [302, 212, 126, 'middle'],
+        suffix: [302, 281, 52, 'middle'],
         logo: [710, 55, 300],
         positions: row(84, 460),
         artwork: circle(815, 455, 165, L),
@@ -56,8 +56,8 @@ export function expandedCardDesigns(design) {
     ),
     pebble: make(
       {
-        name: [450, 220, 128],
-        suffix: [458, 290, 50],
+        name: [450, 247, 128],
+        suffix: [458, 317, 50],
         logo: [68, 80, 330],
         positions: row(458, 452.5, 108),
         artwork: rect(70, 420, 315, 130, L, 40),
@@ -100,8 +100,8 @@ export function expandedCardDesigns(design) {
         name: [76, 216, 128],
         suffix: [84, 287, 52],
         logo: [735, 55, 240],
-        positions: row(84, 365),
-        artwork: rect(680, 330, 350, 220, S, 100),
+        positions: row(84, 410),
+        artwork: rect(680, 330, 350, 220, W, 100),
       },
       image('bubblePoodle', 730, 365, 250, 150),
     ),
@@ -169,27 +169,27 @@ export function expandedCardDesigns(design) {
     quilt: make(
       {
         front: W,
-        name: [380, 225, 124],
-        suffix: [388, 293, 50],
+        name: [380, 270, 124],
+        suffix: [388, 338, 50],
         logo: [66, 165, 238],
         positions: row(80, 470, 100),
         artwork: rect(0, 430, 1050, 170, L),
       },
-      image('petPicnic', 645, 322, 345, 230),
+      image('petPicnic', 680, 345, 310, 207),
     ),
     playdate: make(
       {
         name: [76, 190, 124],
         suffix: [84, 258, 52],
-        logo: [70, 330, 220],
-        positions: row(436, 95, 110),
+        logo: [70, 312, 220],
+        positions: row(555, 160, 94),
         artwork: path('M340 600Q410 270 1050 310V600Z', L),
       },
       image('playfulFriends', 360, 303, 620, 240),
     ),
     halo: make({
-      name: [525, 225, 132, 'middle'],
-      suffix: [525, 298, 52, 'middle'],
+      name: [525, 270, 132, 'middle'],
+      suffix: [525, 343, 52, 'middle'],
       logo: [76, 194, 210],
       positions: row(368, 450, 116),
       artwork: circle(820, 35, 198, S) + circle(820, 35, 152, W) + heart(860, 315, 2.5, L),
@@ -199,11 +199,11 @@ export function expandedCardDesigns(design) {
         front: W,
         name: [525, 154, 126, 'middle'],
         suffix: [525, 224, 52, 'middle'],
-        logo: [755, 335, 215],
-        positions: row(382, 482, 72),
+        logo: [750, 310, 200],
+        positions: row(265, 510, 115),
         artwork: path('M0 250Q295 320 600 260T1050 285V340Q700 310 450 355T0 330Z', P),
       },
-      image('catHammock', 60, 350, 300, 190),
+      image('catHammock', 80, 350, 300, 140),
     ),
     monogram: make({
       front: C,
@@ -220,8 +220,8 @@ export function expandedCardDesigns(design) {
     }),
     terrace: make(
       {
-        name: [400, 160, 122],
-        suffix: [408, 229, 50],
+        name: [400, 196, 122],
+        suffix: [408, 265, 50],
         logo: [65, 67, 255],
         positions: row(440, 415, 110),
         artwork: rect(404, 370, 582, 150, L, 24),
@@ -258,8 +258,8 @@ export function expandedCardDesigns(design) {
     gingham: make(
       {
         front: W,
-        name: [440, 205, 125],
-        suffix: [448, 275, 52],
+        name: [440, 247, 125],
+        suffix: [448, 317, 52],
         logo: [80, 95, 300],
         positions: row(448, 445.5, 108),
         artwork: rect(85, 423, 290, 125, L, 40),
@@ -317,18 +317,18 @@ export function expandedCardDesigns(design) {
         front: W,
         name: [525, 160, 124, 'middle'],
         suffix: [525, 230, 52, 'middle'],
-        logo: [85, 271, 220],
+        logo: [155, 271, 220],
         positions: row(295, 480, 100),
-        artwork: '<ellipse cx="735" cy="382.5" rx="205" ry="95" fill="#fbe9dd"/>',
+        artwork: '<ellipse cx="695" cy="382.5" rx="205" ry="95" fill="#fbe9dd"/>',
       },
-      image('groomingTools', 535, 290, 400, 185),
+      image('groomingTools', 495, 290, 400, 185),
     ),
     gallery: make(
       {
         name: [525, 164, 124, 'middle'],
         suffix: [525, 232, 52, 'middle'],
-        logo: [74, 189, 220],
-        positions: row(365, 486, 117),
+        logo: [74, 257, 220],
+        positions: row(261, 486, 117),
         artwork: rect(340, 263, 472, 190, L, 12) + rect(357, 280, 438, 156, W, 6),
       },
       image('pawCelebration', 378, 278, 395, 180),
@@ -435,7 +435,7 @@ export function expandedCardDesigns(design) {
       front: W,
       name: [525, 165, 124, 'middle'],
       suffix: [525, 235, 52, 'middle'],
-      logo: [70, 194, 210],
+      logo: [100, 194, 210],
       positions: row(370, 490, 116),
       artwork:
         circle(535, 344, 91, L) +
