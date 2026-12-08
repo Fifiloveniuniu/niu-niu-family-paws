@@ -105,7 +105,11 @@ test('brand-card preference routes require verified current administrator and re
 test('owner card approvals are administrator-only, validate all fifty IDs and derive the actor from authentication', async (t) => {
   const { initialCardApprovals, validateCardApprovals } =
     await import('../apps/api/src/brand-cards.ts');
-  const { cardStyles } = await import('../packages/brand/render-card.mjs');
+  const { default: contract } = await import('../packages/contracts/openapi.json', {
+    with: { type: 'json' },
+  });
+  const cardStyles =
+    contract.components.schemas.BrandCardApprovalsWrite.properties.approved.items.enum;
   let calls = 0,
     actor;
   const app = buildApp({
