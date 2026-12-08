@@ -1,3 +1,7 @@
+## Custom Pricing symbols — local, 2026-12-08
+
+Replaced repeated price-tag rate-heading icons with original service-specific house, bath, scissors, cat and calendar symbols (heart fallback for other care). Pricing hero tag is now a checked calendar; existing puppy, receipt, Sand backdrop and calculator scale stay intact. Shared token-colored PricingServiceIcon is exported to Assets as six editable SVGs. Production build, formatting and diff checks pass. Actual localhost4180 headless Chrome Playwright walkthrough passes EN/zh at1440/390: all visible rate headings use appropriate custom symbols, no tag icons, measurable unclipped icon bounds and no horizontal overflow. Review screenshots pricing-custom-icons-{en,zh}-{1440,390}.png in docs/review/marketing-system. Keep servers and unrelated deleted photos; daytime push/new-PR restriction still applies.
+
 ## Concise marketing titles and editorial polish — local, 2026-12-08
 
 Shortened marketing page/section titles across all six locales (Pricing, Our services, Family stories, Before your visit, Student gallery, Contact us); retained service/rate qualifiers. Navigation section labels reuse actual heading keys. Services dropdown now shares serviceContent with page sections, including Training; restored translated structural service IDs/kinds in es/tl/vi/ko to canonical values so artwork/anchors and the five offered sections stay consistent.

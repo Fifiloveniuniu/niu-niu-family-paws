@@ -97,9 +97,19 @@ export default function MarketingPageArtwork({
               width="292"
               height="182"
             />
-            <path d="m348 94 63 36-37 65-64-36 4-48Z" fill={c.white} stroke={c.primary} />
-            <circle cx="332" cy="119" r="5" fill={c.cream} />
-            <path d="m345 145 24 14m-31-2 18 10" stroke={c.primary} />
+            <g transform="rotate(8 365 139)">
+              <rect
+                x="321"
+                y="94"
+                width="87"
+                height="90"
+                rx="15"
+                fill={c.white}
+                stroke={c.primary}
+              />
+              <path d="M321 120h87m-65-35v19m43-19v19" stroke={c.primary} />
+              <path d="m345 150 13 13 27-29" fill="none" stroke={c.primary} strokeWidth="5" />
+            </g>
             <path d="m386 267 5-14 5 14 14 5-14 5-5 14-5-14-14-5Z" fill={c.white} stroke={c.gold} />
           </>
         )}
@@ -314,6 +324,36 @@ export function PreparationArtwork({ kind }: { kind: number }) {
           </>
         )}
       </g>
+    </svg>
+  );
+}
+
+/** Original service-specific symbols for rate headings and downloadable Assets. */
+export function PricingServiceIcon({ kind }: { kind: string }) {
+  const c = tokens.colors;
+  const paths: Record<string, string> = {
+    boarding: 'M3 11 12 3l9 8M5 10v11h14V10M9 21v-7h6v7',
+    'price2.jpg': 'M3 12h18l-2 7H5ZM6 12V6a3 3 0 0 1 6 0M8 22h.01M17 22h.01M16 5v2m4 0v2',
+    'price3.jpg':
+      'M8 8 20 20M8 16 20 4M8 8a3 3 0 1 1-6 0 3 3 0 0 1 6 0ZM8 16a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z',
+    'price4.jpg': 'M5 10 4 3l6 4h4l6-4-1 7v5a7 7 0 0 1-14 0ZM9 13h.01M16 13h.01M10 17l2 1 2-1',
+    package: 'M4 5h16v17H4ZM8 2v6m8-6v6M4 10h16m-12 4h2m4 0h2m-8 4h2m4 0h2',
+    other: 'M12 21C-3 12 4 1 12 8c8-7 15 4 0 13Z',
+  };
+  return (
+    <svg
+      className="marketing-detail-icon pricing-service-icon"
+      data-service={kind}
+      viewBox="0 0 24 24"
+      aria-hidden="true"
+      focusable="false"
+      fill="none"
+      stroke={c.primary}
+      strokeWidth="1.7"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <path d={paths[kind] ?? paths.other} />
     </svg>
   );
 }

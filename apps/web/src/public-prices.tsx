@@ -1,5 +1,5 @@
 import PublicPriceCalculator from './public-price-calculator';
-import { MarketingDetailIcon } from './marketing-page-artwork';
+import { PricingServiceIcon } from './marketing-page-artwork';
 import { priceName } from './price-label';
 import Button from './button';
 import React from 'react';
@@ -87,7 +87,7 @@ export default function PublicPrices() {
           return key === 'package' && status === 'ready' ? (
             <section key={key} id="boarding-packages" aria-label={t(label)}>
               <h2>
-                <MarketingDetailIcon kind="tag" />
+                <PricingServiceIcon kind={key} />
                 {t(label)}
               </h2>
               <p>{t('packagesPending')}</p>
@@ -106,7 +106,7 @@ export default function PublicPrices() {
             aria-label={t(label)}
           >
             <h2>
-              <MarketingDetailIcon kind="tag" />
+              <PricingServiceIcon kind={key} />
               {t(label)}
             </h2>
             <div className="public-price-scroll">
