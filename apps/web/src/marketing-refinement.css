@@ -837,7 +837,7 @@ body:has(.marketing-site) :is(.custom-select-options, .custom-date-options) {
   justify-self: center;
   border-color: currentColor;
 }
-.marketing-site .faq details > p {
+.marketing-site .faq .animated-disclosure-content > p {
   max-width: 66ch;
   margin: 8px 20px 12px 42px;
   padding: 0;
@@ -850,7 +850,7 @@ body:has(.marketing-site) :is(.custom-select-options, .custom-date-options) {
     font-size: 16px;
     gap: 12px;
   }
-  .marketing-site .faq details > p {
+  .marketing-site .faq .animated-disclosure-content > p {
     margin-left: 38px;
     margin-right: 4px;
   }
@@ -897,7 +897,7 @@ body:has(.marketing-site) :is(.custom-select-options, .custom-date-options) {
     min-height: 44px;
   }
 }
-.marketing-site .faq details > .faq-answer-link {
+.marketing-site .faq .animated-disclosure-content > .faq-answer-link {
   margin-left: 42px;
 }
 .marketing-site .home-story-preview {
@@ -911,7 +911,7 @@ body:has(.marketing-site) :is(.custom-select-options, .custom-date-options) {
   object-fit: contain;
 }
 @media (max-width: 760px) {
-  .marketing-site .faq details > .faq-answer-link {
+  .marketing-site .faq .animated-disclosure-content > .faq-answer-link {
     margin-left: 38px;
   }
   .marketing-site .home-story-preview img {
@@ -965,4 +965,14 @@ body:has(.marketing-site) :is(.custom-select-options, .custom-date-options) {
   .marketing-site .home-story.cinematic-story .home-services .path-arrow {
     justify-self: center;
   }
+}
+
+.animated-disclosure {
+  box-sizing: border-box;
+}
+.animated-disclosure[data-animating] {
+  overflow: hidden;
+}
+.animated-disclosure-content {
+  display: flow-root;
 }

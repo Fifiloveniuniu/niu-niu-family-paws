@@ -1,5 +1,5 @@
 import MarketingPageArtwork, { MarketingDetailIcon } from './marketing-page-artwork';
-import Icon from './icons';
+import AnimatedDisclosure from './animated-disclosure';
 import marketingTokens from '../../../packages/brand/marketing-tokens.json';
 import business from './business-brand';
 import { DialogRouteErrors } from './dialog-routing';
@@ -233,18 +233,23 @@ export function App({ initialPath = '/' }: { initialPath?: string } = {}) {
                 </div>
                 <div>
                   {[1, 2, 3, 4, 5, 6, 7, 8].map((n) => (
-                    <details data-scroll-object="rise" key={n}>
-                      <summary>
-                        <MarketingDetailIcon kind="question" />
-                        {t('q' + n)}
-                      </summary>
+                    <AnimatedDisclosure
+                      data-scroll-object="rise"
+                      key={n}
+                      summary={
+                        <>
+                          <MarketingDetailIcon kind="question" />
+                          {t('q' + n)}
+                        </>
+                      }
+                    >
                       <p>{t('a' + n)}</p>
                       {faqLinks[n] && (
                         <a className="text-link faq-answer-link" href={faqLinks[n].href}>
                           {faqLinks[n].label} ↗
                         </a>
                       )}
-                    </details>
+                    </AnimatedDisclosure>
                   ))}
                 </div>
                 <a className="text-link marketing-follow-up" href="/contact/">

@@ -1,3 +1,7 @@
+## Animated FAQ — local, 2026-12-08
+
+Branch `feat/animated-marketing-faq` stacks on layout1c2957c. Shared AnimatedDisclosure retains native details/summary semantics and adds220ms interruptible height animation with reduced-motion fallback. FAQ answers/links now share an aligned flow-root wrapper. Build and formatting pass. Combined native walkthrough and submission-boundary Chrome validation remain pending while implementing the authorized multi-pet/service estimate dialog. No business workflows or pricing rules changed; preserve delivery window and original deleted photos.
+
 ## Marketing layout details — local, 2026-12-08
 
 Branch `design/marketing-layout-details` stacks on dedup157417e. Owner requested three-column “Find your starting point”, softer first-chapter graphics, preparation icons and removal of Pricing shortcut links. Desktop service cards are three aligned vertical columns; phones retain readable rows. Removed repeated card eyebrows. GardenArch now uses warm-white/sky/mint/apricot rather than bright yellow/coral, preserving puppy art and scenery. The single preparation checklist has shared calendar/heart/home/check icons. Pricing shortcuts removed; canonical anchors remain. Build/format pass; final combined native walkthrough and submission-boundary regression remain pending alongside requested FAQ animation and multi-pet estimate dialog work. Keep09:00–17:00 PST delivery restriction and original photo deletions.
