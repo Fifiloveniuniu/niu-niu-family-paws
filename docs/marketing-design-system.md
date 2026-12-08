@@ -98,3 +98,5 @@ Estimate entry now handles one pet/service bundle at a time. The left form selec
 
 Chapter controls use shared scrim (#000000b8), white labels and progress fill, and a30% white track. Their paint stays independent of scenery contrast masks. Current line icons regain scroll-linked articulation within each service scene; reduced motion keeps them still. Estimate entry and modal follow one column at every width: form first, itemized costs afterward, with fixed title/close/total above the scrolling content.
  The estimate dialog is capped at760px, with every input in a single-column field grid.
+
+Discovery artwork uses144–184px desktop and80px phone frames with matching grid tracks. Services omit topic-link rows and share charcoal titles/evergreen supporting marks. Short public introductions center while detailed copy and price columns keep reading alignment. Footer uses a centered brand stack, wrapped desktop navigation and two-column phone navigation, followed by a centered copyright block. Estimate your visit uses its standalone artwork without an extra title icon.

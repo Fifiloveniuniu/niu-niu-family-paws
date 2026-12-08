@@ -124,13 +124,6 @@ export function ServicesPage() {
         <h1>{uiText('ui.marketingPages.careForEveryChapter')}</h1>
         <p>{uiText('ui.marketingPages.fromDaysTogetherAndOvernightStaysToFreshCoats')}</p>
       </div>
-      <nav className="marketing-topic-links" aria-label={uiText('services')}>
-        {serviceContent().map((service) => (
-          <a href={'#' + service.id} key={service.id}>
-            {service.name}
-          </a>
-        ))}
-      </nav>
       <div className="service-guide-grid">
         {serviceContent().map((service, index) => (
           <article key={service.id} id={service.id} data-icon-scene>

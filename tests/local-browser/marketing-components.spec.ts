@@ -397,10 +397,7 @@ test('preparation stays on Services and Pricing avoids repeated package sections
     for (const route of ['services', 'pricing']) {
       await page.goto('/' + route + '/?lang=en');
       const topics = page.locator('.marketing-topic-links');
-      if (route === 'services') {
-        await expect(topics).toHaveCSS('border-top-width', '0px');
-        await expect(topics).toHaveCSS('border-bottom-width', '0px');
-      } else await expect(topics).toHaveCount(0);
+      await expect(topics).toHaveCount(0);
       if (route === 'pricing') {
         await expect(page.locator('.price-list')).toHaveCount(0);
         await expect(page.locator('#boarding-packages')).toHaveCount(1);

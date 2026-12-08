@@ -19,7 +19,7 @@ import {
 } from '../../../packages/pricing/public-estimate';
 import { localeFor, speciesText, uiText } from './i18n';
 import { priceName } from './price-label';
-import { MarketingDetailIcon, PricingCalculatorArtwork } from './marketing-page-artwork';
+import { PricingCalculatorArtwork } from './marketing-page-artwork';
 
 export default function PublicPriceCalculator({
   config,
@@ -136,10 +136,7 @@ export default function PublicPriceCalculator({
     >
       <div className="estimate-entry">
         <div>
-          <h2 id="price-calculator-title">
-            <MarketingDetailIcon kind="tag" />
-            {t('title')}
-          </h2>
+          <h2 id="price-calculator-title">{t('title')}</h2>
           <p>{t('intro')}</p>
           {!open && visit.totalCents !== null && (
             <p className="estimate-entry-total">
