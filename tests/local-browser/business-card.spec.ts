@@ -413,11 +413,8 @@ test('all formats download both sides with working QR, matching cute type and lo
     const result = await downloadBytes(page, card, 'pdf', catalog);
     expect(result.download.suggestedFilename()).toContain('-' + language + '.pdf');
     const pdf = await PDFDocument.load(result.bytes);
-    expect(pdf.getPageCount()).toBe(2);
-    expect(pdf.getPages().map((p) => p.getSize())).toEqual([
-      { width: 252, height: 144 },
-      { width: 252, height: 144 },
-    ]);
+    expect(pdf.getPageCount()).toBe(1);
+    expect(pdf.getPages().map((p) => p.getSize())).toEqual([{ width: 288, height: 342 }]);
     await result.download.saveAs(`output/pdf/niu-niu-${language}-${id}.pdf`);
     const zip = await downloadBytes(page, card, 'png', catalog);
     expect(Object.keys(unzipSync(zip.bytes))).toEqual(sides.map((s) => s + '.png'));
@@ -605,7 +602,7 @@ test('owner approvals persist, highlight cards and switch the icon to disapprove
   }
 });
 
-test('export all creates a single 100-page PDF and a labeled PNG contact sheet', async ({
+test('export all creates a single 50-page paired PDF and a bordered PNG contact sheet', async ({
   page,
 }) => {
   test.setTimeout(180_000);
@@ -627,13 +624,24 @@ test('export all creates a single 100-page PDF and a labeled PNG contact sheet',
     await download.saveAs('output/pdf/all-designs.' + format);
     if (format === 'pdf') {
       const pdf = await PDFDocument.load(bytes);
-      expect(pdf.getPageCount()).toBe(100);
+      expect(pdf.getPageCount()).toBe(50);
       expect(
-        pdf.getPages().every((page) => page.getWidth() === 252 && page.getHeight() === 144),
+        pdf.getPages().every((page) => page.getWidth() === 288 && page.getHeight() === 342),
       ).toBe(true);
     } else {
       const info = await sharp(bytes).metadata();
       expect([info.width, info.height]).toEqual([2100, 5200]);
+      const pixels = await sharp(bytes).ensureAlpha().raw().toBuffer();
+      for (let index = 0; index < 50; index++) {
+        for (let side = 0; side < 2; side++) {
+          const x = (index % 5) * 420 + 210;
+          const y = Math.floor(index / 5) * 520 + 64 + side * 230;
+          const offset = (y * 2100 + x) * 4;
+          expect([...pixels.subarray(offset, offset + 4)], `face border ${index}/${side}`).toEqual([
+            185, 161, 141, 255,
+          ]);
+        }
+      }
       for (const index of [0, 17, 49]) {
         const { data, info } = await sharp(bytes)
           .extract({
