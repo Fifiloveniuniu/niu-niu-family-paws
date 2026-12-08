@@ -23,6 +23,7 @@ export function renderBusinessCard(
     lora: string;
     nunito: string;
     caveat?: string;
+    embedFonts?: boolean;
     licenses: string;
   },
   language?: string,

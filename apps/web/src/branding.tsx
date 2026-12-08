@@ -6,12 +6,12 @@ import { currentRoute, updateQuery } from './routing';
 import { renderBusinessCard, cardStyles } from '../../../packages/brand/render-card.mjs';
 import SegmentedTabs from './segmented-tabs';
 import Button from './button';
-import CustomSelect from './custom-select';
+import CardDownloadMenu from './card-download-menu';
 import Icon from './icons';
 import Modal from './modal';
 import { useDialogState } from './dialog-routing';
 import './branding.css';
-import { useCardPreferences, CardPreferencesDialog } from './card-preferences';
+import type { CardDownloadFormat } from './card-downloads';
 
 const text = (key: string) => uiText('ui.branding.' + key);
 const files = { logo: business.logo, ...business.graphics };
@@ -37,23 +37,29 @@ export default function Branding() {
   const query = new URLSearchParams(currentRoute().search);
   const requested = query.get('brand');
   const styleChoice = query.get('cardStyle');
-  const preferences = useCardPreferences();
-  const activeStyles = preferences.value?.order ?? cardStyles;
-  const style =
-    styleChoice && activeStyles.includes(styleChoice)
-      ? styleChoice
-      : (activeStyles[0] ?? 'classic');
-  const [manageDesigns, setManageDesigns] = useDialogState('brand-designs', false);
+  const activeStyles = cardStyles;
   const section = requested === 'assets' || requested === 'details' ? requested : 'card';
-  const [generated, setGenerated] = React.useState<{
-    language: string;
-    style: string;
-    files: Record<string, string>;
-  }>();
-  const assets =
-    generated?.language === i18n.language && generated.style === style
-      ? generated.files
-      : undefined;
+  const [sourceAssets, setSourceAssets] =
+    React.useState<Parameters<typeof renderBusinessCard>[1]>();
+  const collection = React.useMemo(
+    () =>
+      sourceAssets
+        ? Object.fromEntries(
+            activeStyles.map((id) => [
+              id,
+              renderBusinessCard(
+                business,
+                { ...sourceAssets, embedFonts: false, licenses: '' },
+                i18n.language,
+                id,
+              ),
+            ]),
+          )
+        : undefined,
+    [sourceAssets, activeStyles, i18n.language],
+  );
+  const [pendingDownload, setPendingDownload] = React.useState<string>();
+  const [downloadError, setDownloadError] = React.useState<string>();
   const [failed, setFailed] = React.useState(false);
   const [attempt, setAttempt] = React.useState(0);
   const [selected, setSelected] = useDialogState<Asset | null>('brand-asset', null, {
@@ -64,11 +70,10 @@ export default function Branding() {
     },
   });
   React.useEffect(() => {
-    const language = i18n.language;
     const controller = new AbortController();
     const { signal } = controller;
     setFailed(false);
-    setGenerated(undefined);
+    setSourceAssets(undefined);
     void Promise.all([
       dataUrl(business.logo, signal),
       dataUrl('/fonts/lora.ttf', signal),
@@ -80,36 +85,41 @@ export default function Branding() {
     ])
       .then(([logo, lora, nunito, caveat, loraLicense, nunitoLicense, caveatLicense]) => {
         if (!signal.aborted)
-          setGenerated({
-            language,
-            style,
-            files: renderBusinessCard(
-              business,
-              {
-                logo,
-                lora: lora.split(',')[1],
-                nunito: nunito.split(',')[1],
-                caveat: caveat.split(',')[1],
-                licenses: loraLicense + '\n\n' + nunitoLicense + '\n\n' + caveatLicense,
-              },
-              language,
-              style,
-            ),
+          setSourceAssets({
+            logo,
+            lora: lora.split(',')[1],
+            nunito: nunito.split(',')[1],
+            caveat: caveat.split(',')[1],
+            licenses: loraLicense + '\n\n' + nunitoLicense + '\n\n' + caveatLicense,
           });
       })
       .catch(() => {
         if (!signal.aborted) setFailed(true);
       });
     return () => controller.abort();
-  }, [attempt, i18n.language, style]);
-  const download = (name: string) => {
-    if (!assets?.[name]) return;
-    const url = URL.createObjectURL(new Blob([assets[name]], { type: 'image/svg+xml' }));
-    const link = document.createElement('a');
-    link.href = url;
-    link.download = 'niu-niu-business-card-' + i18n.language + '-' + style + '-' + name;
-    link.click();
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }, [attempt]);
+  React.useEffect(() => {
+    if (!collection || !styleChoice) return;
+    document.getElementById('card-' + styleChoice)?.scrollIntoView({ block: 'start' });
+  }, [collection, styleChoice]);
+  const download = async (id: string, format: CardDownloadFormat) => {
+    if (!sourceAssets || pendingDownload) return;
+    setPendingDownload(id);
+    setDownloadError(undefined);
+    try {
+      const { downloadCardPair } = await import('./card-downloads');
+      const files = renderBusinessCard(business, sourceAssets, i18n.language, id);
+      await downloadCardPair(
+        files,
+        i18n.language,
+        business.name + '-' + text('style' + id),
+        format,
+      );
+    } catch {
+      setDownloadError(id);
+    } finally {
+      setPendingDownload(undefined);
+    }
   };
   return (
     <section className="branding-page tab-workspace" aria-label={text('tab')}>
@@ -128,89 +138,58 @@ export default function Branding() {
         {section === 'card' && (
           <>
             <div className="branding-toolbar">
-              <div className="branding-card-settings">
-                <label>
-                  {text('style')}
-                  <CustomSelect
-                    aria-label={text('style')}
-                    value={style}
-                    onChange={(event) =>
-                      updateQuery({
-                        cardStyle: event.target.value === 'classic' ? null : event.target.value,
-                      })
-                    }
-                  >
-                    {activeStyles.map((value) => (
-                      <option key={value} value={value}>
-                        {text('style' + value)}
-                      </option>
-                    ))}
-                  </CustomSelect>
-                </label>
-                <div>
-                  <p className="branding-subtitle">{text('size')}</p>
-                  <p className="branding-size-note">{text('actualSize')}</p>
-                </div>
-              </div>
-              <div className="branding-actions">
-                <Button variant="secondary" icon="settings" onClick={() => setManageDesigns(true)}>
-                  {text('manageDesigns')}
-                </Button>
-                <Button
-                  icon="download"
-                  disabled={!assets || activeStyles.length === 0}
-                  onClick={() => download('front.svg')}
-                >
-                  {text('downloadFront')}
-                </Button>
-                <Button
-                  icon="download"
-                  variant="secondary"
-                  disabled={!assets || activeStyles.length === 0}
-                  onClick={() => download('back.svg')}
-                >
-                  {text('downloadBack')}
-                </Button>
-                <Button
-                  icon="download"
-                  variant="secondary"
-                  disabled={!assets || activeStyles.length === 0}
-                  onClick={() => download('preview.svg')}
-                >
-                  {text('downloadBoth')}
-                </Button>
+              <div>
+                <p className="branding-subtitle">{text('size')}</p>
+                <p className="branding-size-note">{text('actualSize')}</p>
+                <p className="branding-size-note">{text('pairHint')}</p>
               </div>
             </div>
-            {preferences.error && (
-              <p role="alert">
-                {text(preferences.error)}{' '}
-                <Button variant="secondary" onClick={() => void preferences.load()}>
-                  {text('reloadDesigns')}
-                </Button>
-              </p>
-            )}
-            {activeStyles.length === 0 ? (
-              <p>{text('noDesigns')}</p>
-            ) : failed ? (
+            {failed ? (
               <div role="alert">
                 <p>{text('error')}</p>
                 <Button variant="secondary" onClick={() => setAttempt((value) => value + 1)}>
                   {text('retry')}
                 </Button>
               </div>
-            ) : !assets ? (
+            ) : !collection ? (
               <p role="status">{text('loading')}</p>
+            ) : activeStyles.length === 0 ? (
+              <p>{text('noDesigns')}</p>
             ) : (
-              <div className="branding-card-grid">
-                {['front', 'back'].map((side) => (
-                  <figure key={side}>
-                    <figcaption>{text(side)}</figcaption>
-                    {/* Only our XML-escaped, asset-backed SVG renderer supplies this markup. */}
-                    <div
-                      className="branding-card-face"
-                      dangerouslySetInnerHTML={{ __html: assets[side + '.svg'] }}
-                    />
-                  </figure>
+              <div className="branding-design-gallery">
+                {activeStyles.map((id) => (
+                  <article
+                    className="branding-design-card"
+                    id={'card-' + id}
+                    data-card-design={id}
+                    key={id}
+                    aria-labelledby={'card-heading-' + id}
+                    aria-busy={pendingDownload === id}
+                  >
+                    <div className="branding-design-heading">
+                      <h2 id={'card-heading-' + id}>{text('style' + id)}</h2>
+                    </div>
+                    <div className="branding-card-grid">
+                      {['front', 'back'].map((side) => (
+                        <figure key={side}>
+                          <figcaption>{text(side)}</figcaption>
+                          {/* Only our XML-escaped, asset-backed renderer supplies this markup. */}
+                          <div
+                            className="branding-card-face"
+                            dangerouslySetInnerHTML={{ __html: collection[id][side + '.svg'] }}
+                          />
+                        </figure>
+                      ))}
+                    </div>
+                    <div className="branding-design-downloads">
+                      <CardDownloadMenu
+                        disabled={!!pendingDownload}
+                        onDownload={(format) => download(id, format)}
+                      />
+                    </div>
+                    {pendingDownload === id && <p role="status">{text('preparingDownload')}</p>}
+                    {downloadError === id && <p role="alert">{text('downloadError')}</p>}
+                  </article>
                 ))}
               </div>
             )}
@@ -297,16 +276,6 @@ export default function Branding() {
           </div>
         )}
       </div>
-      {manageDesigns && (
-        <CardPreferencesDialog
-          state={preferences}
-          onClose={() => setManageDesigns(false)}
-          onPreview={(id) => {
-            setManageDesigns(false);
-            updateQuery({ cardStyle: id === 'classic' ? null : id });
-          }}
-        />
-      )}
       {selected && (
         <Modal
           title={text(selected)}

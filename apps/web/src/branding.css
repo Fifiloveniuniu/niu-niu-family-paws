@@ -1,3 +1,21 @@
+@font-face {
+  font-family: CardCute;
+  font-weight: 400 700;
+  src: url('/fonts/caveat.ttf');
+  font-display: swap;
+}
+@font-face {
+  font-family: CardSans;
+  font-weight: 100 900;
+  src: url('/fonts/nunito.ttf');
+  font-display: swap;
+}
+@font-face {
+  font-family: CardSerif;
+  font-weight: 400 700;
+  src: url('/fonts/lora.ttf');
+  font-display: swap;
+}
 .branding-page {
   display: grid;
   gap: 24px;
@@ -28,7 +46,8 @@
   max-width: 100%;
   overflow: auto;
   padding: 2px;
-  grid-template-columns: repeat(2, 3.5in);
+  grid-template-columns: 3.5in;
+  justify-content: safe center;
   gap: 24px;
 }
 .branding-card-grid figure {
@@ -266,4 +285,115 @@
   .branding-design-actions {
     margin-left: auto;
   }
+}
+
+.branding-design-gallery {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px;
+}
+.branding-design-card {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-top: 20px;
+  border-top: 1px solid var(--md-outline-variant);
+  scroll-margin-top: 90px;
+}
+.branding-design-heading {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  min-height: 56px;
+}
+.branding-design-heading h2 {
+  margin: 0;
+  font-size: 20px;
+  line-height: 1.3;
+}
+.branding-design-heading small {
+  color: var(--md-on-surface-variant);
+}
+.branding-gallery-rank {
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--md-on-surface-variant);
+}
+.branding-design-downloads {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+.branding-design-card > [role='alert'],
+.branding-design-card > [role='status'] {
+  margin: 0;
+}
+@media (max-width: 1199px) {
+  .branding-design-gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 759px) {
+  .branding-design-gallery {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+  }
+}
+
+.branding-design-downloads {
+  justify-content: flex-end;
+}
+.branding-download-menu {
+  width: fit-content;
+}
+.branding-download-options {
+  position: fixed;
+  margin: 0;
+  padding: 6px;
+  background: var(--md-surface-container);
+  color: var(--md-on-surface);
+  border: 1px solid var(--md-outline-variant);
+  border-radius: var(--component-radius);
+  box-shadow: 0 8px 28px #0002;
+  overflow: auto;
+}
+.branding-download-options button {
+  display: block;
+  width: 100%;
+  border: 0;
+  border-radius: var(--component-radius);
+  padding: 12px;
+  background: transparent;
+  color: inherit;
+  text-align: start;
+  font: inherit;
+  cursor: pointer;
+}
+.branding-download-options button:hover,
+.branding-download-options button:focus-visible {
+  background: var(--md-secondary-container);
+  color: var(--md-on-secondary-container);
+}
+.branding-toolbar {
+  justify-content: center;
+  flex-direction: column;
+  text-align: center;
+}
+.branding-design-heading {
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  min-height: 48px;
+  text-align: center;
+}
+.branding-card-grid figcaption,
+.branding-design-card > [role='alert'],
+.branding-design-card > [role='status'] {
+  text-align: center;
+}
+.branding-design-downloads,
+.branding-qr-note {
+  justify-content: center;
 }
