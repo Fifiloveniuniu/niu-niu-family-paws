@@ -237,7 +237,7 @@ test('listed service prices require an explicit matching category and unavailabl
   await page.goto('/pricing/?lang=en');
   await page.getByRole('button', { name: 'Build estimate', exact: true }).click();
   const calculator = page.locator('.public-estimate-dialog');
-  await chooseCalculator(page, 'Service', 'grooming');
+  await chooseCalculator(page, 'Service', 'bath');
   await chooseCalculator(page, 'Pet type', 'cat');
   await expect(calculator.locator('.estimate-line-total')).toHaveCount(0);
   const catBath = rates.find(
@@ -642,7 +642,7 @@ test('one service bundle moves to the receipt, clears the draft and supports per
   await picker.click();
   await page.getByRole('option', { name: 'Milo', exact: true }).click();
   await expect(editor.getByLabel('Pet name (optional)', { exact: true })).toHaveCount(0);
-  await chooseCalculator(page, 'Service', 'grooming');
+  await chooseCalculator(page, 'Service', 'bath');
   await expect(editor.getByLabel('Weight', { exact: true })).toHaveCount(0);
   const category = editor.getByRole('combobox', { name: 'Service category', exact: true });
   await category.click();

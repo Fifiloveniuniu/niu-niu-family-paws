@@ -173,7 +173,7 @@ export default function PublicPriceCalculator({
                 {[draft].map((pet, petIndex) => {
                   const label = pet.name.trim() || t('petNumber', { number: petIndex + 1 });
                   const petLines = [draftLine];
-                  const choices = listedEstimateServices(config, pet.species);
+                  const choices = listedEstimateServices(config, pet.species, pet.services[0].kind);
                   return (
                     <section key={pet.id} className="estimate-pet" aria-label={label}>
                       <label className="estimate-pet-choice">
@@ -274,11 +274,30 @@ export default function PublicPriceCalculator({
                                       updateService(pet.id, service.id, {
                                         kind: event.target.value as EstimateService['kind'],
                                         category: '',
+                                        arrival: '',
+                                        pickup: '',
+                                        startTime: '',
+                                        endTime: '',
                                       })
                                     }
                                   >
                                     <option value="boarding">{t('boarding')}</option>
+                                    <option value="bath">{t('bath')}</option>
                                     <option value="grooming">{t('grooming')}</option>
+                                    <option value="extras">{t('extras')}</option>
+                                    <option value="visit">
+                                      {uiText('ui.marketingPages.dropInVisits')}
+                                    </option>
+                                    <option value="walk">
+                                      {uiText('ui.marketingPages.dogWalking')}
+                                    </option>
+                                    <option value="training">{t('training')}</option>
+                                    {listedEstimateServices(config, pet.species, 'other').length >
+                                      0 && (
+                                      <option value="other">
+                                        {uiText('ui.publicPrices.other')}
+                                      </option>
+                                    )}
                                   </CustomSelect>
                                 </label>
                                 {service.kind === 'boarding' &&
@@ -322,7 +341,7 @@ export default function PublicPriceCalculator({
                                       </label>
                                     </>
                                   )}
-                                {service.kind === 'grooming' && (
+                                {service.kind !== 'boarding' && choices.length > 0 && (
                                   <label className="estimate-category">
                                     {t('category')}
                                     <CustomSelect
@@ -355,27 +374,27 @@ export default function PublicPriceCalculator({
                                     onChange={(value) =>
                                       updateService(pet.id, service.id, {
                                         arrival: value,
-                                        ...(service.kind === 'grooming' && !service.pickup
-                                          ? { pickup: value }
-                                          : {}),
+                                        ...(service.kind !== 'boarding' ? { pickup: value } : {}),
                                       })
                                     }
                                   />
                                 </label>
-                                <label>
-                                  {t(service.kind === 'boarding' ? 'pickup' : 'endDate')}
-                                  <CustomDateInput
-                                    aria-label={t(
-                                      service.kind === 'boarding' ? 'pickup' : 'endDate',
-                                    )}
-                                    placeholder="YYYY-MM-DD"
-                                    min={service.arrival || undefined}
-                                    value={service.pickup}
-                                    onChange={(value) =>
-                                      updateService(pet.id, service.id, { pickup: value })
-                                    }
-                                  />
-                                </label>
+                                {service.kind === 'boarding' && (
+                                  <label>
+                                    {t(service.kind === 'boarding' ? 'pickup' : 'endDate')}
+                                    <CustomDateInput
+                                      aria-label={t(
+                                        service.kind === 'boarding' ? 'pickup' : 'endDate',
+                                      )}
+                                      placeholder="YYYY-MM-DD"
+                                      min={service.arrival || undefined}
+                                      value={service.pickup}
+                                      onChange={(value) =>
+                                        updateService(pet.id, service.id, { pickup: value })
+                                      }
+                                    />
+                                  </label>
+                                )}
                                 <label>
                                   {t('startTime')}
                                   <input
@@ -409,6 +428,11 @@ export default function PublicPriceCalculator({
                                       : quote.issue,
                                   )}
                                 </p>
+                              )}
+                              {quote.issue === 'noRate' && (
+                                <a className="text-link" href="/contact/">
+                                  {uiText('contact')} ↗
+                                </a>
                               )}
                               {!quote.issue && quote.boarding && (
                                 <dl className="estimate-breakdown">

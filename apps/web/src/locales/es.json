@@ -1813,7 +1813,7 @@
   "ui.publicCalculator.pet": "Tipo de mascota",
   "ui.publicCalculator.service": "Servicio",
   "ui.publicCalculator.boarding": "Alojamiento",
-  "ui.publicCalculator.grooming": "Baño, peluquería y extras",
+  "ui.publicCalculator.grooming": "Peluquería",
   "ui.publicCalculator.weight": "Peso",
   "ui.publicCalculator.unit": "Unidad de peso",
   "ui.publicCalculator.pounds": "lb",
@@ -1867,5 +1867,8 @@
   "ui.publicCalculator.emptyItems": "Añade una mascota y un servicio para empezar.",
   "ui.publicCalculator.removeItem": "Eliminar {{service}} de {{name}}",
   "ui.publicCalculator.addBundle": "Añadir al presupuesto",
-  "ui.publicCalculator.fillDates": "Elige las fechas de llegada y recogida."
+  "ui.publicCalculator.fillDates": "Elige las fechas de llegada y recogida.",
+  "ui.publicCalculator.bath": "Baño",
+  "ui.publicCalculator.extras": "Cuidados adicionales",
+  "ui.publicCalculator.training": "Adiestramiento"
 }

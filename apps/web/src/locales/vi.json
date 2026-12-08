@@ -1813,7 +1813,7 @@
   "ui.publicCalculator.pet": "Loại thú cưng",
   "ui.publicCalculator.service": "Dịch vụ",
   "ui.publicCalculator.boarding": "Lưu trú",
-  "ui.publicCalculator.grooming": "Tắm, làm đẹp và chăm sóc thêm",
+  "ui.publicCalculator.grooming": "Cắt tỉa",
   "ui.publicCalculator.weight": "Cân nặng",
   "ui.publicCalculator.unit": "Đơn vị cân nặng",
   "ui.publicCalculator.pounds": "lb",
@@ -1867,5 +1867,8 @@
   "ui.publicCalculator.emptyItems": "Thêm thú cưng và một dịch vụ để bắt đầu.",
   "ui.publicCalculator.removeItem": "Xóa {{service}} cho {{name}}",
   "ui.publicCalculator.addBundle": "Thêm vào ước tính",
-  "ui.publicCalculator.fillDates": "Chọn ngày đến và ngày đón."
+  "ui.publicCalculator.fillDates": "Chọn ngày đến và ngày đón.",
+  "ui.publicCalculator.bath": "Tắm",
+  "ui.publicCalculator.extras": "Chăm sóc bổ sung",
+  "ui.publicCalculator.training": "Huấn luyện"
 }

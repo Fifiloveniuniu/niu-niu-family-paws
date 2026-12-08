@@ -1813,7 +1813,7 @@
   "ui.publicCalculator.pet": "Pet type",
   "ui.publicCalculator.service": "Service",
   "ui.publicCalculator.boarding": "Boarding",
-  "ui.publicCalculator.grooming": "Bath, grooming & extras",
+  "ui.publicCalculator.grooming": "Grooming",
   "ui.publicCalculator.weight": "Weight",
   "ui.publicCalculator.unit": "Weight unit",
   "ui.publicCalculator.pounds": "lb",
@@ -1867,5 +1867,8 @@
   "ui.publicCalculator.emptyItems": "Add a pet and one service to start your estimate.",
   "ui.publicCalculator.removeItem": "Remove {{service}} for {{name}}",
   "ui.publicCalculator.addBundle": "Add to estimate",
-  "ui.publicCalculator.fillDates": "Choose arrival and pickup dates."
+  "ui.publicCalculator.fillDates": "Choose arrival and pickup dates.",
+  "ui.publicCalculator.bath": "Bath",
+  "ui.publicCalculator.extras": "Add-on care",
+  "ui.publicCalculator.training": "Training"
 }

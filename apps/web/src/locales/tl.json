@@ -1813,7 +1813,7 @@
   "ui.publicCalculator.pet": "Uri ng alaga",
   "ui.publicCalculator.service": "Serbisyo",
   "ui.publicCalculator.boarding": "Panuluyan",
-  "ui.publicCalculator.grooming": "Paligo, grooming at dagdag na alaga",
+  "ui.publicCalculator.grooming": "Grooming",
   "ui.publicCalculator.weight": "Timbang",
   "ui.publicCalculator.unit": "Yunit ng timbang",
   "ui.publicCalculator.pounds": "lb",
@@ -1867,5 +1867,8 @@
   "ui.publicCalculator.emptyItems": "Magdagdag ng alaga at isang serbisyo upang magsimula.",
   "ui.publicCalculator.removeItem": "Alisin ang {{service}} para kay {{name}}",
   "ui.publicCalculator.addBundle": "Idagdag sa tantiya",
-  "ui.publicCalculator.fillDates": "Piliin ang mga petsa ng pagdating at pagsundo."
+  "ui.publicCalculator.fillDates": "Piliin ang mga petsa ng pagdating at pagsundo.",
+  "ui.publicCalculator.bath": "Paligo",
+  "ui.publicCalculator.extras": "Dagdag na pag-aalaga",
+  "ui.publicCalculator.training": "Pagsasanay"
 }

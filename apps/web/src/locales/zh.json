@@ -1807,7 +1807,7 @@
   "ui.publicCalculator.pet": "宠物类型",
   "ui.publicCalculator.service": "服务",
   "ui.publicCalculator.boarding": "寄养",
-  "ui.publicCalculator.grooming": "洗澡、美容及额外护理",
+  "ui.publicCalculator.grooming": "美容",
   "ui.publicCalculator.weight": "体重",
   "ui.publicCalculator.unit": "体重单位",
   "ui.publicCalculator.pounds": "磅",
@@ -1861,5 +1861,8 @@
   "ui.publicCalculator.emptyItems": "添加宠物和一项服务，开始估算。",
   "ui.publicCalculator.removeItem": "删除{{name}}的{{service}}",
   "ui.publicCalculator.addBundle": "加入估算",
-  "ui.publicCalculator.fillDates": "请选择抵达和接回日期。"
+  "ui.publicCalculator.fillDates": "请选择抵达和接回日期。",
+  "ui.publicCalculator.bath": "洗澡",
+  "ui.publicCalculator.extras": "附加护理",
+  "ui.publicCalculator.training": "训练"
 }

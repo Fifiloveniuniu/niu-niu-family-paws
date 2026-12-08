@@ -3,7 +3,7 @@ import { estimateBoarding } from './estimate.ts';
 
 export type EstimateService = {
   id: string;
-  kind: 'boarding' | 'grooming';
+  kind: 'boarding' | 'bath' | 'grooming' | 'extras' | 'other' | 'visit' | 'walk' | 'training';
   category: string;
   arrival: string;
   pickup: string;
@@ -58,14 +58,29 @@ export function convertPublicWeight(pet: EstimatePet, unit: 'lb' | 'kg'): Estima
       }
     : { ...pet, unit };
 }
-export function listedEstimateServices(config: PricingConfig | null, species: string) {
+export function listedEstimateServices(
+  config: PricingConfig | null,
+  species: string,
+  kind?: EstimateService['kind'],
+) {
   return (
     config?.rates.filter(
       (rate) =>
         rate.active &&
         ['service', 'addon'].includes(rate.kind) &&
         rate.species === species &&
-        rate.minCents === rate.maxCents,
+        rate.minCents === rate.maxCents &&
+        (!kind ||
+          (kind === 'extras'
+            ? rate.kind === 'addon'
+            : kind === 'bath'
+              ? rate.kind === 'service' && ['price2.jpg', 'price4.jpg'].includes(rate.source)
+              : kind === 'grooming'
+                ? rate.kind === 'service' && rate.source === 'price3.jpg'
+                : kind === 'other'
+                  ? rate.kind === 'service' &&
+                    !['price2.jpg', 'price3.jpg', 'price4.jpg'].includes(rate.source)
+                  : false)),
     ) ?? []
   );
 }
@@ -117,7 +132,7 @@ export function estimatePublicService(
     (/^([01]\d|2[0-3]):[0-5]\d$/.test(service.startTime) &&
       /^([01]\d|2[0-3]):[0-5]\d$/.test(service.endTime) &&
       (service.arrival < service.pickup || service.startTime <= service.endTime));
-  const selected = listedEstimateServices(config, pet.species).find(
+  const selected = listedEstimateServices(config, pet.species, service.kind).find(
     (rate) => rate.id === service.category,
   );
   const boarding =
@@ -142,7 +157,8 @@ export function estimatePublicService(
             ? 'timeInvalid'
             : service.kind === 'boarding' && boarding?.totalCents == null
               ? 'noRate'
-              : service.kind !== 'boarding' && !listedEstimateServices(config, pet.species).length
+              : service.kind !== 'boarding' &&
+                  !listedEstimateServices(config, pet.species, service.kind).length
                 ? 'noRate'
                 : service.kind !== 'boarding' && !selected
                   ? 'categoryHelp'

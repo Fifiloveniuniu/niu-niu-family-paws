@@ -21,7 +21,7 @@ test('combined estimates itemize pets, service ranges, holidays and matched rows
   const second = pet('two');
   second.services[0].pickup = '2030-01-01';
   const listed = listedEstimateServices(config, 'dog')[0];
-  first.services.push({ ...newEstimateService('bath'), kind: 'grooming', category: listed.id });
+  first.services.push({ ...newEstimateService('bath'), kind: 'bath', category: listed.id });
   const quote = estimatePublicVisit(config, [first, second]);
   assert.equal(quote.lines.length, 3);
   assert.deepEqual(quote.lines[0].holidayDates, ['2030-01-02']);
@@ -75,4 +75,24 @@ test('inclusive boarding overlaps are rejected per pet, separate ranges and pets
   value.services[1].arrival = '2030-01-04';
   assert.ok(estimatePublicVisit(config, [value]).totalCents > 0);
   assert.ok(estimatePublicVisit(config, [pet(), pet('two')]).totalCents > 0);
+});
+
+test('service types keep bath, grooming and extras separate and unpriced services cannot quote', () => {
+  const config = initialPricing();
+  const bath = listedEstimateServices(config, 'dog', 'bath');
+  const grooming = listedEstimateServices(config, 'dog', 'grooming');
+  const extras = listedEstimateServices(config, 'dog', 'extras');
+  assert.ok(bath.length && grooming.length && extras.length);
+  assert.ok(bath.every((rate) => rate.source === 'price2.jpg' && rate.kind === 'service'));
+  assert.ok(grooming.every((rate) => rate.source === 'price3.jpg'));
+  assert.ok(extras.every((rate) => rate.kind === 'addon'));
+  const value = pet();
+  Object.assign(value.services[0], { kind: 'bath', category: grooming[0].id });
+  assert.equal(estimatePublicVisit(config, [value]).totalCents, null);
+  value.services[0].category = bath[0].id;
+  assert.equal(estimatePublicVisit(config, [value]).totalCents, bath[0].minCents);
+  for (const kind of ['visit', 'walk', 'training']) {
+    value.services[0].kind = kind;
+    assert.equal(estimatePublicVisit(config, [value]).lines[0].issue, 'noRate');
+  }
 });

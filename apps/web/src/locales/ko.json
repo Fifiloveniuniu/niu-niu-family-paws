@@ -1807,7 +1807,7 @@
   "ui.publicCalculator.pet": "반려동물 종류",
   "ui.publicCalculator.service": "서비스",
   "ui.publicCalculator.boarding": "호텔",
-  "ui.publicCalculator.grooming": "목욕·미용·추가 관리",
+  "ui.publicCalculator.grooming": "미용",
   "ui.publicCalculator.weight": "체중",
   "ui.publicCalculator.unit": "체중 단위",
   "ui.publicCalculator.pounds": "lb",
@@ -1861,5 +1861,8 @@
   "ui.publicCalculator.emptyItems": "반려동물과 서비스 한 개를 추가해 견적을 시작하세요.",
   "ui.publicCalculator.removeItem": "{{name}}의 {{service}} 삭제",
   "ui.publicCalculator.addBundle": "견적에 추가",
-  "ui.publicCalculator.fillDates": "도착일과 픽업일을 선택하세요."
+  "ui.publicCalculator.fillDates": "도착일과 픽업일을 선택하세요.",
+  "ui.publicCalculator.bath": "목욕",
+  "ui.publicCalculator.extras": "추가 케어",
+  "ui.publicCalculator.training": "훈련"
 }
