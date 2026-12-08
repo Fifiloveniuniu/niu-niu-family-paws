@@ -91,7 +91,7 @@ export default function MarketingPageArtwork({
               <path d="M126 97h108m-108 20h144" stroke={c.sand} strokeWidth="5" />
             </g>
             <image
-              href="/images/marketing/illustrations/sleepySpaniel.webp"
+              href="/images/marketing/illustrations/petPicnic.webp"
               x="73"
               y="112"
               width="292"
@@ -143,18 +143,11 @@ export default function MarketingPageArtwork({
             />
             <path d="m312 141 14 13 27-28" stroke={c.primary} strokeWidth="4" fill="none" />
             <image
-              href="/images/marketing/illustrations/kittenYarn.webp"
+              href="/images/marketing/illustrations/quietFriends.webp"
               x="60"
               y="146"
-              width="220"
+              width="360"
               height="180"
-            />
-            <image
-              href="/images/marketing/illustrations/rabbitCare.webp"
-              x="235"
-              y="177"
-              width="185"
-              height="150"
             />
           </>
         )}
@@ -271,31 +264,40 @@ export function PricingCalculatorArtwork() {
 }
 
 /** Small preparation scenes, drawn with the shared brand palette. */
+/** Topic-specific illustrations; distinct from page heroes and service artwork. */
 export function PreparationArtwork({ kind }: { kind: number }) {
-  const c = tokens.colors;
-  const scene = [
-    { image: 'sleepySpaniel', backdrop: c.butterLight },
-    { image: 'careHands', backdrop: c.sky },
-    { image: 'kittenYarn', backdrop: c.roseMist },
-    { image: 'puppyMail', backdrop: c.lavender },
-  ][kind - 1];
-  if (!scene) return null;
+  const image = ['prepareFood', 'prepareHealth', 'prepareComfort', 'prepareArrival'][kind - 1];
+  if (!image) return null;
   return (
     <svg viewBox="0 0 240 180" className="preparation-artwork" aria-hidden="true" focusable="false">
-      <path
-        d="M29 104C14 65 48 28 97 27c44-18 105 6 113 51 21 47-17 80-68 77-53 17-110-3-113-51Z"
-        fill={scene.backdrop}
-      />
       <image
-        href={`/images/marketing/illustrations/${scene.image}.webp`}
-        x="18"
-        y="18"
-        width="204"
-        height="144"
+        href={`/images/marketing/illustrations/${image}.webp`}
+        x="20"
+        y="0"
+        width="200"
+        height="180"
         preserveAspectRatio="xMidYMid meet"
       />
-      <path d="m201 32 3 8 8 3-8 3-3 8-3-8-8-3 8-3Z" fill={c.gold} />
-      <circle cx="33" cy="137" r="4" fill={c.peach} />
+    </svg>
+  );
+}
+
+export function CarePrincipleArtwork({ kind }: { kind: number }) {
+  const image = ['carePersonal', 'careExpectations', 'careAnswers'][kind - 1];
+  if (!image) return null;
+  return (
+    <svg
+      viewBox="0 0 240 200"
+      className="care-principle-artwork"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <image
+        href={`/images/marketing/illustrations/${image}.webp`}
+        width="240"
+        height="200"
+        preserveAspectRatio="xMidYMid meet"
+      />
     </svg>
   );
 }

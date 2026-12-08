@@ -62,7 +62,7 @@ export function ServiceArtwork({
     night: 'sleepySpaniel',
     grooming: 'gentleGrooming',
     academy: 'academyPup',
-    visit: 'careHands',
+    visit: 'catHammock',
     walk: 'walkTime',
   }[kind];
   return (

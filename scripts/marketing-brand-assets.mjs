@@ -6,6 +6,19 @@ import { readFile, writeFile, mkdir } from 'node:fs/promises';
 
 const business = JSON.parse(await readFile('packages/brand/business.json', 'utf8'));
 const imageIds = [
+  'prepareFood',
+  'prepareHealth',
+  'prepareComfort',
+  'prepareArrival',
+  'carePersonal',
+  'careExpectations',
+  'careAnswers',
+  'petPicnic',
+  'quietFriends',
+  'pawCelebration',
+  'catHammock',
+  'tinyTeam',
+  'threeCats',
   'goldenGreeting',
   'sleepySpaniel',
   'kittenYarn',

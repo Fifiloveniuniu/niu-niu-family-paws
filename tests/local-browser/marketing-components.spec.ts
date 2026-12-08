@@ -1144,3 +1144,88 @@ test('gallery introductions and contact details center, and service pricing link
     }
   }
 });
+
+test('care columns, complete dividers, unique preparation art and centered policy milestones', async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  for (const lang of ['en', 'zh']) {
+    for (const width of [1440, 390, 320]) {
+      await page.setViewportSize({ width, height: 950 });
+      await page.goto('/?lang=' + lang);
+      expect(
+        await page
+          .locator('.home-trust')
+          .evaluate((node) => getComputedStyle(node, '::before').content),
+      ).toBe('none');
+      await expect(page.locator('.trust-symbol').first()).toHaveCSS(
+        'background-color',
+        'rgba(0, 0, 0, 0)',
+      );
+      for (const selector of ['.trust-principles', '.number-grid']) {
+        const geometry = await page.locator(selector).evaluate((node) =>
+          [...node.children].map((child) => {
+            const rect = child.getBoundingClientRect();
+            const style = getComputedStyle(child);
+            return {
+              x: rect.x,
+              y: rect.y,
+              width: rect.width,
+              left: style.borderLeftWidth,
+              top: style.borderTopWidth,
+              bottom: style.borderBottomWidth,
+            };
+          }),
+        );
+        expect(geometry).toHaveLength(3);
+        if (width > 760) {
+          expect(new Set(geometry.map((item) => item.y)).size).toBe(1);
+          expect(geometry.map((item) => item.left)).toEqual(['0px', '1px', '1px']);
+          expect(Math.abs(geometry[0].width - geometry[2].width)).toBeLessThan(1);
+        } else {
+          expect(new Set(geometry.map((item) => item.x)).size).toBe(1);
+          expect(geometry.map((item) => item.top)).toEqual(['0px', '1px', '1px']);
+        }
+        expect(geometry.map((item) => item.bottom)).toEqual(['0px', '0px', '0px']);
+      }
+      const careImages = await page
+        .locator('.trust-symbol image')
+        .evaluateAll((images) => images.map((image) => image.getAttribute('href')));
+      expect(new Set(careImages).size).toBe(3);
+      expect(careImages.every((src) => src?.includes('/care'))).toBe(true);
+      await page.goto('/services/?lang=' + lang);
+      const preparationImages = await page
+        .locator('.preparation-artwork image')
+        .evaluateAll((images) => images.map((image) => image.getAttribute('href')));
+      expect(new Set(preparationImages).size).toBe(4);
+      expect(preparationImages.every((src) => src?.includes('/prepare'))).toBe(true);
+      const otherImages = await page
+        .locator('.marketing-illustrated-heading image, .service-guide-art img')
+        .evaluateAll((images) =>
+          images.map((image) => image.getAttribute('href') || image.getAttribute('src')),
+        );
+      expect(preparationImages.some((src) => otherImages.includes(src))).toBe(false);
+      for (const src of [...careImages, ...preparationImages])
+        expect((await page.request.get(src!)).ok()).toBe(true);
+      await page.goto('/pricing/?lang=' + lang);
+      for (const milestone of await page.locator('.policy-milestones article').all()) {
+        const centered = await milestone.evaluate((node) => {
+          const parent = node.getBoundingClientRect();
+          return ['.policy-number', 'h3', 'p'].every((selector) => {
+            const rect = node.querySelector(selector)!.getBoundingClientRect();
+            return Math.abs(rect.x + rect.width / 2 - parent.x - parent.width / 2) < 2;
+          });
+        });
+        expect(centered).toBe(true);
+      }
+      await page.goto('/spaces/?lang=' + lang);
+      for (const art of await page.locator('.space-illustration').all()) {
+        await expect(art).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
+        await expect(art).toHaveCSS('border-top-width', '0px');
+      }
+      expect(
+        await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1),
+      ).toBe(true);
+    }
+  }
+});

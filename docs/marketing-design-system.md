@@ -132,3 +132,9 @@ Service details use two columns above760px and one below. A lone last item stays
 ## Secondary-page readability review — 2026-12-08
 
 Spaces preview copy and gallery follow-up share the centered editorial axis. Academy body copy uses shared neutral ink; story introductions and empty states use bounded centered reading widths without a rounded divider. Centered service notes omit the old left-edge rule. Chinese and Korean headings use natural tracking, with Korean word-aware wrapping. Original artwork, icons, typography families and cinematic presentation remain in place.
+
+## Illustration ownership and column dividers — 2026-12-08
+
+Use unboxed painted artwork. CSS rectangle/circle enclosures are removed from Spaces, Academy and Care principles; organic backdrops within page compositions remain part of the art. Reserve reuse for matching subjects in previews and full details; preparation has four dedicated object scenes and care principles have three dedicated storybook scenes. Do not substitute the preparation or page-hero pictures for unrelated topics. Generated painted source PNGs are retained; website WebPs and SVG compositions regenerate through design:marketing.
+
+Care principles and Numbers use three equal desktop columns, with a divider only between adjacent columns. Phones use stacked rows with horizontal internal rules. The former Care split-layout pseudo-divider is removed. Cancellation milestone numbers, labels and copy align on the same centered card axis.

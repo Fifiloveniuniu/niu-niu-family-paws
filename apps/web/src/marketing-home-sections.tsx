@@ -226,7 +226,7 @@ export function HomeStories() {
       </div>
       <div className="home-story-preview" aria-hidden="true">
         <img
-          src="/images/marketing/illustrations/careHands.webp"
+          src="/images/marketing/illustrations/pawCelebration.webp"
           alt=""
           width="240"
           height="180"

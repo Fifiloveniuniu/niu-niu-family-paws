@@ -13,11 +13,16 @@ import MarketingPageArtwork, {
   PricingCalculatorArtwork,
   PricingServiceIcon,
   PreparationArtwork,
+  CarePrincipleArtwork,
 } from './marketing-page-artwork';
 import Icon from './icons';
 import { AccountArtwork } from './site-account-link';
 
 export const marketingArtwork: { id: string; node: ReactNode }[] = [
+  ...['personal', 'expectations', 'answers'].map((name, index) => ({
+    id: 'care-' + name,
+    node: <CarePrincipleArtwork kind={index + 1} />,
+  })),
   ...['food', 'notes', 'comfort', 'arrival'].map((name, index) => ({
     id: 'prepare-' + name,
     node: <PreparationArtwork kind={index + 1} />,

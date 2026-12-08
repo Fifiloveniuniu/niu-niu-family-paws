@@ -3,8 +3,18 @@ import { PreparationArtwork } from './marketing-page-artwork';
 import { useTranslation } from 'react-i18next';
 
 /** Decorative, original vector portraits; never presented as customer photos. */
-export function PetPortrait({ species }: { species: 'dog' | 'cat' | 'rabbit' }) {
-  const image = { dog: 'sleepySpaniel', cat: 'kittenYarn', rabbit: 'rabbitCare' }[species];
+export function PetPortrait({
+  species,
+  experience = false,
+}: {
+  species: 'dog' | 'cat' | 'rabbit';
+  experience?: boolean;
+}) {
+  const image = (
+    experience
+      ? { dog: 'tinyTeam', cat: 'threeCats', rabbit: 'rabbitCare' }
+      : { dog: 'sleepySpaniel', cat: 'kittenYarn', rabbit: 'rabbitCare' }
+  )[species];
   return (
     <svg viewBox="0 0 240 200" aria-hidden="true" focusable="false">
       <ellipse cx="120" cy="118" rx="105" ry="68" fill="#f2c8ad" opacity=".3" />
