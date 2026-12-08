@@ -1,3 +1,4 @@
+import business from './business-brand';
 import { useDialogState } from './dialog-routing';
 import { localeFor, localizedText, publicText, uiText } from './i18n.ts';
 import { marketingPreview } from './marketing-preview';
@@ -11,12 +12,12 @@ import {
 } from './public-marketing-content';
 const suppliedPhotos = [
   {
-    src: '/images/marketing/grooming.png',
+    src: business.graphics.grooming,
     caption: localizedText('ui.marketingGalleries.atTheGroomingTable'),
     alt: localizedText('ui.marketingGalleries.petGroomingAndCoatCare'),
   },
   {
-    src: '/images/marketing/washing.png',
+    src: business.graphics.washing,
     caption: localizedText('ui.marketingGalleries.aLittleTimeForGentleCare'),
     alt: localizedText('ui.marketingGalleries.aGentleWashAndCoatCare'),
   },

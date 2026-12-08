@@ -639,8 +639,10 @@ For a new person, choose Invite person, review their email and permissions, crea
 
 “权限”页面现已连接本地演示数据库，可保存账号角色和员工房屋分配。编辑时填写原因后保存；“停用权限”会立即阻止工作区访问，“恢复权限”保留原角色和房屋。您自己的管理员权限受到保护。新成员点击“邀请成员”，核对邮箱和权限后创建邀请码，并在关闭前复制，私下分享给对方。对方使用指定 Google 邮箱登录，在“我的资料 → 接受邀请”中粘贴，24 小时内有效。不会自动发送邮件，也不会自动关联已有客户资料。“邀请”可取消未使用的邀请码，“更改历史”保存前后内容。保存结果不明时请保留表单并重试。此功能尚未发布到正式网站。
 
-## Business card / 名片
+## Branding and business card / 品牌与名片
 
-The website and business card now share their logo, public contact details, colors and wording. Ask “Change our WeChat on the website and card to …” or “把网站和名片上的微信改成……”. We handle the change and check both. Open `/business-card/` to preview and download the editable SVG front and back; the QR opens the website. A new download reflects released changes. Already printed cards keep their original information.
+Administrators open **Branding** in the app to review the business card, marketing assets and brand details. Preview both sides and download the editable SVG files. Marketing assets shows the logo and approved grooming/washing photos; open a photo for a larger preview or download the original. Brand details shows the website, colors and public contacts shared by the site and card. This tab is not available to customers, employees or customer-view mode.
 
-网站与名片共用标志、公开联系方式、颜色和文案。请直接告诉我们要修改什么，无需操作代码。打开 `/business-card/` 可预览并下载 SVG 正反面，二维码可打开网站。更新发布后重新下载即可；已经印刷的名片不会自动改变。
+Ask “Change our WeChat on the website and card to …” or “把网站和名片上的微信改成……”. We handle the change and check both; no terminal or code editing is needed. Newly downloaded cards reflect released changes. Already printed cards keep their original information; their QR opens the website.
+
+管理员在应用中点击“品牌”，即可预览并下载名片正反面的 SVG，查看标志、美容和洗护照片，以及网站与名片共用的颜色和公开联系方式。点击素材可放大预览或下载原图。客户、员工和代客户查看模式无法进入该页面。需要修改时直接告诉我们，无需操作代码；发布后重新下载名片即可。已经印刷的名片不会自动改变。
