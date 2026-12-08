@@ -36,6 +36,7 @@ export default function MarketingBrandGuide({ topic = 'overview' }: { topic?: st
     geometry: c.geometry,
     spacing: c.spacing,
     components: c.components,
+    calculator: uiText('ui.publicCalculator.componentName'),
     pages: c.pages,
     imagery: c.art,
   };
@@ -202,6 +203,17 @@ export default function MarketingBrandGuide({ topic = 'overview' }: { topic?: st
           </div>
         </>
       )}
+      {topic === 'calculator' && (
+        <>
+          <img className="brand-doc-hero" src={assets['calculator-scale']} alt="" />
+          <p>{uiText('ui.publicCalculator.intro')}</p>
+          <p>{uiText('ui.publicCalculator.boardingNote')}</p>
+          <p>{uiText('ui.publicCalculator.serviceNote')}</p>
+          <a className="brand-guide-download" href="/pricing/#price-calculator">
+            {uiText('ui.publicCalculator.try')} ↗
+          </a>
+        </>
+      )}
       {topic === 'components' && (
         <>
           <p>{c.componentRule}</p>
@@ -229,11 +241,11 @@ export default function MarketingBrandGuide({ topic = 'overview' }: { topic?: st
                       {
                         [
                           '1200 px · 44 px · cocoa / cream · 1.7 px',
-                          '44 px · cream / tangerine · 8 px',
-                          '38–72 px / 1.14 · 16–18 px / 1.8 · 62ch',
+                          '44 px · white / evergreen · 8 px',
+                          '38–72 px / 1.14 · 16–18 px / 1.65 · 62ch',
                           '44 px · 12 × 24 px · 8 px · 3 px focus',
-                          '2 → 1 · 24–28 px · 16 px · 24 px gap',
-                          '16 px · 14 × 12 px · tabular-nums · overflow-x',
+                          '2 → 1 · 32 px · 24 px gap',
+                          'intrinsic width · 16 × 12 px · tabular-nums · overflow-x',
                           '48 px · 700 · 62ch · 1.8',
                           '3 → 1 · 16 px · contain / cover · 92dvh',
                           '44 px · 24 px gap · center',

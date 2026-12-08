@@ -39,7 +39,13 @@ export default function BrandGuide({
         { id: 'imagery', label: c.art },
       ],
     },
-    { label: c.componentGroup, items: [{ id: 'components', label: c.components }] },
+    {
+      label: c.componentGroup,
+      items: [
+        { id: 'components', label: c.components },
+        { id: 'calculator', label: uiText('ui.publicCalculator.componentName') },
+      ],
+    },
     {
       label: c.pagePatterns,
       items: [

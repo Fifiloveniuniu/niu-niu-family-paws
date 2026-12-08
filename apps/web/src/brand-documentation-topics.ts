@@ -6,6 +6,7 @@ export const brandGuideTopics = [
   'geometry',
   'spacing',
   'components',
+  'calculator',
   'pages',
   'imagery',
   'logo',

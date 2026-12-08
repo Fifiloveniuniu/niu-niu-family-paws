@@ -1,3 +1,4 @@
+import PublicPriceCalculator from './public-price-calculator';
 import { MarketingDetailIcon } from './marketing-page-artwork';
 import { priceName } from './price-label';
 import Button from './button';
@@ -13,17 +14,21 @@ import { englishCatalog, localeFor, uiText, uiValue } from './i18n.ts';
 export default function PublicPrices() {
   const { i18n } = useTranslation();
   const [rates, setRates] = React.useState<PriceRate[]>(supplied as PriceRate[]);
+  const [config, setConfig] = React.useState<PricingConfig | null>(null);
+  const [matchedRateId, setMatchedRateId] = React.useState<string | null>(null);
   const [fee, setFee] = React.useState(20);
   const [status, setStatus] = React.useState<'loading' | 'ready' | 'error'>('loading');
   const [revision, retry] = React.useReducer((value) => value + 1, 0);
   React.useEffect(() => {
     setStatus('loading');
+    setConfig(null);
     const abort = new AbortController();
     void fetch('/api/public/pricing', { signal: abort.signal })
       .then(async (response) => {
         if (!response.ok) throw Error();
         const config: PricingConfig = await response.json();
         if (!abort.signal.aborted) {
+          setConfig(config);
           setRates(config.rates);
           setFee(config.holidayPercent);
           setStatus('ready');
@@ -62,6 +67,11 @@ export default function PublicPrices() {
           : rate.source === key && rate.kind !== 'boarding' && rate.kind !== 'package';
   return (
     <div className="public-source-prices">
+      <PublicPriceCalculator
+        config={config}
+        loading={status === 'loading'}
+        onRateChange={setMatchedRateId}
+      />
       {status === 'loading' && <p role="status">{t('checking')}</p>}
       {status === 'error' && (
         <p role="alert">
@@ -75,7 +85,11 @@ export default function PublicPrices() {
         const rows = rates.filter((rate) => rate.active && belongs(rate, key));
         if (!rows.length) return null;
         return (
-          <section key={key} aria-label={t(label)}>
+          <section
+            key={key}
+            id={key === 'boarding' ? 'service-prices' : undefined}
+            aria-label={t(label)}
+          >
             <h2>
               <MarketingDetailIcon kind="tag" />
               {t(label)}
@@ -93,9 +107,17 @@ export default function PublicPrices() {
                   {rows.map((rate) => {
                     const savings = packageSavings(rate, rates);
                     return (
-                      <tr key={rate.id}>
+                      <tr
+                        key={rate.id}
+                        data-estimate-match={matchedRateId === rate.id || undefined}
+                      >
                         <td>
                           {priceName(rate, i18n.language)}
+                          {matchedRateId === rate.id && (
+                            <small className="price-estimate-match">
+                              {uiText('ui.publicCalculator.match')}
+                            </small>
+                          )}
                           {rate.kind === 'addon' && <small> · {t('addon')}</small>}
                         </td>
                         <td>

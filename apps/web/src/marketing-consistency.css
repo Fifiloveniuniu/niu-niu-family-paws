@@ -721,3 +721,125 @@ body:has(.marketing-site.public-page) .marketing-header:not([data-app-header]) {
 .marketing-site .service-guide-grid article:nth-child(2n) .service-illustration {
   background: color-mix(in srgb, var(--marketing-roseMist) 45%, var(--marketing-white));
 }
+/* Editorial spacing replaces unnecessary enclosures. */
+.marketing-site .service-guide-grid article:nth-child(n) {
+  border: 0;
+  border-top: 1px solid var(--marketing-border);
+  border-radius: 0;
+  padding: 32px 0;
+  background: transparent;
+}
+.marketing-site .about > ol > li {
+  background: transparent;
+  border: 0;
+  border-top: 1px solid var(--marketing-border);
+  border-radius: 0;
+  padding: 24px 0;
+}
+.marketing-site.public-page .faq details {
+  border: 0;
+  border-bottom: 1px solid var(--marketing-border);
+  border-radius: 0;
+  background: transparent;
+  padding: 24px 0;
+  margin: 0;
+}
+.marketing-site.public-page .faq details[open] {
+  border-left: 0;
+  border-radius: 0;
+  background: transparent;
+  padding-left: 0;
+}
+.marketing-site .faq summary {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  list-style: none;
+}
+.marketing-site .faq summary::-webkit-details-marker {
+  display: none;
+}
+.marketing-site .faq summary::after {
+  content: '';
+  flex: none;
+  width: 7px;
+  height: 7px;
+  margin-left: auto;
+  margin-right: 4px;
+  border-right: 2px solid var(--marketing-primary);
+  border-bottom: 2px solid var(--marketing-primary);
+  transform: rotate(45deg);
+  align-self: center;
+}
+.marketing-site .faq details[open] > summary::after {
+  transform: rotate(225deg);
+}
+.marketing-site .faq summary .marketing-detail-icon {
+  align-self: center;
+  margin-right: 4px;
+}
+.marketing-site .contact-details > div:nth-child(n) {
+  border: 0;
+  border-top: 1px solid var(--marketing-border);
+  background: transparent;
+  padding: 24px 0;
+  border-radius: 0;
+}
+.marketing-site .public-source-prices {
+  justify-items: start;
+  gap: 48px;
+}
+.marketing-site .public-source-prices > section:nth-of-type(n) {
+  width: fit-content;
+  max-width: 100%;
+  border: 0;
+  border-top: 1px solid var(--marketing-border);
+  border-radius: 0;
+  background: transparent;
+  padding: 32px 0;
+}
+.marketing-site .public-price-scroll {
+  width: fit-content;
+  max-width: 100%;
+}
+.marketing-site .public-source-prices table {
+  width: auto;
+  min-width: 0;
+}
+.marketing-site .public-source-prices td:first-child {
+  max-width: 44ch;
+}
+.marketing-site .public-source-prices th {
+  color: var(--marketing-muted);
+}
+.marketing-site .public-source-prices td:nth-child(2) {
+  color: var(--marketing-primary);
+}
+.marketing-site.public-page :is(h1, h2, h3) {
+  color: var(--marketing-ink);
+}
+.marketing-site .cute-note,
+.marketing-site .world-note {
+  color: var(--marketing-primary);
+}
+.marketing-site .service-guide-grid article:nth-child(3n + 2) :is(.cute-note, .care-symbol) {
+  color: var(--marketing-plum);
+}
+.marketing-site .service-guide-grid article:nth-child(3n) :is(.cute-note, .care-symbol) {
+  color: var(--marketing-blueInk);
+}
+.marketing-site .contact-details dt .marketing-detail-icon {
+  color: var(--marketing-blueInk);
+}
+.marketing-site .faq .marketing-detail-icon {
+  color: var(--marketing-plum);
+}
+.marketing-footer .footer-brand .brand,
+.marketing-footer nav h2 {
+  color: var(--marketing-ink);
+}
+@media (max-width: 600px) {
+  .marketing-site .public-source-prices table:has(th:nth-child(3)) {
+    min-width: 360px;
+  }
+}

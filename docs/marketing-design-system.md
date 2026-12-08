@@ -16,7 +16,7 @@ Branding → **Assets** uses the same navigation model. Group names are **All, W
 
 | Page | Composition and illustration |
 | --- | --- |
-| Home | Warm cream, a golden puppy from the approved library, brighter garden accents, shared service compositions and readable nine-chapter navigation |
+| Home | White-first cinematic garden, original golden puppy, clear sans-serif headings and reversible nine-chapter navigation; services precede experience/spaces/about |
 | Services | Consistent service cards, approved boarding/grooming/visit/walking/academy illustrations, shared service icons, aligned lower actions |
 | About us | Copy and original caring-hands composition on one centered row; three aligned white principle cards with inline symbols |
 | Pricing | Copy and original pet/ticket composition; white pricing cards, colored edges, inline category/service icons and aligned amounts |
@@ -26,7 +26,7 @@ Branding → **Assets** uses the same navigation model. Group names are **All, W
 | Academy | Approved academy illustration, shared editorial spacing and truthful gallery/story states |
 | Not found | Shared typography, page gutters, action and color rules |
 
-Cream/Cocoa unify the site; sunny yellow, apricot, coral, fresh green, sky and lavender bring energy to illustration and supporting surfaces. Deep terracotta is the action color. White gives pricing, FAQ answers and contact cards clean reading surfaces. No business information, rates, service policy, photo attribution or testimonials were invented.
+White (#ffffff), warm white (#faf9f6), charcoal (#202522) and dark body text (#515854) give the website a clean reading foundation. Evergreen (#276857) identifies actions. Original warm artwork colors and sky/apricot accents retain the brand personality. Print/card colors remain intact. No business information, rates, service policy, photo attribution or testimonials were invented.
 
 Controls use 8px corners, cards 16px and illustration frames 24px; deliberate circular/organic artwork keeps its original silhouette. Borders, focus rings and all measured corner/border variants are documented. The spacing scale covers inline elements, labels, groups, cards, headings and sections. Left navigation items have a 6px gap; the documentation divider and article have an explicit gutter and inner padding. Palette swatches remain 80 × 40px.
 
@@ -48,3 +48,9 @@ SVG compositions that contain an approved painted illustration embed that image;
 Review every public route in six languages at desktop/390/320px, documentation topics and asset exports, focused menus/dialogs, keyboard FAQ controls, pricing scroll, artwork centering, preparation-heading spacing and reduced motion. Existing business-card export/access checks must continue to pass. Legacy prototype marketing tests still assume retired daycare and pre-language URLs; the current review suite exercises the delivered route/content contracts.
 
 Local services remain localhost:4180 (web), localhost:8081 (API), Auth9099 and Firestore8085. Preserve the pre-existing coat-care/gentle-wash photo deletions outside this PR.
+
+## Latest homepage direction — 2026-12-08
+
+Owner likes the current style, icons and artwork and explicitly requires retaining cinematic scrolling, decorative scenery and chapter controls. Apply the Apple/Google Store clarity reference through typography, messaging, alignment, spacing and restrained surfaces, rather than replacing the illustration library. Navbar order: Home / Services / Pricing / Our spaces / About / FAQs / Contact. Chapter order: Home / Services / Experience / Spaces / About / Numbers / Stories / FAQs / Contact. Hero copy is concise in all six languages, with clear services and pricing actions. Reduced-motion static access remains available. Chapter navigation duration is 800ms with reversible native scrolling preserved.
+
+Current reference sources: https://www.apple.com/ and https://store.google.com/category/connected_home?hl=en-US . These inform composition and communication; no third-party artwork is copied.

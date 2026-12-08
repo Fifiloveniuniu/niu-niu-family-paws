@@ -330,3 +330,10 @@
     padding-top: 24px;
   }
 }
+.brand-doc-article .marketing-guide-table table {
+  width: auto;
+  max-width: 100%;
+}
+.brand-doc-article .marketing-guide-table th {
+  min-width: 140px;
+}

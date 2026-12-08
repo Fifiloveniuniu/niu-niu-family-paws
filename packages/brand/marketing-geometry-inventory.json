@@ -1,6 +1,7 @@
 {
   "radii": [
     "0px",
+    "12px",
     "16px",
     "31.6782px",
     "32%",
@@ -19,7 +20,7 @@
   "borders": [
     "1px solid",
     "2px solid",
-    "3px solid · focus",
-    "4px solid"
+    "2px solid · focus",
+    "3px solid · focus"
   ]
 }

@@ -8,11 +8,15 @@ import { ServiceSymbol, CareHomeArtwork } from './marketing-pages';
 import { MetricArtwork } from './marketing-home-sections';
 import { NavIcon, navIcons } from './marketing-shell';
 import './i18n';
-import MarketingPageArtwork, { MarketingDetailIcon } from './marketing-page-artwork';
+import MarketingPageArtwork, {
+  MarketingDetailIcon,
+  PricingCalculatorArtwork,
+} from './marketing-page-artwork';
 import Icon from './icons';
 import { AccountArtwork } from './site-account-link';
 
 export const marketingArtwork: { id: string; node: ReactNode }[] = [
+  { id: 'calculator-scale', node: <PricingCalculatorArtwork /> },
   ...(['heart', 'phone', 'chat', 'tag', 'question'] as const).map((kind) => ({
     id: 'detail-' + kind,
     node: <MarketingDetailIcon kind={kind} />,
@@ -42,6 +46,7 @@ export const marketingArtwork: { id: string; node: ReactNode }[] = [
     id: 'service-' + kind,
     node: <ServiceSymbol kind={kind} />,
   })),
+  { id: 'calculator-scale', node: <PricingCalculatorArtwork /> },
   ...(['heart', 'orbit', 'check'] as const).map((kind) => ({
     id: 'care-' + kind,
     node: <CareSymbol kind={kind} />,

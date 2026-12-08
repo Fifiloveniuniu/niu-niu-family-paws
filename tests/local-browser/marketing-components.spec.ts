@@ -145,3 +145,189 @@ test('all editorial pages have matched artwork and details keep deliberate spaci
     expect(clearance).toBeGreaterThanOrEqual(19);
   }
 });
+
+test('live estimate preserves exact band boundaries, units, holiday totals and read-only behavior', async ({
+  page,
+}) => {
+  const { default: rates } = await import('../../packages/pricing/source-rates.json', {
+    with: { type: 'json' },
+  });
+  let reads = 0;
+  const writes: string[] = [];
+  page.on('request', (request) => {
+    if (request.url().includes('/api/') && request.method() !== 'GET')
+      writes.push(request.method());
+  });
+  await page.route('**/api/public/pricing', (route) => {
+    reads++;
+    return route.fulfill({
+      json: { rates, holidays: ['2026-12-25'], holidayPercent: 20, version: 0, updatedAt: null },
+    });
+  });
+  await page.goto('/pricing/?lang=en#price-calculator');
+  const calculator = page.locator('#price-calculator');
+  await calculator.getByLabel('Weight', { exact: true }).fill('8');
+  await calculator.getByLabel('Arrival date', { exact: true }).fill('2026-12-24');
+  await calculator.getByLabel('Pickup date', { exact: true }).fill('2026-12-26');
+  await expect(calculator.locator('output')).toHaveText('$166.40');
+  const initialReads = reads; // React development StrictMode can replay the initial read.
+  await expect(page.locator('tr[data-estimate-match]')).toHaveCount(1);
+  await expect(page.locator('tr[data-estimate-match]')).toContainText('Matches your estimate');
+  await expect(calculator.locator('dl')).toContainText('20%');
+  await calculator.getByLabel('Weight unit', { exact: true }).selectOption('kg');
+  await expect(calculator.locator('output')).toHaveText('$166.40');
+  await calculator.getByLabel('Weight unit', { exact: true }).selectOption('lb');
+  await expect(calculator.getByLabel('Weight', { exact: true })).toHaveValue('8');
+  await calculator.getByLabel('Weight', { exact: true }).fill('11.5');
+  await expect(calculator.locator('output')).toHaveText('$176.00');
+  await calculator.getByLabel('Weight', { exact: true }).fill('15.5');
+  await expect(calculator).toContainText('No published rate matches these details');
+  await expect(page.locator('tr[data-estimate-match]')).toHaveCount(0);
+  await expect(calculator.locator('output')).toHaveCount(0);
+  await calculator.getByLabel('Weight', { exact: true }).fill('0');
+  await expect(calculator).toContainText('Enter a positive weight');
+  await calculator.getByLabel('Weight', { exact: true }).fill('8');
+  await calculator.getByLabel('Pickup date', { exact: true }).fill('2026-12-23');
+  await expect(calculator).toContainText('Choose valid dates');
+  await calculator.getByLabel('Pickup date', { exact: true }).fill('2028-12-26');
+  await expect(calculator).toContainText('within 367 calendar days');
+  expect(reads).toBe(initialReads);
+  expect(writes).toEqual([]);
+  expect(page.url()).not.toMatch(/weight|arrival|pickup/);
+});
+
+test('listed service prices require an explicit matching category and unavailable reads never show a stale quote', async ({
+  page,
+}) => {
+  const { default: rates } = await import('../../packages/pricing/source-rates.json', {
+    with: { type: 'json' },
+  });
+  let unavailable = false;
+  await page.route('**/api/public/pricing', (route) =>
+    unavailable
+      ? route.fulfill({ status: 503 })
+      : route.fulfill({
+          json: {
+            rates,
+            holidays: ['2026-12-25'],
+            holidayPercent: 20,
+            version: 0,
+            updatedAt: null,
+          },
+        }),
+  );
+  await page.goto('/pricing/?lang=en');
+  const calculator = page.locator('#price-calculator');
+  await calculator.getByLabel('Service', { exact: true }).selectOption('grooming');
+  await calculator.getByLabel('Pet type', { exact: true }).selectOption('cat');
+  await expect(calculator.locator('output')).toHaveCount(0);
+  const catBath = rates.find(
+    (rate) => rate.active && rate.kind === 'service' && rate.species === 'cat',
+  )!;
+  await calculator.getByLabel('Listed service category', { exact: true }).selectOption(catBath.id);
+  await expect(calculator.locator('output')).toHaveText('$95.00');
+  await calculator.getByLabel('Pet type', { exact: true }).selectOption('rabbit');
+  await expect(calculator).toContainText('No published rate matches');
+  await expect(calculator.locator('output')).toHaveCount(0);
+  unavailable = true;
+  await page.reload();
+  await expect(calculator).toContainText('Current rates are unavailable');
+  await expect(calculator.locator('output')).toHaveCount(0);
+});
+
+test('refined cinematic journey preserves chapter controls, reordered content and readable surfaces', async ({
+  page,
+}) => {
+  test.setTimeout(180_000);
+  const chapters = [
+    'main',
+    'services',
+    'experience',
+    'spaces',
+    'about',
+    'numbers',
+    'stories',
+    'faq',
+    'contact',
+  ];
+  for (const width of [1440, 390, 320]) {
+    await page.setViewportSize({ width, height: width > 760 ? 1000 : 844 });
+    await page.goto('/home/?lang=en');
+    const story = page.locator('[data-cinema-enabled]');
+    await expect(story).toBeVisible();
+    expect(
+      await story
+        .locator('[data-chapter-link]')
+        .evaluateAll((nodes) =>
+          nodes.map((node) => new URL((node as HTMLAnchorElement).href).hash.slice(1)),
+        ),
+    ).toEqual(chapters);
+    const navigation = page.locator('.marketing-header nav');
+    expect(
+      await navigation
+        .locator(':scope > a, :scope > .nav-dropdown > a')
+        .evaluateAll((nodes) =>
+          nodes.map((node) => new URL((node as HTMLAnchorElement).href).pathname),
+        ),
+    ).toEqual(['/home/', '/services/', '/pricing/', '/spaces/', '/about/', '/faqs/', '/contact/']);
+    await expect(page.locator('#home-title')).toHaveCSS('font-family', /system|Segoe UI/);
+    await expect(page.locator('.marketing-header')).toHaveCSS(
+      'background-color',
+      'rgb(255, 255, 255)',
+    );
+    for (let index = 0; index < chapters.length; index++) {
+      await expect(story).toHaveAttribute('data-active-chapter', String(index));
+      await expect(story.locator('[data-cinematic-panel][aria-hidden=false]')).toHaveCount(1);
+      await expect
+        .poll(() =>
+          story
+            .locator('[data-cinematic-panel][aria-hidden=false]')
+            .evaluate((node) =>
+              Math.abs(
+                node.getBoundingClientRect().top - node.parentElement!.getBoundingClientRect().top,
+              ),
+            ),
+        )
+        .toBeLessThan(1);
+      const bounds = await story
+        .locator('[data-cinematic-panel][aria-hidden=false]')
+        .evaluate((node) => {
+          const control = document.querySelector('.cinema-controls')!.getBoundingClientRect();
+          const header = document.querySelector('.marketing-header')!.getBoundingClientRect();
+          return [...node.querySelectorAll('h1,h2,h3,.home-lead,.button,.contact-status')].map(
+            (item) => {
+              const box = item.getBoundingClientRect();
+              return {
+                text: item.textContent,
+                top: box.top,
+                bottom: box.bottom,
+                header: header.bottom,
+                controls: control.top,
+              };
+            },
+          );
+        });
+      for (const bound of bounds) {
+        expect(bound.top, `${width}/${chapters[index]}/${bound.text}`).toBeGreaterThanOrEqual(
+          bound.header - 1,
+        );
+        expect(bound.bottom, `${width}/${chapters[index]}/${bound.text}`).toBeLessThanOrEqual(
+          bound.controls + 1,
+        );
+      }
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(
+        true,
+      );
+      if (width !== 320)
+        await page.screenshot({
+          path: `docs/review/marketing-system/chapter-${chapters[index]}-${width}.png`,
+        });
+      if (index < chapters.length - 1) await story.locator('[data-cinema-next]').click();
+    }
+    await story.locator('[data-cinema-previous]').click();
+    await expect(story).toHaveAttribute('data-active-chapter', '7');
+    await page.goto('/home/?lang=zh#services');
+    await expect(page.locator('[data-cinema-enabled]')).toHaveAttribute('data-active-chapter', '1');
+    await expect(page.locator('[data-cinematic-panel][aria-hidden=false] h2')).toBeVisible();
+  }
+});

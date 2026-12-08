@@ -110,6 +110,13 @@ export function ServicesPage() {
         <h1>{uiText('ui.marketingPages.careForEveryChapter')}</h1>
         <p>{uiText('ui.marketingPages.fromDaysTogetherAndOvernightStaysToFreshCoats')}</p>
       </div>
+      <nav className="marketing-topic-links" aria-label={uiText('services')}>
+        {serviceContent().map((service) => (
+          <a href={'#' + service.id} key={service.id}>
+            {service.name}
+          </a>
+        ))}
+      </nav>
       <div className="service-guide-grid">
         {serviceContent().map((service, index) => (
           <article key={service.id} id={service.id}>
@@ -118,16 +125,18 @@ export function ServicesPage() {
               <ServiceSymbol kind={service.kind} />
               <span>0{index + 1}</span>
             </div>
-            <p className="cute-note">{service.tag}</p>
-            <h2>{service.name}</h2>
-            <p>{service.body}</p>
-            <p className="service-detail">{service.note}</p>
-            <a className="text-link" href={service.id === 'training' ? '/academy/' : '/pricing/'}>
-              {service.id === 'training'
-                ? uiText('ui.marketingPages.exploreTheAcademy')
-                : uiText('ui.marketingPages.pricingUsefulDetails')}{' '}
-              ↗
-            </a>
+            <div className="service-guide-copy">
+              <p className="cute-note">{service.tag}</p>
+              <h2>{service.name}</h2>
+              <p>{service.body}</p>
+              <p className="service-detail">{service.note}</p>
+              <a className="text-link" href={service.id === 'training' ? '/academy/' : '/pricing/'}>
+                {service.id === 'training'
+                  ? uiText('ui.marketingPages.exploreTheAcademy')
+                  : uiText('ui.marketingPages.pricingUsefulDetails')}{' '}
+                ↗
+              </a>
+            </div>
           </article>
         ))}
       </div>
@@ -148,8 +157,14 @@ export function PricingPage() {
           </div>
           <MarketingPageArtwork kind="pricing" />
         </div>
+        <nav className="marketing-topic-links" aria-label={uiText('ui.marketingShell.pricing')}>
+          <a href="#price-calculator">{uiText('ui.publicCalculator.componentName')}</a>
+          <a href="#service-prices">{uiText('ui.marketingShell.servicePrices')}</a>
+          <a href="#boarding-packages">{uiText('ui.marketingShell.boardingPackages')}</a>
+          <a href="#cancellation-policy">{uiText('ui.marketingShell.cancellationPolicy')}</a>
+        </nav>
         <PublicPrices />
-        <div id="service-prices" className="price-list">
+        <div className="price-list">
           {serviceContent().map((service, index) => (
             <article key={service.id}>
               <span className="row-number">
@@ -232,14 +247,6 @@ export function ContactPage() {
           </div>
         ))}
       </dl>
-      {(!business.contact.phone || !business.contact.email || !business.contact.address) && (
-        <p>{uiText('ui.marketingPages.ourPhoneEmailAndLocationsWillAppearHereOnce')}</p>
-      )}
-      <p>
-        <a className="text-link" href={business.website}>
-          {new URL(business.website).hostname} ↗
-        </a>
-      </p>
       <p>{brandText(business.card.services, i18n.language)}</p>
       <div className="contact-options">
         <a href="/services/">{uiText('ui.marketingPages.careForMyPet')} ↗</a>

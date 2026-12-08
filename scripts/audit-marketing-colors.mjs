@@ -115,6 +115,15 @@ try {
       await page.locator('main summary').first().click();
       await capture();
     }
+    if (route === 'pricing') {
+      const calculator = page.locator('#price-calculator');
+      await calculator.getByLabel('Weight', { exact: true }).fill('8');
+      await calculator.getByLabel('Arrival date', { exact: true }).fill('2026-12-24');
+      await calculator.getByLabel('Pickup date', { exact: true }).fill('2026-12-26');
+      await calculator.locator('output').waitFor();
+      await page.locator('tr[data-estimate-match]').waitFor();
+      await capture();
+    }
     if (route === 'spaces') {
       await page.locator('.photo-open').first().click();
       await capture();

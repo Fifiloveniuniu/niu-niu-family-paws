@@ -18,7 +18,7 @@ export function GardenBranch({ mirrored = false }: { mirrored?: boolean }) {
         stroke="#76533f"
         strokeWidth="3"
       />
-      <g className="garden-leaves" fill={tokens.colors.coral}>
+      <g className="garden-leaves" fill={tokens.colors.leaf}>
         <path d="M108 326Q9 322 28 245q79 12 80 81" />
         <path d="M124 275q87-3 75-81-72 12-75 81" />
         <path d="M126 218Q44 201 54 138q70 18 72 80" />

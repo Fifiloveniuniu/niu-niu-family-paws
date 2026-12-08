@@ -5,14 +5,14 @@
 .marketing-guide-specimen,
 .marketing-sign-in,
 .photo-dialog {
-  --marketing-ink: #4b3028;
-  --marketing-muted: #76533f;
+  --marketing-ink: #202522;
+  --marketing-muted: #515854;
   --marketing-cream: #fff8ef;
   --marketing-white: #ffffff;
   --marketing-sage: #f5e5d2;
   --marketing-sageDeep: #b6814f;
   --marketing-leaf: #567846;
-  --marketing-border: #ead8bc;
+  --marketing-border: #e5e7e3;
   --marketing-peach: #f2c8ad;
   --marketing-blush: #f2c8ad;
   --marketing-sand: #ead8bc;
@@ -25,14 +25,14 @@
   --marketing-rose: #cc8d87;
   --marketing-night: #4b3028;
   --marketing-creamPrint: #fff8ef;
-  --marketing-primary: #b84b30;
+  --marketing-primary: #276857;
   --marketing-roseMist: #ffdfd4;
   --marketing-butter: #ffecae;
   --marketing-sageMist: #d6edc3;
   --marketing-sky: #d4ecfa;
   --marketing-lavender: #e6d6f6;
   --marketing-sageInk: #496253;
-  --marketing-blueInk: #47657b;
+  --marketing-blueInk: #2f6175;
   --marketing-plum: #71566e;
   --marketing-success: #3f6654;
   --marketing-warning: #8d6426;
@@ -42,8 +42,12 @@
   --marketing-coral: #e87954;
   --marketing-sunshine: #f5c84c;
   --marketing-mint: #bfe2cf;
-  --marketing-font-heading: 'Paws Lora', 'Songti SC', 'STSong', serif;
-  --marketing-font-body: 'Paws Nunito', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --marketing-surface: #faf9f6;
+  --marketing-primaryHover: #205647;
+  --marketing-font-heading:
+    -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --marketing-font-body:
+    -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
   --marketing-font-note: 'Paws Caveat', 'Kaiti SC', 'STKaiti', cursive;
   --marketing-width: 1200px;
   --marketing-gutter: clamp(24px, 4vw, 48px);

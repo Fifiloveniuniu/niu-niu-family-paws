@@ -11,15 +11,15 @@ const ease = (value: number) => value * value * (3 - 2 * value);
 const interpolate = (a: number[], b: number[], mix: number) =>
   a.map((value, index) => value + (b[index] - value) * mix);
 const scenePoses: Record<string, { color: number[]; flower: number[] }> = {
-  main: { color: brandRgb(tokens.colors.cream), flower: [0.58, 0.12, 110, -15] },
-  experience: { color: brandRgb(tokens.colors.cream), flower: [1.16, 0.3, 100, 35] },
-  services: { color: brandRgb(tokens.colors.cream), flower: [1.18, 0.03, 90, 95] },
-  about: { color: brandRgb(tokens.colors.cream), flower: [1.2, 0.5, 120, 155] },
-  spaces: { color: brandRgb(tokens.colors.cream), flower: [1.18, 0.16, 84, 200] },
-  numbers: { color: brandRgb(tokens.colors.cream), flower: [1.16, 0.6, 110, 245] },
-  stories: { color: brandRgb(tokens.colors.cream), flower: [1.18, 0.45, 180, 290] },
-  faq: { color: brandRgb(tokens.colors.cream), flower: [0.21, 0.35, 180, 335] },
-  contact: { color: brandRgb(tokens.colors.cocoa), flower: [0.5, 0.1, 100, 395] },
+  main: { color: brandRgb(tokens.colors.white), flower: [0.58, 0.12, 110, -15] },
+  experience: { color: brandRgb(tokens.colors.surface), flower: [1.16, 0.3, 100, 35] },
+  services: { color: brandRgb(tokens.colors.white), flower: [1.18, 0.03, 90, 95] },
+  about: { color: brandRgb(tokens.colors.white), flower: [1.2, 0.5, 120, 155] },
+  spaces: { color: brandRgb(tokens.colors.surface), flower: [1.18, 0.16, 84, 200] },
+  numbers: { color: brandRgb(tokens.colors.white), flower: [1.16, 0.6, 110, 245] },
+  stories: { color: brandRgb(tokens.colors.white), flower: [1.18, 0.45, 180, 290] },
+  faq: { color: brandRgb(tokens.colors.white), flower: [0.21, 0.35, 180, 335] },
+  contact: { color: brandRgb(tokens.colors.surface), flower: [0.5, 0.1, 100, 395] },
 };
 type ObjectPose = Map<Element, Map<string, string>>;
 const poseNumber = /-?(?:\d*\.)?\d+(?:e[-+]?\d+)?/gi;
@@ -54,7 +54,7 @@ export function installCinematicStory(story: HTMLElement) {
   const stage = story.querySelector<HTMLElement>('.cinematic-stage')!;
   if (!introTimes.has(story)) introTimes.set(story, performance.now());
   const introStart = introTimes.get(story)!;
-  let introActive = !location.hash && scrollY < 5 && performance.now() - introStart < 1100;
+  let introActive = !location.hash && scrollY < 5 && performance.now() - introStart < 800;
   const panels = Array.from(story.querySelectorAll<HTMLElement>('[data-cinematic-panel]'));
   const markers = Array.from(story.querySelectorAll<HTMLElement>('[data-cinema-anchor]'));
   const links = Array.from(story.querySelectorAll<HTMLAnchorElement>('[data-chapter-link]'));
@@ -176,13 +176,13 @@ export function installCinematicStory(story: HTMLElement) {
   function render(value: number, travel?: { state: AnimationState; mix: number }) {
     chapter = value;
     if (value > 0.02) introActive = false;
-    const intro = introActive ? easeOutExpo((performance.now() - introStart) / 1100) : 1;
+    const intro = introActive ? easeOutExpo((performance.now() - introStart) / 800) : 1;
     story.style.setProperty('--intro-progress', String(intro));
     const progress = clamp(value / (panels.length - 1));
     const from = Math.min(panels.length - 1, Math.floor(value));
     const to = Math.min(panels.length - 1, from + 1);
     const mix = ease(value - from);
-    color = brandRgb(tokens.colors.cream);
+    color = brandRgb(tokens.colors.white);
     flowerPose = travel
       ? interpolate(travel.state.flower, flowerFor(travel.state.target), travel.mix)
       : interpolate(flowerFor(from), flowerFor(to), mix);
@@ -192,7 +192,7 @@ export function installCinematicStory(story: HTMLElement) {
         : travel.state.target
       : Math.min(panels.length - 1, Math.round(value));
     story.dataset.activeChapter = String(active);
-    story.dataset.darkScene = String(active === panels.length - 1);
+    story.dataset.darkScene = String(poses[active].color[0] < 100);
     story.style.setProperty('--cinema-progress', String(progress));
     story.style.setProperty('--cinema-color', `rgb(${color.map(Math.round).join(',')})`);
     story.style.setProperty('--journey-turn', `${value * 12}deg`);
@@ -395,7 +395,7 @@ export function installCinematicStory(story: HTMLElement) {
           amount = initial * (1 - clamp((gate - startGate) / Math.max(0.001, 1 - startGate)));
         }
       }
-      // The last chapter keeps its cocoa field while the stage scrolls toward the footer.
+      // The last chapter keeps its surface field while the stage scrolls toward the footer.
       // Backward chapter transitions still use the reversible reveal above.
       if (!travel && index === panels.length - 1 && phase < 0) amount = 1;
       backgroundAmounts[index] = amount;
@@ -414,7 +414,7 @@ export function installCinematicStory(story: HTMLElement) {
       const coverage = ease(clamp((greenField.outer - distance) / Math.max(40, size)));
       const amount = coverage * greenField.strength;
       flower.style.setProperty('--flower-green', String(amount));
-      flower.style.color = `rgb(${interpolate(brandRgb(tokens.colors.gold), brandRgb(tokens.colors.cream), amount).join(',')})`;
+      flower.style.color = `rgb(${interpolate(brandRgb(tokens.colors.gold), brandRgb(tokens.colors.primary), amount).join(',')})`;
     }
     const paintedPanel = layers[green].outer > 0 ? green : revealingPanel;
     const field = layers[paintedPanel];
@@ -460,7 +460,7 @@ export function installCinematicStory(story: HTMLElement) {
     frame = 0;
     if (animation) {
       const state = animation;
-      const t = easeOutExpo((now - state.start) / 1000);
+      const t = easeOutExpo((now - state.start) / 800);
       // Keep the document's real position on the same timeline, including starts in the footer.
       const scrollTarget =
         state.target === 0 ? 0 : startTop() + (scrollRange() * state.target) / (panels.length - 1);
@@ -483,7 +483,7 @@ export function installCinematicStory(story: HTMLElement) {
           (panels.length - 1),
       );
     if (!animation && introActive) {
-      if (now - introStart < 1100) frame = requestAnimationFrame(update);
+      if (now - introStart < 800) frame = requestAnimationFrame(update);
       else introActive = false;
     }
   }

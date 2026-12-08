@@ -194,6 +194,12 @@ export function MarketingHeader({
               ['/services/#grooming', uiText('ui.marketingShell.petGrooming')],
               ['/academy/', uiText('ui.marketingShell.groomingAcademy')],
             ])}
+            {submenu('pricing', '/pricing/', uiText('ui.marketingShell.pricing'), [
+              ['/pricing/#price-calculator', uiText('ui.publicCalculator.componentName')],
+              ['/pricing/#service-prices', uiText('ui.marketingShell.servicePrices')],
+              ['/pricing/#boarding-packages', uiText('ui.marketingShell.boardingPackages')],
+              ['/pricing/#cancellation-policy', uiText('ui.marketingShell.cancellationPolicy')],
+            ])}
             {submenu('spaces', '/spaces/', uiText('ui.marketingShell.ourSpaces'), [
               ['/spaces/#care-homes', uiText('ui.marketingShell.ourCareHomes')],
               ['/spaces/#grooming-shop', uiText('ui.marketingShell.groomingShopEquipment')],
@@ -202,11 +208,6 @@ export function MarketingHeader({
             {submenu('about', '/about/', t('approach'), [
               ['/about/#care-approach', uiText('ui.marketingShell.ourApproach')],
               ['/about/#family-stories', uiText('ui.marketingShell.familyStories')],
-            ])}
-            {submenu('pricing', '/pricing/', uiText('ui.marketingShell.pricing'), [
-              ['/pricing/#service-prices', uiText('ui.marketingShell.servicePrices')],
-              ['/pricing/#boarding-packages', uiText('ui.marketingShell.boardingPackages')],
-              ['/pricing/#cancellation-policy', uiText('ui.marketingShell.cancellationPolicy')],
             ])}
             {link('/faqs/', t('questions'), 'faqs')}
             {link('/contact/', t('contact'), 'contact')}
@@ -242,6 +243,20 @@ export function MarketingFooter() {
           <p className="cute-note">{brandText(business.tagline, i18n.language)}</p>
           <p>{uiText('ui.marketingShell.thoughtfulCareForPetsAPlaceForNewBeginnings')}</p>
         </div>
+        <nav className="footer-links" aria-label={uiText('ui.marketingShell.mainNavigation')}>
+          {[
+            ['/services/', t('services')],
+            ['/pricing/', uiText('ui.marketingShell.pricing')],
+            ['/spaces/', uiText('ui.marketingShell.ourSpaces')],
+            ['/about/', t('approach')],
+            ['/faqs/', t('questions')],
+            ['/contact/', t('contact')],
+          ].map(([href, label]) => (
+            <a href={href} key={href}>
+              {label}
+            </a>
+          ))}
+        </nav>
       </div>
       <div className="footer-bottom">
         <span>
