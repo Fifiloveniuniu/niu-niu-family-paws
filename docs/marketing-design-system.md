@@ -104,3 +104,5 @@ Discovery artwork uses144–184px desktop and80px phone frames with matching gri
 Footer navigation is removed: the shared footer contains centered branding and copyright only, avoiding repetition of the header navigation.
 
 Progress controls use lighter scrim#00000073 (45% black opacity). The progress fill stays solid white and is excluded from cinematic inline gradient recoloring.
+
+Centered public-page heading containers span the full shared content width, avoiding residual left grid columns or left-aligned heading caps. Illustrated introductions stack text and artwork on that centerline. Paragraphs retain62ch reading widths with equal automatic margins; deliberately narrow pricing tables center independently.

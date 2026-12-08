@@ -143,14 +143,17 @@ test('all editorial pages have matched artwork and details keep deliberate spaci
         const art = node.lastElementChild!.getBoundingClientRect();
         return { copy: copy.toJSON(), art: art.toJSON() };
       });
-      if (width > 760)
-        expect(
-          Math.abs(
-            (geometry.copy.top + geometry.copy.bottom) / 2 -
-              (geometry.art.top + geometry.art.bottom) / 2,
-          ),
-        ).toBeLessThan(2);
-      else expect(geometry.art.top).toBeGreaterThanOrEqual(geometry.copy.bottom + 15);
+      expect(geometry.art.top).toBeGreaterThanOrEqual(geometry.copy.bottom + 15);
+      expect(
+        Math.abs(
+          (geometry.copy.left + geometry.copy.right) / 2 -
+            (geometry.art.left + geometry.art.right) / 2,
+        ),
+      ).toBeLessThan(2);
+      const parent = await hero.locator('..').boundingBox();
+      expect(
+        Math.abs((geometry.copy.left + geometry.copy.right) / 2 - parent!.x - parent!.width / 2),
+      ).toBeLessThan(2);
     }
     await page.goto('/services/?lang=en');
     await expect(page.locator('.stay-planning')).toHaveCount(0);

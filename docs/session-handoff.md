@@ -1,3 +1,7 @@
+## Full-width centered public headings — local, 2026-12-08
+
+Branch `fix/public-heading-center-width` follows white-progress4f48a0b. Owner asked to check centered text widths against public-page. Found shared illustrated introductions still centered only inside the old left grid column; Services/direct editorial headings also retained left-aligned850/900px caps. Intro text containers/headings now span the shared public content width, with centered320px artwork below (260px phone). Paragraphs keep readable62ch widths with auto side margins; pricing tables remain intentionally narrow and centered. Actual localhost Chrome Contact preview confirms title, paragraph and art share the page center. Build/format pass; submission-boundary geometry assertions updated for stacked/centered intros. Delivery window, original deleted photos and servers unchanged.
+
 ## Solid white progress and lighter background — local, 2026-12-08
 
 Branch `fix/white-progress-transparent-controls` follows footerdca7b87. Owner requested white progress and more transparency. Found cinematic contrast still wrote an inline radial gradient to the fill, overriding white CSS. Removed that fill recoloring path; progress now stays solid white across scenery. Shared scrim token alpha reduced184→115 (about72%→45% black opacity). Build/format pass; browser regression now requires no fill background image. Native localhost Chrome opened, but screenshot timed out, so final paint review remains pending. Follow09:00–17:00 PST delivery restriction and preserve original photo deletions/servers.

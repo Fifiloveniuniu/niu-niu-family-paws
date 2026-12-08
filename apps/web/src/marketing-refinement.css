@@ -1283,3 +1283,43 @@ body:has(.marketing-site) :is(.custom-select-options, .custom-date-options) {
     gap: 4px 16px;
   }
 }
+
+/* Page introductions center on the shared content axis, not a leftover side column. */
+.marketing-site.public-page .marketing-illustrated-heading {
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  gap: 24px;
+  width: 100%;
+}
+.marketing-site.public-page .marketing-illustrated-heading > div,
+.marketing-site.public-page .section-heading,
+.marketing-site.public-page .editorial-page > h1 {
+  width: 100%;
+  max-width: none;
+  margin-inline: auto;
+  text-align: center;
+}
+.marketing-site.public-page :is(.section-heading, .marketing-illustrated-heading) :is(h1, h2) {
+  width: 100%;
+  max-width: none;
+  margin-inline: auto;
+}
+.marketing-site.public-page .marketing-illustrated-heading > .marketing-page-artwork {
+  width: min(100%, 320px);
+  max-width: 320px;
+  height: auto;
+  margin: 0 auto;
+}
+.marketing-site.public-page
+  :is(.section-heading, .marketing-illustrated-heading)
+  > div
+  > .page-lead,
+.marketing-site.public-page .section-heading > p {
+  max-width: 62ch;
+  margin-inline: auto;
+}
+@media (max-width: 760px) {
+  .marketing-site.public-page .marketing-illustrated-heading > .marketing-page-artwork {
+    width: min(100%, 260px);
+  }
+}
