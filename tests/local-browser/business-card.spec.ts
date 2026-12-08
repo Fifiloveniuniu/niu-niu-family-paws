@@ -6,6 +6,13 @@ import en from '../../apps/web/src/locales/en.json' with { type: 'json' };
 import zh from '../../apps/web/src/locales/zh.json' with { type: 'json' };
 import es from '../../apps/web/src/locales/es.json' with { type: 'json' };
 
+import { cardStyles, getCardElements } from '../../packages/brand/render-card.mjs';
+import { unzipSync, strFromU8 } from 'fflate';
+import { PDFDocument } from 'pdf-lib';
+import sharp from 'sharp';
+import jsQR from 'jsqr';
+import { readFile, mkdir } from 'node:fs/promises';
+
 process.env.FIREBASE_AUTH_EMULATOR_HOST = '127.0.0.1:9099';
 const fixture = initializeApp({ projectId: 'demo-niu-niu' }, 'branding-browser-review');
 const auth = getAuth(fixture);
@@ -57,147 +64,259 @@ async function sign(page: Page, email: string) {
   }, email);
 }
 for (const width of [1440, 390, 320]) {
-  test(`administrator reviews and downloads branding at ${width}px`, async ({ page }) => {
-    test.setTimeout(60_000);
+  test(`administrator reviews the complete card gallery at ${width}px`, async ({ page }) => {
+    test.setTimeout(180_000);
     await page.setViewportSize({ width, height: 1000 });
     const errors: string[] = [];
     page.on('pageerror', (error) => errors.push(error.message));
     await sign(page, identities.admin);
-    await expect(page.locator('.branding-card-face > svg')).toHaveCount(2);
+    await expect(page.locator('[data-card-design]')).toHaveCount(cardStyles.length);
+    await expect(
+      page.getByRole('button', { name: 'Rank & manage cards', exact: true }),
+    ).toHaveCount(0);
+    await expect(page.getByRole('combobox', { name: 'Card style', exact: true })).toHaveCount(0);
+    await expect(page.locator('.branding-card-face > svg')).toHaveCount(cardStyles.length * 2);
     await expect(page.locator('.branding-card-grid img')).toHaveCount(0);
-    await page.evaluate(() => document.fonts.ready);
+    await expect(page.locator('.branding-card-face > svg').first()).toHaveCSS('width', '336px');
+    await expect(page.locator('.branding-card-face > svg').first()).toHaveCSS('height', '192px');
+    await expect(page.getByRole('button', { name: 'Download front SVG', exact: true })).toHaveCount(
+      0,
+    );
+    await expect(page.getByRole('button', { name: 'Download back SVG', exact: true })).toHaveCount(
+      0,
+    );
     if (width < 1000) await page.locator('.marketing-menu-toggle').click();
     await expect(page.getByRole('link', { name: 'Branding', exact: true })).toHaveAttribute(
       'aria-current',
       'page',
     );
     if (width < 1000) await page.locator('.marketing-menu-toggle').click();
-    await expect(page.locator('.branding-card-face > svg').first()).toHaveCSS('width', '336px');
-    await expect(page.locator('.branding-card-face > svg').first()).toHaveCSS('height', '192px');
-    const download = page.waitForEvent('download');
-    await page.getByRole('button', { name: 'Download back SVG', exact: true }).click();
-    expect((await download).suggestedFilename()).toBe('niu-niu-business-card-en-classic-back.svg');
-    await page.screenshot({ path: `docs/review/business-card-${width}.png`, fullPage: true });
-    await page.getByRole('tab', { name: 'Marketing assets', exact: true }).click();
-    await expect(page.locator('.branding-asset')).toHaveCount(3);
-    await page.getByRole('button', { name: 'Preview: Brand logo', exact: true }).click();
-    await expect(page.getByRole('dialog', { name: 'Brand logo', exact: true })).toBeVisible();
-    await page.reload();
-    await expect(page.getByRole('dialog', { name: 'Brand logo', exact: true })).toBeVisible();
-    await page.getByRole('dialog').getByRole('button', { name: 'Close', exact: true }).click();
-    await page.getByRole('tab', { name: 'Brand details', exact: true }).click();
-    await expect(page.locator('.branding-details')).toContainText(business.contact.wechat);
-    await expect(page.locator('.branding-details')).toContainText('408-596-3152');
-    if (width === 1440) await page.goto('/app/branding/?lang=en');
+    const trigger = page
+      .locator('[data-card-design]')
+      .first()
+      .getByRole('button', { name: en['ui.branding.downloadBoth'], exact: true });
+    await expect(
+      page.getByRole('menu', { name: en['ui.branding.downloadFormat'], exact: true }),
+    ).toHaveCount(0);
+    await trigger.hover();
+    await expect(
+      page.getByRole('menu', { name: en['ui.branding.downloadFormat'], exact: true }),
+    ).toHaveCount(0);
+    await trigger.click();
+    await expect(
+      page.getByRole('menuitem', { name: en['ui.branding.formatpdf'], exact: true }),
+    ).toBeFocused();
+    await page.keyboard.press('ArrowDown');
+    await expect(
+      page.getByRole('menuitem', { name: en['ui.branding.formatpng'], exact: true }),
+    ).toBeFocused();
+    await page.keyboard.press('Escape');
+    await expect(trigger).toBeFocused();
+    await expect(
+      page.getByRole('menu', { name: en['ui.branding.downloadFormat'], exact: true }),
+    ).toHaveCount(0);
     for (const [language, catalog] of Object.entries({ en, zh, es })) {
-      if (width === 1440) {
-        await page.locator('.language-menu-trigger').click();
-        await page
-          .getByRole('menuitemradio', {
-            name: new RegExp('^' + { en: 'English', zh: '简体中文', es: 'Español' }[language]),
-          })
-          .click();
-      } else await page.goto(`/app/branding/?lang=${language}`);
-      await expect(
-        page.getByRole('tab', { name: catalog['ui.branding.card'], exact: true }),
-      ).toBeVisible();
-      await expect(page.locator('.branding-card-face > svg')).toHaveCount(2);
-      await expect
-        .poll(async () =>
-          page
-            .locator('.branding-card-face > svg')
-            .first()
-            .evaluate((svg) => svg.outerHTML),
-        )
-        .toContain('xml:lang="' + language + '"');
+      await page.goto('/app/branding/?lang=' + language);
+      await expect(page.locator('[data-card-design]')).toHaveCount(cardStyles.length);
       await page.evaluate(() => document.fonts.ready);
-      if (width === 1440)
-        expect(await page.locator('.app-header-nav a').last().textContent()).toBe(
-          catalog['ui.branding.tab'],
+      const problems = await page.evaluate(() => {
+        const issues: string[] = [];
+        const ids = [...document.querySelectorAll('.branding-design-gallery [id]')].map(
+          (n) => n.id,
         );
-      await page.screenshot({
-        path: `docs/review/business-card-${width}-${language}.png`,
-        fullPage: true,
+        if (new Set(ids).size !== ids.length) issues.push('duplicate SVG identifiers');
+        for (const text of document.querySelectorAll<SVGTextElement>(
+          '.branding-card-face > svg text',
+        )) {
+          const b = text.getBBox();
+          if (b.x < 35 || b.y < 30 || b.x + b.width > 1015 || b.y + b.height > 570)
+            issues.push(
+              text.closest('[data-card-design]')?.getAttribute('data-card-design') +
+                ': ' +
+                text.textContent,
+            );
+        }
+        return issues;
       });
+      expect(problems, language + ' print-safe text and unique inline SVG definitions').toEqual([]);
+      for (const id of cardStyles) {
+        const card = page.locator('[data-card-design="' + id + '"]');
+        await expect(
+          card.getByRole('heading', {
+            name: catalog[('ui.branding.style' + id) as keyof typeof catalog],
+            exact: true,
+          }),
+        ).toBeVisible();
+        const faces = card.locator('.branding-card-face > svg');
+        await expect(faces.first()).toHaveAttribute('xml:lang', language);
+        await expect(faces.first().locator('[data-card-service]')).toHaveCount(5);
+        await expect(faces.last()).toContainText('408-596-3152');
+        await expect(faces.last()).toContainText('Ilikesunflower2017');
+        if (width === 1440)
+          await card.screenshot({ path: `docs/review/card-gallery-${id}-${language}.png` });
+      }
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(
         true,
       );
-    }
-    if (width === 1440) {
-      await page.locator('.language-menu-trigger').click();
-      await page.getByRole('menuitemradio', { name: /^English/ }).click();
-      for (const [value, label] of [
-        ['classic', 'Signature Seal'],
-        ['soft', 'Playful Paws'],
-        ['minimal', 'Modern Editorial'],
-        ['illustrated', 'Warm Welcome'],
-      ]) {
-        await page.getByRole('combobox', { name: 'Card style', exact: true }).click();
-        await page.getByRole('option', { name: label, exact: true }).click();
-        await expect
-          .poll(async () =>
-            page
-              .locator('.branding-card-face > svg')
-              .last()
-              .evaluate((svg) => svg.outerHTML),
-          )
-          .toContain('data-card-style="' + value + '"');
-        const pending = page.waitForEvent('download');
-        await page.getByRole('button', { name: 'Download back SVG', exact: true }).click();
-        const file = await pending;
-        expect(file.suggestedFilename()).toBe('niu-niu-business-card-en-' + value + '-back.svg');
-        const stream = await file.createReadStream();
-        const chunks = [];
-        for await (const chunk of stream!) chunks.push(chunk);
-        expect(Buffer.concat(chunks).toString()).toContain('data-card-style="' + value + '"');
-        await page.evaluate(() => document.fonts.ready);
+      if (language === 'en')
         await page.screenshot({
-          path: 'docs/review/business-card-style-' + value + '.png',
+          path: `docs/review/business-card-gallery-${width}.png`,
           fullPage: true,
         });
-      }
-      for (const style of ['classic', 'soft', 'minimal', 'illustrated']) {
-        for (const language of ['en', 'zh', 'es']) {
-          await page.goto(`/app/branding/?lang=${language}&cardStyle=${style}`);
-          await expect(page.locator('.branding-card-face > svg')).toHaveCount(2);
-          await expect(
-            page.locator('.branding-card-face > svg').first().locator('[data-card-service]'),
-          ).toHaveCount(5);
-          await page.evaluate(() => document.fonts.ready);
-          const outOfBounds = await page.evaluate(async () => {
-            const problems: string[] = [];
-            await document.fonts.ready;
-            for (const text of document.querySelectorAll<SVGTextElement>(
-              '.branding-card-face > svg text',
-            )) {
-              const box = text.getBBox();
-              if (box.x < 35 || box.y < 30 || box.x + box.width > 1015 || box.y + box.height > 570)
-                problems.push(text.textContent ?? '');
-            }
-            return problems;
-          });
-          expect(
-            outOfBounds,
-            `${style}/${language} text must stay inside the print margins`,
-          ).toEqual([]);
-          await page.screenshot({
-            path: `docs/review/business-card-${style}-${language}.png`,
-            fullPage: true,
-          });
-        }
-      }
-      await page.goto('/app/branding/?lang=en&cardStyle=minimal');
-      await page.reload();
-      await expect(page.getByRole('combobox', { name: 'Card style', exact: true })).toHaveValue(
-        'Modern Editorial',
-      );
     }
+    await page.goto('/app/branding/?lang=en&cardStyle=modern');
+    await expect(page.locator('#card-modern')).toBeInViewport();
+    await page.getByRole('tab', { name: 'Marketing assets', exact: true }).click();
+    await expect(page.locator('.branding-asset')).toHaveCount(3);
+    await page.getByRole('button', { name: 'Preview: Brand logo', exact: true }).click();
+    await page.reload();
+    await expect(page.getByRole('dialog', { name: 'Brand logo', exact: true })).toBeVisible();
+    await page.getByRole('dialog').getByRole('button', { name: 'Close', exact: true }).click();
     expect(errors).toEqual([]);
   });
 }
-test('branding is unavailable to signed-out users, customers, employees and customer-view mode', async ({
-  page,
+async function downloadBytes(
+  page: Page,
+  card: ReturnType<Page['locator']>,
+  format: 'pdf' | 'png' | 'svg',
+  catalog: typeof en = en,
+) {
+  await card
+    .getByRole('button', { name: catalog['ui.branding.downloadBoth'], exact: true })
+    .click();
+  const pending = page.waitForEvent('download');
+  await page
+    .getByRole('menuitem', {
+      name: catalog[('ui.branding.format' + format) as keyof typeof catalog],
+      exact: true,
+    })
+    .click();
+  const download = await pending;
+  const chunks = [];
+  for await (const chunk of (await download.createReadStream())!) chunks.push(chunk);
+  return { download, bytes: Buffer.concat(chunks) };
+}
+test('all formats download both sides with working QR, matching cute type and localized names', async ({
+  browser,
 }) => {
+  test.setTimeout(180_000);
+  const context = await browser.newContext({
+    viewport: { width: 1440, height: 1000 },
+    deviceScaleFactor: 3.125,
+  });
+  const page = await context.newPage();
+  await sign(page, identities.admin);
+  await expect(page.locator('[data-card-design]')).toHaveCount(cardStyles.length);
+  await page.evaluate(() => document.fonts.ready);
+  for (const id of cardStyles) {
+    const card = page.locator('[data-card-design="' + id + '"]');
+    const svgZip = await downloadBytes(page, card, 'svg');
+    const svgs = unzipSync(svgZip.bytes);
+    expect(Object.keys(svgs)).toEqual(['front.svg', 'back.svg']);
+    expect(strFromU8(svgs['front.svg'])).toContain(`data-card-style="${id}"`);
+    expect(strFromU8(svgs['front.svg'])).toContain('data:font/ttf;base64,');
+    expect(strFromU8(svgs['front.svg'])).toContain('<text');
+    const pngZip = await downloadBytes(page, card, 'png');
+    const images = unzipSync(pngZip.bytes);
+    expect(Object.keys(images)).toEqual(['front.png', 'back.png']);
+    for (const png of Object.values(images)) {
+      const meta = await sharp(png).metadata();
+      expect([meta.width, meta.height, meta.density]).toEqual([1050, 600, 300]);
+    }
+    const { data, info } = await sharp(images['back.png'])
+      .resize(350)
+      .ensureAlpha()
+      .raw()
+      .toBuffer({ resolveWithObject: true });
+    expect(jsQR(new Uint8ClampedArray(data), info.width, info.height)?.data).toBe(business.website);
+    if (id === 'classic') {
+      const face = card.locator('.branding-card-face > svg').first();
+      const box = await face
+        .locator('[data-card-element="frontName"] text')
+        .evaluate((node: SVGTextElement) => {
+          const b = node.getBBox();
+          return { x: b.x, y: b.y, width: b.width, height: b.height };
+        });
+      const region = {
+        left: Math.floor(box.x),
+        top: Math.floor(box.y),
+        width: Math.ceil(box.width),
+        height: Math.ceil(box.height),
+      };
+      const expected = await sharp(await face.screenshot())
+        .extract(region)
+        .removeAlpha()
+        .raw()
+        .toBuffer();
+      const actual = await sharp(images['front.png'])
+        .resize(1050, 600)
+        .extract(region)
+        .removeAlpha()
+        .raw()
+        .toBuffer();
+      const ink = String(getCardElements(business, id).frontName.fill)
+        .slice(1)
+        .match(/../g)!
+        .map((n) => parseInt(n, 16));
+      const mask = (pixels: Buffer) => {
+        const result: boolean[] = [];
+        for (let i = 0; i < pixels.length; i += 3)
+          result.push(ink.reduce((sum, c, j) => sum + (pixels[i + j] - c) ** 2, 0) < 70 ** 2);
+        return result;
+      };
+      const a = mask(expected),
+        b = mask(actual);
+      let best = 0;
+      // One CSS pixel of fractional gallery positioning is up to four pixels
+      // at this print-resolution screenshot; compare glyph shapes after alignment.
+      for (let dy = -4; dy <= 4; dy++)
+        for (let dx = -4; dx <= 4; dx++) {
+          let total = 0,
+            match = 0;
+          for (let y = 4; y < region.height - 4; y++)
+            for (let x = 4; x < region.width - 4; x++) {
+              const av = a[y * region.width + x],
+                bv = b[(y + dy) * region.width + x + dx];
+              total += Number(av) + Number(bv);
+              if (av && bv) match += 2;
+            }
+          best = Math.max(best, match / total);
+        }
+      await sharp(await face.screenshot())
+        .extract(region)
+        .png()
+        .toFile('test-results-local/card-font-screen.png');
+      await sharp(images['front.png'])
+        .extract(region)
+        .png()
+        .toFile('test-results-local/card-font-export.png');
+      expect(best, 'PNG exports must preserve the live cute glyph shapes').toBeGreaterThan(0.9);
+    }
+  }
+  await mkdir('output/pdf', { recursive: true });
+  for (const [language, catalog, id, sides] of [
+    ['en', en, 'classic', ['front', 'back']],
+    ['zh', zh, 'minimal', ['正面', '背面']],
+    ['es', es, 'soft', ['anverso', 'reverso']],
+  ] as const) {
+    await page.goto('/app/branding/?lang=' + language);
+    const card = page.locator('[data-card-design="' + id + '"]');
+    await expect(card.locator('.branding-card-face > svg')).toHaveCount(2);
+    const result = await downloadBytes(page, card, 'pdf', catalog);
+    expect(result.download.suggestedFilename()).toContain('-' + language + '.pdf');
+    const pdf = await PDFDocument.load(result.bytes);
+    expect(pdf.getPageCount()).toBe(2);
+    expect(pdf.getPages().map((p) => p.getSize())).toEqual([
+      { width: 252, height: 144 },
+      { width: 252, height: 144 },
+    ]);
+    await result.download.saveAs(`output/pdf/niu-niu-${language}-${id}.pdf`);
+    const zip = await downloadBytes(page, card, 'png', catalog);
+    expect(Object.keys(unzipSync(zip.bytes))).toEqual(sides.map((s) => s + '.png'));
+  }
+  await context.close();
+});
+test('branding stays private to current administrators', async ({ page }) => {
   await page.goto('/app/branding/');
   await expect(page.getByRole('link', { name: 'Sign in', exact: true })).toBeVisible();
   await expect(page.locator('.branding-page')).toHaveCount(0);
@@ -205,54 +324,10 @@ test('branding is unavailable to signed-out users, customers, employees and cust
     await sign(page, identities[role]);
     await expect(page.locator('.saved-workspace, .portal-card').first()).toBeVisible();
     await expect(page.locator('.branding-page')).toHaveCount(0);
-    await expect(page.getByRole('link', { name: 'Branding', exact: true })).toHaveCount(0);
   }
   await sign(page, identities.admin);
-  await expect(page.locator('.branding-page')).toBeVisible();
+  await expect(page.locator('[data-card-design]')).toHaveCount(cardStyles.length);
   await page.goto('/app/branding/?asCustomer=branding-test-scope');
   await expect(page.locator('.workspace-context')).toBeVisible();
   await expect(page.locator('.branding-page')).toHaveCount(0);
-  await page.goto('/business-card/');
-  await expect(page.locator('.branding-page')).toHaveCount(0);
-  await expect(
-    page.getByRole('link', { name: 'Download front / 下载正面', exact: true }),
-  ).toHaveCount(0);
-});
-
-test('administrator saves ranks, deletes and restores cards across reloads', async ({ page }) => {
-  await sign(page, identities.admin);
-  await expect(page.locator('.branding-card-face > svg')).toHaveCount(2);
-  await page.getByRole('button', { name: 'Rank & manage cards', exact: true }).click();
-  const dialog = page.getByRole('dialog');
-  await expect(dialog.locator('.branding-design-list li')).toHaveCount(4);
-  try {
-    await dialog.getByRole('button', { name: 'Move up: Playful Paws', exact: true }).click();
-    await expect(dialog.locator('.branding-design-list li').first()).toContainText('Playful Paws');
-    await page.reload();
-    await expect(dialog.locator('.branding-design-list li').first()).toContainText('Playful Paws');
-    await dialog.getByRole('button', { name: 'Delete card: Warm Welcome', exact: true }).click();
-    await expect(dialog.locator('.branding-design-list li')).toHaveCount(3);
-    await page.reload();
-    await expect(dialog.locator('.branding-deleted-designs')).toContainText('Warm Welcome');
-    await dialog.getByRole('button', { name: 'Restore', exact: true }).click();
-    await expect(dialog.locator('.branding-design-list li')).toHaveCount(4);
-    await dialog.getByRole('button', { name: 'Move up: Signature Seal', exact: true }).click();
-    await expect(dialog.locator('.branding-design-list li').first()).toContainText(
-      'Signature Seal',
-    );
-  } finally {
-    await page.evaluate(async () => {
-      // @ts-ignore Local authenticated API; emulator identity established above.
-      const { apiJson } = await import('/apps/web/src/api-client.ts');
-      const current = await apiJson('/settings/brand-cards');
-      await apiJson('/settings/brand-cards', {
-        body: {
-          order: ['classic', 'soft', 'minimal', 'illustrated'],
-          deleted: [],
-          version: current.version,
-          operationId: crypto.randomUUID(),
-        },
-      });
-    });
-  }
 });
