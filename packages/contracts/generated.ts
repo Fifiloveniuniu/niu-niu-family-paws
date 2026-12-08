@@ -4,6 +4,178 @@
  */
 
 export interface paths {
+    "/api/settings/brand-card-approvals": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Business owner approved card designs */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["BrandCardApprovals"];
+                    };
+                };
+                /** @description Administrator required */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        put: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["BrandCardApprovalsWrite"];
+                };
+            };
+            responses: {
+                /** @description Saved business owner approvals */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["BrandCardApprovals"];
+                    };
+                };
+                /** @description Invalid fields */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description Administrator required */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description Version or operation conflict */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/settings/brand-cards": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Business card ranking and deleted designs */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["BrandCardPreferences"];
+                    };
+                };
+                /** @description Administrator required */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        put: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["BrandCardPreferencesWrite"];
+                };
+            };
+            responses: {
+                /** @description Business card ranking and deleted designs */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["BrandCardPreferences"];
+                    };
+                };
+                /** @description Invalid fields */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description Administrator required */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description Version or retry conflict */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/business-metrics": {
         parameters: {
             query?: never;
@@ -1564,96 +1736,35 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/settings/brand-cards": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: {
-            parameters: {
-                query?: never;
-                header?: never;
-                path?: never;
-                cookie?: never;
-            };
-            requestBody?: never;
-            responses: {
-                /** @description Business card ranking and deleted designs */
-                200: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": components["schemas"]["BrandCardPreferences"];
-                    };
-                };
-                /** @description Administrator required */
-                403: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content?: never;
-                };
-            };
-        };
-        put: {
-            parameters: {
-                query?: never;
-                header?: never;
-                path?: never;
-                cookie?: never;
-            };
-            requestBody: {
-                content: {
-                    "application/json": components["schemas"]["BrandCardPreferencesWrite"];
-                };
-            };
-            responses: {
-                /** @description Business card ranking and deleted designs */
-                200: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": components["schemas"]["BrandCardPreferences"];
-                    };
-                };
-                /** @description Invalid fields */
-                400: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content?: never;
-                };
-                /** @description Administrator required */
-                403: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content?: never;
-                };
-                /** @description Version or retry conflict */
-                409: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content?: never;
-                };
-            };
-        };
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        BrandCardApprovals: {
+            approved: ("classic" | "soft" | "minimal" | "illustrated" | "artist" | "portrait" | "pop" | "journey" | "tangerine" | "mosaic" | "abstract" | "confetti" | "rosette" | "modern" | "cuddle" | "atelier" | "ribbon" | "pebble" | "pawpath" | "window" | "sunrise" | "scallop" | "postage" | "keepsake" | "brushwork" | "bubblebath" | "nightlight" | "quilt" | "playdate" | "halo" | "wavelet" | "monogram" | "terrace" | "bowtie" | "pocket" | "gingham" | "sketchbook" | "sweetheart" | "oval" | "terrazzo" | "spotlight" | "gallery" | "honey" | "companion" | "groomer" | "feline" | "comfort" | "carousel" | "folded" | "cloudnine")[];
+            version: number;
+            /** Format: date-time */
+            updatedAt: string | null;
+        };
+        BrandCardApprovalsWrite: {
+            approved: ("classic" | "soft" | "minimal" | "illustrated" | "artist" | "portrait" | "pop" | "journey" | "tangerine" | "mosaic" | "abstract" | "confetti" | "rosette" | "modern" | "cuddle" | "atelier" | "ribbon" | "pebble" | "pawpath" | "window" | "sunrise" | "scallop" | "postage" | "keepsake" | "brushwork" | "bubblebath" | "nightlight" | "quilt" | "playdate" | "halo" | "wavelet" | "monogram" | "terrace" | "bowtie" | "pocket" | "gingham" | "sketchbook" | "sweetheart" | "oval" | "terrazzo" | "spotlight" | "gallery" | "honey" | "companion" | "groomer" | "feline" | "comfort" | "carousel" | "folded" | "cloudnine")[];
+            version: number;
+            /** Format: uuid */
+            operationId: string;
+        };
+        BrandCardPreferences: {
+            order: ("classic" | "soft" | "minimal" | "illustrated")[];
+            deleted: ("classic" | "soft" | "minimal" | "illustrated")[];
+            version: number;
+            updatedAt: string | null;
+        };
+        BrandCardPreferencesWrite: {
+            order: ("classic" | "soft" | "minimal" | "illustrated")[];
+            deleted: ("classic" | "soft" | "minimal" | "illustrated")[];
+            version: number;
+            /** Format: uuid */
+            operationId: string;
+        };
         BusinessMetricsQuery: {
             /** Format: date-time */
             from: string;
@@ -2250,19 +2361,6 @@ export interface components {
         AccessHistoryPage: {
             items: components["schemas"]["AccessHistory"][];
             nextCursor: string | null;
-        };
-        BrandCardPreferences: {
-            order: ("classic" | "soft" | "minimal" | "illustrated")[];
-            deleted: ("classic" | "soft" | "minimal" | "illustrated")[];
-            version: number;
-            updatedAt: string | null;
-        };
-        BrandCardPreferencesWrite: {
-            order: ("classic" | "soft" | "minimal" | "illustrated")[];
-            deleted: ("classic" | "soft" | "minimal" | "illustrated")[];
-            version: number;
-            /** Format: uuid */
-            operationId: string;
         };
     };
     responses: never;
