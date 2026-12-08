@@ -185,8 +185,8 @@ function defaults(business, selectedStyle) {
   // Match the contact group's center to the adjacent QR's center at y=300.
   if (['right', 'left', 'sideTitle', 'letterhead'].includes(design.backLayout)) {
     contacts.forEach(([kind], index) => {
-      items[kind + 'Value'].y = 256 + index * 120;
-      items[kind + 'Label'].y = 256 + index * 120;
+      items[kind + 'Value'].y = 256 + index * 120 + (design.backContactOffsetY ?? 0);
+      items[kind + 'Label'].y = 256 + index * 120 + (design.backContactOffsetY ?? 0);
     });
   }
   return items;

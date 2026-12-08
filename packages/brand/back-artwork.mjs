@@ -48,7 +48,7 @@ export const backArtwork = {
   journey: pet('dog', 720, 500, 0.85) + spark(825, 482, 22),
   tangerine: c(310, 497, 28, P) + spark(380, 497, 23),
   mosaic: heart(658, 476, 0.8) + paw(788, 502, 0.8),
-  abstract: spark(510, 250, 55) + c(625, 311, 27, P),
+  abstract: `<g transform="translate(157 -16.5)">${spark(510, 250, 55) + c(625, 311, 27, P)}</g>`,
   confetti: c(157, 251, 42, G) + r(806, 278, 85, 85, P, 22),
   rosette:
     `<g transform="translate(300 495) scale(0.8)">${p('M0-56C25-76 31-42 50-35C81-36 65-7 68 14C82 42 49 40 36 56C30 85 7 63-13 66C-41 79-40 48-57 36C-85 34-65 9-67-12C-81-40-50-40-36-56C-29-83-7-63 0-56Z', L, G, 2)}</g>` +
@@ -85,14 +85,16 @@ export const backArtwork = {
   gallery: pet('cat', 310, 499, 0.85) + spark(414, 483, 18),
   honey: pet('rabbit', 310, 513, 0.65) + p('M267 523Q310 552 353 523', 'none', G, 7),
   companion: '',
-  groomer: pet('dog', 680, 504, 0.72) + brush(798, 482),
+  groomer: brush(720, 482),
   feline: '',
   comfort: p('M687 470A42 42 0 1 0 720 526A34 34 0 0 1 687 470Z', G, 'none') + heart(779, 477, 0.7),
   carousel: `<g transform="translate(710 267)">${p('M-80-60Q0-145 80-60Z', L, G, 4)}${p('M-65-54V65M65-54V65M-80 68Q0 100 80 68M0-96V-118', 'none', G, 5)}${paw(0, 8, 0.85)}</g>`,
   folded:
+    '<g transform="translate(0 -83)">' +
     r(76, 444, 490, 114, L, 24) +
     p('M94 461L296 522Q320 537 344 522L548 461', 'none', G, 3) +
-    heart(501, 478, 0.55),
+    heart(501, 478, 0.55) +
+    '</g>',
   cloudnine: c(680, 499, 35, L) + c(731, 482, 48, L) + c(788, 502, 32, L),
 };
 

@@ -63,7 +63,7 @@ const positions = {
   journey: [70, 228, 294],
   tangerine: [688, 240, 300],
   mosaic: [64, 180, 326],
-  abstract: [85, 155, 294],
+  abstract: [242, 103, 294],
   confetti: [370, 150, 310],
   rosette: [680, 192, 310],
   modern: [64, 218, 300],
@@ -107,6 +107,7 @@ const positions = {
 export function coordinateCardBacks(designs) {
   for (const [id, design] of Object.entries(designs)) {
     design.backLayout = layouts[id];
+    design.backContactOffsetY = id === 'folded' ? -83 : 0;
     design.backArtwork = backArtwork[id];
     design.backIllustration = backIllustrations[id];
     let [x, y, size] = positions[id];

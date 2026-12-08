@@ -157,11 +157,11 @@ for (const width of [1440, 390, 320]) {
           const bounds = rim.getBBox();
           const id = face.getAttribute('data-card-style');
           const mark = rim.getBoundingClientRect();
-          const reference = ['feline', 'bubblebath', 'brushwork'].includes(id ?? '')
+          const reference = ['feline', 'bubblebath', 'brushwork', 'pocket'].includes(id ?? '')
             ? face.querySelector('[data-card-illustration]')
             : id === 'atelier'
               ? face.querySelector('[data-card-artwork] rect')
-              : ['pocket', 'gallery', 'halo', 'cloudnine'].includes(id ?? '')
+              : ['gallery', 'halo', 'cloudnine'].includes(id ?? '')
                 ? face
                 : null;
           if (reference) {
@@ -177,6 +177,21 @@ for (const width of [1440, 390, 320]) {
                   (horizontal ? 'horizontal' : 'vertical') +
                   ' center',
               );
+          }
+          if (['honey', 'folded', 'gingham', 'pebble', 'brushwork'].includes(id ?? '')) {
+            const graphic = face
+              .querySelector(id === 'folded' ? '[data-card-artwork]' : '[data-card-illustration]')!
+              .getBoundingClientRect();
+            const icons = face
+              .querySelector('[data-card-element="services"]')!
+              .getBoundingClientRect();
+            if (
+              ['honey', 'folded'].includes(id ?? '') &&
+              Math.abs((mark.left + mark.right - graphic.left - graphic.right) / 2) > 1
+            )
+              issues.push(id + ': logo misses graphic horizontal center');
+            if (Math.abs((icons.top + icons.bottom - graphic.top - graphic.bottom) / 2) > 1)
+              issues.push(id + ': icons miss graphic vertical center');
           }
           if (
             bounds.x < 35 ||
@@ -201,6 +216,22 @@ for (const width of [1440, 390, 320]) {
                     element.getAttribute('data-card-service')),
               );
           }
+        }
+        const foldedBack = document.querySelector(
+          '[data-card-design="folded"] .branding-card-grid > figure:last-child .branding-card-face > svg',
+        );
+        if (foldedBack) {
+          const card = foldedBack.getBoundingClientRect();
+          const parts = [
+            ...foldedBack.querySelectorAll(
+              '[data-card-back-artwork], [data-card-element="wechatIcon"], [data-card-element="phoneIcon"], [data-card-element="wechatValue"], [data-card-element="phoneValue"]',
+            ),
+          ].map((n) => n.getBoundingClientRect());
+          if (parts.length !== 5) issues.push('folded: incomplete back contact/envelope group');
+          const middle =
+            (Math.min(...parts.map((b) => b.top)) + Math.max(...parts.map((b) => b.bottom))) / 2;
+          if (Math.abs(middle - (card.top + card.bottom) / 2) > 1)
+            issues.push('folded: back contact/envelope group misses vertical center');
         }
         return issues;
       });
@@ -431,6 +462,10 @@ test('brand guide, business info and font library work across languages and phon
       await expect(page.getByText(business.legalName, { exact: true })).toBeVisible();
       await page.getByRole('tab', { name: catalog['ui.branding.guide'], exact: true }).click();
       await expect(page.locator('.branding-font-card')).toHaveCount(fonts.length);
+      await expect(page.locator('.brand-palette-ribbon')).toContainText('#9c4c36');
+      await expect(page.locator('.brand-palette-ribbon')).toContainText(
+        catalog['ui.branding.tangerine'],
+      );
       await expect(page.locator('.brand-logo-specimen image')).toHaveAttribute(
         'href',
         business.logo,
