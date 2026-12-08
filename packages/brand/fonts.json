@@ -8,7 +8,8 @@
     "chinese": false,
     "source": "https://fonts.google.com/specimen/Caveat",
     "license": "/fonts/Caveat-OFL.txt",
-    "sample": "Care, comfort & happy paws"
+    "sample": "Care, comfort & happy paws",
+    "sampleLanguage": "latin"
   },
   {
     "name": "Nunito Sans",
@@ -19,7 +20,8 @@
     "chinese": false,
     "source": "https://fonts.google.com/specimen/Nunito+Sans",
     "license": "/fonts/Nunito-Sans-OFL.txt",
-    "sample": "Care, comfort & happy paws"
+    "sample": "Care, comfort & happy paws",
+    "sampleLanguage": "latin"
   },
   {
     "name": "Lora",
@@ -30,7 +32,8 @@
     "chinese": false,
     "source": "https://fonts.google.com/specimen/Lora",
     "license": "/fonts/Lora-OFL.txt",
-    "sample": "Care, comfort & happy paws"
+    "sample": "Care, comfort & happy paws",
+    "sampleLanguage": "latin"
   },
   {
     "name": "Fredoka",
@@ -41,7 +44,8 @@
     "chinese": false,
     "source": "https://fonts.google.com/specimen/Fredoka",
     "license": "/fonts/fredoka-OFL.txt",
-    "sample": "Care, comfort & happy paws"
+    "sample": "Care, comfort & happy paws",
+    "sampleLanguage": "latin"
   },
   {
     "name": "Baloo 2",
@@ -52,7 +56,8 @@
     "chinese": false,
     "source": "https://fonts.google.com/specimen/Baloo+2",
     "license": "/fonts/baloo2-OFL.txt",
-    "sample": "Care, comfort & happy paws"
+    "sample": "Care, comfort & happy paws",
+    "sampleLanguage": "latin"
   },
   {
     "name": "Quicksand",
@@ -63,7 +68,8 @@
     "chinese": false,
     "source": "https://fonts.google.com/specimen/Quicksand",
     "license": "/fonts/quicksand-OFL.txt",
-    "sample": "Care, comfort & happy paws"
+    "sample": "Care, comfort & happy paws",
+    "sampleLanguage": "latin"
   },
   {
     "name": "Fraunces",
@@ -74,7 +80,8 @@
     "chinese": false,
     "source": "https://fonts.google.com/specimen/Fraunces",
     "license": "/fonts/fraunces-OFL.txt",
-    "sample": "Care, comfort & happy paws"
+    "sample": "Care, comfort & happy paws",
+    "sampleLanguage": "latin"
   },
   {
     "name": "Bricolage Grotesque",
@@ -85,7 +92,8 @@
     "chinese": false,
     "source": "https://fonts.google.com/specimen/Bricolage+Grotesque",
     "license": "/fonts/bricolagegrotesque-OFL.txt",
-    "sample": "Care, comfort & happy paws"
+    "sample": "Care, comfort & happy paws",
+    "sampleLanguage": "latin"
   },
   {
     "name": "Mali",
@@ -96,7 +104,8 @@
     "chinese": false,
     "source": "https://fonts.google.com/specimen/Mali",
     "license": "/fonts/mali-OFL.txt",
-    "sample": "Care, comfort & happy paws"
+    "sample": "Care, comfort & happy paws",
+    "sampleLanguage": "latin"
   },
   {
     "name": "ZCOOL KuaiLe",
@@ -107,7 +116,8 @@
     "chinese": true,
     "source": "https://fonts.google.com/specimen/ZCOOL+KuaiLe",
     "license": "/fonts/zcoolkuaile-OFL.txt",
-    "sample": "关爱相伴，爪爪安心"
+    "sample": "关爱相伴，爪爪安心",
+    "sampleLanguage": "zh"
   },
   {
     "name": "Noto Sans SC",
@@ -118,6 +128,19 @@
     "chinese": true,
     "source": "https://fonts.google.com/specimen/Noto+Sans+SC",
     "license": "/fonts/notosanssc-OFL.txt",
-    "sample": "关爱相伴，爪爪安心"
+    "sample": "关爱相伴，爪爪安心",
+    "sampleLanguage": "zh"
+  },
+  {
+    "name": "Jua",
+    "file": "jua",
+    "role": "fontKorean",
+    "minWeight": 400,
+    "maxWeight": 400,
+    "chinese": false,
+    "source": "https://fonts.google.com/specimen/Jua",
+    "license": "/fonts/jua-OFL.txt",
+    "sample": "뉴뉴의 다정한 발바닥",
+    "sampleLanguage": "ko"
   }
 ]

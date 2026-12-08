@@ -1,4 +1,4 @@
-Line icons: Lucide house, hand-heart, footprints, scissors, graduation-cap, globe, message-square-text
+Line icons: Lucide house, hand-heart, footprints, scissors, graduation-cap, globe
 Source: https://github.com/lucide-icons/lucide/tree/main/icons
 
 ISC License
@@ -50,3 +50,5 @@ WeChat icon: Simple Icons Collaborators, CC0-1.0
 Source: https://cdn.simpleicons.org/wechat
 License: https://creativecommons.org/publicdomain/zero/1.0/
 WeChat is a trademark of its respective owner; icon identifies the WeChat contact method.
+
+SMS chat bubble and three-dot detail: original project SVG, using the same rounded line weight.

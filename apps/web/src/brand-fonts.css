@@ -96,3 +96,10 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+@font-face {
+  font-family: 'Brand-jua';
+  font-weight: 400;
+  src: url('/fonts/jua.ttf');
+  font-display: swap;
+}

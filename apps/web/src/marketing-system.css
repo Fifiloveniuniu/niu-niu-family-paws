@@ -1975,3 +1975,19 @@ header.marketing-header nav {
 .public-source-prices table {
   min-width: 360px;
 }
+
+/* Longer localized navigation labels wrap within the available desktop header. */
+@media (min-width: 1181px) {
+  header.marketing-header nav {
+    flex-wrap: wrap;
+    min-width: 0;
+  }
+  .marketing-header .header-actions {
+    flex-shrink: 0;
+  }
+}
+
+/* Opening a menu in the sticky header must not become a document scroll anchor. */
+header.marketing-header {
+  overflow-anchor: none;
+}

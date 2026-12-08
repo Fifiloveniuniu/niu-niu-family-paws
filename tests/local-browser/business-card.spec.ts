@@ -5,6 +5,16 @@ import business from '../../packages/brand/business.json' with { type: 'json' };
 import en from '../../apps/web/src/locales/en.json' with { type: 'json' };
 import zh from '../../apps/web/src/locales/zh.json' with { type: 'json' };
 import es from '../../apps/web/src/locales/es.json' with { type: 'json' };
+import tl from '../../apps/web/src/locales/tl.json' with { type: 'json' };
+import vi from '../../apps/web/src/locales/vi.json' with { type: 'json' };
+import ko from '../../apps/web/src/locales/ko.json' with { type: 'json' };
+import fonts from '../../packages/brand/fonts.json' with { type: 'json' };
+import { cardDesigns } from '../../packages/brand/card-designs.mjs';
+import { cardIcons } from '../../packages/brand/card-icons.mjs';
+const vectorCount =
+  Object.keys(cardIcons).length +
+  Object.values(cardDesigns).reduce((n, d) => n + Number(!!d.artwork) + Number(!!d.backArtwork), 0);
+const catalogs = { en, zh, es, tl, vi, ko };
 
 import { cardStyles, getCardElements } from '../../packages/brand/render-card.mjs';
 import { unzipSync, strFromU8 } from 'fflate';
@@ -12,6 +22,10 @@ import { PDFDocument } from 'pdf-lib';
 import sharp from 'sharp';
 import jsQR from 'jsqr';
 import { readFile, mkdir } from 'node:fs/promises';
+
+test.use({
+  trace: { mode: 'retain-on-failure', screenshots: false, snapshots: false, sources: false },
+});
 
 process.env.FIREBASE_AUTH_EMULATOR_HOST = '127.0.0.1:9099';
 const fixture = initializeApp({ projectId: 'demo-niu-niu' }, 'branding-browser-review');
@@ -115,7 +129,7 @@ for (const width of [1440, 390, 320]) {
     await expect(
       page.getByRole('menu', { name: en['ui.branding.downloadFormat'], exact: true }),
     ).toHaveCount(0);
-    for (const [language, catalog] of Object.entries({ en, zh, es })) {
+    for (const [language, catalog] of Object.entries(catalogs)) {
       await page.goto('/app/branding/?lang=' + language);
       await expect(page.locator('[data-card-design]')).toHaveCount(cardStyles.length);
       await page.evaluate(() => document.fonts.ready);
@@ -167,7 +181,11 @@ for (const width of [1440, 390, 320]) {
     await page.goto('/app/branding/?lang=en&cardStyle=modern');
     await expect(page.locator('#card-modern')).toBeInViewport();
     await page.getByRole('tab', { name: 'Marketing assets', exact: true }).click();
-    await expect(page.locator('.branding-asset')).toHaveCount(6);
+    await expect(page.locator('.branding-asset')).toHaveCount(
+      Object.keys(business.graphics).length +
+        Object.keys(business.marketingArtwork).length +
+        vectorCount,
+    );
     await expect(page.locator('.branding-asset img[src="' + business.logo + '"]')).toHaveCount(0);
     await page.getByRole('button', { name: 'Preview: Grooming photograph', exact: true }).click();
     await page.reload();
@@ -187,7 +205,7 @@ async function downloadBytes(
   await card
     .getByRole('button', { name: catalog['ui.branding.downloadBoth'], exact: true })
     .click();
-  const pending = page.waitForEvent('download');
+  const pending = page.waitForEvent('download', { timeout: 20_000 });
   await page
     .getByRole('menuitem', {
       name: catalog[('ui.branding.format' + format) as keyof typeof catalog],
@@ -202,7 +220,7 @@ async function downloadBytes(
 test('all formats download both sides with working QR, matching cute type and localized names', async ({
   browser,
 }) => {
-  test.setTimeout(180_000);
+  test.setTimeout(420_000);
   const context = await browser.newContext({
     viewport: { width: 1440, height: 1000 },
     deviceScaleFactor: 3.125,
@@ -213,6 +231,7 @@ test('all formats download both sides with working QR, matching cute type and lo
   await page.evaluate(() => document.fonts.ready);
   for (const id of cardStyles) {
     const card = page.locator('[data-card-design="' + id + '"]');
+    console.log('Paired export review:', id);
     const svgZip = await downloadBytes(page, card, 'svg');
     const svgs = unzipSync(svgZip.bytes);
     expect(Object.keys(svgs)).toEqual(['front.svg', 'back.svg']);
@@ -301,6 +320,9 @@ test('all formats download both sides with working QR, matching cute type and lo
     ['en', en, 'classic', ['front', 'back']],
     ['zh', zh, 'minimal', ['正面', '背面']],
     ['es', es, 'soft', ['anverso', 'reverso']],
+    ['tl', tl, 'cuddle', ['harap', 'likod']],
+    ['vi', vi, 'atelier', ['mat-truoc', 'mat-sau']],
+    ['ko', ko, 'honey', ['앞면', '뒷면']],
   ] as const) {
     await page.goto('/app/branding/?lang=' + language);
     const card = page.locator('[data-card-design="' + id + '"]');
@@ -346,6 +368,9 @@ test('brand guide, business info and font library work across languages and phon
       ['en', en],
       ['zh', zh],
       ['es', es],
+      ['tl', tl],
+      ['vi', vi],
+      ['ko', ko],
     ] as const) {
       await page.goto(`/app/branding/?lang=${language}&brand=details`);
       await expect(
@@ -353,7 +378,7 @@ test('brand guide, business info and font library work across languages and phon
       ).toHaveAttribute('aria-selected', 'true');
       await expect(page.getByText(business.legalName, { exact: true })).toBeVisible();
       await page.getByRole('tab', { name: catalog['ui.branding.guide'], exact: true }).click();
-      await expect(page.locator('.branding-font-card')).toHaveCount(11);
+      await expect(page.locator('.branding-font-card')).toHaveCount(fonts.length);
       await expect(page.locator('.brand-logo-specimen image')).toHaveAttribute(
         'href',
         business.logo,
@@ -371,7 +396,11 @@ test('brand guide, business info and font library work across languages and phon
       if (language === 'en')
         await page.screenshot({ path: `docs/review/brand-guide-${width}.png`, fullPage: true });
       await page.getByRole('tab', { name: catalog['ui.branding.assets'], exact: true }).click();
-      await expect(page.locator('.branding-asset')).toHaveCount(6);
+      await expect(page.locator('.branding-asset')).toHaveCount(
+        Object.keys(business.graphics).length +
+          Object.keys(business.marketingArtwork).length +
+          vectorCount,
+      );
       await expect(page.locator('.branding-asset img[src="' + business.logo + '"]')).toHaveCount(0);
       await expect
         .poll(() =>
@@ -392,4 +421,147 @@ test('brand guide, business info and font library work across languages and phon
   const download = page.waitForEvent('download');
   await page.getByRole('link', { name: 'Download font: Fredoka', exact: true }).click();
   expect((await download).suggestedFilename()).toBe('fredoka.ttf');
+});
+
+test('navbar language immediately updates all fifty live cards and paired artwork exports', async ({
+  page,
+}) => {
+  test.setTimeout(120_000);
+  await sign(page, identities.admin);
+  await page.goto('/app/branding/?lang=en&cardStyle=cuddle');
+  await expect(page.locator('#card-cuddle')).toBeInViewport();
+  await expect(page.locator('[data-card-design]')).toHaveCount(50);
+  for (const [language, option, catalog] of [
+    ['zh', '简体中文', zh],
+    ['es', 'Español', es],
+    ['tl', 'Tagalog', tl],
+    ['vi', 'Tiếng Việt', vi],
+    ['ko', '한국어', ko],
+    ['en', 'English', en],
+  ] as const) {
+    await page.evaluate(() => window.scrollTo({ top: 2500, behavior: 'instant' }));
+    const before = await page.evaluate(() => window.scrollY);
+    const triggerBox = await page
+      .locator('.marketing-language-menu > button')
+      .first()
+      .boundingBox();
+    await page.mouse.click(
+      triggerBox!.x + triggerBox!.width / 2,
+      triggerBox!.y + triggerBox!.height / 2,
+    );
+    const optionBox = await page
+      .getByRole('menuitemradio', { name: option, exact: true })
+      .boundingBox();
+    await page.mouse.click(
+      optionBox!.x + optionBox!.width / 2,
+      optionBox!.y + optionBox!.height / 2,
+    );
+    await expect
+      .poll(() =>
+        page
+          .locator('.branding-card-face > svg')
+          .evaluateAll((nodes) => nodes.map((node) => node.getAttribute('xml:lang'))),
+      )
+      .toEqual(Array(100).fill(language));
+    await expect
+      .poll(async () => Math.abs((await page.evaluate(() => window.scrollY)) - before))
+      .toBeLessThanOrEqual(2);
+    await expect(page.locator('#card-cuddle h2')).toHaveText(catalog['ui.branding.stylecuddle']);
+    const brandWords = await page
+      .locator(
+        '#card-cuddle [data-card-element="frontName"] text, #card-cuddle [data-card-element="frontSuffix"] text',
+      )
+      .allTextContents();
+    expect(brandWords.join(' ')).toBe(
+      language === 'en' ? business.name : business.localizedNames[language],
+    );
+    for (const service of business.card.serviceIcons)
+      await expect(
+        page.locator('#card-cuddle [data-card-service="' + service.id + '"]'),
+      ).toHaveAttribute('aria-label', service.label[language]);
+    const pair = await downloadBytes(page, page.locator('#card-cuddle'), 'svg', catalog);
+    expect(pair.download.suggestedFilename()).toContain('-' + language + '-svg.zip');
+    const files = unzipSync(pair.bytes);
+    expect(strFromU8(Object.values(files)[0])).toContain('data-card-illustration="carePets"');
+    expect(strFromU8(Object.values(files)[0])).not.toContain('href="/images/');
+    await expect(page.locator('#card-cuddle [data-card-element="backName"]')).toHaveCount(0);
+  }
+});
+
+test('owner approvals persist, highlight cards and switch the icon to disapprove', async ({
+  page,
+}) => {
+  await sign(page, identities.admin);
+  const card = page.locator('#card-cloudnine');
+  const action = card.locator('.branding-approval-button');
+  await expect(action).toBeEnabled();
+  const originallyApproved = (await card.getAttribute('data-approved')) === 'true';
+  try {
+    await action.click();
+    await expect(action).toHaveAttribute('aria-pressed', String(!originallyApproved));
+    await page.reload();
+    await expect(action).toHaveAttribute('aria-pressed', String(!originallyApproved));
+    if (!originallyApproved) {
+      await expect(card).toHaveAttribute('data-approved', 'true');
+      await expect(action).toHaveAccessibleName('Disapprove card: Cloud Nine');
+      await expect(action.locator('svg')).toBeVisible();
+      await page.goto('/app/branding/?lang=en&cards=approved');
+      await expect(page.locator('#card-cloudnine')).toBeVisible();
+    }
+  } finally {
+    await page.goto('/app/branding/?lang=en');
+    await expect(action).toBeEnabled();
+    if ((await action.getAttribute('aria-pressed')) !== String(originallyApproved)) {
+      await action.click();
+      await expect(action).toHaveAttribute('aria-pressed', String(originallyApproved));
+    }
+  }
+});
+
+test('export all creates a single 100-page PDF and a labeled PNG contact sheet', async ({
+  page,
+}) => {
+  test.setTimeout(180_000);
+  await sign(page, identities.admin);
+  await expect(page.locator('[data-card-design]')).toHaveCount(50);
+  await expect(page.locator('.branding-qr-note')).toHaveCount(0);
+  for (const format of ['pdf', 'png'] as const) {
+    await page.getByRole('button', { name: en['ui.branding.exportAll'], exact: true }).click();
+    const pending = page.waitForEvent('download', { timeout: 100_000 });
+    await page
+      .getByRole('menuitem', { name: en['ui.branding.collectionFormat' + format], exact: true })
+      .click();
+    const download = await pending;
+    expect(download.suggestedFilename()).toContain('-en-all.' + format);
+    const chunks = [];
+    for await (const chunk of (await download.createReadStream())!) chunks.push(chunk);
+    const bytes = Buffer.concat(chunks);
+    await mkdir('output/pdf', { recursive: true });
+    await download.saveAs('output/pdf/all-designs.' + format);
+    if (format === 'pdf') {
+      const pdf = await PDFDocument.load(bytes);
+      expect(pdf.getPageCount()).toBe(100);
+      expect(
+        pdf.getPages().every((page) => page.getWidth() === 252 && page.getHeight() === 144),
+      ).toBe(true);
+    } else {
+      const info = await sharp(bytes).metadata();
+      expect([info.width, info.height]).toEqual([2100, 5200]);
+      for (const index of [0, 17, 49]) {
+        const { data, info } = await sharp(bytes)
+          .extract({
+            left: (index % 5) * 420 + 42,
+            top: Math.floor(index / 5) * 520 + 295,
+            width: 336,
+            height: 192,
+          })
+          .ensureAlpha()
+          .raw()
+          .toBuffer({ resolveWithObject: true });
+        expect(jsQR(new Uint8ClampedArray(data), info.width, info.height)?.data).toBe(
+          business.website,
+        );
+      }
+    }
+  }
 });

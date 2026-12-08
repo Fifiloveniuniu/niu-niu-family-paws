@@ -89,6 +89,7 @@ export default function MarketingLanguageMenu({
               role="menuitemradio"
               aria-checked={language === value}
               lang={htmlLang}
+              onMouseDown={(event) => event.preventDefault()}
               onClick={() => {
                 onChange(value);
                 setOpen(false);

@@ -1,3 +1,5 @@
+import { coordinateCardBacks } from './card-backs.mjs';
+import { expandedCardDesigns } from './expanded-card-designs.mjs';
 // Original SVG compositions. Reference research lives in docs/business-card.md.
 // Existing IDs are stable so saved rankings/deletions survive catalogue additions.
 const cocoa = '#4b3028';
@@ -103,6 +105,7 @@ export const cardDesigns = {
     nameInk: '#f0d1a4',
     serviceInk: '#f0d1a4',
     elements: { backName: { fontFamily: 'CardSerif' } },
+    artwork: '<path d="M748 516Q860 555 972 516" fill="none" stroke="#b6814f" stroke-width="3"/>',
   }),
   illustrated: design({
     back: '#f5ecdf',
@@ -110,7 +113,8 @@ export const cardDesigns = {
     suffix: [84, 294, 52],
     logo: [662, 140, 300],
     positions: row(84, 400, 90),
-    artwork: '<path d="M642 72H982V528L812 480L642 528Z" fill="#ead8bc"/>',
+    artwork:
+      '<path d="M666 72H958Q982 72 982 96V528L812 480L642 528V96Q642 72 666 72Z" fill="#ead8bc"/>',
     backLayout: 'center',
   }),
   artist: design({
@@ -126,7 +130,7 @@ export const cardDesigns = {
   portrait: design({
     name: [580, 249, 116],
     suffix: [588, 317, 50],
-    logo: [60, 70, 450],
+    logo: [100, 80, 410],
     positions: [
       [590, 400],
       [710, 400],
@@ -147,12 +151,11 @@ export const cardDesigns = {
   }),
   journey: design({
     back: '#f5ecdf',
-    name: [76, 162, 120],
-    suffix: [84, 232, 52],
-    logo: [692, 182, 280],
-    positions: row(84, 460, 110),
-    artwork:
-      '<path d="M0 424C218 360 398 476 622 415S886 388 1050 416V600H0Z" fill="#fbe9dd"/><path d="M620 600V425a205 205 0 0 1 410 0V600Z" fill="#ead8bc"/>',
+    name: [76, 210, 120],
+    suffix: [84, 280, 52],
+    logo: [673, 150, 300],
+    positions: row(84, 425, 110),
+    artwork: '<rect x="648" y="76" width="350" height="448" rx="44" fill="#ead8bc"/>',
     backLayout: 'center',
   }),
   tangerine: design({
@@ -197,9 +200,9 @@ export const cardDesigns = {
     back: '#f5ecdf',
     name: [76, 243, 120],
     suffix: [84, 313, 52],
-    logo: [707, 172, 260],
+    logo: [695, 187, 223],
     positions: row(84, 424, 96),
-    artwork: rosette,
+    artwork: '<g transform="translate(120 50) scale(.82)">' + rosette + '</g>',
   }),
   modern: design({
     front: cocoa,
@@ -216,4 +219,6 @@ export const cardDesigns = {
     backLayout: 'center',
   }),
 };
+Object.assign(cardDesigns, expandedCardDesigns(design));
+coordinateCardBacks(cardDesigns);
 export const cardStyles = Object.keys(cardDesigns);

@@ -1,6 +1,6 @@
 import { printPng, zipCardPair, pdfCardPair } from '../../../packages/brand/card-downloads.mjs';
 export type CardDownloadFormat = 'pdf' | 'png' | 'svg';
-async function raster(svg: string): Promise<Uint8Array> {
+export async function raster(svg: string): Promise<Uint8Array> {
   await document.fonts.ready;
   const url = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml' }));
   try {

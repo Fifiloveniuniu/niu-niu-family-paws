@@ -11,7 +11,10 @@
   "tagline": {
     "en": "Little paws. A whole lot of love.",
     "zh": "小小爪印，满满的爱。",
-    "es": "Patitas pequeñas. Muchísimo amor."
+    "es": "Patitas pequeñas. Muchísimo amor.",
+    "tl": "Maliliit na paa. Napakaraming pagmamahal.",
+    "vi": "Đôi chân nhỏ. Tình yêu thật lớn.",
+    "ko": "작은 발에 가득한 사랑."
   },
   "contact": {
     "wechat": "Ilikesunflower2017",
@@ -23,17 +26,26 @@
     "services": {
       "en": "Boarding · Grooming",
       "zh": "宠物寄养 · 宠物美容",
-      "es": "Alojamiento · Peluquería"
+      "es": "Alojamiento · Peluquería",
+      "tl": "Panuluyan · Pag-aayos",
+      "vi": "Lưu trú · Làm đẹp",
+      "ko": "호텔 · 미용"
     },
     "scan": {
       "en": "Scan to visit our website",
       "zh": "扫码访问网站",
-      "es": "Escanea para visitar la web"
+      "es": "Escanea para visitar la web",
+      "tl": "I-scan upang bisitahin ang website",
+      "vi": "Quét để xem trang web",
+      "ko": "웹사이트를 보려면 스캔하세요"
     },
     "website": {
       "en": "Website",
       "zh": "网站",
-      "es": "Sitio web"
+      "es": "Sitio web",
+      "tl": "Website",
+      "vi": "Trang web",
+      "ko": "웹사이트"
     },
     "serviceIcons": [
       {
@@ -42,7 +54,10 @@
         "label": {
           "en": "Pet boarding",
           "zh": "过夜寄养",
-          "es": "Alojamiento para mascotas"
+          "es": "Alojamiento para mascotas",
+          "tl": "Pag-aalaga sa tuluyan",
+          "vi": "Lưu trú thú cưng",
+          "ko": "반려동물 호텔"
         }
       },
       {
@@ -51,7 +66,10 @@
         "label": {
           "en": "Drop-in visits",
           "zh": "上门照护",
-          "es": "Visitas a domicilio"
+          "es": "Visitas a domicilio",
+          "tl": "Pagbisita sa bahay",
+          "vi": "Chăm sóc tại nhà",
+          "ko": "방문 돌봄"
         }
       },
       {
@@ -60,7 +78,10 @@
         "label": {
           "en": "Dog walking",
           "zh": "遛狗服务",
-          "es": "Paseos de perros"
+          "es": "Paseos de perros",
+          "tl": "Paglalakad ng aso",
+          "vi": "Dắt chó đi dạo",
+          "ko": "강아지 산책"
         }
       },
       {
@@ -69,7 +90,10 @@
         "label": {
           "en": "Pet grooming",
           "zh": "宠物美容",
-          "es": "Peluquería para mascotas"
+          "es": "Peluquería para mascotas",
+          "tl": "Pag-aayos ng alaga",
+          "vi": "Chăm sóc và làm đẹp",
+          "ko": "반려동물 미용"
         }
       },
       {
@@ -78,36 +102,54 @@
         "label": {
           "en": "Grooming Academy",
           "zh": "美容师成长课堂",
-          "es": "Academia de Peluquería"
+          "es": "Academia de Peluquería",
+          "tl": "Akademya ng pag-aayos",
+          "vi": "Học viện chăm sóc thú cưng",
+          "ko": "그루밍 아카데미"
         }
       }
     ],
     "smsLabel": {
       "en": "Text message",
       "zh": "短信",
-      "es": "Mensaje de texto"
+      "es": "Mensaje de texto",
+      "tl": "Text message",
+      "vi": "Tin nhắn",
+      "ko": "문자 메시지"
     }
   },
   "contactLabels": {
     "wechat": {
       "en": "WeChat",
       "zh": "微信",
-      "es": "WeChat"
+      "es": "WeChat",
+      "tl": "WeChat",
+      "vi": "WeChat",
+      "ko": "위챗"
     },
     "phone": {
       "en": "Phone",
       "zh": "电话",
-      "es": "Teléfono"
+      "es": "Teléfono",
+      "tl": "Telepono",
+      "vi": "Điện thoại",
+      "ko": "전화"
     },
     "email": {
       "en": "Email",
       "zh": "邮箱",
-      "es": "Correo"
+      "es": "Correo",
+      "tl": "Email",
+      "vi": "Email",
+      "ko": "이메일"
     },
     "address": {
       "en": "Address",
       "zh": "地址",
-      "es": "Dirección"
+      "es": "Dirección",
+      "tl": "Address",
+      "vi": "Địa chỉ",
+      "ko": "주소"
     }
   },
   "graphics": {
@@ -118,7 +160,28 @@
     "carePets": "/images/branding/care-pets-original.png",
     "careComfort": "/images/branding/care-comfort-original.png",
     "gentleGrooming": "/images/branding/gentle-grooming-original.png",
-    "threeCats": "/images/branding/three-cats-original.png"
+    "threeCats": "/images/branding/three-cats-original.png",
+    "sleepySpaniel": "/images/branding/sleepy-spaniel-original.png",
+    "kittenYarn": "/images/branding/kitten-yarn-original.png",
+    "walkTime": "/images/branding/walk-time-original.png",
+    "bubblePoodle": "/images/branding/bubble-poodle-original.png",
+    "brushBuddy": "/images/branding/brush-buddy-original.png",
+    "academyPup": "/images/branding/academy-pup-original.png",
+    "catHammock": "/images/branding/cat-hammock-original.png",
+    "petPicnic": "/images/branding/pet-picnic-original.png",
+    "goldenGreeting": "/images/branding/golden-greeting-original.png",
+    "groomingTools": "/images/branding/grooming-tools-original.png",
+    "tinyTeam": "/images/branding/tiny-team-original.png",
+    "catWindow": "/images/branding/cat-window-original.png",
+    "bathDuo": "/images/branding/bath-duo-original.png",
+    "puppyMail": "/images/branding/puppy-mail-original.png",
+    "careHands": "/images/branding/care-hands-original.png",
+    "playfulFriends": "/images/branding/playful-friends-original.png",
+    "cozyReading": "/images/branding/cozy-reading-original.png",
+    "pawCelebration": "/images/branding/paw-celebration-original.png",
+    "rabbitCare": "/images/branding/rabbit-care-original.png",
+    "mouseCare": "/images/branding/mouse-care-original.png",
+    "quietFriends": "/images/branding/quiet-friends-original.png"
   },
   "cardPalette": {
     "white": "#ffffff",
@@ -127,5 +190,58 @@
     "peach": "#f2c8ad",
     "sand": "#ead8bc",
     "gold": "#b6814f"
+  },
+  "careSpecies": [
+    {
+      "id": "dog",
+      "label": {
+        "en": "Dogs",
+        "zh": "狗狗",
+        "es": "Perros",
+        "tl": "Mga aso",
+        "vi": "Chó",
+        "ko": "강아지"
+      }
+    },
+    {
+      "id": "cat",
+      "label": {
+        "en": "Cats",
+        "zh": "猫咪",
+        "es": "Gatos",
+        "tl": "Mga pusa",
+        "vi": "Mèo",
+        "ko": "고양이"
+      }
+    },
+    {
+      "id": "rabbit",
+      "label": {
+        "en": "Rabbits",
+        "zh": "兔子",
+        "es": "Conejos",
+        "tl": "Mga kuneho",
+        "vi": "Thỏ",
+        "ko": "토끼"
+      }
+    },
+    {
+      "id": "mouse",
+      "label": {
+        "en": "Mice",
+        "zh": "宠物鼠",
+        "es": "Ratones",
+        "tl": "Mga alagang daga",
+        "vi": "Chuột cảnh",
+        "ko": "반려 생쥐"
+      }
+    }
+  ],
+  "localizedNames": {
+    "zh": "妞妞爪心家",
+    "es": "Apapachos Niu Niu",
+    "tl": "Alagang Niu Niu",
+    "vi": "Tổ Ấm Cún Yêu Niu Niu",
+    "ko": "뉴뉴의 다정한 발바닥"
   }
 }
