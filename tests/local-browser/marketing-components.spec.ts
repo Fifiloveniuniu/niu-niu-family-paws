@@ -331,3 +331,82 @@ test('refined cinematic journey preserves chapter controls, reordered content an
     await expect(page.locator('[data-cinematic-panel][aria-hidden=false] h2')).toBeVisible();
   }
 });
+
+test('Contact us keeps a visible label before hover, on hover and with keyboard focus', async ({
+  page,
+}) => {
+  for (const reducedMotion of ['no-preference', 'reduce'] as const) {
+    await page.emulateMedia({ reducedMotion });
+    for (const width of [1440, 390]) {
+      await page.setViewportSize({ width, height: width === 1440 ? 1000 : 844 });
+      await page.goto('/home/?lang=en#contact');
+      const button = page.locator('.home-contact .contact-status');
+      await button.scrollIntoViewIfNeeded();
+      if (reducedMotion === 'no-preference')
+        await expect(page.locator('[data-cinema-enabled]')).toHaveAttribute(
+          'data-active-chapter',
+          '8',
+        );
+      await page.mouse.move(0, 0);
+      await expect(button).toBeVisible();
+      await expect(button).not.toHaveAttribute('data-scene-ink');
+      for (const state of ['default', 'hover', 'focus']) {
+        if (state === 'hover') await button.hover();
+        if (state === 'focus') {
+          await page.mouse.move(0, 0);
+          await button.focus();
+          await expect(button).toBeFocused();
+        }
+        await expect(button).toHaveCSS('-webkit-text-fill-color', 'rgb(255, 255, 255)');
+        await expect(button).toHaveCSS('color', 'rgb(255, 255, 255)');
+        await expect(button).toHaveCSS('background-clip', 'border-box');
+        await expect(button, state).toHaveCSS(
+          'background-color',
+          /rgb\((39, 104, 87|32, 86, 71)\)/,
+        );
+      }
+    }
+  }
+});
+
+test('About icons are centered and Pricing and Services avoid repeated dividers', async ({
+  page,
+}) => {
+  for (const width of [1440, 390]) {
+    await page.setViewportSize({ width, height: 1000 });
+    await page.goto('/about/?lang=en');
+    for (const icon of await page.locator('.about-step-symbol').all()) {
+      await expect(icon).toHaveCSS('background-color', 'rgb(250, 249, 246)');
+      const offset = await icon.evaluate((node) => {
+        const outer = node.getBoundingClientRect();
+        const inner = node.querySelector('svg')!.getBoundingClientRect();
+        return {
+          x: Math.abs((outer.left + outer.right - inner.left - inner.right) / 2),
+          y: Math.abs((outer.top + outer.bottom - inner.top - inner.bottom) / 2),
+        };
+      });
+      expect(offset.x).toBeLessThan(1);
+      expect(offset.y).toBeLessThan(1);
+    }
+    for (const route of ['services', 'pricing']) {
+      await page.goto('/' + route + '/?lang=en');
+      const topics = page.locator('.marketing-topic-links');
+      await expect(topics).toHaveCSS('border-top-width', '0px');
+      await expect(topics).toHaveCSS('border-bottom-width', '0px');
+      if (route === 'pricing') {
+        await expect(page.locator('.price-list')).toHaveCount(0);
+        await expect(page.locator('.public-source-prices table').first()).toBeVisible();
+        for (const category of await page.locator('.public-source-prices > section').all())
+          await expect(category).toHaveCSS('border-top-width', '0px');
+        await expect(page.locator('.public-source-prices tbody td').first()).toHaveCSS(
+          'border-bottom-width',
+          '0px',
+        );
+      } else
+        await expect(page.locator('.service-guide-grid > article').first()).toHaveCSS(
+          'border-top-width',
+          '0px',
+        );
+    }
+  }
+});

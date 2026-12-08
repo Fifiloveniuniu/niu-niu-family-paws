@@ -164,25 +164,6 @@ export function PricingPage() {
           <a href="#cancellation-policy">{uiText('ui.marketingShell.cancellationPolicy')}</a>
         </nav>
         <PublicPrices />
-        <div className="price-list">
-          {serviceContent().map((service, index) => (
-            <article key={service.id}>
-              <span className="row-number">
-                <ServiceSymbol kind={service.kind} />
-              </span>
-              <div>
-                <h2>{service.name}</h2>
-                <p>{service.note}</p>
-              </div>
-              <a
-                className="text-link"
-                href={service.id === 'training' ? '/academy/' : '/services/#' + service.id}
-              >
-                {uiText('ui.marketingPages.explore')} ↗
-              </a>
-            </article>
-          ))}
-        </div>
         <aside id="boarding-packages" className="package-note">
           <span className="cute-note">
             {uiText('ui.marketingPages.forALittleMoreTimeTogether')}

@@ -246,7 +246,7 @@ export default function MarketingHome() {
             {t('homeContactTitle')}
           </h2>
           <p data-scroll-object="rise">{t('homeContactBody')}</p>
-          <a className="contact-status" href="/contact/">
+          <a className="button contact-status" href="/contact/">
             {t('contact')} ↗
           </a>
         </section>
