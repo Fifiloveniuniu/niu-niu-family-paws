@@ -39,7 +39,7 @@ test('FAQ rows support keyboard expansion, readable answers and visible focus', 
 }) => {
   await page.goto('/faqs/?lang=en');
   const rows = page.locator('main details');
-  await expect(rows).toHaveCount(8);
+  await expect(rows).toHaveCount(1);
   const first = rows.first();
   const summary = first.locator('summary');
   await summary.hover();
@@ -183,22 +183,22 @@ test('live estimate preserves exact band boundaries, units, holiday totals and r
   await calculator.getByLabel('Weight', { exact: true }).fill('8');
   await calculator.getByLabel('Arrival date', { exact: true }).fill('2026-12-24');
   await calculator.getByLabel('Pickup date', { exact: true }).fill('2026-12-26');
-  await expect(calculator.locator('.estimate-grand-total output')).toHaveText('$166.40');
+  await expect(calculator.locator('.estimate-line-total')).toHaveText('$166.40');
   const initialReads = reads; // React development StrictMode can replay the initial read.
   await expect(page.locator('tr[data-estimate-match]')).toHaveCount(1);
   await expect(page.locator('tr[data-estimate-match]')).toContainText('Matches your estimate');
   await expect(calculator.locator('dl')).toContainText('20%');
   await expect(calculator.locator('.price-calculator-holidays')).toContainText('Dec 25, 2026');
   await chooseCalculator(page, 'Weight unit', 'kg');
-  await expect(calculator.locator('.estimate-grand-total output')).toHaveText('$166.40');
+  await expect(calculator.locator('.estimate-line-total')).toHaveText('$166.40');
   await chooseCalculator(page, 'Weight unit', 'lb');
   await expect(calculator.getByLabel('Weight', { exact: true })).toHaveValue('8');
   await calculator.getByLabel('Weight', { exact: true }).fill('11.5');
-  await expect(calculator.locator('.estimate-grand-total output')).toHaveText('$176.00');
+  await expect(calculator.locator('.estimate-line-total')).toHaveText('$176.00');
   await calculator.getByLabel('Weight', { exact: true }).fill('15.5');
   await expect(calculator).toContainText('No published rate matches these details');
   await expect(page.locator('tr[data-estimate-match]')).toHaveCount(0);
-  await expect(calculator.locator('.estimate-grand-total output')).toHaveCount(0);
+  await expect(calculator.locator('.estimate-line-total')).toHaveCount(0);
   await calculator.getByLabel('Weight', { exact: true }).fill('0');
   await expect(calculator).toContainText('Enter a positive weight');
   await calculator.getByLabel('Weight', { exact: true }).fill('8');
@@ -236,20 +236,20 @@ test('listed service prices require an explicit matching category and unavailabl
   const calculator = page.locator('.public-estimate-dialog');
   await chooseCalculator(page, 'Service', 'grooming');
   await chooseCalculator(page, 'Pet type', 'cat');
-  await expect(calculator.locator('.estimate-grand-total output')).toHaveCount(0);
+  await expect(calculator.locator('.estimate-line-total')).toHaveCount(0);
   const catBath = rates.find(
     (rate) => rate.active && rate.kind === 'service' && rate.species === 'cat',
   )!;
   await chooseCalculator(page, 'Service category', catBath.id);
-  await expect(calculator.locator('.estimate-grand-total output')).toHaveText('$95.00');
+  await expect(calculator.locator('.estimate-line-total')).toHaveText('$95.00');
   await chooseCalculator(page, 'Pet type', 'rabbit');
   await expect(calculator).toContainText('No published rate matches');
-  await expect(calculator.locator('.estimate-grand-total output')).toHaveCount(0);
+  await expect(calculator.locator('.estimate-line-total')).toHaveCount(0);
   unavailable = true;
   await page.reload();
   await page.getByRole('button', { name: 'Build estimate', exact: true }).click();
   await expect(calculator).toContainText('Current rates are unavailable');
-  await expect(calculator.locator('.estimate-grand-total output')).toHaveCount(0);
+  await expect(calculator.locator('.estimate-line-total')).toHaveCount(0);
 });
 
 test('refined cinematic journey preserves chapter controls, reordered content and readable surfaces', async ({
@@ -618,43 +618,45 @@ test('dropdowns meet the navbar edge and retain their parent indicator', async (
     .toBeLessThan(1);
 });
 
-test('estimate dialog combines pets and separate service ranges without duplicating pet details', async ({
+test('one service bundle moves to the receipt, clears the draft and supports per-item deletion', async ({
   page,
 }) => {
   await page.goto('/pricing/?lang=en');
-  const opener = page.getByRole('button', { name: 'Build estimate', exact: true });
-  await opener.click();
+  await page.getByRole('button', { name: 'Build estimate', exact: true }).click();
   const dialog = page.locator('.public-estimate-dialog');
-  const fillStay = async (scope: Locator, start: string, end: string) => {
-    await scope.getByLabel('Arrival date', { exact: true }).fill(start);
-    await scope.getByLabel('Pickup date', { exact: true }).fill(end);
-  };
-  const first = dialog.locator('.estimate-pet').first();
-  await first.getByLabel('Weight', { exact: true }).fill('8');
-  await fillStay(first, '2030-01-01', '2030-01-01');
-  const total = dialog.locator('.estimate-grand-total output');
-  const amount = async () => Number((await total.textContent())!.replace(/[^0-9.]/g, ''));
-  const base = await amount();
-  await first.getByRole('button', { name: 'Add service', exact: true }).click();
-  await expect(first.getByLabel('Weight', { exact: true })).toHaveCount(1);
-  const secondService = first.locator('.estimate-service').nth(1);
-  await fillStay(secondService, '2030-01-02', '2030-01-02');
-  await expect.poll(amount).toBe(base * 2);
-  await dialog.getByRole('button', { name: 'Add pet', exact: true }).click();
-  const second = dialog.locator('.estimate-pet').nth(1);
-  await second.getByLabel('Weight', { exact: true }).fill('8');
-  await fillStay(second, '2030-01-01', '2030-01-01');
-  await expect.poll(amount).toBe(base * 3);
-  await secondService.getByLabel('Arrival date', { exact: true }).fill('2030-01-01');
-  await expect(total).toHaveCount(0);
-  await expect(first).toContainText('Boarding dates overlap');
-  await first.getByRole('button', { name: 'Remove service 2', exact: true }).click();
-  await expect.poll(amount).toBe(base * 2);
-  await dialog.getByRole('button', { name: 'Done', exact: true }).click();
-  await expect(opener).toBeFocused();
-  await opener.click();
-  await expect(dialog.locator('.estimate-pet')).toHaveCount(2);
-  await expect.poll(amount).toBe(base * 2);
+  const editor = dialog.locator('.estimate-form-scroll');
+  const receipt = dialog.locator('.estimate-live-receipt');
+  await editor.getByLabel('Pet name (optional)', { exact: true }).fill('Milo');
+  await editor.getByLabel('Weight', { exact: true }).fill('8');
+  await editor.getByLabel('Arrival date', { exact: true }).fill('2030-01-01');
+  await editor.getByLabel('Pickup date', { exact: true }).fill('2030-01-03');
+  const cost = await editor.locator('.estimate-line-total').textContent();
+  await expect(receipt.locator('dl > div')).toHaveCount(0);
+  await editor.getByRole('button', { name: 'Add to estimate', exact: true }).click();
+  await expect(receipt).toContainText('Milo');
+  await expect(dialog.locator('.estimate-grand-total output')).toHaveText(cost!);
+  await expect(editor.getByLabel('Pet name (optional)', { exact: true })).toHaveValue('');
+  await expect(editor.getByLabel('Weight', { exact: true })).toHaveValue('');
+  await expect(editor.locator('.estimate-line-total')).toHaveCount(0);
+  const picker = editor.getByRole('combobox', { name: 'Pet for this service', exact: true });
+  await picker.click();
+  await page.getByRole('option', { name: 'Milo', exact: true }).click();
+  await expect(editor.getByLabel('Pet name (optional)', { exact: true })).toHaveCount(0);
+  await chooseCalculator(page, 'Service', 'grooming');
+  await expect(editor.getByLabel('Weight', { exact: true })).toHaveCount(0);
+  const category = editor.getByRole('combobox', { name: 'Service category', exact: true });
+  await category.click();
+  await page.getByRole('option').nth(1).click();
+  await editor.getByRole('button', { name: 'Add to estimate', exact: true }).click();
+  await expect(receipt.locator('.estimate-receipt-pet')).toHaveCount(1);
+  await expect(receipt.locator('dl > div')).toHaveCount(2);
+  await receipt.getByRole('button').last().click();
+  await expect(receipt.locator('dl > div')).toHaveCount(1);
+  await expect(dialog.locator('.estimate-grand-total output')).toHaveText(cost!);
+  await receipt.getByRole('button').first().click();
+  await expect(receipt.locator('dl > div')).toHaveCount(0);
+  await expect(dialog.locator('.estimate-grand-total output')).toHaveCount(0);
+  await expect(dialog.getByRole('button', { name: 'Done', exact: true })).toHaveCount(0);
 });
 
 test('pricing tables are centered and estimate headings stay outside the scrolling form', async ({
@@ -674,8 +676,9 @@ test('pricing tables are centered and estimate headings stay outside the scrolli
     await dialog.getByLabel('Weight', { exact: true }).fill('8');
     await dialog.getByLabel('Arrival date', { exact: true }).fill('2030-01-01');
     await dialog.getByLabel('Pickup date', { exact: true }).fill('2030-01-03');
+    await dialog.getByRole('button', { name: 'Add to estimate', exact: true }).click();
     await expect(dialog.locator('.estimate-live-receipt')).toContainText('3 days');
-    await expect(dialog.locator('.estimate-live-receipt dd')).toHaveText(
+    await expect(dialog.locator('.estimate-live-receipt dd > span')).toHaveText(
       await dialog.locator('.estimate-grand-total output').textContent(),
     );
     await dialog.locator('.estimate-form-scroll').evaluate((node) => {

@@ -1082,3 +1082,47 @@ body:has(.marketing-site) :is(.custom-select-options, .custom-date-options) {
     padding: 12px 8px;
   }
 }
+
+.marketing-site .visit-preparation {
+  grid-template-columns: minmax(0, 1fr);
+  text-align: center;
+  gap: 32px;
+}
+.marketing-site .visit-preparation .section-heading {
+  max-width: 680px;
+  margin-inline: auto;
+}
+.marketing-site .preparation-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px 48px;
+}
+.marketing-site .preparation-list li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 16px;
+  padding: 0;
+  border: 0;
+}
+.marketing-site .preparation-number {
+  width: 48px;
+  height: 48px;
+  flex: none;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  transform: none;
+  rotate: none;
+}
+.marketing-site .preparation-list li > div {
+  max-width: 42ch;
+}
+.marketing-site .visit-preparation > .text-link {
+  justify-self: center;
+}
+@media (max-width: 600px) {
+  .marketing-site .preparation-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

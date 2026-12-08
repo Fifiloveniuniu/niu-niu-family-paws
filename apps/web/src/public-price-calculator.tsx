@@ -34,12 +34,20 @@ export default function PublicPriceCalculator({
   const t = (key: string, values: Record<string, unknown> = {}) =>
     uiText('ui.publicCalculator.' + key, values);
   const [open, setOpen] = useState(false);
-  const [pets, setPets] = useState<EstimatePet[]>(() => [newEstimatePet('pet-1')]);
+  const [pets, setPets] = useState<EstimatePet[]>([]);
+  const [draft, setDraft] = useState<EstimatePet>(() => newEstimatePet('pet-1'));
+  const [selectedPetId, setSelectedPetId] = useState('');
   const sequence = useRef(2);
   const visit = estimatePublicVisit(config, pets);
-  const rateKey = visit.rateIds.join('|');
+  const existing = pets.find((pet) => pet.id === selectedPetId);
+  const draftVisit = estimatePublicVisit(config, [
+    { ...draft, services: [...(existing?.services ?? []), ...draft.services] },
+  ]);
+  const draftLine = draftVisit.lines.find((line) => line.serviceId === draft.services[0].id)!;
+  const rateIds = [...new Set([...visit.rateIds, ...(draftLine.rateId ? [draftLine.rateId] : [])])];
+  const rateKey = rateIds.join('|');
   useEffect(() => {
-    onRateChange(visit.rateIds);
+    onRateChange(rateIds);
   }, [rateKey, onRateChange]);
   const money = (cents: number) =>
     new Intl.NumberFormat(localeFor(i18n.language), {
@@ -53,20 +61,54 @@ export default function PublicPriceCalculator({
       year: 'numeric',
       timeZone: 'UTC',
     }).format(new Date(day + 'T00:00:00Z'));
-  const updatePet = (id: string, update: (pet: EstimatePet) => EstimatePet) =>
-    setPets((current) => current.map((pet) => (pet.id === id ? update(pet) : pet)));
-  const updateService = (petId: string, id: string, patch: Partial<EstimateService>) =>
-    updatePet(petId, (pet) => ({
+  const updatePet = (_id: string, update: (pet: EstimatePet) => EstimatePet) => setDraft(update);
+  const updateService = (_petId: string, id: string, patch: Partial<EstimateService>) =>
+    setDraft((pet) => ({
       ...pet,
       services: pet.services.map((service) =>
         service.id === id ? { ...service, ...patch } : service,
       ),
     }));
-  const focus = (id: string) => requestAnimationFrame(() => document.getElementById(id)?.focus());
   const addPet = () => {
-    const id = 'pet-' + sequence.current++;
-    setPets((current) => [...current, newEstimatePet(id)]);
-    focus('estimate-name-' + id);
+    if (draftLine.totalCents === null) return;
+    setPets((current) =>
+      existing
+        ? current.map((pet) =>
+            pet.id === selectedPetId
+              ? {
+                  ...pet,
+                  weight: draft.weight,
+                  unit: draft.unit,
+                  preciseWeightLb: draft.preciseWeightLb,
+                  services: [...pet.services, ...draft.services],
+                }
+              : pet,
+          )
+        : [...current, draft],
+    );
+    setSelectedPetId('');
+    setDraft(newEstimatePet('pet-' + sequence.current++));
+    requestAnimationFrame(() =>
+      document.querySelector<HTMLElement>('.estimate-form-scroll input')?.focus(),
+    );
+  };
+  const removeItem = (petId: string, serviceId: string) => {
+    setPets((current) =>
+      current
+        .map((pet) =>
+          pet.id === petId
+            ? { ...pet, services: pet.services.filter((service) => service.id !== serviceId) }
+            : pet,
+        )
+        .filter((pet) => pet.services.length),
+    );
+    if (selectedPetId === petId && existing?.services.length === 1) {
+      setSelectedPetId('');
+      setDraft(newEstimatePet('pet-' + sequence.current++));
+    }
+    requestAnimationFrame(() =>
+      document.querySelector<HTMLElement>('.estimate-pet-choice [role=combobox]')?.focus(),
+    );
   };
   const status = !config
     ? loading
@@ -120,113 +162,80 @@ export default function PublicPriceCalculator({
           <div className="estimate-dialog-content">
             <div className="estimate-form-scroll">
               <div className="estimate-pets">
-                {pets.map((pet, petIndex) => {
+                {[draft].map((pet, petIndex) => {
                   const label = pet.name.trim() || t('petNumber', { number: petIndex + 1 });
-                  const petLines = visit.lines.filter((line) => line.petId === pet.id);
-                  const subtotal = petLines.every((line) => line.totalCents !== null)
-                    ? petLines.reduce((sum, line) => sum + line.totalCents!, 0)
-                    : null;
+                  const petLines = [draftLine];
                   const choices = listedEstimateServices(config, pet.species);
                   return (
-                    <section
-                      key={pet.id}
-                      className="estimate-pet"
-                      aria-labelledby={'estimate-title-' + pet.id}
-                    >
-                      <header className="estimate-pet-heading">
-                        <h3 id={'estimate-title-' + pet.id}>{label}</h3>
-                        <div>
-                          {subtotal !== null && (
-                            <span>
-                              {t('subtotal')}: {money(subtotal)}
-                            </span>
-                          )}
-                          {pets.length > 1 && (
-                            <IconButton
-                              type="button"
-                              aria-label={t('removePet', { name: label })}
-                              title={t('removePet', { name: label })}
-                              onClick={() => {
-                                setPets((current) => current.filter((item) => item.id !== pet.id));
-                                focus('estimate-add-pet');
-                              }}
+                    <section key={pet.id} className="estimate-pet" aria-label={label}>
+                      <label className="estimate-pet-choice">
+                        {t('choosePet')}
+                        <CustomSelect
+                          aria-label={t('choosePet')}
+                          value={selectedPetId}
+                          onChange={(event) => {
+                            const id = event.target.value;
+                            setSelectedPetId(id);
+                            const pet = pets.find((item) => item.id === id);
+                            setDraft(
+                              pet
+                                ? {
+                                    ...pet,
+                                    services: [newEstimateService('service-' + sequence.current++)],
+                                  }
+                                : newEstimatePet('pet-' + sequence.current++),
+                            );
+                          }}
+                        >
+                          <option value="">{t('newPet')}</option>
+                          {pets.map((item, index) => (
+                            <option key={item.id} value={item.id}>
+                              {item.name.trim() || t('petNumber', { number: index + 1 })}
+                            </option>
+                          ))}
+                        </CustomSelect>
+                      </label>
+                      {!selectedPetId && (
+                        <div className="price-calculator-fields estimate-pet-fields">
+                          <label>
+                            {t('name')}
+                            <input
+                              id={'estimate-name-' + pet.id}
+                              value={pet.name}
+                              maxLength={80}
+                              onChange={(event) =>
+                                updatePet(pet.id, (current) => ({
+                                  ...current,
+                                  name: event.target.value,
+                                }))
+                              }
+                            />
+                          </label>
+                          <label>
+                            {t('pet')}
+                            <CustomSelect
+                              aria-label={t('pet')}
+                              value={pet.species}
+                              onChange={(event) =>
+                                updatePet(pet.id, (current) => ({
+                                  ...current,
+                                  species: event.target.value,
+                                  services: current.services.map((service) => ({
+                                    ...service,
+                                    category: '',
+                                  })),
+                                }))
+                              }
                             >
-                              <Icon name="close" />
-                            </IconButton>
-                          )}
+                              {['dog', 'cat', 'rabbit'].map((value) => (
+                                <option key={value} value={value}>
+                                  {speciesText(value)}
+                                </option>
+                              ))}
+                            </CustomSelect>
+                          </label>
                         </div>
-                      </header>
-                      <div className="price-calculator-fields estimate-pet-fields">
-                        <label>
-                          {t('name')}
-                          <input
-                            id={'estimate-name-' + pet.id}
-                            value={pet.name}
-                            maxLength={80}
-                            onChange={(event) =>
-                              updatePet(pet.id, (current) => ({
-                                ...current,
-                                name: event.target.value,
-                              }))
-                            }
-                          />
-                        </label>
-                        <label>
-                          {t('pet')}
-                          <CustomSelect
-                            aria-label={t('pet')}
-                            value={pet.species}
-                            onChange={(event) =>
-                              updatePet(pet.id, (current) => ({
-                                ...current,
-                                species: event.target.value,
-                                services: current.services.map((service) => ({
-                                  ...service,
-                                  category: '',
-                                })),
-                              }))
-                            }
-                          >
-                            {['dog', 'cat', 'rabbit'].map((value) => (
-                              <option key={value} value={value}>
-                                {speciesText(value)}
-                              </option>
-                            ))}
-                          </CustomSelect>
-                        </label>
-                        <label>
-                          {t('weight')}
-                          <input
-                            type="number"
-                            inputMode="decimal"
-                            min="0"
-                            step="any"
-                            value={pet.weight}
-                            onChange={(event) =>
-                              updatePet(pet.id, (current) => ({
-                                ...current,
-                                weight: event.target.value,
-                                preciseWeightLb: null,
-                              }))
-                            }
-                          />
-                        </label>
-                        <label>
-                          {t('unit')}
-                          <CustomSelect
-                            aria-label={t('unit')}
-                            value={pet.unit}
-                            onChange={(event) =>
-                              updatePet(pet.id, (current) =>
-                                convertPublicWeight(current, event.target.value as 'lb' | 'kg'),
-                              )
-                            }
-                          >
-                            <option value="lb">{t('pounds')}</option>
-                            <option value="kg">{t('kilos')}</option>
-                          </CustomSelect>
-                        </label>
-                      </div>
+                      )}
                       <div className="estimate-services">
                         {pet.services.map((service, serviceIndex) => {
                           const quote = petLines.find((line) => line.serviceId === service.id)!;
@@ -243,24 +252,6 @@ export default function PublicPriceCalculator({
                                     <output aria-live="off" className="estimate-line-total">
                                       {money(quote.totalCents)}
                                     </output>
-                                  )}
-                                  {pet.services.length > 1 && (
-                                    <IconButton
-                                      type="button"
-                                      aria-label={t('removeService', { number: serviceIndex + 1 })}
-                                      title={t('removeService', { number: serviceIndex + 1 })}
-                                      onClick={() => {
-                                        updatePet(pet.id, (current) => ({
-                                          ...current,
-                                          services: current.services.filter(
-                                            (item) => item.id !== service.id,
-                                          ),
-                                        }));
-                                        focus('estimate-add-service-' + pet.id);
-                                      }}
-                                    >
-                                      <Icon name="close" />
-                                    </IconButton>
                                   )}
                                 </div>
                               </header>
@@ -282,6 +273,47 @@ export default function PublicPriceCalculator({
                                     <option value="grooming">{t('grooming')}</option>
                                   </CustomSelect>
                                 </label>
+                                {service.kind === 'boarding' &&
+                                  (!selectedPetId || !existing?.weight) && (
+                                    <>
+                                      {' '}
+                                      <label>
+                                        {t('weight')}
+                                        <input
+                                          type="number"
+                                          inputMode="decimal"
+                                          min="0"
+                                          step="any"
+                                          value={pet.weight}
+                                          onChange={(event) =>
+                                            updatePet(pet.id, (current) => ({
+                                              ...current,
+                                              weight: event.target.value,
+                                              preciseWeightLb: null,
+                                            }))
+                                          }
+                                        />
+                                      </label>
+                                      <label>
+                                        {t('unit')}
+                                        <CustomSelect
+                                          aria-label={t('unit')}
+                                          value={pet.unit}
+                                          onChange={(event) =>
+                                            updatePet(pet.id, (current) =>
+                                              convertPublicWeight(
+                                                current,
+                                                event.target.value as 'lb' | 'kg',
+                                              ),
+                                            )
+                                          }
+                                        >
+                                          <option value="lb">{t('pounds')}</option>
+                                          <option value="kg">{t('kilos')}</option>
+                                        </CustomSelect>
+                                      </label>
+                                    </>
+                                  )}
                                 {service.kind === 'grooming' && (
                                   <label className="estimate-category">
                                     {t('category')}
@@ -362,7 +394,13 @@ export default function PublicPriceCalculator({
                                 </label>
                               </div>
                               {config && quote.issue && (
-                                <p className="price-calculator-message">{t(quote.issue)}</p>
+                                <p className="price-calculator-message">
+                                  {t(
+                                    quote.issue === 'fill' && selectedPetId && pet.weight
+                                      ? 'fillDates'
+                                      : quote.issue,
+                                  )}
+                                </p>
                               )}
                               {!quote.issue && quote.boarding && (
                                 <dl className="estimate-breakdown">
@@ -407,22 +445,6 @@ export default function PublicPriceCalculator({
                           );
                         })}
                       </div>
-                      <Button
-                        id={'estimate-add-service-' + pet.id}
-                        variant="secondary"
-                        type="button"
-                        icon="plus"
-                        onClick={() => {
-                          const id = 'service-' + sequence.current++;
-                          updatePet(pet.id, (current) => ({
-                            ...current,
-                            services: [...current.services, newEstimateService(id)],
-                          }));
-                          focus('estimate-service-' + id);
-                        }}
-                      >
-                        {t('addService')}
-                      </Button>
                     </section>
                   );
                 })}
@@ -430,24 +452,31 @@ export default function PublicPriceCalculator({
               <div className="estimate-dialog-actions">
                 <Button
                   id="estimate-add-pet"
-                  variant="secondary"
                   type="button"
                   icon="plus"
                   onClick={addPet}
+                  disabled={draftLine.totalCents === null}
                 >
-                  {t('addPet')}
-                </Button>
-                <Button type="button" onClick={() => setOpen(false)}>
-                  {t('done')}
+                  {t('addBundle')}
                 </Button>
               </div>
               <p className="price-calculator-note">{t('estimateRules')}</p>
             </div>
             <aside className="estimate-live-receipt" aria-label={t('itemized')}>
               <h3>{t('itemized')}</h3>
+              {!pets.length && <p className="estimate-receipt-empty">{t('emptyItems')}</p>}
               {pets.map((pet, index) => (
                 <div className="estimate-receipt-pet" key={pet.id}>
                   <h4>{pet.name.trim() || t('petNumber', { number: index + 1 })}</h4>
+                  <p className="estimate-pet-meta">
+                    {speciesText(pet.species)}
+                    {pet.weight && (
+                      <>
+                        {' '}
+                        · {pet.weight} {pet.unit}
+                      </>
+                    )}
+                  </p>
                   <dl>
                     {pet.services.map((service) => {
                       const line = visit.lines.find(
@@ -479,7 +508,24 @@ export default function PublicPriceCalculator({
                               </small>
                             )}
                           </dt>
-                          <dd>{line.totalCents === null ? '—' : money(line.totalCents)}</dd>
+                          <dd>
+                            <span>{line.totalCents === null ? '—' : money(line.totalCents)}</span>
+                            <IconButton
+                              type="button"
+                              aria-label={t('removeItem', {
+                                name: pet.name.trim() || t('petNumber', { number: index + 1 }),
+                                service:
+                                  service.kind === 'boarding'
+                                    ? t('boarding')
+                                    : line.selected
+                                      ? priceName(line.selected, i18n.language)
+                                      : t('grooming'),
+                              })}
+                              onClick={() => removeItem(pet.id, service.id)}
+                            >
+                              <Icon name="close" />
+                            </IconButton>
+                          </dd>
                         </div>
                       );
                     })}

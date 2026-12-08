@@ -121,7 +121,7 @@ try {
       await calculator.getByLabel('Weight', { exact: true }).fill('8');
       await calculator.getByLabel('Arrival date', { exact: true }).fill('2026-12-24');
       await calculator.getByLabel('Pickup date', { exact: true }).fill('2026-12-26');
-      await calculator.locator('.estimate-grand-total output').waitFor();
+      await calculator.locator('.estimate-line-total').waitFor();
       await page.locator('tr[data-estimate-match]').waitFor();
       await calculator.getByRole('combobox', { name: 'Pet type', exact: true }).click();
       await capture();
