@@ -120,3 +120,5 @@ Estimate inputs stay on the left; current-service prices, itemized add-ons and b
 ### Artwork-first introductions
 
 About, Services, Pricing, FAQ and Contact lead with compact artwork, then eyebrow/title, introduction and actions. Use240px desktop and176px phone artwork with16px to the text group, centered on the shared content axis. Service details and preparation cards place their artwork above titles. The cinematic homepage retains its desktop side-by-side composition. The calculator keeps art outside its working dialog. About's introduction and following flower-led care section share a48px spacing rhythm.
+
+The estimate entry also puts its120×90 artwork above the title, with16px spacing. Public HTML and body canvases use the shared White token. Services uses the same framed composition as other page introductions: Sage Mist backdrop, approved pet art, and restrained brand accents; its editable export is page-services.svg in Assets.

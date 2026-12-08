@@ -3,7 +3,7 @@ import tokens from '../../../packages/brand/marketing-tokens.json';
 export default function MarketingPageArtwork({
   kind,
 }: {
-  kind: 'about' | 'pricing' | 'faq' | 'contact';
+  kind: 'about' | 'services' | 'pricing' | 'faq' | 'contact';
 }) {
   const c = tokens.colors;
   return (
@@ -14,6 +14,24 @@ export default function MarketingPageArtwork({
       focusable="false"
     >
       <g stroke={c.cocoa} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        {kind === 'services' && (
+          <>
+            <rect x="35" y="42" width="410" height="282" rx="100" fill={c.sageMist} stroke="none" />
+            <image
+              href="/images/marketing/illustrations/playfulFriends.webp"
+              x="40"
+              y="45"
+              width="400"
+              height="280"
+            />
+            <path
+              d="M73 88q-14-17-24-5t24 34q35-22 24-34T73 88Z"
+              fill={c.peach}
+              stroke={c.primary}
+            />
+            <path d="m402 81 5-14 5 14 14 5-14 5-5 14-5-14-14-5Z" fill={c.white} stroke={c.gold} />
+          </>
+        )}
         {kind === 'about' && (
           <>
             <path d="M65 305V195a175 175 0 0 1 350 0v110Z" fill={c.roseMist} stroke="none" />

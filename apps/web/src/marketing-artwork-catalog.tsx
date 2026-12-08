@@ -26,7 +26,7 @@ export const marketingArtwork: { id: string; node: ReactNode }[] = [
     id: 'detail-' + kind,
     node: <MarketingDetailIcon kind={kind} />,
   })),
-  ...(['about', 'pricing', 'faq', 'contact'] as const).map((kind) => ({
+  ...(['about', 'services', 'pricing', 'faq', 'contact'] as const).map((kind) => ({
     id: 'page-' + kind,
     node: <MarketingPageArtwork kind={kind} />,
   })),

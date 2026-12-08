@@ -120,13 +120,7 @@ export function ServicesPage() {
   return (
     <section data-scroll-scene className="services service-guide">
       <div className="marketing-illustrated-heading">
-        <img
-          className="marketing-page-artwork marketing-page-artwork-services"
-          src="/images/marketing/illustrations/playfulFriends.webp"
-          alt=""
-          width="240"
-          height="180"
-        />
+        <MarketingPageArtwork kind="services" />
         <div className="section-heading">
           <p className="eyebrow">{uiText('ui.marketingPages.careNewBeginnings')}</p>
           <h1>{uiText('ui.marketingPages.careForEveryChapter')}</h1>

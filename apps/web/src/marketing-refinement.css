@@ -1,6 +1,7 @@
 /* White-first website refinement. The existing cinematic timeline and artwork stay intact. */
+html:has(.marketing-site),
 body:has(.marketing-site) {
-  background: var(--marketing-white, #fff);
+  background: var(--marketing-white);
 }
 .marketing-site,
 .marketing-site .home-story,
