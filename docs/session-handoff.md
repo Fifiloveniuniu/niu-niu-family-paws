@@ -1,3 +1,7 @@
+## Centered homepage primary action — local, 2026-12-08
+
+Centered the sole Explore our care button within the hero introduction column at all widths. Build and scoped formatting pass. Local Chrome preview attempted; the active native window was the owner's detached DevTools, so final page paint review remains pending. Preserve delivery restriction, running servers and unrelated photo deletions.
+
 ## Removed duplicate homepage Pricing action — local, 2026-12-08
 
 Removed the secondary Pricing text link beside Explore our care from the homepage hero, in every locale. Main navigation retains Pricing. Local build/format pass; actual localhost Chrome accessibility review confirms the hero only has Explore our care. Delivery restriction and unrelated photo deletions remain unchanged.
