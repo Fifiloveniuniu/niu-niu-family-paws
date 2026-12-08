@@ -155,6 +155,7 @@ export default function PublicPriceCalculator({
       aria-labelledby="price-calculator-title"
     >
       <div className="estimate-entry">
+        <PricingCalculatorArtwork />
         <div>
           <h2 id="price-calculator-title">{t('title')}</h2>
           <p>{t('intro')}</p>
@@ -167,7 +168,6 @@ export default function PublicPriceCalculator({
             {t('build')}
           </Button>
         </div>
-        <PricingCalculatorArtwork />
       </div>
       {open && (
         <Modal

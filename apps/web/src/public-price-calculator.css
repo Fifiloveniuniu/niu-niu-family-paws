@@ -398,7 +398,7 @@
 
 /* The entry stays centered; the dialog pairs services with their itemized costs. */
 .marketing-site .estimate-entry {
-  flex-direction: column-reverse;
+  flex-direction: column;
   text-align: center;
   gap: 20px;
   align-items: center;
@@ -456,10 +456,10 @@
   }
 }
 
-/* The calculator artwork follows its content, separated from the page's hero artwork. */
+/* Compact artwork leads the estimate introduction, matching other page introductions. */
 .marketing-site .pricing-page .estimate-entry {
   flex-direction: column;
-  gap: 24px;
+  gap: 16px;
 }
 .marketing-site .pricing-page .estimate-entry .pricing-calculator-artwork {
   width: 120px;
