@@ -1,3 +1,7 @@
+## Removed duplicate footer navigation — local, 2026-12-08
+
+Branch `fix/remove-duplicate-footer-navigation` follows alignmentbf86961. Owner removed footer navigation because the navbar already covers those destinations. Shared footer now contains only centered logo, tagline/supporting line and copyright/note across all marketing pages and locales. Header navigation unchanged. Build/format pass; actual localhost Chrome accessibility review confirms no footer navigation. Delivery window, running servers and original deleted photos remain unchanged.
+
 ## Larger discovery artwork and shared alignment — local, 2026-12-08
 
 Branch `design/marketing-alignment-and-artwork` follows motion5963362. Owner requested larger Care for every chapter graphics, no marketing-topic-links, consistent service title/color treatment, no Estimate your visit detail icon, better footer and selective centered text. Discovery art grows96→144–184px desktop and48→80px phone with matching grid tracks, retaining three desktop columns. Removed Services topic-link nav (all direct anchors remain). Service headings share charcoal typography and evergreen marks/tags, removing alternating plum/blue treatments. Removed calculator title tag icon. Public short introductions/headings and contact actions center where appropriate; detailed copy and price columns retain reading alignment. Footer becomes one centered brand stack, wrapped desktop navigation/two-column phone navigation and consistent copyright spacing.

@@ -100,3 +100,5 @@ Chapter controls use shared scrim (#000000b8), white labels and progress fill, a
  The estimate dialog is capped at760px, with every input in a single-column field grid.
 
 Discovery artwork uses144–184px desktop and80px phone frames with matching grid tracks. Services omit topic-link rows and share charcoal titles/evergreen supporting marks. Short public introductions center while detailed copy and price columns keep reading alignment. Footer uses a centered brand stack, wrapped desktop navigation and two-column phone navigation, followed by a centered copyright block. Estimate your visit uses its standalone artwork without an extra title icon.
+
+Footer navigation is removed: the shared footer contains centered branding and copyright only, avoiding repetition of the header navigation.

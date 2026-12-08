@@ -235,7 +235,6 @@ export function MarketingHeader({
 
 export function MarketingFooter() {
   const { t, i18n } = useTranslation();
-  const zh = i18n.language === 'zh';
   return (
     <footer className="marketing-footer">
       <div className="footer-main">
@@ -253,20 +252,6 @@ export function MarketingFooter() {
           <p className="cute-note">{brandText(business.tagline, i18n.language)}</p>
           <p>{uiText('ui.marketingShell.thoughtfulCareForPetsAPlaceForNewBeginnings')}</p>
         </div>
-        <nav className="footer-links" aria-label={uiText('ui.marketingShell.mainNavigation')}>
-          {[
-            ['/services/', t('services')],
-            ['/pricing/', uiText('ui.marketingShell.pricing')],
-            ['/spaces/', uiText('ui.marketingShell.ourSpaces')],
-            ['/about/', t('approach')],
-            ['/faqs/', t('questions')],
-            ['/contact/', t('contact')],
-          ].map(([href, label]) => (
-            <a href={href} key={href}>
-              {label}
-            </a>
-          ))}
-        </nav>
       </div>
       <div className="footer-bottom">
         <span>
