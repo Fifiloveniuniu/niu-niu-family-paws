@@ -23,6 +23,7 @@
     "primary": "#276857",
     "roseMist": "#ffdfd4",
     "butter": "#ffecae",
+    "butterLight": "#fff4d6",
     "sageMist": "#d6edc3",
     "sky": "#d4ecfa",
     "lavender": "#e6d6f6",
@@ -66,6 +67,7 @@
   "webPalette": {
     "roseMist": "#ffdfd4",
     "butter": "#ffecae",
+    "butterLight": "#fff4d6",
     "sageMist": "#d6edc3",
     "sky": "#d4ecfa",
     "lavender": "#e6d6f6",

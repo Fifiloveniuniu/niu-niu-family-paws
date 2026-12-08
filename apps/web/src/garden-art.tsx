@@ -132,7 +132,7 @@ export function GardenFlower() {
 export function GardenArch() {
   return (
     <svg className="garden-arch" viewBox="0 0 600 650" aria-hidden="true" focusable="false">
-      <path d="M48 612V286a252 252 0 0 1 504 0v326Z" fill={tokens.colors.sky} />
+      <path d="M48 612V286a252 252 0 0 1 504 0v326Z" fill={tokens.colors.butterLight} />
       <path
         d="M72 586V288a228 228 0 0 1 456 0v298Z"
         fill="none"
@@ -148,7 +148,7 @@ export function GardenArch() {
       <path
         className="garden-hill-front"
         d="M48 558q125-95 249-26t255-24v104H48Z"
-        fill={tokens.colors.mint}
+        fill={tokens.colors.apricot}
       />
       <path d="M48 612h504" stroke={tokens.colors.primary} strokeWidth="1" opacity=".2" />
       <g fill={tokens.colors.white} opacity=".9">

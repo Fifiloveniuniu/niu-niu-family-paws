@@ -109,7 +109,7 @@ Centered public-page heading containers span the full shared content width, avoi
 
 ### Opening scenery and section alignment
 
-The opening arch uses Sky with White and Mint hills and a smaller Peach sun; original pet art remains the focus. Family-story headings and supporting links share the section center. Service entries rely on whitespace rather than dividers. Pricing's compact calculator artwork follows the estimate copy and action, separating it from the page-introduction artwork.
+The opening arch uses Butter Light (#fff4d6) with White and Apricot hills and a smaller Peach sun; original pet art remains the focus. Family-story headings and supporting links share the section center. Service entries rely on whitespace rather than dividers. Pricing's compact calculator artwork follows the estimate copy and action, separating it from the page-introduction artwork.
 
 ### Preparation and estimate panels
 
