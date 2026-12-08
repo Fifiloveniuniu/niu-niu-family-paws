@@ -1,11 +1,19 @@
 import tokens from '../../../packages/brand/marketing-tokens.json';
+export const marketingPageBackdrops = {
+  about: tokens.colors.roseMist,
+  services: tokens.colors.sky,
+  pricing: tokens.colors.sand,
+  faq: tokens.colors.lavender,
+  contact: tokens.colors.mint,
+} as const;
 /** Original web compositions assembled from approved brand illustrations and editable vectors. */
 export default function MarketingPageArtwork({
   kind,
 }: {
-  kind: 'about' | 'services' | 'pricing' | 'faq' | 'contact';
+  kind: keyof typeof marketingPageBackdrops;
 }) {
   const c = tokens.colors;
+  const corner = tokens.geometry.artRadius;
   return (
     <svg
       className={'marketing-page-artwork marketing-page-artwork-' + kind}
@@ -17,9 +25,9 @@ export default function MarketingPageArtwork({
         {kind === 'services' && (
           <>
             <path
-              className="services-art-backdrop"
+              className="page-artwork-backdrop services-art-backdrop"
               d="M62 176C40 106 96 51 172 48C232 14 350 28 395 87C455 112 465 203 427 266C391 329 301 334 233 318C162 343 71 313 54 253C42 221 49 197 62 176Z"
-              fill={c.sky}
+              fill={marketingPageBackdrops[kind]}
               stroke="none"
             />
             <image
@@ -39,7 +47,12 @@ export default function MarketingPageArtwork({
         )}
         {kind === 'about' && (
           <>
-            <path d="M65 305V195a175 175 0 0 1 350 0v110Z" fill={c.roseMist} stroke="none" />
+            <path
+              className="page-artwork-backdrop"
+              d={`M${65 + corner} 305Q65 305 65 ${305 - corner}V195a175 175 0 0 1 350 0v${110 - corner}q0 ${corner} -${corner} ${corner}Z`}
+              fill={marketingPageBackdrops[kind]}
+              stroke="none"
+            />
             <path d="M94 309q148-38 294 0" stroke={c.gold} fill="none" />
             <image
               href="/images/marketing/illustrations/careHands.webp"
@@ -59,7 +72,16 @@ export default function MarketingPageArtwork({
         )}
         {kind === 'pricing' && (
           <>
-            <rect x="35" y="35" width="410" height="290" rx="82" fill={c.butter} stroke="none" />
+            <rect
+              className="page-artwork-backdrop"
+              x="35"
+              y="35"
+              width="410"
+              height="290"
+              rx="82"
+              fill={marketingPageBackdrops[kind]}
+              stroke="none"
+            />
             <g transform="rotate(-8 220 180)">
               <path
                 d="M94 64h234v229l-18-10-18 10-18-10-18 10-18-10-18 10-18-10-18 10-18-10-18 10-18-10-18 10Z"
@@ -75,7 +97,7 @@ export default function MarketingPageArtwork({
               width="292"
               height="182"
             />
-            <path d="m348 94 63 36-37 65-64-36 4-48Z" fill={c.peach} stroke={c.primary} />
+            <path d="m348 94 63 36-37 65-64-36 4-48Z" fill={c.white} stroke={c.primary} />
             <circle cx="332" cy="119" r="5" fill={c.cream} />
             <path d="m345 145 24 14m-31-2 18 10" stroke={c.primary} />
             <path d="m386 267 5-14 5 14 14 5-14 5-5 14-5-14-14-5Z" fill={c.white} stroke={c.gold} />
@@ -83,7 +105,16 @@ export default function MarketingPageArtwork({
         )}
         {kind === 'faq' && (
           <>
-            <rect x="35" y="42" width="410" height="282" rx="100" fill={c.lavender} stroke="none" />
+            <rect
+              className="page-artwork-backdrop"
+              x="35"
+              y="42"
+              width="410"
+              height="282"
+              rx="100"
+              fill={marketingPageBackdrops[kind]}
+              stroke="none"
+            />
             <path
               d="M83 44h153a25 25 0 0 1 25 25v48a25 25 0 0 1-25 25h-77l-34 26v-26H83a25 25 0 0 1-25-25V69a25 25 0 0 1 25-25Z"
               fill={c.white}
@@ -119,7 +150,15 @@ export default function MarketingPageArtwork({
         )}
         {kind === 'contact' && (
           <>
-            <ellipse cx="248" cy="194" rx="209" ry="142" fill={c.sky} stroke="none" />
+            <ellipse
+              className="page-artwork-backdrop"
+              cx="248"
+              cy="194"
+              rx="209"
+              ry="142"
+              fill={marketingPageBackdrops[kind]}
+              stroke="none"
+            />
             <path
               d="M48 255C-2 111 151 20 286 65s191 165 100 233"
               stroke={c.gold}

@@ -122,3 +122,9 @@ Estimate inputs stay on the left; current-service prices, itemized add-ons and b
 About, Services, Pricing, FAQ and Contact lead with compact artwork, then eyebrow/title, introduction and actions. Use240px desktop and176px phone artwork with16px to the text group, centered on the shared content axis. Service details and preparation cards place their artwork above titles. The cinematic homepage retains its desktop side-by-side composition. The calculator keeps art outside its working dialog. About's introduction and following flower-led care section share a48px spacing rhythm.
 
 The estimate entry also puts its120×90 artwork above the title, with16px spacing. Public HTML and body canvases use the shared White token. Services uses the same framed composition as other page introductions: soft Sky pebble-shaped backdrop, approved pet art, and restrained brand accents; its editable export is page-services.svg in Assets.
+
+### Distinct illustration backdrops
+
+Each illustrated page owns a distinct main backdrop: Home uses Butter Light (#fff4d6), Services Sky (#d4ecfa), About Rose Mist (#ffdfd4), Pricing Sand (#ead8bc), FAQ Lavender (#e6d6f6), and Contact Mint (#bfe2cf). Pricing avoids an orange backdrop next to About's blush. The shared page-artwork mapping controls rendered and exported assets. About's arch uses the shared24-unit Art radius for its lower corners while retaining the curved top.
+
+Service details use two columns above760px and one below. A lone last item stays the same width as the paired items and centers across the row. The homepage's handwritten welcome note uses warm Fur Shade (#875338).
