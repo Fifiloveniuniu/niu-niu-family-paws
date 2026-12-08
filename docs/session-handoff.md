@@ -1,3 +1,7 @@
+## Dropdown spacing and hover — local, 2026-12-08
+
+Branch `fix/navigation-dropdown-gap` stacks on local About fixc932926. Desktop dropdowns now sit12px below the sliding indicator, with a13px transparent pointer bridge to keep menus open across the gap. Explicit submenu hover/focus uses6% evergreen on white and dark evergreen text, replacing inherited red/warm fills. Main navbar links retain transparent hover backgrounds. Local build/format pass; actual localhost Chrome keyboard walkthrough confirmed the visible gap and green submenu item feedback. Publishing remains deferred under09:00–17:00 PST rules. Keep pending local layers and both original photo deletions intact.
+
 ## About artwork curve — local, 2026-12-08
 
 Branch `fix/about-artwork-curve` stacks on local signed hover/FAQ commit2657a88. The About arch previously reached y=-27 outside the0–360 SVG viewBox. Its175px-radius curve now starts at y=195, leaving20px above the complete arc; lower edges remain at305 and the kitten/heart/star composition is preserved. Build regenerated `public/images/marketing/vectors/page-about.svg`. Build/format pass and native localhost Chrome visually confirms the full rounded top. This focused fix is local only; push/PR remains deferred until after17:00 PST per AGENTS.md. Preserve the two original photo deletions and running services. Submit both focused local changes as a validated stack at the permitted delivery boundary.

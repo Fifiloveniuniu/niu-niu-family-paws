@@ -70,3 +70,5 @@ Language selection also reuses CustomSelect. The navbar has one measured 220ms s
 Navbar hover uses transparent backgrounds, evergreen ink and the sliding indicator. Reading/CTA text links use a2px evergreen underline at6px offset on hover/focus. Cinematic text links temporarily use solid evergreen text so gradient clipping cannot hide interaction feedback.
 
 FAQ rows use charcoal18px/16px semibold questions,22px evergreen icons and aligned chevrons. Hover/open states change ink only; keyboard focus uses a2px evergreen outline. Answers align with question text, with1.7 line height and subtle separators.
+
+Desktop navbar dropdowns start12px below the sliding indicator. A transparent pointer bridge preserves continuous access across that gap; compact navigation retains its existing placement.

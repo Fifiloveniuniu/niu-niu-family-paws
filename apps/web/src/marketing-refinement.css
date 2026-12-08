@@ -860,3 +860,21 @@ body:has(.marketing-site) :is(.custom-select-options, .custom-date-options) {
   outline: 2px solid var(--marketing-primary);
   outline-offset: 4px;
 }
+
+@media (min-width: 1181px) {
+  .marketing-header:not([data-app-header]) .nav-dropdown > .nav-submenu {
+    top: calc(100% + 12px);
+  }
+  /* Keep the menu open while the pointer crosses the visual gap. */
+  .marketing-header:not([data-app-header]) .nav-dropdown > .nav-submenu::before {
+    content: '';
+    position: absolute;
+    inset: -13px 0 auto;
+    height: 13px;
+  }
+}
+.marketing-header:not([data-app-header]) .nav-dropdown .nav-submenu a:is(:hover, :focus-visible) {
+  background: color-mix(in srgb, var(--marketing-primary) 6%, var(--marketing-white));
+  color: var(--marketing-primaryHover);
+  text-decoration: none;
+}
