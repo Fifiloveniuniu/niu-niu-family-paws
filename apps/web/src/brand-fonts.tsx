@@ -15,11 +15,20 @@ export default function BrandFonts() {
   const { i18n } = useTranslation();
   return (
     <div className="branding-font-library">
-      <p>{text('fontPairing')}</p>
       {fonts.map((font) => (
         <article key={font.file} className="branding-font-card">
           <h3>{font.name}</h3>
-          <p>{text(font.role)}</p>
+          <p className="brand-font-role">
+            {text(
+              font.chinese
+                ? 'roleChinese'
+                : font.role === 'fontSans'
+                  ? 'roleReading'
+                  : font.role === 'fontSerif'
+                    ? 'roleEditorial'
+                    : 'roleDisplay',
+            )}
+          </p>
           <p
             className="branding-font-sample"
             style={{

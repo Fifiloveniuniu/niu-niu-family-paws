@@ -1722,5 +1722,13 @@
   "ui.branding.fontDownload": "Download font",
   "ui.branding.fontLibrary": "Font library · 11 families",
   "ui.branding.fontSample": "Care, comfort & happy paws",
-  "ui.branding.fontPairing": "Pair one expressive heading font with one clear reading font. These options extend the guide; the existing website and cards keep their current fonts until a design uses a new pairing."
+  "ui.branding.fontPairing": "Pair one expressive heading font with one clear reading font. These options extend the guide; the existing website and cards keep their current fonts until a design uses a new pairing.",
+  "ui.branding.logoClearSpace": "Original logo · breathing room on every side",
+  "ui.branding.safeArea": "Keep text and QR inside the safe area",
+  "ui.branding.artDirection": "Illustration style",
+  "ui.branding.artCaption": "Warm colors · original characters · clean silhouettes",
+  "ui.branding.roleChinese": "Simplified Chinese",
+  "ui.branding.roleReading": "Reading & contacts",
+  "ui.branding.roleEditorial": "Editorial headings",
+  "ui.branding.roleDisplay": "Cute display headings"
 }

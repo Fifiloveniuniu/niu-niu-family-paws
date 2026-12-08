@@ -11,11 +11,11 @@ import Icon from './icons';
 import Modal from './modal';
 import { useDialogState } from './dialog-routing';
 import './branding.css';
-import BrandFonts from './brand-fonts';
+import BrandGuide from './brand-guide';
 import type { CardDownloadFormat } from './card-downloads';
 
 const text = (key: string) => uiText('ui.branding.' + key);
-const files = { logo: business.logo, ...business.graphics, ...business.marketingArtwork };
+const files = { ...business.graphics, ...business.marketingArtwork };
 type Asset = keyof typeof files;
 
 async function readAsset(path: string, signal: AbortSignal) {
@@ -133,7 +133,7 @@ export default function Branding() {
         label={text('tab')}
         value={section}
         onChange={(value) => updateQuery({ brand: value === 'card' ? null : value })}
-        items={['card', 'assets', 'info', 'guide'].map((value) => ({
+        items={['info', 'card', 'assets', 'guide'].map((value) => ({
           value,
           label: text(value),
           id: 'brand-tab-' + value,
@@ -216,11 +216,7 @@ export default function Branding() {
                     aria-label={text('preview') + ': ' + text(kind)}
                     onClick={() => setSelected(kind)}
                   >
-                    <img
-                      className={kind === 'logo' ? 'branding-logo' : ''}
-                      src={src}
-                      alt={text(kind)}
-                    />
+                    <img src={src} alt={text(kind)} />
                   </button>
                   <div className="branding-asset-caption">
                     <h2>{text(kind)}</h2>
@@ -277,37 +273,7 @@ export default function Branding() {
             </section>
           </div>
         )}
-        {section === 'guide' && (
-          <div className="branding-guide">
-            <p className="branding-guide-intro">{text('guideIntro')}</p>
-            <div className="branding-details">
-              <section>
-                <h2>{text('colors')}</h2>
-                <div className="branding-swatches">
-                  {Object.entries(business.cardPalette).map(([name, color]) => (
-                    <div key={name}>
-                      <span style={{ background: color }} aria-hidden="true" />
-                      <strong>{text(name)}</strong>
-                      <code>{color}</code>
-                    </div>
-                  ))}
-                </div>
-                <p>{text('paletteNote')}</p>
-              </section>
-              <section>
-                <h2>{text('fonts')}</h2>
-                <BrandFonts />
-                <p>{text('fontChinese')}</p>
-              </section>
-              {['logoRules', 'printRules', 'composition', 'websiteIdeas'].map((key) => (
-                <section key={key}>
-                  <h2>{text(key)}</h2>
-                  <p>{text(key + 'Body')}</p>
-                </section>
-              ))}
-            </div>
-          </div>
-        )}
+        {section === 'guide' && <BrandGuide collection={collection} />}
       </div>
       {selected && (
         <Modal
@@ -315,11 +281,7 @@ export default function Branding() {
           onClose={() => setSelected(null)}
           className="branding-asset-modal"
         >
-          <img
-            className={selected === 'logo' ? 'branding-logo' : ''}
-            src={files[selected]}
-            alt={text(selected)}
-          />
+          <img src={files[selected]} alt={text(selected)} />
           <a className="language" href={files[selected]} download>
             <Icon name="download" />
             {text('download')}

@@ -1722,5 +1722,13 @@
   "ui.branding.fontDownload": "Descargar fuente",
   "ui.branding.fontLibrary": "Biblioteca · 11 familias",
   "ui.branding.fontSample": "Cuidado, confort y patitas felices",
-  "ui.branding.fontPairing": "Combina una fuente expresiva para títulos con otra clara para lectura. Estas opciones amplían la guía; el sitio y las tarjetas conservan sus fuentes actuales hasta aplicar una nueva combinación."
+  "ui.branding.fontPairing": "Combina una fuente expresiva para títulos con otra clara para lectura. Estas opciones amplían la guía; el sitio y las tarjetas conservan sus fuentes actuales hasta aplicar una nueva combinación.",
+  "ui.branding.logoClearSpace": "Logotipo original · espacio libre alrededor",
+  "ui.branding.safeArea": "Mantén texto y QR dentro del área segura",
+  "ui.branding.artDirection": "Estilo de ilustración",
+  "ui.branding.artCaption": "Colores cálidos · personajes originales · siluetas claras",
+  "ui.branding.roleChinese": "Chino simplificado",
+  "ui.branding.roleReading": "Lectura y contactos",
+  "ui.branding.roleEditorial": "Títulos editoriales",
+  "ui.branding.roleDisplay": "Títulos expresivos"
 }
