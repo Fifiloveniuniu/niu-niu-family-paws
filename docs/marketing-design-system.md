@@ -128,3 +128,7 @@ The estimate entry also puts its120×90 artwork above the title, with16px spacin
 Each illustrated page owns a distinct main backdrop: Home uses Butter Light (#fff4d6), Services Sky (#d4ecfa), About Rose Mist (#ffdfd4), Pricing Sand (#ead8bc), FAQ Lavender (#e6d6f6), and Contact Mint (#bfe2cf). Pricing avoids an orange backdrop next to About's blush. The shared page-artwork mapping controls rendered and exported assets. About's arch uses the shared24-unit Art radius for its lower corners while retaining the curved top.
 
 Service details use two columns above760px and one below. A lone last item stays the same width as the paired items and centers across the row. The homepage's handwritten welcome note uses warm Fur Shade (#875338).
+
+## Secondary-page readability review — 2026-12-08
+
+Spaces preview copy and gallery follow-up share the centered editorial axis. Academy body copy uses shared neutral ink; story introductions and empty states use bounded centered reading widths without a rounded divider. Centered service notes omit the old left-edge rule. Chinese and Korean headings use natural tracking, with Korean word-aware wrapping. Original artwork, icons, typography families and cinematic presentation remain in place.

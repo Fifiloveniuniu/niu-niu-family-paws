@@ -1,3 +1,9 @@
+## Marketing readability review — local, 2026-12-08
+
+Reviewed all eight marketing routes in headless Chrome. Refined Spaces preview alignment and centered its gallery follow-up; Academy uses shared neutral body ink, centered bounded story copy and a clean section transition; centered Services notes no longer retain a left-edge rule. Chinese/Korean headings use natural character spacing, with Korean word-aware wrapping. Existing illustration/icon library, cinematic chapters, contacts, prices and six locales remain intact.
+
+Production build, scoped Prettier and diff checks pass. Actual localhost:4180 Playwright audit passed144 combinations (8routes×6locales×1440/390/320px), checking overflow and decoded images; inspected Spaces/Academy desktop and Chinese-phone screenshots in docs/review/marketing-system/clean-*.png. This port retains the established local sample-content behavior. Audit log /tmp/marketing-editorial-audit.log; build /tmp/marketing-clean-build.log. Broader public interaction suite /tmp/marketing-clean-review.log encounters absent API localhost:8081, preventing pricing-dependent checks; do not claim a complete interaction pass. Local web preview started on4180 and left running; API/emulators were unavailable at review time. Preserve unrelated coat-care/gentle-wash photo deletions. Push/PR/release deferred under09:00–17:00 PST restriction; hosted release unchanged.
+
 ## Complete dropdowns and centered sections — local, 2026-12-08
 
 Added Services visit preparation/pet routines and Pricing dog bath/dog grooming/cat bath anchors to navbar dropdowns. All19 links reuse destination-heading translations; Cat bath replaces Cat bath & add-on care in all six locales without changing the underlying published rows. Existing dropdown pages now cover every main h2 section, checked in Playwright rather than only validating links already present. No extra Home/Academy top-level menu was added.
