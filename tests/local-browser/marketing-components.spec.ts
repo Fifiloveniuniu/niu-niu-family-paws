@@ -589,3 +589,35 @@ test('navbar indicator follows pointer and keyboard, then returns to the current
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await expect(indicator).toHaveCSS('transition-duration', '0s');
 });
+
+test('dropdowns meet the navbar edge and retain their parent indicator', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  await page.goto('/spaces/?lang=en');
+  const header = page.locator('.marketing-header');
+  const parent = header.locator('.nav-dropdown > a').first();
+  const menu = header.locator('#service-menu');
+  const indicator = header.locator('.nav-indicator');
+  await parent.hover();
+  await expect(menu).toBeVisible();
+  await expect
+    .poll(async () =>
+      Math.abs(
+        (await menu.boundingBox())!.y -
+          ((await header.boundingBox())!.y + (await header.boundingBox())!.height),
+      ),
+    )
+    .toBeLessThan(1);
+  await menu.locator('a').first().hover();
+  await expect(menu).toBeVisible();
+  await expect
+    .poll(async () =>
+      Math.abs((await indicator.boundingBox())!.x - (await parent.boundingBox())!.x),
+    )
+    .toBeLessThan(1);
+  await menu.locator('a').last().focus();
+  await expect
+    .poll(async () =>
+      Math.abs((await indicator.boundingBox())!.x - (await parent.boundingBox())!.x),
+    )
+    .toBeLessThan(1);
+});

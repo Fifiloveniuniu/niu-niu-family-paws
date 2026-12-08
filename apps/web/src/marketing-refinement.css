@@ -863,14 +863,14 @@ body:has(.marketing-site) :is(.custom-select-options, .custom-date-options) {
 
 @media (min-width: 1181px) {
   .marketing-header:not([data-app-header]) .nav-dropdown > .nav-submenu {
-    top: calc(100% + 12px);
+    top: var(--nav-dropdown-top, 100%);
   }
   /* Keep the menu open while the pointer crosses the visual gap. */
   .marketing-header:not([data-app-header]) .nav-dropdown > .nav-submenu::before {
     content: '';
     position: absolute;
-    inset: -13px 0 auto;
-    height: 13px;
+    inset: calc(-1 * var(--nav-dropdown-bridge, 12px)) 0 auto;
+    height: var(--nav-dropdown-bridge, 12px);
   }
 }
 .marketing-header:not([data-app-header]) .nav-dropdown .nav-submenu a:is(:hover, :focus-visible) {

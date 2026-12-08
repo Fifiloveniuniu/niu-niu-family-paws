@@ -71,4 +71,4 @@ Navbar hover uses transparent backgrounds, evergreen ink and the sliding indicat
 
 FAQ rows use charcoal18px/16px semibold questions,22px evergreen icons and aligned chevrons. Hover/open states change ink only; keyboard focus uses a2px evergreen outline. Answers align with question text, with1.7 line height and subtle separators.
 
-Desktop navbar dropdowns start12px below the sliding indicator. A transparent pointer bridge preserves continuous access across that gap; compact navigation retains its existing placement.
+Desktop navbar dropdowns align exactly with the navbar’s bottom edge. A transparent pointer bridge spans the natural space below the indicator. The indicator stays under the parent item throughout its dropdown, including keyboard focus; compact navigation retains its existing placement.
