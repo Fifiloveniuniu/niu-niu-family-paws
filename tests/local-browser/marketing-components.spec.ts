@@ -55,16 +55,37 @@ test('FAQ rows support keyboard expansion, readable answers and visible focus', 
 });
 
 test('approved gallery photos open and close without losing keyboard focus', async ({ page }) => {
+  // A browser-only fixture exercises galleries without publishing business photos.
+  const photo = {
+    approved: true,
+    src: '/images/marketing/illustrations/careHands.webp',
+    caption: { en: 'Gallery test illustration', zh: '图库测试插画' },
+    alt: { en: 'Gallery test illustration', zh: '图库测试插画' },
+  };
+  await page.route('**/marketing-content.json', (route) =>
+    route.fulfill({
+      json: {
+        version: 1,
+        stats: {},
+        testimonials: [],
+        studentStories: [],
+        spacePhotos: [photo],
+        studentPhotos: [photo],
+      },
+    }),
+  );
   for (const route of ['spaces', 'academy']) {
     await page.goto('/' + route + '/?lang=en');
     const opener = page.locator('.photo-open').first();
     await opener.click();
     await expect(page.locator('.photo-dialog')).toBeVisible();
-    expect(
-      await page
-        .locator('.photo-dialog img')
-        .evaluate((node: HTMLImageElement) => node.complete && node.naturalWidth > 0),
-    ).toBe(true);
+    await expect
+      .poll(() =>
+        page
+          .locator('.photo-dialog img')
+          .evaluate((node: HTMLImageElement) => node.complete && node.naturalWidth > 0),
+      )
+      .toBe(true);
     await page.keyboard.press('Escape');
     await expect(page.locator('.photo-dialog')).not.toBeVisible();
     await expect(opener).toBeFocused();
@@ -136,9 +157,25 @@ test('all editorial pages have matched artwork and details keep deliberate spaci
       ['services', 'services'],
     ]) {
       await page.goto('/' + route + '/?lang=en');
+      await expect(page.locator('html')).toHaveCSS('background-color', 'rgb(255, 255, 255)');
+      expect(
+        await page
+          .locator('html')
+          .evaluate((node) => getComputedStyle(node).getPropertyValue('--marketing-white').trim()),
+      ).toBe('#ffffff');
       const hero = page.locator('.marketing-illustrated-heading');
       await expect(hero).toBeVisible();
       await expect(hero.locator('.marketing-page-artwork-' + kind)).toBeVisible();
+      if (kind === 'services')
+        await expect(
+          hero.locator('.marketing-page-artwork-services > g > rect').first(),
+        ).toHaveAttribute('fill', '#d6edc3');
+      if (kind === 'services') {
+        const asset = await page.request.get('/images/marketing/vectors/page-services.svg');
+        expect(asset.ok()).toBe(true);
+        expect(await asset.text()).toContain('#d6edc3');
+        await hero.screenshot({ path: `docs/review/marketing-system/services-intro-${width}.png` });
+      }
       const geometry = await hero.evaluate((node) => {
         const art = node.firstElementChild!.getBoundingClientRect();
         const copy = node.lastElementChild!.getBoundingClientRect();
@@ -191,7 +228,7 @@ test('live estimate preserves exact band boundaries, units, holiday totals and r
   const initialReads = reads; // React development StrictMode can replay the initial read.
   await expect(page.locator('tr[data-estimate-match]')).toHaveCount(1);
   await expect(page.locator('tr[data-estimate-match]')).toContainText('Matches your estimate');
-  await expect(calculator.locator('dl')).toContainText('20%');
+  await expect(calculator.locator('.estimate-breakdown')).toContainText('20%');
   await expect(calculator.locator('.price-calculator-holidays')).toContainText('Dec 25, 2026');
   await chooseCalculator(page, 'Weight unit', 'kg');
   await expect(calculator.locator('.estimate-line-total')).toHaveText('$166.40');
@@ -438,7 +475,6 @@ test('pricing reuses keyboard dropdowns and bounded calendars on desktop and pho
     await expect(pet).toHaveValue('Cat');
     const arrival = calculator.getByRole('combobox', { name: 'Arrival date', exact: true });
     await arrival.fill('2026-12-24');
-    await arrival.press('Escape');
     await arrival.press('ArrowDown');
     const calendar = page.getByRole('dialog', { name: 'Arrival date', exact: true });
     await expect(calendar).toBeVisible();
@@ -449,13 +485,13 @@ test('pricing reuses keyboard dropdowns and bounded calendars on desktop and pho
     await expect(arrival).toHaveValue('2026-12-25');
     const pickup = calculator.getByRole('combobox', { name: 'Pickup date', exact: true });
     await pickup.fill('2026-12-26');
-    await pickup.press('Escape');
     await pickup.press('ArrowDown');
     const pickupCalendar = page.getByRole('dialog', { name: 'Pickup date', exact: true });
     await expect(pickupCalendar.locator('[data-date="2026-12-24"]')).toBeDisabled();
     await pickupCalendar.locator('[data-date="2026-12-27"]').click();
     await expect(pickup).toHaveValue('2026-12-27');
     await expect(page.locator('.custom-date-options')).toHaveCount(0);
+    await calculator.getByRole('button', { name: 'Close', exact: true }).click();
   }
 });
 
@@ -632,7 +668,7 @@ test('one service bundle moves to the receipt, clears the draft and supports per
   await editor.getByLabel('Arrival date', { exact: true }).fill('2030-01-01');
   await editor.getByLabel('Pickup date', { exact: true }).fill('2030-01-03');
   const cost = await receipt.locator('.estimate-line-total').textContent();
-  await expect(receipt.locator('dl > div')).toHaveCount(0);
+  await expect(receipt.locator('.estimate-receipt-pet dl > div')).toHaveCount(0);
   await editor.getByRole('button', { name: 'Add to estimate', exact: true }).click();
   await expect(receipt).toContainText('Milo');
   await expect(dialog.locator('.estimate-grand-total output')).toHaveText(cost!);
@@ -650,12 +686,12 @@ test('one service bundle moves to the receipt, clears the draft and supports per
   await page.getByRole('option').nth(1).click();
   await editor.getByRole('button', { name: 'Add to estimate', exact: true }).click();
   await expect(receipt.locator('.estimate-receipt-pet')).toHaveCount(1);
-  await expect(receipt.locator('dl > div')).toHaveCount(2);
+  await expect(receipt.locator('.estimate-receipt-pet dl > div')).toHaveCount(2);
   await receipt.getByRole('button').last().click();
-  await expect(receipt.locator('dl > div')).toHaveCount(1);
+  await expect(receipt.locator('.estimate-receipt-pet dl > div')).toHaveCount(1);
   await expect(dialog.locator('.estimate-grand-total output')).toHaveText(cost!);
   await receipt.getByRole('button').first().click();
-  await expect(receipt.locator('dl > div')).toHaveCount(0);
+  await expect(receipt.locator('.estimate-receipt-pet dl > div')).toHaveCount(0);
   await expect(dialog.locator('.estimate-grand-total output')).toHaveCount(0);
   await expect(dialog.getByRole('button', { name: 'Done', exact: true })).toHaveCount(0);
 });
@@ -670,6 +706,12 @@ test('pricing tables are centered and estimate headings stay outside the scrolli
     const parent = await page.locator('.public-source-prices').boundingBox();
     const table = await group.locator('table').boundingBox();
     expect(Math.abs(table!.x + table!.width / 2 - parent!.x - parent!.width / 2)).toBeLessThan(2);
+    const entry = page.locator('.estimate-entry');
+    const art = await entry.locator('.pricing-calculator-artwork').boundingBox();
+    const heading = await entry.locator('h2').boundingBox();
+    expect(art!.y + art!.height).toBeLessThanOrEqual(heading!.y - 15);
+    expect(Math.abs(art!.x + art!.width / 2 - heading!.x - heading!.width / 2)).toBeLessThan(2);
+    await entry.screenshot({ path: `docs/review/marketing-system/estimate-entry-${width}.png` });
     await page.getByRole('button', { name: 'Build estimate', exact: true }).click();
     const dialog = page.locator('.public-estimate-dialog');
     const close = dialog.getByRole('button', { name: 'Close', exact: true });
@@ -712,6 +754,7 @@ test('pricing tables are centered and estimate headings stay outside the scrolli
 test('chapter controls retain white paint and service icons articulate with scroll', async ({
   page,
 }) => {
+  await page.setViewportSize({ width: 1440, height: 1000 });
   await page.goto('/home/?lang=en');
   const controls = page.locator('.cinema-controls');
   await expect(controls).toHaveCSS('color', 'rgb(255, 255, 255)');
