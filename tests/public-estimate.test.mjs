@@ -96,3 +96,67 @@ test('service types keep bath, grooming and extras separate and unpriced service
     assert.equal(estimatePublicVisit(config, [value]).lines[0].issue, 'noRate');
   }
 });
+
+test('grooming derives the published size and coat row from pounds or kilograms', () => {
+  const config = initialPricing();
+  const value = pet();
+  value.services = [{ ...newEstimateService('groom'), kind: 'grooming', coat: 'straight' }];
+  for (const [weight, coat, cents] of [
+    ['8', 'straight', 8000],
+    ['10', 'straight', 9500],
+    ['20', 'straight', 12000],
+    ['40', 'straight', 15000],
+    ['8', 'curly', 11000],
+    ['20', 'curly', 14500],
+    ['61', 'curly', 19500],
+  ]) {
+    value.weight = weight;
+    value.services[0].coat = coat;
+    const original = estimatePublicVisit(config, [value]);
+    assert.equal(original.totalCents, cents);
+    const converted = estimatePublicVisit(config, [convertPublicWeight(value, 'kg')]);
+    assert.equal(converted.totalCents, cents);
+    assert.deepEqual(converted.rateIds, original.rateIds);
+  }
+  for (const [weight, coat] of [
+    ['60', 'curly'],
+    ['61', 'straight'],
+    ['0', 'straight'],
+    ['8', ''],
+  ]) {
+    value.weight = weight;
+    value.services[0].coat = coat;
+    assert.equal(estimatePublicVisit(config, [value]).totalCents, null);
+  }
+  value.weight = '8';
+  value.services[0].coat = 'straight';
+  const rateId = estimatePublicVisit(config, [value]).rateIds[0];
+  config.rates.find((rate) => rate.id === rateId).minCents = 9900;
+  config.rates.find((rate) => rate.id === rateId).maxCents = 9900;
+  assert.equal(estimatePublicVisit(config, [value]).totalCents, 9900);
+  config.rates.find((rate) => rate.id === rateId).active = false;
+  assert.equal(estimatePublicVisit(config, [value]).totalCents, null);
+});
+
+test('add-ons are included once inside the matching service bundle and highlight all rows', () => {
+  const config = initialPricing();
+  const value = pet();
+  const bath = listedEstimateServices(config, 'dog', 'bath')[0];
+  const addon = listedEstimateServices(config, 'dog', 'extras')[0];
+  value.services = [
+    {
+      ...newEstimateService('bath'),
+      kind: 'bath',
+      category: bath.id,
+      addonIds: [addon.id, addon.id],
+    },
+  ];
+  let result = estimatePublicVisit(config, [value]);
+  assert.equal(result.lines.length, 1);
+  assert.equal(result.totalCents, bath.minCents + addon.minCents);
+  assert.deepEqual(result.rateIds, [bath.id, addon.id]);
+  value.services[0].addonIds = [listedEstimateServices(config, 'cat', 'extras')[0].id];
+  assert.equal(estimatePublicVisit(config, [value]).totalCents, null);
+  value.services[0].addonIds = [];
+  assert.equal(estimatePublicVisit(config, [value]).totalCents, bath.minCents);
+});

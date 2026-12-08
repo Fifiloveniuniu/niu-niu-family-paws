@@ -465,3 +465,47 @@
   width: 120px;
   height: 90px;
 }
+
+.public-estimate-dialog .estimate-addon-fields {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+.public-estimate-dialog .estimate-addon-fields legend {
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+.public-estimate-dialog .estimate-addon-fields label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-block: 8px;
+  font-weight: 400;
+}
+.public-estimate-dialog .estimate-addon-fields input {
+  width: 20px;
+  height: 20px;
+  min-height: 20px;
+  margin: 0;
+  flex: none;
+}
+.public-estimate-dialog .estimate-current-cost {
+  margin-bottom: 24px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--marketing-border);
+}
+.public-estimate-dialog .estimate-current-cost h4 {
+  margin: 0 0 12px;
+}
+.public-estimate-dialog .estimate-current-cost dl > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding-block: 8px;
+}
+.public-estimate-dialog .estimate-current-cost dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+  color: var(--marketing-primary);
+}

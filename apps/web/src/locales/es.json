@@ -1870,5 +1870,13 @@
   "ui.publicCalculator.fillDates": "Elige las fechas de llegada y recogida.",
   "ui.publicCalculator.bath": "Baño",
   "ui.publicCalculator.extras": "Cuidados adicionales",
-  "ui.publicCalculator.training": "Adiestramiento"
+  "ui.publicCalculator.training": "Adiestramiento",
+  "ui.publicCalculator.coat": "Tipo de pelaje",
+  "ui.publicCalculator.straight": "Liso / ondulado",
+  "ui.publicCalculator.curly": "Doodle / rizado",
+  "ui.publicCalculator.weightRequired": "Introduce el peso de tu mascota.",
+  "ui.publicCalculator.coatHelp": "Elige el pelaje para calcular la peluquería.",
+  "ui.publicCalculator.currentService": "Servicio actual",
+  "ui.publicCalculator.serviceTotal": "Total del servicio",
+  "ui.publicCalculator.chooseCoat": "Elige el pelaje"
 }

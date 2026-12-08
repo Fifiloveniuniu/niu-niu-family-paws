@@ -1870,5 +1870,13 @@
   "ui.publicCalculator.fillDates": "Piliin ang mga petsa ng pagdating at pagsundo.",
   "ui.publicCalculator.bath": "Paligo",
   "ui.publicCalculator.extras": "Dagdag na pag-aalaga",
-  "ui.publicCalculator.training": "Pagsasanay"
+  "ui.publicCalculator.training": "Pagsasanay",
+  "ui.publicCalculator.coat": "Uri ng balahibo",
+  "ui.publicCalculator.straight": "Tuwid / alon-alon",
+  "ui.publicCalculator.curly": "Doodle / kulot",
+  "ui.publicCalculator.weightRequired": "Ilagay ang timbang ng alaga.",
+  "ui.publicCalculator.coatHelp": "Piliin ang balahibo para tantiyahin ang grooming.",
+  "ui.publicCalculator.currentService": "Kasalukuyang serbisyo",
+  "ui.publicCalculator.serviceTotal": "Kabuuan ng serbisyo",
+  "ui.publicCalculator.chooseCoat": "Piliin ang balahibo"
 }

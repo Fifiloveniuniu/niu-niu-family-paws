@@ -114,3 +114,5 @@ The opening arch uses Sky with White and Mint hills and a smaller Peach sun; ori
 ### Preparation and estimate panels
 
 Preparation uses four original editable scenes: food and bowl, care notes, blanket and toy, and arrival carrier. All paints come from shared tokens; each scene is downloadable in Assets. Family-story headings center across the content width. The estimate dialog is capped at1080px, with services left and costs right on desktop; phones stack and reveal costs after adding. Service-specific forms share the published price groups and never infer unpublished rates.
+
+Estimate inputs stay on the left; current-service prices, itemized add-ons and boarding breakdowns appear on the right. Add-ons are checkboxes within a care service, not a separate service type. Grooming uses weight and coat type to match its published price row. Unpublished combinations require a quote.

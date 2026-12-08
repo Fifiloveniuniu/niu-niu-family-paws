@@ -1870,5 +1870,13 @@
   "ui.publicCalculator.fillDates": "Choose arrival and pickup dates.",
   "ui.publicCalculator.bath": "Bath",
   "ui.publicCalculator.extras": "Add-on care",
-  "ui.publicCalculator.training": "Training"
+  "ui.publicCalculator.training": "Training",
+  "ui.publicCalculator.coat": "Coat type",
+  "ui.publicCalculator.straight": "Straight / wavy",
+  "ui.publicCalculator.curly": "Doodle / curly",
+  "ui.publicCalculator.weightRequired": "Enter your pet’s weight.",
+  "ui.publicCalculator.coatHelp": "Choose a coat type to estimate grooming.",
+  "ui.publicCalculator.currentService": "Current service",
+  "ui.publicCalculator.serviceTotal": "Service total",
+  "ui.publicCalculator.chooseCoat": "Choose coat type"
 }

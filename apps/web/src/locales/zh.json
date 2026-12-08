@@ -1864,5 +1864,13 @@
   "ui.publicCalculator.fillDates": "请选择抵达和接回日期。",
   "ui.publicCalculator.bath": "洗澡",
   "ui.publicCalculator.extras": "附加护理",
-  "ui.publicCalculator.training": "训练"
+  "ui.publicCalculator.training": "训练",
+  "ui.publicCalculator.coat": "毛发类型",
+  "ui.publicCalculator.straight": "直毛／波浪毛",
+  "ui.publicCalculator.curly": "贵宾混种／卷毛",
+  "ui.publicCalculator.weightRequired": "请输入宠物体重。",
+  "ui.publicCalculator.coatHelp": "选择毛发类型以估算美容费用。",
+  "ui.publicCalculator.currentService": "当前服务",
+  "ui.publicCalculator.serviceTotal": "服务小计",
+  "ui.publicCalculator.chooseCoat": "选择毛发类型"
 }

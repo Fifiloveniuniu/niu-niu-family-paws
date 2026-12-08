@@ -1870,5 +1870,13 @@
   "ui.publicCalculator.fillDates": "Chọn ngày đến và ngày đón.",
   "ui.publicCalculator.bath": "Tắm",
   "ui.publicCalculator.extras": "Chăm sóc bổ sung",
-  "ui.publicCalculator.training": "Huấn luyện"
+  "ui.publicCalculator.training": "Huấn luyện",
+  "ui.publicCalculator.coat": "Loại lông",
+  "ui.publicCalculator.straight": "Thẳng / gợn sóng",
+  "ui.publicCalculator.curly": "Doodle / xoăn",
+  "ui.publicCalculator.weightRequired": "Nhập cân nặng của thú cưng.",
+  "ui.publicCalculator.coatHelp": "Chọn loại lông để ước tính phí cắt tỉa.",
+  "ui.publicCalculator.currentService": "Dịch vụ hiện tại",
+  "ui.publicCalculator.serviceTotal": "Tổng dịch vụ",
+  "ui.publicCalculator.chooseCoat": "Chọn loại lông"
 }

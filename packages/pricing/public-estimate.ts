@@ -1,10 +1,13 @@
 import { boardingRate, type PricingConfig } from './calculations.ts';
 import { estimateBoarding } from './estimate.ts';
+import supplied from './source-rates.json' with { type: 'json' };
 
 export type EstimateService = {
   id: string;
   kind: 'boarding' | 'bath' | 'grooming' | 'extras' | 'other' | 'visit' | 'walk' | 'training';
   category: string;
+  coat?: '' | 'straight' | 'curly';
+  addonIds?: string[];
   arrival: string;
   pickup: string;
   startTime: string;
@@ -24,6 +27,8 @@ export function newEstimateService(id: string): EstimateService {
     id,
     kind: 'boarding',
     category: '',
+    coat: '',
+    addonIds: [],
     arrival: '',
     pickup: '',
     startTime: '',
@@ -96,9 +101,51 @@ function validDates(first: string, last: string) {
   const days = (parse(last) - parse(first)) / 86400000 + 1;
   return Number.isInteger(days) && days > 0 && days <= 367;
 }
+/** Supplied price3 grooming rows: choose the smallest published size that fits.
+ * The source omits exactly 60 lb and straight/wavy coats above 60 lb; leave those unquoted.
+ * IDs identify the supplied rows; customized prices still come from the live config.
+ */
+export function groomingEstimateRate(
+  config: PricingConfig | null,
+  pet: EstimatePet,
+  service: EstimateService,
+) {
+  if (pet.species !== 'dog' || !service.coat) return undefined;
+  const pounds = Math.round(publicWeightLb(pet) * 1e6) / 1e6;
+  if (!pet.weight || !Number.isFinite(pounds) || pounds <= 0 || pounds > 10000) return undefined;
+  const tiers = [
+    [10, '4202068d-cc83-5b0b-9073-4613593e3253', 'e76fa86b-f263-5524-9614-ccf4f9d01e64'],
+    [20, '037d9efb-1003-57cd-bce7-5eb87aa63dc7', 'e3888535-f1c8-5304-9cd3-99a6324276d2'],
+    [40, '81ce0c19-229e-5d54-815b-d80cb23f56ab', '4ce46521-d748-5d07-9b59-7ad9bde520e8'],
+    [60, '4e2c234a-0dab-5fdf-9ff9-227f37bd6230', 'b505918b-b8b2-5d6c-a146-9468ec19c79e'],
+  ] as const;
+  const tier = tiers.find(([limit]) => pounds < limit);
+  const id = tier
+    ? tier[service.coat === 'straight' ? 1 : 2]
+    : pounds > 60 && service.coat === 'curly'
+      ? 'ddc96194-7a89-552b-9d9d-a22e3a1085a3'
+      : null;
+  const original = supplied.find((rate) => rate.id === id);
+  return listedEstimateServices(config, pet.species, 'grooming').find(
+    (rate) => rate.id === id && rate.name === original?.name,
+  );
+}
+export function estimateServiceAddons(
+  config: PricingConfig | null,
+  pet: EstimatePet,
+  service: EstimateService,
+) {
+  if (!['bath', 'grooming'].includes(service.kind)) return [];
+  const sources = service.kind === 'grooming' ? ['price3.jpg'] : ['price2.jpg', 'price4.jpg'];
+  return listedEstimateServices(config, pet.species, 'extras').filter((rate) =>
+    sources.includes(rate.source),
+  );
+}
 export type EstimateIssue =
   | 'fill'
   | 'weightInvalid'
+  | 'weightRequired'
+  | 'coatHelp'
   | 'dateInvalid'
   | 'timeInvalid'
   | 'noRate'
@@ -132,9 +179,16 @@ export function estimatePublicService(
     (/^([01]\d|2[0-3]):[0-5]\d$/.test(service.startTime) &&
       /^([01]\d|2[0-3]):[0-5]\d$/.test(service.endTime) &&
       (service.arrival < service.pickup || service.startTime <= service.endTime));
-  const selected = listedEstimateServices(config, pet.species, service.kind).find(
-    (rate) => rate.id === service.category,
-  );
+  const selected =
+    service.kind === 'grooming'
+      ? groomingEstimateRate(config, pet, service)
+      : listedEstimateServices(config, pet.species, service.kind).find(
+          (rate) => rate.id === service.category,
+        );
+  const allowedAddons = estimateServiceAddons(config, pet, service);
+  const addonIds = [...new Set(service.addonIds ?? [])];
+  const addons = allowedAddons.filter((rate) => addonIds.includes(rate.id));
+  const grooming = service.kind === 'grooming' && pet.species === 'dog';
   const boarding =
     config && service.kind === 'boarding' && weightValid && datesValid
       ? estimateBoarding(
@@ -147,7 +201,7 @@ export function estimatePublicService(
       : null;
   let issue: EstimateIssue | null = !config
     ? 'unavailable'
-    : service.kind === 'boarding' && pet.weight && !weightValid
+    : (service.kind === 'boarding' || grooming) && pet.weight && !weightValid
       ? 'weightInvalid'
       : service.kind === 'boarding' && (!pet.weight || !service.arrival || !service.pickup)
         ? 'fill'
@@ -163,6 +217,12 @@ export function estimatePublicService(
                 : service.kind !== 'boarding' && !selected
                   ? 'categoryHelp'
                   : null;
+  if (config && grooming) {
+    if (!weightValid) issue = pet.weight ? 'weightInvalid' : 'weightRequired';
+    else if (!service.coat) issue = 'coatHelp';
+    else if (!selected) issue = 'noRate';
+  }
+  if (!issue && addonIds.length !== addons.length) issue = 'noRate';
   // Overlapping inclusive boarding dates would count the same pet/day twice.
   if (
     !issue &&
@@ -181,7 +241,7 @@ export function estimatePublicService(
     ? null
     : service.kind === 'boarding'
       ? boarding!.totalCents
-      : selected!.minCents;
+      : selected!.minCents + addons.reduce((sum, rate) => sum + rate.minCents, 0);
   const rateId =
     issue || !config
       ? null
@@ -194,7 +254,8 @@ export function estimatePublicService(
           .filter((day) => day >= service.arrival && day <= service.pickup)
           .sort()
       : [];
-  return { issue, totalCents, rateId, boarding, selected, holidayDates };
+  const rateIds = issue ? [] : [...(rateId ? [rateId] : []), ...addons.map((rate) => rate.id)];
+  return { issue, totalCents, rateId, rateIds, boarding, selected, addons, holidayDates };
 }
 export function estimatePublicVisit(config: PricingConfig | null, pets: EstimatePet[]) {
   const lines = pets.flatMap((pet) =>
@@ -209,6 +270,6 @@ export function estimatePublicVisit(config: PricingConfig | null, pets: Estimate
   return {
     lines,
     totalCents: complete && Number.isSafeInteger(sum) ? sum : null,
-    rateIds: [...new Set(lines.flatMap((line) => (line.rateId ? [line.rateId] : [])))],
+    rateIds: [...new Set(lines.flatMap((line) => line.rateIds))],
   };
 }

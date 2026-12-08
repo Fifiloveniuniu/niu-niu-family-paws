@@ -630,7 +630,7 @@ test('one service bundle moves to the receipt, clears the draft and supports per
   await editor.getByLabel('Weight', { exact: true }).fill('8');
   await editor.getByLabel('Arrival date', { exact: true }).fill('2030-01-01');
   await editor.getByLabel('Pickup date', { exact: true }).fill('2030-01-03');
-  const cost = await editor.locator('.estimate-line-total').textContent();
+  const cost = await receipt.locator('.estimate-line-total').textContent();
   await expect(receipt.locator('dl > div')).toHaveCount(0);
   await editor.getByRole('button', { name: 'Add to estimate', exact: true }).click();
   await expect(receipt).toContainText('Milo');
@@ -730,4 +730,31 @@ test('chapter controls retain white paint and service icons articulate with scro
     .not.toBe(before);
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await expect(blade).toHaveCSS('transform', 'none');
+});
+
+test('grooming uses weight and coat while all draft costs stay in the receipt', async ({
+  page,
+}) => {
+  await page.goto('/pricing/?lang=en');
+  await page.getByRole('button', { name: 'Build estimate', exact: true }).click();
+  const dialog = page.locator('.public-estimate-dialog');
+  const editor = dialog.locator('.estimate-form-scroll');
+  const receipt = dialog.locator('.estimate-live-receipt');
+  await chooseCalculator(page, 'Service', 'grooming');
+  await expect(editor.getByRole('combobox', { name: 'Service category', exact: true })).toHaveCount(
+    0,
+  );
+  await editor.getByLabel('Weight', { exact: true }).fill('8');
+  await chooseCalculator(page, 'Coat type', 'straight');
+  await expect(receipt.locator('.estimate-line-total')).toHaveText('$80.00');
+  await expect(editor.locator('output, .estimate-breakdown')).toHaveCount(0);
+  await editor.getByRole('button', { name: 'Add to estimate', exact: true }).click();
+  await expect(receipt.locator('.estimate-receipt-pet')).toContainText('$80.00');
+  await chooseCalculator(page, 'Service', 'bath');
+  const category = editor.getByRole('combobox', { name: 'Service category', exact: true });
+  await category.click();
+  await page.getByRole('option').nth(1).click();
+  await editor.getByRole('checkbox', { name: 'Double Coat', exact: true }).check();
+  await expect(receipt.locator('.estimate-line-total')).toHaveText('$85.00');
+  await expect(editor.locator('output, .estimate-breakdown')).toHaveCount(0);
 });

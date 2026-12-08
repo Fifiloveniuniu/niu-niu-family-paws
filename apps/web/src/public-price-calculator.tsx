@@ -11,6 +11,7 @@ import type { PricingConfig } from '../../../packages/pricing/calculations';
 import {
   convertPublicWeight,
   estimatePublicVisit,
+  estimateServiceAddons,
   listedEstimateServices,
   newEstimatePet,
   newEstimateService,
@@ -44,7 +45,7 @@ export default function PublicPriceCalculator({
     { ...draft, services: [...(existing?.services ?? []), ...draft.services] },
   ]);
   const draftLine = draftVisit.lines.find((line) => line.serviceId === draft.services[0].id)!;
-  const rateIds = [...new Set([...visit.rateIds, ...(draftLine.rateId ? [draftLine.rateId] : [])])];
+  const rateIds = [...new Set([...visit.rateIds, ...draftLine.rateIds])];
   const rateKey = rateIds.join('|');
   useEffect(() => {
     onRateChange(rateIds);
@@ -231,6 +232,8 @@ export default function PublicPriceCalculator({
                                   services: current.services.map((service) => ({
                                     ...service,
                                     category: '',
+                                    addonIds: [],
+                                    coat: '',
                                   })),
                                 }))
                               }
@@ -255,13 +258,6 @@ export default function PublicPriceCalculator({
                             >
                               <header className="estimate-service-heading">
                                 <h4>{t('serviceNumber', { number: serviceIndex + 1 })}</h4>
-                                <div>
-                                  {quote.totalCents !== null && (
-                                    <output aria-live="off" className="estimate-line-total">
-                                      {money(quote.totalCents)}
-                                    </output>
-                                  )}
-                                </div>
                               </header>
                               <div className="price-calculator-fields estimate-service-fields">
                                 <label>
@@ -274,6 +270,8 @@ export default function PublicPriceCalculator({
                                       updateService(pet.id, service.id, {
                                         kind: event.target.value as EstimateService['kind'],
                                         category: '',
+                                        addonIds: [],
+                                        coat: '',
                                         arrival: '',
                                         pickup: '',
                                         startTime: '',
@@ -284,7 +282,6 @@ export default function PublicPriceCalculator({
                                     <option value="boarding">{t('boarding')}</option>
                                     <option value="bath">{t('bath')}</option>
                                     <option value="grooming">{t('grooming')}</option>
-                                    <option value="extras">{t('extras')}</option>
                                     <option value="visit">
                                       {uiText('ui.marketingPages.dropInVisits')}
                                     </option>
@@ -300,7 +297,8 @@ export default function PublicPriceCalculator({
                                     )}
                                   </CustomSelect>
                                 </label>
-                                {service.kind === 'boarding' &&
+                                {(service.kind === 'boarding' ||
+                                  (service.kind === 'grooming' && pet.species === 'dog')) &&
                                   (!selectedPetId || !existing?.weight) && (
                                     <>
                                       {' '}
@@ -341,27 +339,74 @@ export default function PublicPriceCalculator({
                                       </label>
                                     </>
                                   )}
-                                {service.kind !== 'boarding' && choices.length > 0 && (
-                                  <label className="estimate-category">
-                                    {t('category')}
+                                {service.kind === 'grooming' && pet.species === 'dog' && (
+                                  <label>
+                                    {t('coat')}
                                     <CustomSelect
-                                      aria-label={t('category')}
-                                      value={service.category}
-                                      disabled={!choices.length}
+                                      aria-label={t('coat')}
+                                      value={service.coat ?? ''}
                                       onChange={(event) =>
                                         updateService(pet.id, service.id, {
-                                          category: event.target.value,
+                                          coat: event.target.value as EstimateService['coat'],
                                         })
                                       }
                                     >
-                                      <option value="">{t('choose')}</option>
-                                      {choices.map((rate) => (
-                                        <option key={rate.id} value={rate.id}>
-                                          {priceName(rate, i18n.language)}
-                                        </option>
-                                      ))}
+                                      <option value="">{t('chooseCoat')}</option>
+                                      <option value="straight">{t('straight')}</option>
+                                      <option value="curly">{t('curly')}</option>
                                     </CustomSelect>
                                   </label>
+                                )}
+                                {!['boarding', 'grooming'].includes(service.kind) &&
+                                  choices.length > 0 && (
+                                    <label className="estimate-category">
+                                      {t('category')}
+                                      <CustomSelect
+                                        aria-label={t('category')}
+                                        value={service.category}
+                                        disabled={!choices.length}
+                                        onChange={(event) =>
+                                          updateService(pet.id, service.id, {
+                                            category: event.target.value,
+                                          })
+                                        }
+                                      >
+                                        <option value="">{t('choose')}</option>
+                                        {choices.map((rate) => (
+                                          <option key={rate.id} value={rate.id}>
+                                            {priceName(rate, i18n.language)}
+                                          </option>
+                                        ))}
+                                      </CustomSelect>
+                                    </label>
+                                  )}
+                                {estimateServiceAddons(config, pet, service).length > 0 && (
+                                  <fieldset className="estimate-addon-fields">
+                                    <legend>{t('extras')}</legend>
+                                    {estimateServiceAddons(config, pet, service).map((addon) => (
+                                      <label key={addon.id}>
+                                        <input
+                                          type="checkbox"
+                                          checked={(service.addonIds ?? []).includes(addon.id)}
+                                          onChange={(event) =>
+                                            updateService(pet.id, service.id, {
+                                              addonIds: event.target.checked
+                                                ? [...(service.addonIds ?? []), addon.id]
+                                                : (service.addonIds ?? []).filter(
+                                                    (id) => id !== addon.id,
+                                                  ),
+                                            })
+                                          }
+                                        />
+                                        <span>
+                                          {priceName(addon, i18n.language)
+                                            .replace(/\+\s*(?:\$\s*[\d.,]+|[\d.,]+\s*USD)/gi, '')
+                                            .replace(/^\+\s*|\s*·\s*$/g, '')
+                                            .trim()}
+                                        </span>
+                                      </label>
+                                    ))}
+                                  </fieldset>
                                 )}
                                 <label>
                                   {t(service.kind === 'boarding' ? 'arrival' : 'startDate')}
@@ -434,45 +479,6 @@ export default function PublicPriceCalculator({
                                   {uiText('contact')} ↗
                                 </a>
                               )}
-                              {!quote.issue && quote.boarding && (
-                                <dl className="estimate-breakdown">
-                                  <div>
-                                    <dt>{t('daily')}</dt>
-                                    <dd>{money(quote.boarding.dailyCents!)}</dd>
-                                  </div>
-                                  <div>
-                                    <dt>{t('normal')}</dt>
-                                    <dd>
-                                      {quote.boarding.normalDays} {t('days')} ·{' '}
-                                      {money(quote.boarding.normalCents!)}
-                                    </dd>
-                                  </div>
-                                  {quote.boarding.holidayDays > 0 && (
-                                    <>
-                                      <div>
-                                        <dt>{t('holiday')}</dt>
-                                        <dd>
-                                          {quote.boarding.holidayDays} {t('days')} ·{' '}
-                                          {money(quote.boarding.holidayCents!)}
-                                        </dd>
-                                      </div>
-                                      <div>
-                                        <dt>{t('surcharge')}</dt>
-                                        <dd>
-                                          {config!.holidayPercent}% ·{' '}
-                                          {money(quote.boarding.surchargeCents!)}
-                                        </dd>
-                                      </div>
-                                    </>
-                                  )}
-                                </dl>
-                              )}
-                              {!quote.issue && quote.holidayDates.length > 0 && (
-                                <p className="price-calculator-holidays">
-                                  <Icon name="calendar" />
-                                  {t('holiday')}: {quote.holidayDates.map(date).join(' · ')}
-                                </p>
-                              )}
                             </section>
                           );
                         })}
@@ -501,7 +507,78 @@ export default function PublicPriceCalculator({
               tabIndex={-1}
             >
               <h3>{t('itemized')}</h3>
-              {!pets.length && <p className="estimate-receipt-empty">{t('emptyItems')}</p>}
+              {draftLine.totalCents !== null && (
+                <div className="estimate-current-cost">
+                  <h4>{t('currentService')}</h4>
+                  <p>{draft.name.trim() || t('petNumber', { number: pets.length + 1 })}</p>
+                  <dl>
+                    <div>
+                      <dt>
+                        {draftLine.selected
+                          ? priceName(draftLine.selected, i18n.language)
+                          : t('boarding')}
+                      </dt>
+                      <dd>{money(draftLine.selected?.minCents ?? draftLine.totalCents!)}</dd>
+                    </div>
+                    {draftLine.addons.map((addon) => (
+                      <div key={addon.id}>
+                        <dt>{priceName(addon, i18n.language)}</dt>
+                        <dd>{money(addon.minCents)}</dd>
+                      </div>
+                    ))}
+                    <div>
+                      <dt>{t('serviceTotal')}</dt>
+                      <dd>
+                        <output className="estimate-line-total">
+                          {money(draftLine.totalCents)}
+                        </output>
+                      </dd>
+                    </div>
+                  </dl>
+                  {!draftLine.issue && draftLine.boarding && (
+                    <dl className="estimate-breakdown">
+                      <div>
+                        <dt>{t('daily')}</dt>
+                        <dd>{money(draftLine.boarding.dailyCents!)}</dd>
+                      </div>
+                      <div>
+                        <dt>{t('normal')}</dt>
+                        <dd>
+                          {draftLine.boarding.normalDays} {t('days')} ·{' '}
+                          {money(draftLine.boarding.normalCents!)}
+                        </dd>
+                      </div>
+                      {draftLine.boarding.holidayDays > 0 && (
+                        <>
+                          <div>
+                            <dt>{t('holiday')}</dt>
+                            <dd>
+                              {draftLine.boarding.holidayDays} {t('days')} ·{' '}
+                              {money(draftLine.boarding.holidayCents!)}
+                            </dd>
+                          </div>
+                          <div>
+                            <dt>{t('surcharge')}</dt>
+                            <dd>
+                              {config!.holidayPercent}% ·{' '}
+                              {money(draftLine.boarding.surchargeCents!)}
+                            </dd>
+                          </div>
+                        </>
+                      )}
+                    </dl>
+                  )}
+                  {!draftLine.issue && draftLine.holidayDates.length > 0 && (
+                    <p className="price-calculator-holidays">
+                      <Icon name="calendar" />
+                      {t('holiday')}: {draftLine.holidayDates.map(date).join(' · ')}
+                    </p>
+                  )}
+                </div>
+              )}
+              {!pets.length && draftLine.totalCents === null && (
+                <p className="estimate-receipt-empty">{t('emptyItems')}</p>
+              )}
               {pets.map((pet, index) => (
                 <div className="estimate-receipt-pet" key={pet.id}>
                   <h4>{pet.name.trim() || t('petNumber', { number: index + 1 })}</h4>
@@ -527,6 +604,11 @@ export default function PublicPriceCalculator({
                               : line.selected
                                 ? priceName(line.selected, i18n.language)
                                 : t('grooming')}
+                            {line.addons.map((addon) => (
+                              <small key={addon.id}>
+                                {priceName(addon, i18n.language)} · {money(addon.minCents)}
+                              </small>
+                            ))}
                             {!line.issue && service.arrival && service.pickup && (
                               <small>
                                 {date(service.arrival)} – {date(service.pickup)}

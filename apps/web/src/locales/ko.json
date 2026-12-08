@@ -1864,5 +1864,13 @@
   "ui.publicCalculator.fillDates": "도착일과 픽업일을 선택하세요.",
   "ui.publicCalculator.bath": "목욕",
   "ui.publicCalculator.extras": "추가 케어",
-  "ui.publicCalculator.training": "훈련"
+  "ui.publicCalculator.training": "훈련",
+  "ui.publicCalculator.coat": "털 유형",
+  "ui.publicCalculator.straight": "직모 / 웨이브",
+  "ui.publicCalculator.curly": "두들 / 곱슬",
+  "ui.publicCalculator.weightRequired": "반려동물의 체중을 입력하세요.",
+  "ui.publicCalculator.coatHelp": "미용 견적을 위해 털 유형을 선택하세요.",
+  "ui.publicCalculator.currentService": "현재 서비스",
+  "ui.publicCalculator.serviceTotal": "서비스 합계",
+  "ui.publicCalculator.chooseCoat": "털 유형 선택"
 }
