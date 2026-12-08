@@ -207,6 +207,7 @@ export default function Branding() {
     setPendingDownload('all');
     setDownloadError(undefined);
     const language = i18n.language;
+    const collectionText = (key: string) => uiText('ui.branding.' + key, {}, language);
     try {
       const { downloadCardCollection } = await import('./card-collection-downloads');
       const images: Record<string, string> = {};
@@ -219,7 +220,7 @@ export default function Branding() {
               new AbortController().signal,
             );
           yield {
-            name: text('style' + id),
+            name: collectionText('style' + id),
             files: renderBusinessCard(
               business,
               { ...sourceAssets!, illustrations: images },
@@ -235,7 +236,7 @@ export default function Branding() {
         language,
         businessName(language),
         format,
-        [text('front'), text('back')],
+        [collectionText('front'), collectionText('back')],
       );
     } catch {
       setDownloadError('all');
