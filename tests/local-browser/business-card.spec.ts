@@ -167,7 +167,7 @@ for (const width of [1440, 390, 320]) {
     await page.goto('/app/branding/?lang=en&cardStyle=modern');
     await expect(page.locator('#card-modern')).toBeInViewport();
     await page.getByRole('tab', { name: 'Marketing assets', exact: true }).click();
-    await expect(page.locator('.branding-asset')).toHaveCount(3);
+    await expect(page.locator('.branding-asset')).toHaveCount(7);
     await page.getByRole('button', { name: 'Preview: Brand logo', exact: true }).click();
     await page.reload();
     await expect(page.getByRole('dialog', { name: 'Brand logo', exact: true })).toBeVisible();
@@ -330,4 +330,57 @@ test('branding stays private to current administrators', async ({ page }) => {
   await page.goto('/app/branding/?asCustomer=branding-test-scope');
   await expect(page.locator('.workspace-context')).toBeVisible();
   await expect(page.locator('.branding-page')).toHaveCount(0);
+});
+
+test('brand guide, business info and font library work across languages and phone sizes', async ({
+  page,
+}) => {
+  test.setTimeout(120_000);
+  await sign(page, identities.admin);
+  for (const width of [1440, 390, 320]) {
+    await page.setViewportSize({ width, height: 1000 });
+    for (const [language, catalog] of [
+      ['en', en],
+      ['zh', zh],
+      ['es', es],
+    ] as const) {
+      await page.goto(`/app/branding/?lang=${language}&brand=details`);
+      await expect(
+        page.getByRole('tab', { name: catalog['ui.branding.info'], exact: true }),
+      ).toHaveAttribute('aria-selected', 'true');
+      await expect(page.getByText(business.legalName, { exact: true })).toBeVisible();
+      await page.getByRole('tab', { name: catalog['ui.branding.guide'], exact: true }).click();
+      await expect(page.locator('.branding-font-card')).toHaveCount(11);
+      await page.evaluate(() => document.fonts.ready);
+      await expect(
+        page
+          .locator('.branding-font-card')
+          .filter({ has: page.getByRole('heading', { name: 'Noto Sans SC', exact: true }) }),
+      ).toBeVisible();
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(
+        true,
+      );
+      if (language === 'en')
+        await page.screenshot({ path: `docs/review/brand-guide-${width}.png`, fullPage: true });
+      await page.getByRole('tab', { name: catalog['ui.branding.assets'], exact: true }).click();
+      await expect(page.locator('.branding-asset')).toHaveCount(7);
+      await expect
+        .poll(() =>
+          page
+            .locator('.branding-asset img')
+            .evaluateAll((images) =>
+              images.every(
+                (image) =>
+                  (image as HTMLImageElement).complete &&
+                  (image as HTMLImageElement).naturalWidth > 0,
+              ),
+            ),
+        )
+        .toBe(true);
+    }
+  }
+  await page.goto('/app/branding/?lang=en&brand=guide');
+  const download = page.waitForEvent('download');
+  await page.getByRole('link', { name: 'Download font: Fredoka', exact: true }).click();
+  expect((await download).suggestedFilename()).toBe('fredoka.ttf');
 });

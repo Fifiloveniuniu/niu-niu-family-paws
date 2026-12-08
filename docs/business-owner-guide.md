@@ -659,3 +659,9 @@ Ask “Change our WeChat on the website and card to …” or “把网站和名
 In Branding → Business card, choose **Rank & manage cards**. Move a card up to rank it higher; the first card is your favorite. Delete hides a design, and Restore brings it back. These choices are saved for the business and remain after reloading. Preview at actual size and download editable SVGs in the selected language. Warm Welcome now leaves extra space to the right of its logo panel.
 
 在“品牌 → 名片”中点击“排序与管理名片”。向上移动可提高排名，第一款为首选。删除会隐藏款式，可随时恢复。这些选择会为商家保存，刷新后仍保留。可按实际尺寸预览，并下载当前语言的可编辑 SVG。“温暖欢迎”款的标志区域右侧已增加留白。
+
+## Branding library
+
+Administrators can open Branding, then choose Business card, Marketing assets, Business info or Brand guide. Business info shows the approved full company name and contact details. Brand guide contains warm print colors, logo/layout guidance and eleven font families with live samples, Google Fonts links, font downloads and licenses. Two Simplified Chinese families are included. These are design options; existing cards retain their established fonts. Marketing assets offers previews and downloads of the original logo, existing approved graphics and four original conceptual campaign images. The campaign images do not show the actual business premises.
+
+All fourteen existing business-card designs remain visible on the page. Select the download icon beneath a design to choose a two-page PDF, a ZIP containing both PNG faces, or a ZIP containing both editable SVG faces. Both sides always download together. Language follows the selected website language. Ranking and management controls have been removed as requested.

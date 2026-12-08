@@ -11,10 +11,11 @@ import Icon from './icons';
 import Modal from './modal';
 import { useDialogState } from './dialog-routing';
 import './branding.css';
+import BrandFonts from './brand-fonts';
 import type { CardDownloadFormat } from './card-downloads';
 
 const text = (key: string) => uiText('ui.branding.' + key);
-const files = { logo: business.logo, ...business.graphics };
+const files = { logo: business.logo, ...business.graphics, ...business.marketingArtwork };
 type Asset = keyof typeof files;
 
 async function readAsset(path: string, signal: AbortSignal) {
@@ -38,7 +39,12 @@ export default function Branding() {
   const requested = query.get('brand');
   const styleChoice = query.get('cardStyle');
   const activeStyles = cardStyles;
-  const section = requested === 'assets' || requested === 'details' ? requested : 'card';
+  const section =
+    requested === 'details'
+      ? 'info'
+      : ['assets', 'info', 'guide'].includes(requested ?? '')
+        ? (requested ?? 'card')
+        : 'card';
   const [sourceAssets, setSourceAssets] =
     React.useState<Parameters<typeof renderBusinessCard>[1]>();
   const collection = React.useMemo(
@@ -127,7 +133,7 @@ export default function Branding() {
         label={text('tab')}
         value={section}
         onChange={(value) => updateQuery({ brand: value === 'card' ? null : value })}
-        items={['card', 'assets', 'details'].map((value) => ({
+        items={['card', 'assets', 'info', 'guide'].map((value) => ({
           value,
           label: text(value),
           id: 'brand-tab-' + value,
@@ -200,37 +206,40 @@ export default function Branding() {
           </>
         )}
         {section === 'assets' && (
-          <div className="branding-assets">
-            {(Object.entries(files) as [Asset, string][]).map(([kind, src]) => (
-              <article className="branding-asset" key={kind}>
-                <button
-                  className="branding-asset-preview"
-                  aria-label={text('preview') + ': ' + text(kind)}
-                  onClick={() => setSelected(kind)}
-                >
-                  <img
-                    className={kind === 'logo' ? 'branding-logo' : ''}
-                    src={src}
-                    alt={text(kind)}
-                  />
-                </button>
-                <div className="branding-asset-caption">
-                  <h2>{text(kind)}</h2>
-                  <a
-                    className="language"
-                    href={src}
-                    download
-                    aria-label={text('download') + ': ' + text(kind)}
+          <>
+            <p className="branding-guide-intro">{text('assetNote')}</p>
+            <div className="branding-assets">
+              {(Object.entries(files) as [Asset, string][]).map(([kind, src]) => (
+                <article className="branding-asset" key={kind}>
+                  <button
+                    className="branding-asset-preview"
+                    aria-label={text('preview') + ': ' + text(kind)}
+                    onClick={() => setSelected(kind)}
                   >
-                    <Icon name="download" />
-                    {text('download')}
-                  </a>
-                </div>
-              </article>
-            ))}
-          </div>
+                    <img
+                      className={kind === 'logo' ? 'branding-logo' : ''}
+                      src={src}
+                      alt={text(kind)}
+                    />
+                  </button>
+                  <div className="branding-asset-caption">
+                    <h2>{text(kind)}</h2>
+                    <a
+                      className="language"
+                      href={src}
+                      download
+                      aria-label={text('download') + ': ' + text(kind)}
+                    >
+                      <Icon name="download" />
+                      {text('download')}
+                    </a>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </>
         )}
-        {section === 'details' && (
+        {section === 'info' && (
           <div className="branding-details">
             <section>
               <h2>{text('shared')}</h2>
@@ -238,6 +247,10 @@ export default function Branding() {
                 <div>
                   <dt>{text('name')}</dt>
                   <dd>{business.name}</dd>
+                </div>
+                <div>
+                  <dt>{text('legalName')}</dt>
+                  <dd>{business.legalName}</dd>
                 </div>
                 <div>
                   <dt>{text('website')}</dt>
@@ -262,17 +275,37 @@ export default function Branding() {
                 ))}
               </dl>
             </section>
-            <section>
-              <h2>{text('colors')}</h2>
-              <div className="branding-swatches">
-                {Object.entries(business.colors).map(([name, color]) => (
-                  <div key={name}>
-                    <span style={{ background: color }} aria-hidden="true" />
-                    <code>{color}</code>
-                  </div>
-                ))}
-              </div>
-            </section>
+          </div>
+        )}
+        {section === 'guide' && (
+          <div className="branding-guide">
+            <p className="branding-guide-intro">{text('guideIntro')}</p>
+            <div className="branding-details">
+              <section>
+                <h2>{text('colors')}</h2>
+                <div className="branding-swatches">
+                  {Object.entries(business.cardPalette).map(([name, color]) => (
+                    <div key={name}>
+                      <span style={{ background: color }} aria-hidden="true" />
+                      <strong>{text(name)}</strong>
+                      <code>{color}</code>
+                    </div>
+                  ))}
+                </div>
+                <p>{text('paletteNote')}</p>
+              </section>
+              <section>
+                <h2>{text('fonts')}</h2>
+                <BrandFonts />
+                <p>{text('fontChinese')}</p>
+              </section>
+              {['logoRules', 'printRules', 'composition', 'websiteIdeas'].map((key) => (
+                <section key={key}>
+                  <h2>{text(key)}</h2>
+                  <p>{text(key + 'Body')}</p>
+                </section>
+              ))}
+            </div>
           </div>
         )}
       </div>

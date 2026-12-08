@@ -113,5 +113,19 @@
   "graphics": {
     "grooming": "/images/marketing/grooming.png",
     "washing": "/images/marketing/washing.png"
+  },
+  "marketingArtwork": {
+    "carePets": "/images/branding/care-pets-original.png",
+    "careComfort": "/images/branding/care-comfort-original.png",
+    "gentleGrooming": "/images/branding/gentle-grooming-original.png",
+    "threeCats": "/images/branding/three-cats-original.png"
+  },
+  "cardPalette": {
+    "white": "#ffffff",
+    "cream": "#fff8ef",
+    "cocoa": "#4b3028",
+    "peach": "#f2c8ad",
+    "sand": "#ead8bc",
+    "gold": "#b6814f"
   }
 }

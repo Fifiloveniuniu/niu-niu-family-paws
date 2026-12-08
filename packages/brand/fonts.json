@@ -1,0 +1,123 @@
+[
+  {
+    "name": "Caveat",
+    "file": "caveat",
+    "role": "fontCute",
+    "minWeight": 400,
+    "maxWeight": 700,
+    "chinese": false,
+    "source": "https://fonts.google.com/specimen/Caveat",
+    "license": "/fonts/Caveat-OFL.txt",
+    "sample": "Care, comfort & happy paws"
+  },
+  {
+    "name": "Nunito Sans",
+    "file": "nunito",
+    "role": "fontSans",
+    "minWeight": 100,
+    "maxWeight": 900,
+    "chinese": false,
+    "source": "https://fonts.google.com/specimen/Nunito+Sans",
+    "license": "/fonts/Nunito-Sans-OFL.txt",
+    "sample": "Care, comfort & happy paws"
+  },
+  {
+    "name": "Lora",
+    "file": "lora",
+    "role": "fontSerif",
+    "minWeight": 400,
+    "maxWeight": 700,
+    "chinese": false,
+    "source": "https://fonts.google.com/specimen/Lora",
+    "license": "/fonts/Lora-OFL.txt",
+    "sample": "Care, comfort & happy paws"
+  },
+  {
+    "name": "Fredoka",
+    "file": "fredoka",
+    "role": "fontCute",
+    "minWeight": 300,
+    "maxWeight": 700,
+    "chinese": false,
+    "source": "https://fonts.google.com/specimen/Fredoka",
+    "license": "/fonts/fredoka-OFL.txt",
+    "sample": "Care, comfort & happy paws"
+  },
+  {
+    "name": "Baloo 2",
+    "file": "baloo2",
+    "role": "fontCute",
+    "minWeight": 400,
+    "maxWeight": 800,
+    "chinese": false,
+    "source": "https://fonts.google.com/specimen/Baloo+2",
+    "license": "/fonts/baloo2-OFL.txt",
+    "sample": "Care, comfort & happy paws"
+  },
+  {
+    "name": "Quicksand",
+    "file": "quicksand",
+    "role": "fontSans",
+    "minWeight": 300,
+    "maxWeight": 700,
+    "chinese": false,
+    "source": "https://fonts.google.com/specimen/Quicksand",
+    "license": "/fonts/quicksand-OFL.txt",
+    "sample": "Care, comfort & happy paws"
+  },
+  {
+    "name": "Fraunces",
+    "file": "fraunces",
+    "role": "fontSerif",
+    "minWeight": 100,
+    "maxWeight": 900,
+    "chinese": false,
+    "source": "https://fonts.google.com/specimen/Fraunces",
+    "license": "/fonts/fraunces-OFL.txt",
+    "sample": "Care, comfort & happy paws"
+  },
+  {
+    "name": "Bricolage Grotesque",
+    "file": "bricolagegrotesque",
+    "role": "fontCute",
+    "minWeight": 200,
+    "maxWeight": 800,
+    "chinese": false,
+    "source": "https://fonts.google.com/specimen/Bricolage+Grotesque",
+    "license": "/fonts/bricolagegrotesque-OFL.txt",
+    "sample": "Care, comfort & happy paws"
+  },
+  {
+    "name": "Mali",
+    "file": "mali",
+    "role": "fontCute",
+    "minWeight": 400,
+    "maxWeight": 400,
+    "chinese": false,
+    "source": "https://fonts.google.com/specimen/Mali",
+    "license": "/fonts/mali-OFL.txt",
+    "sample": "Care, comfort & happy paws"
+  },
+  {
+    "name": "ZCOOL KuaiLe",
+    "file": "zcoolkuaile",
+    "role": "fontChineseCute",
+    "minWeight": 400,
+    "maxWeight": 400,
+    "chinese": true,
+    "source": "https://fonts.google.com/specimen/ZCOOL+KuaiLe",
+    "license": "/fonts/zcoolkuaile-OFL.txt",
+    "sample": "关爱相伴，爪爪安心"
+  },
+  {
+    "name": "Noto Sans SC",
+    "file": "notosanssc",
+    "role": "fontChineseSans",
+    "minWeight": 100,
+    "maxWeight": 900,
+    "chinese": true,
+    "source": "https://fonts.google.com/specimen/Noto+Sans+SC",
+    "license": "/fonts/notosanssc-OFL.txt",
+    "sample": "关爱相伴，爪爪安心"
+  }
+]
