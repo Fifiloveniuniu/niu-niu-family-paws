@@ -1863,3 +1863,9 @@ body:has(.marketing-site) :is(.custom-select-options, .custom-date-options) {
 .marketing-site .home-story .home-trust::before {
   content: none;
 }
+
+/* Emoji ink sits above its line-box center; correct only the open menu's artwork. */
+.marketing-language-menu .custom-select-options .language-flag-glyph {
+  display: block;
+  transform: translateY(1px);
+}

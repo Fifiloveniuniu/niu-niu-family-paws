@@ -26,7 +26,7 @@ export default function MarketingLanguageMenu({
         renderChoice={(value, label) => (
           <>
             <span className="language-flag" aria-hidden="true">
-              {languageFlags[value]}
+              <span className="language-flag-glyph">{languageFlags[value]}</span>
             </span>
             <span>{label}</span>
           </>

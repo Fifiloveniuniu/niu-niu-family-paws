@@ -1,3 +1,7 @@
+## Language dropdown optical flag alignment — local, 2026-12-08
+
+Owner noticed flags sitting slightly high beside language names inside the dropdown. Flex row/24px flag boxes already share geometric centers; native emoji ink has a higher optical center. Wrapped emoji ink in language-flag-glyph and applied a1px downward correction only inside the open language dropdown. Navbar selected-value position, six choices, accessible names and keyboard behavior stay intact. Build, scoped formatting/diff and existing headless Chrome six-choice desktop/phone language test pass. Actual localhost4180 screenshots inspected desktop and captured phone in docs/review/marketing-system/language-flags-aligned-{1440,390}.png. Logs /tmp/marketing-flags-{build,test}.log. Keep server and unrelated photo deletions; publishing deferred under09:00–17:00 PST restriction.
+
 ## Distinct topic artwork and repaired section dividers — local, 2026-12-08
 
 Owner flagged repeated preparation artwork, broken Care columns/dividers, missing Numbers divider and shifted cancellation-day numbers. Care now has three equal desktop columns and exactly two internal dividers; removed the obsolete split-layout pseudo-divider through its heading. Numbers retains both internal dividers, including the last column. Phone groups use compact stacked rows with internal horizontal rules. Cancellation number/label/copy share the card center.
