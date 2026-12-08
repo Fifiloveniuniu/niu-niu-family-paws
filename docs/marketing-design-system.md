@@ -66,3 +66,7 @@ Marketing navigation uses 16px horizontal padding, 8px corners and a 160ms color
 The estimate reuses CustomSelect and CustomDateInput, with keyboard access, bounded phone popovers and pickup-date bounds. Calendar popovers inherit public typography/colors even when rendered outside the page. Short pricing copy preserves confirmed policy; holiday dates appear beside the estimate in the selected language’s date format, using only configured dates. No cultural holiday names or unconfigured dates are inferred.
 
 Language selection also reuses CustomSelect. The navbar has one measured 220ms sliding indicator for pointer and keyboard focus; it returns to the active page and stops animating under reduced motion. Care icons use round evergreen tints. Flowers retain white petals and green stems, with no orange head or stem. Short windows use the existing naturally scrolling fallback.
+
+Navbar hover uses transparent backgrounds, evergreen ink and the sliding indicator. Reading/CTA text links use a2px evergreen underline at6px offset on hover/focus. Cinematic text links temporarily use solid evergreen text so gradient clipping cannot hide interaction feedback.
+
+FAQ rows use charcoal18px/16px semibold questions,22px evergreen icons and aligned chevrons. Hover/open states change ink only; keyboard focus uses a2px evergreen outline. Answers align with question text, with1.7 line height and subtle separators.

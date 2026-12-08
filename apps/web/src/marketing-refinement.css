@@ -460,15 +460,11 @@ header.marketing-header:not([data-app-header]) {
   }
 }
 
-/* A quiet evergreen tint replaces warm navigation hover fills. */
-.marketing-header:not([data-app-header])
-  :is(nav a, .nav-submenu-toggle, .language-menu-trigger, .language-menu-options button):is(
-    :hover,
-    :focus-visible
-  ),
+/* Navigation uses ink and the sliding indicator without a hover fill. */
+.marketing-header:not([data-app-header]) :is(nav a, .nav-submenu-toggle):is(:hover, :focus-visible),
 .marketing-header:not([data-app-header]) .nav-dropdown[data-dropdown-open] > a {
   color: var(--marketing-primary);
-  background: color-mix(in srgb, var(--marketing-primary) 6%, var(--marketing-white));
+  background: transparent;
   text-decoration: none;
 }
 /* Reuse app controls with the public Design system, including portalled calendars. */
@@ -769,4 +765,98 @@ body:has(.marketing-site) :is(.custom-select-options, .custom-date-options) {
   color: transparent;
   background: transparent;
   -webkit-text-fill-color: transparent;
+}
+
+/* Text links use a clear underline; cinematic paint must not hide their hover ink. */
+:is(.marketing-site, .marketing-footer)
+  a:not(
+    .button,
+    .service-path,
+    .photo-open,
+    .brand,
+    [data-chapter-link],
+    [data-cinema-next],
+    [data-cinema-prev]
+  ):is(:hover, :focus-visible) {
+  color: var(--marketing-primaryHover);
+  text-decoration-line: underline;
+  text-decoration-color: var(--marketing-primaryHover);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}
+.marketing-site
+  .home-story.cinematic-story[data-cinema-enabled]
+  a.text-link:is(:hover, :focus-visible),
+.marketing-site
+  .home-story.cinematic-story[data-cinema-enabled]
+  a.text-link:is(:hover, :focus-visible)
+  [data-scene-ink] {
+  color: var(--marketing-primaryHover);
+  -webkit-text-fill-color: currentColor;
+  background-image: none;
+}
+
+/* Quiet FAQ rows share the same ink, spacing and focus treatment as text links. */
+.marketing-site .faq details,
+.marketing-site .faq details[open],
+.marketing-site.public-page .faq details[open] {
+  padding: 16px 0;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--marketing-border);
+  border-radius: 0;
+}
+.marketing-site .faq summary {
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr) 16px;
+  align-items: center;
+  gap: 16px;
+  min-height: 56px;
+  padding: 12px 4px;
+  color: var(--marketing-ink);
+  font: 600 18px/1.5 var(--marketing-font-body);
+  border-radius: 8px;
+}
+.marketing-site .faq summary:is(:hover, :focus-visible),
+.marketing-site .faq details[open] > summary {
+  color: var(--marketing-primary);
+  background: transparent;
+}
+.marketing-site .faq summary:focus-visible {
+  outline: 2px solid var(--marketing-primary);
+  outline-offset: 4px;
+}
+.marketing-site .faq summary .marketing-detail-icon {
+  width: 22px;
+  height: 22px;
+  margin: 0;
+  color: var(--marketing-primary);
+}
+.marketing-site .faq summary::after {
+  margin: 0;
+  justify-self: center;
+  border-color: currentColor;
+}
+.marketing-site .faq details > p {
+  max-width: 66ch;
+  margin: 8px 20px 12px 42px;
+  padding: 0;
+  color: var(--marketing-muted);
+  font-size: 16px;
+  line-height: 1.7;
+}
+@media (max-width: 760px) {
+  .marketing-site .faq summary {
+    font-size: 16px;
+    gap: 12px;
+  }
+  .marketing-site .faq details > p {
+    margin-left: 38px;
+    margin-right: 4px;
+  }
+}
+:is(.marketing-site, .marketing-footer, .marketing-sign-in) :is(a, button):focus-visible,
+.marketing-header:not([data-app-header]) :is(a, button):focus-visible {
+  outline: 2px solid var(--marketing-primary);
+  outline-offset: 4px;
 }

@@ -42,6 +42,9 @@ test('FAQ rows support keyboard expansion, readable answers and visible focus', 
   await expect(rows).toHaveCount(8);
   const first = rows.first();
   const summary = first.locator('summary');
+  await summary.hover();
+  await expect(summary).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
+  await expect(summary).toHaveCSS('color', 'rgb(39, 104, 87)');
   await summary.focus();
   await page.keyboard.press('Enter');
   await expect(first).toHaveAttribute('open', '');
@@ -491,7 +494,7 @@ test('marketing hovers stay still and service rows contain their artwork and arr
       await link.hover();
       await expect(link).toHaveCSS('padding-left', '16px');
       await expect(link).toHaveCSS('transition-duration', '0.16s, 0.16s, 0.16s, 0.16s');
-      expect(await link.evaluate((node) => getComputedStyle(node).backgroundColor)).not.toBe(
+      expect(await link.evaluate((node) => getComputedStyle(node).backgroundColor)).toBe(
         'rgba(0, 0, 0, 0)',
       );
     }
