@@ -638,3 +638,9 @@ The Access page now reads and saves real records in the local demo database. Sea
 For a new person, choose Invite person, review their email and permissions, create the invitation, and copy the one-time code before closing. Share it privately; no email is sent automatically. The person signs in with that Google email, opens My profile → Accept invitation and pastes the code within 24 hours. Invitation access and customer-record linking remain separate. Cancel an unused invitation in Invitations. Change history saves the before/after details. If a save's result is unknown, keep the form open and Retry.
 
 “权限”页面现已连接本地演示数据库，可保存账号角色和员工房屋分配。编辑时填写原因后保存；“停用权限”会立即阻止工作区访问，“恢复权限”保留原角色和房屋。您自己的管理员权限受到保护。新成员点击“邀请成员”，核对邮箱和权限后创建邀请码，并在关闭前复制，私下分享给对方。对方使用指定 Google 邮箱登录，在“我的资料 → 接受邀请”中粘贴，24 小时内有效。不会自动发送邮件，也不会自动关联已有客户资料。“邀请”可取消未使用的邀请码，“更改历史”保存前后内容。保存结果不明时请保留表单并重试。此功能尚未发布到正式网站。
+
+## Business card / 名片
+
+The website and business card now share their logo, public contact details, colors and wording. Ask “Change our WeChat on the website and card to …” or “把网站和名片上的微信改成……”. We handle the change and check both. Open `/business-card/` to preview and download the editable SVG front and back; the QR opens the website. A new download reflects released changes. Already printed cards keep their original information.
+
+网站与名片共用标志、公开联系方式、颜色和文案。请直接告诉我们要修改什么，无需操作代码。打开 `/business-card/` 可预览并下载 SVG 正反面，二维码可打开网站。更新发布后重新下载即可；已经印刷的名片不会自动改变。

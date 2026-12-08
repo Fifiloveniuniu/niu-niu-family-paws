@@ -1,3 +1,4 @@
+import business, { brandText } from './business-brand';
 import Icon from './icons';
 import AppearanceControl from './appearance';
 import { type Language, uiText } from './i18n.ts';
@@ -160,11 +161,11 @@ export function MarketingHeader({
         }
       }}
     >
-      <a className="brand" href="/home/" aria-label="Niu Niu Family Paws">
+      <a className="brand" href="/home/" aria-label={business.name}>
         <img
           className="brand-logo"
-          src="/images/marketing/logo.png"
-          alt="Niu Niu Family Paws Sitting LLC"
+          src={business.logo}
+          alt={business.legalName}
           width="1024"
           height="1024"
         />
@@ -231,20 +232,20 @@ export function MarketingFooter() {
           <div className="brand">
             <img
               className="brand-logo"
-              src="/images/marketing/logo.png"
-              alt="Niu Niu Family Paws Sitting LLC"
+              src={business.logo}
+              alt={business.legalName}
               width="1024"
               height="1024"
               loading="lazy"
             />
           </div>
-          <p className="cute-note">{uiText('ui.marketingShell.littlePawsAWholeLotOfLove')}</p>
+          <p className="cute-note">{brandText(business.tagline, i18n.language)}</p>
           <p>{uiText('ui.marketingShell.thoughtfulCareForPetsAPlaceForNewBeginnings')}</p>
         </div>
       </div>
       <div className="footer-bottom">
         <span>
-          © {new Date().getFullYear()} {t('footer')}
+          © {new Date().getFullYear()} {business.legalName}
         </span>
         <span>{t('footerNote')}</span>
       </div>

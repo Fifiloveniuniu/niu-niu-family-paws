@@ -1,3 +1,4 @@
+import business, { businessContacts, brandText } from './business-brand';
 import PublicPrices from './public-prices';
 import { localeFor, publicText, uiText, uiValue } from './i18n.ts';
 import { marketingPreview } from './marketing-preview';
@@ -243,12 +244,22 @@ export function ContactPage() {
       <h1>{uiText('ui.marketingPages.letSTalkAboutYourLittleOne')}</h1>
       <p className="page-lead">{uiText('ui.marketingPages.tellUsAboutYourPetTheCareYouRe')}</p>
       <dl className="contact-details">
-        <div>
-          <dt>{uiText('ui.publicPrices.wechat')}</dt>
-          <dd>Ilikesunflower2017</dd>
-        </div>
+        {businessContacts(i18n.language).map(({ kind, label, value, href }) => (
+          <div key={kind}>
+            <dt>{label}</dt>
+            <dd>{href ? <a href={href}>{value}</a> : value}</dd>
+          </div>
+        ))}
       </dl>
-      <p>{uiText('ui.marketingPages.ourPhoneEmailAndLocationsWillAppearHereOnce')}</p>
+      {(!business.contact.phone || !business.contact.email || !business.contact.address) && (
+        <p>{uiText('ui.marketingPages.ourPhoneEmailAndLocationsWillAppearHereOnce')}</p>
+      )}
+      <p>
+        <a className="text-link" href={business.website}>
+          {new URL(business.website).hostname} ↗
+        </a>
+      </p>
+      <p>{brandText(business.card.services, i18n.language)}</p>
       <div className="contact-options">
         <a href="/services/">{uiText('ui.marketingPages.careForMyPet')} ↗</a>
         <a href="/academy/">{uiText('ui.marketingPages.learnToGroom')} ↗</a>

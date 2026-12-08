@@ -25,7 +25,8 @@
     "seed:local:workflows": "GCLOUD_PROJECT=demo-niu-niu FIREBASE_AUTH_EMULATOR_HOST=127.0.0.1:9099 FIRESTORE_EMULATOR_HOST=127.0.0.1:8085 node scripts/seed-local-workflows.mjs",
     "test:local:browser": "playwright test --config playwright.local.config.ts",
     "check:local:access": "node scripts/check-local-access.mjs",
-    "test:prototype:browser": "playwright test --config playwright.prototype.config.ts"
+    "test:prototype:browser": "playwright test --config playwright.prototype.config.ts",
+    "design:card": "node scripts/business-card.mjs"
   },
   "dependencies": {
     "@fastify/rate-limit": "^11.2.1",
@@ -44,8 +45,10 @@
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
     "firebase-tools": "^14.0.0",
+    "jsqr": "^1.4.0",
     "openapi-typescript": "^7.13.0",
     "prettier": "3.10.1",
+    "qrcode": "^1.5.4",
     "typescript": "^5.9.0",
     "vite": "^7.0.0"
   },

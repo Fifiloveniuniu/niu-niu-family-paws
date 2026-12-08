@@ -1,0 +1,11 @@
+# Shared website and business card
+
+The website and the business card use `packages/brand/business.json` for the business name, logo path, public website address, brand colors, tagline, contact details and translated contact labels. The contact page also uses the card's bilingual service summary. Empty contacts are omitted; the existing approved WeChat ID is included. Do not put credentials or private customer information in this public configuration.
+
+Ask for changes in everyday English or Chinese, for example: “Change our public phone number to … on the website and card” or “把网站和名片上的微信改成……”. The project maintainer updates the shared configuration, checks both previews and delivers through the normal protected PR/release process. There is no new online editing form.
+
+The generated card preview is at `/business-card/`, with downloadable `front.svg`, `back.svg` and `preview.svg`. The front and back are each 3.5 × 2 inches. The logo uses the same image as the website, embedded into the SVG for offline portability; it remains a raster image. Typography, backgrounds and QR modules remain editable SVG elements. Lora/Nunito fonts and their licenses are embedded; Chinese uses the computer's Chinese fonts. Confirm Chinese font availability or outline the text in your design application before sending to a printer. These files use trim dimensions; request the printer's bleed/color-profile specifications before production.
+
+`npm run design:card` generates local deliverables in `output/business-card/`. The Vite development server regenerates cards on request; config/logo changes reload the preview. Production builds generate matching card assets automatically in `dist/business-card/`. No external QR service or tracking redirect is used. The QR encodes the shared HTTPS website URL with a four-module white quiet zone and black modules. Tests decode the SVG at 300 and 100 pixels per inch and verify that a changed config updates the QR and contact text.
+
+Changes are reflected in newly generated/downloaded cards after the release. Existing downloaded or printed cards cannot change; their QR still opens its original destination. Keep the public website address stable so printed cards continue to work.
