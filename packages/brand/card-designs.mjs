@@ -57,7 +57,7 @@ const playground =
 const mosaic = ['#f2c8ad', '#fbe9dd', '#ead8bc', '#f2c8ad', '#fbe9dd']
   .map(
     (fill, index) =>
-      `<rect x="${72 + index * 182}" y="384" width="170" height="148" rx="${index % 2 ? 24 : 74}" fill="${fill}"/>`,
+      `<rect x="${86 + index * 182}" y="399" width="142" height="118" rx="${index % 2 ? 20 : 59}" fill="${fill}"/>`,
   )
   .join('');
 const rosette =
@@ -99,13 +99,13 @@ export const cardDesigns = {
     front: cocoa,
     name: [76, 300, 154],
     suffix: [84, 374, 60],
-    logo: [710, 134, 300],
+    logo: [670, 134, 300],
     positions: row(84, 466, 110),
     ink: cream,
     nameInk: '#f0d1a4',
     serviceInk: '#f0d1a4',
     elements: { backName: { fontFamily: 'CardSerif' } },
-    artwork: '<path d="M730 445Q860 484 990 445" fill="none" stroke="#b6814f" stroke-width="3"/>',
+    artwork: '<path d="M690 445Q820 484 950 445" fill="none" stroke="#b6814f" stroke-width="3"/>',
   }),
   illustrated: design({
     back: '#f5ecdf',
@@ -143,8 +143,8 @@ export const cardDesigns = {
   pop: design({
     front: peach,
     back: '#ffffff',
-    name: [525, 345, 140, 'middle'],
-    suffix: [525, 412, 52, 'middle'],
+    name: [525, 365, 130, 'middle'],
+    suffix: [525, 432, 52, 'middle'],
     logo: [425, 25, 200],
     positions: row(299, 500, 98),
     backLayout: 'left',

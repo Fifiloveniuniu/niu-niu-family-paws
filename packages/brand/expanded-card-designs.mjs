@@ -33,7 +33,7 @@ export function expandedCardDesigns(design) {
     atelier: make({
       name: [525, 164, 118, 'middle'],
       suffix: [525, 229, 50, 'middle'],
-      logo: [70, 179, 240],
+      logo: [70, 297, 240],
       positions: vertical(918, 180, 76),
       artwork:
         rect(367, 286, 450, 264, S, 65) +
@@ -101,12 +101,9 @@ export function expandedCardDesigns(design) {
         suffix: [84, 287, 52],
         logo: [735, 55, 240],
         positions: row(84, 365),
-        artwork: path(
-          'M660 600V430Q699 370 738 430Q777 370 816 430Q855 370 894 430Q933 370 972 430Q1011 370 1050 430V600Z',
-          S,
-        ),
+        artwork: rect(680, 330, 350, 220, S, 100),
       },
-      image('bubblePoodle', 710, 412, 250, 150),
+      image('bubblePoodle', 730, 365, 250, 150),
     ),
     postage: make(
       {
@@ -133,7 +130,7 @@ export function expandedCardDesigns(design) {
       {
         name: [76, 190, 124],
         suffix: [84, 260, 52],
-        logo: [735, 60, 245],
+        logo: [685, 60, 245],
         positions: row(84, 365, 106),
         artwork: rect(635, 350, 345, 205, L, 44) + circle(650, 86, 24, S),
       },
@@ -144,7 +141,7 @@ export function expandedCardDesigns(design) {
         front: W,
         name: [525, 166, 120, 'middle'],
         suffix: [525, 232, 50, 'middle'],
-        logo: [72, 320, 220],
+        logo: [72, 289, 220],
         positions: vertical(910, 160, 77),
         artwork:
           circle(490, 370, 145, L) +
@@ -193,7 +190,7 @@ export function expandedCardDesigns(design) {
     halo: make({
       name: [525, 180, 132, 'middle'],
       suffix: [525, 253, 52, 'middle'],
-      logo: [76, 340, 210],
+      logo: [76, 194, 210],
       positions: row(368, 450, 116),
       artwork: circle(820, 35, 198, S) + circle(820, 35, 152, W) + heart(860, 315, 2.5, L),
     }),
@@ -211,8 +208,8 @@ export function expandedCardDesigns(design) {
     monogram: make({
       front: C,
       ink: W,
-      name: [525, 330, 140, 'middle'],
-      suffix: [525, 407, 52, 'middle'],
+      name: [525, 350, 130, 'middle'],
+      suffix: [525, 425, 52, 'middle'],
       logo: [441, 40, 168],
       positions: row(292, 476, 102),
       serviceInk: P,
@@ -250,7 +247,7 @@ export function expandedCardDesigns(design) {
       {
         name: [525, 160, 126, 'middle'],
         suffix: [525, 230, 52, 'middle'],
-        logo: [70, 335, 210],
+        logo: [70, 194, 210],
         positions: row(400, 500, 111),
         artwork:
           rect(360, 270, 460, 200, S, 28) +
@@ -282,7 +279,7 @@ export function expandedCardDesigns(design) {
       positions: row(168, 410),
       artwork:
         path(
-          'M680 365Q790 320 890 370M690 394Q800 349 900 399M710 421Q820 376 920 426',
+          'M680 395Q790 350 890 400M690 424Q800 379 900 429M710 451Q820 406 920 456',
           'none',
           P,
           18,
@@ -335,7 +332,7 @@ export function expandedCardDesigns(design) {
       {
         name: [525, 164, 124, 'middle'],
         suffix: [525, 232, 52, 'middle'],
-        logo: [74, 322, 220],
+        logo: [74, 189, 220],
         positions: row(365, 486, 117),
         artwork: rect(340, 263, 472, 190, L, 12) + rect(357, 280, 438, 156, W, 6),
       },
@@ -362,7 +359,7 @@ export function expandedCardDesigns(design) {
         suffix: [448, 240, 52],
         logo: [70, 149, 300],
         positions: row(448, 490, 108),
-        artwork: rect(440, 300, 535, 165, P, 44),
+        artwork: rect(440, 300, 535, 165, L, 44),
       },
       image('quietFriends', 460, 305, 495, 150, 20),
     ),
@@ -382,7 +379,7 @@ export function expandedCardDesigns(design) {
         front: W,
         name: [525, 151, 124, 'middle'],
         suffix: [525, 220, 52, 'middle'],
-        logo: [70, 194, 210],
+        logo: [70, 274, 210],
         positions: row(365, 493, 117),
         artwork: rect(335, 275, 655, 205, L, 38),
       },

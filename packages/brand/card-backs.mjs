@@ -58,7 +58,7 @@ const positions = {
   minimal: [700, 252, 290],
   illustrated: [64, 216, 300],
   artist: [78, 194, 310],
-  portrait: [75, 144, 306],
+  portrait: [247, 97, 306],
   pop: [520, 145, 320],
   journey: [70, 228, 294],
   tangerine: [688, 240, 300],
