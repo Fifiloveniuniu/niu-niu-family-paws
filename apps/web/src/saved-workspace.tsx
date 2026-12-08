@@ -278,19 +278,19 @@ export default function SavedWorkspace({
             <nav className="app-header-nav" aria-label={uiText('ui.houseCalendar.workspace')}>
               {[
                 ['/app/calendar/', 'calendar', 'calendar'],
-                ['/app/balances/', 'balances', 'balance'],
+                ['/app/balances/current/', 'balances', 'balance'],
                 ['/app/customers/', data?.customer || !admin ? 'pets' : 'customers', 'customers'],
                 ...(admin && !scope
                   ? [
-                      ['/app/pricing/', 'pricing', 'balance'],
+                      ['/app/pricing/boarding/', 'pricing', 'balance'],
                       ['/app/metrics/', 'businessMetrics', 'metrics'],
                     ]
                   : []),
                 ['/app/payments/', 'payments', 'balance'],
                 ...(admin && !scope
                   ? [
-                      ['/app/access/', 'identity-access', 'customers'],
-                      ['/app/branding/', 'branding', 'palette'],
+                      ['/app/access/accounts/', 'identity-access', 'customers'],
+                      ['/app/branding/cards/', 'branding', 'palette'],
                     ]
                   : []),
               ].map(([path, label, icon]) => (

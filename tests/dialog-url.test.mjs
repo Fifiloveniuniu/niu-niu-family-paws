@@ -1,3 +1,4 @@
+import { readAppUrl } from '../apps/web/src/app-url-state.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { dialogUrl } from '../apps/web/src/dialog-url.ts';
@@ -11,7 +12,9 @@ test('dialog links retain page, language, customer filters and anchors across re
   const parsed = new URL(url, 'https://example.test');
   assert.equal(parsed.searchParams.get('lang'), 'zh');
   assert.equal(parsed.searchParams.get('customer'), 'customer-1');
-  assert.equal(parsed.searchParams.get('dialog.booking-add'), 'new');
+  assert.equal(readAppUrl(url).params.get('dialog.booking-add'), 'new');
+  assert.ok(parsed.pathname.endsWith('/dialogs/booking-add/new/'));
+  assert.equal(parsed.searchParams.has('dialog.booking-add'), false);
   assert.equal(parsed.hash, '#calendar');
   assert.equal(parseRoute(url).kind, 'calendar');
   assert.equal(safeReturnTo(url), url);
@@ -22,7 +25,7 @@ test('closing a parent dialog removes its nested editor while preserving unrelat
     'dialog.location-edit',
     null,
   );
-  const search = new URL(url, 'https://example.test').searchParams;
+  const search = readAppUrl(url).params;
   assert.equal(search.has('dialog.location-edit'), false);
   assert.equal(search.has('dialog.house-edit'), false);
   assert.equal(search.has('dialog.room-edit'), false);
@@ -31,10 +34,7 @@ test('closing a parent dialog removes its nested editor while preserving unrelat
 });
 test('routed new forms need no private draft data, and unknown dialog parameter names are rejected', () => {
   const url = dialogUrl('/app/customers/?lang=es', 'dialog.customer-edit', 'new');
-  assert.equal(
-    new URL(url, 'https://example.test').searchParams.get('dialog.customer-edit'),
-    'new',
-  );
+  assert.equal(readAppUrl(url).params.get('dialog.customer-edit'), 'new');
   assert.equal(parseRoute(url).kind, 'customers');
   assert.throws(() => dialogUrl('/app/', 'returnTo', 'https://example.test'));
 });

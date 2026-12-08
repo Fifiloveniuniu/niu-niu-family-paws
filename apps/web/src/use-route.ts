@@ -1,3 +1,4 @@
+import { readAppUrl } from './app-url-state.ts';
 import { withoutLanguage, withLanguage, urlLanguage } from './language-url.ts';
 import React from 'react';
 import { scrollMarketingTarget, animateMarketingPageEntry } from './marketing-navigation';
@@ -17,10 +18,10 @@ export default function useRoute(language: string, initialPath = '/') {
     const canNavigate = (nextUrl: string) => {
       if (withoutLanguage(nextUrl) === withoutLanguage(previousUrl)) return true;
       if (!previousUrl.startsWith('/app/')) return true;
-      const beforeDialogs = [...new URL(previousUrl, location.origin).searchParams].filter(
-        ([key]) => key.startsWith('dialog.'),
+      const beforeDialogs = [...readAppUrl(previousUrl).params].filter(([key]) =>
+        key.startsWith('dialog.'),
       );
-      const nextDialogs = [...new URL(nextUrl, location.origin).searchParams].filter(([key]) =>
+      const nextDialogs = [...readAppUrl(nextUrl).params].filter(([key]) =>
         key.startsWith('dialog.'),
       );
       if (JSON.stringify(beforeDialogs) !== JSON.stringify(nextDialogs)) {
@@ -33,8 +34,8 @@ export default function useRoute(language: string, initialPath = '/') {
       if (
         retainWorkspaceDrafts &&
         ((target.customerId && target.customerId !== parseRoute(previousUrl).customerId) ||
-          new URL(nextUrl, location.origin).searchParams.get('asCustomer') !==
-            new URL(previousUrl, location.origin).searchParams.get('asCustomer')) &&
+          readAppUrl(nextUrl).params.get('asCustomer') !==
+            readAppUrl(previousUrl).params.get('asCustomer')) &&
         !confirmDiscardChanges(language, document.querySelector('[data-customer-workspace]'))
       )
         return false;

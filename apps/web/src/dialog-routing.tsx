@@ -1,3 +1,4 @@
+import { readAppUrl } from './app-url-state.ts';
 import { dialogUrl } from './dialog-url';
 import React from 'react';
 import { uiText } from './i18n';
@@ -45,7 +46,7 @@ export function useDialogState<T>(
   const key = 'dialog.' + name;
   const token = React.useSyncExternalStore(
     subscribe,
-    () => new URLSearchParams(location.search).get(key),
+    () => readAppUrl(location.href).params.get(key),
     () => null,
   );
   const [value, setValue] = React.useState(initial);

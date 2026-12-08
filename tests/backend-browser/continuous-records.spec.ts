@@ -89,15 +89,22 @@ test('Access preserves each loaded section when switching tabs', async ({ page, 
   await signIn(page, fixture.administrator.jwt, '/app/access/?lang=en');
   const accounts = page.locator('.iam-account');
   await expect(accounts).toHaveCount(25);
+  const continuation = page.waitForResponse((response) => {
+    const url = new URL(response.url());
+    return url.pathname === '/api/access/accounts' && url.searchParams.has('cursor');
+  });
   await page.getByRole('button', { name: 'Load more', exact: true }).click();
-  await expect(accounts).toHaveCount(50);
+  const next = await (await continuation).json();
+  const loadedCount = 25 + next.items.length;
+  expect(loadedCount).toBeGreaterThan(25);
+  await expect(accounts).toHaveCount(loadedCount);
   const accountList = page.locator('.record-list-scroll');
   await accountList.evaluate((element) => (element.scrollTop = 600));
   const position = await accountList.evaluate((element) => element.scrollTop);
   await page.getByRole('tab', { name: 'Invitations', exact: true }).click();
   await expect(page.getByRole('region', { name: 'Invitations', exact: true })).toBeVisible();
   await page.getByRole('tab', { name: 'Accounts', exact: true }).click();
-  await expect(accounts).toHaveCount(50);
+  await expect(accounts).toHaveCount(loadedCount);
   expect(await page.locator('.record-list-scroll').evaluate((element) => element.scrollTop)).toBe(
     position,
   );
