@@ -55,8 +55,8 @@ export function GardenBlossom() {
         </mask>
       </defs>
       <g
-        fill={tokens.colors.white}
-        stroke={tokens.colors.mint}
+        fill={tokens.colors.rose}
+        stroke={tokens.colors.rose}
         strokeWidth="1"
         mask={`url(#${mask})`}
       >

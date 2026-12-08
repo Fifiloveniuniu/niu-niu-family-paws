@@ -755,7 +755,7 @@ body:has(.marketing-site) :is(.custom-select-options, .custom-date-options) {
   }
 }
 .marketing-site .home-story.cinematic-story[data-cinema-enabled] .shared-flower {
-  color: var(--marketing-white);
+  color: var(--marketing-rose);
 }
 /* Rich choices paint their label once, including while the input text is selected. */
 .marketing-header .marketing-language-menu input[data-rich] {

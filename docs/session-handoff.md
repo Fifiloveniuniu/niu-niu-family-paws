@@ -1,3 +1,7 @@
+## Rose-red petals — local, 2026-12-08
+
+Owner now requests a red flower, superseding the prior white-petal direction. Branch `design/rose-red-flower` stacks on green-leaf commit96f1045 and uses the existing muted rose-red token for GardenBlossom petals/outline and the shared blossom color. Pale centers, green leaves/stems, geometry and cinematic motion remain. Regenerated standalone SVGs match; Design system notes updated. Build/format pass and actual localhost Chrome FAQ chapter visually confirms rose-red petals with green leaves. This remains local with the other signed visual fixes; submit/validate the focused stack after17:00 PST under the existing push/PR restriction. Preserve the original photo deletions and running services.
+
 ## Green garden leaves — local, 2026-12-08
 
 Branch `fix/green-garden-leaves` stacks on local dropdown fix291c6d6. GardenFlower leaves now use the existing leaf-green token instead of coral, retaining evergreen stems/veins and white petals. The reusable source updates static and cinematic appearances plus the exported flower SVG. Build/format pass; actual localhost Chrome FAQ chapter visibly confirms green leaves. Pending focused local delivery layers: link/FAQ2657a88 → About curvec932926 → dropdown291c6d6 → this leaf correction. No pushes/new PRs during09:00–17:00 PST; run submission-boundary headless Chrome checks and deliver afterward. Preserve the unrelated photo deletions and running local services.
