@@ -38,6 +38,7 @@ import './marketing.css';
 import './marketing-system.css';
 import './marketing-tokens.css';
 import './marketing-consistency.css';
+import './marketing-refinement.css';
 import './material-theme.css';
 import './theme-presets.css';
 import './theme-components.css';
@@ -196,6 +197,7 @@ export function App({ initialPath = '/' }: { initialPath?: string } = {}) {
           >
             {page === 'home' && <MarketingHome />}
             {page === 'services' && <ServicesPage />}
+            {page === 'services' && <VisitPreparation />}
             {page === 'services' && <PetCareStories />}
             {page === 'about' && (
               <section data-scroll-scene id="about" className="about">
@@ -228,7 +230,6 @@ export function App({ initialPath = '/' }: { initialPath?: string } = {}) {
             )}
             {page === 'about' && <CareStory />}
             {page === 'about' && <FamilyStories />}
-            {page === 'services' && <VisitPreparation />}
             {page === 'services' && <StayPlanning />}
             {page === 'faqs' && (
               <section data-scroll-scene id="faq" className="faq">
@@ -250,6 +251,9 @@ export function App({ initialPath = '/' }: { initialPath?: string } = {}) {
                     </details>
                   ))}
                 </div>
+                <a className="text-link marketing-follow-up" href="/contact/">
+                  {t('contact')} <span aria-hidden="true">↗</span>
+                </a>
               </section>
             )}
             {page === 'pricing' && <PricingPage />}

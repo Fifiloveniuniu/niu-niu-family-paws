@@ -344,8 +344,11 @@ for (const width of [1440, 390, 320]) {
         await expect(faces.first().locator('[data-card-service]')).toHaveCount(5);
         await expect(faces.last()).toContainText('408-596-3152');
         await expect(faces.last()).toContainText('Ilikesunflower2017');
-        if (width === 1440)
-          await card.screenshot({ path: `docs/review/card-gallery-${id}-${language}.png` });
+        if (width === 1440 && language === 'en')
+          await card.screenshot({
+            path: `docs/review/card-gallery-${id}-${language}.png`,
+            animations: 'disabled',
+          });
       }
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(
         true,
@@ -358,7 +361,7 @@ for (const width of [1440, 390, 320]) {
     }
     await page.goto('/app/branding/?lang=en&cardStyle=modern');
     await expect(page.locator('#card-modern')).toBeInViewport();
-    await page.getByRole('tab', { name: 'Marketing assets', exact: true }).click();
+    await page.getByRole('tab', { name: en['ui.branding.assets'], exact: true }).click();
     await expect(page.locator('.branding-asset')).toHaveCount(
       Object.keys(business.graphics).length +
         Object.keys(business.marketingArtwork).length +
@@ -603,7 +606,7 @@ test('brand guide, business info and font library work across languages and phon
         .toBe(true);
     }
   }
-  await page.goto('/app/branding/?lang=en&brand=guide');
+  await page.goto('/app/branding/guide/typography/?lang=en');
   const download = page.waitForEvent('download');
   await page.getByRole('link', { name: 'Download font: Fredoka', exact: true }).click();
   expect((await download).suggestedFilename()).toBe('fredoka.ttf');

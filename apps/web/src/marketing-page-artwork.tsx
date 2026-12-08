@@ -161,3 +161,39 @@ export function MarketingDetailIcon({
     </svg>
   );
 }
+
+/** Original compact scale graphic for the live pricing component. */
+export function PricingCalculatorArtwork() {
+  const c = tokens.colors;
+  return (
+    <svg
+      className="pricing-calculator-artwork"
+      viewBox="0 0 160 120"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <ellipse cx="80" cy="100" rx="60" ry="10" fill={c.sky} />
+      <rect
+        x="23"
+        y="35"
+        width="114"
+        height="67"
+        rx="16"
+        fill={c.cream}
+        stroke={c.primary}
+        strokeWidth="2"
+      />
+      <path d="M46 64a34 34 0 0 1 68 0Z" fill={c.butter} stroke={c.primary} strokeWidth="2" />
+      <path d="m80 60 15-16" stroke={c.primary} strokeWidth="2" strokeLinecap="round" />
+      <circle cx="80" cy="60" r="4" fill={c.primary} />
+      <g fill={c.coral}>
+        <ellipse cx="62" cy="82" rx="4" ry="5" />
+        <ellipse cx="74" cy="78" rx="4" ry="5" />
+        <ellipse cx="86" cy="78" rx="4" ry="5" />
+        <ellipse cx="98" cy="82" rx="4" ry="5" />
+        <path d="M67 92q13-18 26 0 3 9-9 5l-4-1-4 1q-12 4-9-5Z" />
+      </g>
+      <path d="m125 16 3 8 8 3-8 3-3 8-3-8-8-3 8-3Z" fill={c.sunshine} />
+    </svg>
+  );
+}

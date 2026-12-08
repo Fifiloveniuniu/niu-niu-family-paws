@@ -13,10 +13,10 @@ export default function MarketingHome() {
   const { t, i18n } = useTranslation();
   const chapters = [
     { anchor: 'main', label: t('home') },
-    { anchor: 'experience', label: t('cinemaExperience') },
     { anchor: 'services', label: t('services') },
-    { anchor: 'about', label: t('approach') },
+    { anchor: 'experience', label: t('cinemaExperience') },
     { anchor: 'spaces', label: uiText('ui.marketingHome.ourSpaces', {}, i18n.language) },
+    { anchor: 'about', label: t('approach') },
     { anchor: 'numbers', label: uiText('ui.marketingHome.ourStoryInNumbers', {}, i18n.language) },
     { anchor: 'stories', label: uiText('ui.marketingHome.kindWords', {}, i18n.language) },
     { anchor: 'faq', label: t('questions') },
@@ -58,9 +58,14 @@ export default function MarketingHome() {
                   ))}
               </h1>
               <p className="home-lead">{t('homeIntro')}</p>
-              <a className="button" href="#experience">
-                {t('homeDiscover')} <span aria-hidden="true">↓</span>
-              </a>
+              <div className="hero-actions">
+                <a className="button" href="#services">
+                  {t('homeDiscover')} <span aria-hidden="true">↓</span>
+                </a>
+                <a className="text-link" href="/pricing/">
+                  {uiText('ui.marketingShell.pricing')} <span aria-hidden="true">↗</span>
+                </a>
+              </div>
             </div>
             <div className="hero-world" aria-hidden="true">
               <GardenArch />
@@ -91,6 +96,35 @@ export default function MarketingHome() {
               <span>01 / NIU NIU FAMILY PAWS</span>
             </div>
           </div>
+        </section>
+
+        <section
+          id="services"
+          className="home-services"
+          data-cinematic-panel
+          data-scroll-scene
+          aria-labelledby="home-services-title"
+        >
+          <div className="home-section-intro" data-scroll-object="rise">
+            <p className="eyebrow">{t('homeServicesLabel')}</p>
+            <h2 id="home-services-title">{t('homeServicesTitle')}</h2>
+            <p>{t('homeServicesIntro')}</p>
+          </div>
+          <a className="service-path" href="/services/#boarding" data-scroll-object="rise">
+            <span className="service-path-icon" aria-hidden="true">
+              <ServiceArtwork kind="night" />
+              <ServiceSymbol kind="night" />
+            </span>
+            <span>
+              <span className="eyebrow">{t('homeNightLabel')}</span>
+              <h3>{t('night')}</h3>
+              <p>{t('homeNightBody')}</p>
+            </span>
+            <span className="path-arrow" aria-hidden="true">
+              ↗
+            </span>
+          </a>
+          <HomeServiceExtras />
         </section>
 
         <section
@@ -143,35 +177,7 @@ export default function MarketingHome() {
           </div>
         </section>
 
-        <section
-          id="services"
-          className="home-services"
-          data-cinematic-panel
-          data-scroll-scene
-          aria-labelledby="home-services-title"
-        >
-          <div className="home-section-intro" data-scroll-object="rise">
-            <p className="eyebrow">{t('homeServicesLabel')}</p>
-            <h2 id="home-services-title">{t('homeServicesTitle')}</h2>
-            <p>{t('homeServicesIntro')}</p>
-          </div>
-          <a className="service-path" href="/services/#boarding" data-scroll-object="rise">
-            <span className="service-path-icon" aria-hidden="true">
-              <ServiceArtwork kind="night" />
-              <ServiceSymbol kind="night" />
-            </span>
-            <span>
-              <span className="eyebrow">{t('homeNightLabel')}</span>
-              <h3>{t('night')}</h3>
-              <p>{t('homeNightBody')}</p>
-            </span>
-            <span className="path-arrow" aria-hidden="true">
-              ↗
-            </span>
-          </a>
-          <HomeServiceExtras />
-        </section>
-
+        <HomeSpaces />
         <section
           id="about"
           className="home-trust"
@@ -201,7 +207,6 @@ export default function MarketingHome() {
           </div>
         </section>
 
-        <HomeSpaces />
         <HomeNumbers />
         <HomeStories />
         <section
@@ -268,7 +273,7 @@ export default function MarketingHome() {
           <span className="cinema-progress" aria-hidden="true">
             <span />
           </span>
-          <a href="#experience" data-cinema-next>
+          <a href="#services" data-cinema-next>
             {t('cinemaNext')} ↓
           </a>
         </div>

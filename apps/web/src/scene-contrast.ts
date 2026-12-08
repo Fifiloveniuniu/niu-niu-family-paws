@@ -22,7 +22,7 @@ export function createSceneContrast(stage: HTMLElement) {
       )
         continue;
       let ink = getComputedStyle(element).color;
-      if (element.closest('.home-contact,.cinema-controls,.cinema-rail')) ink = tokens.colors.cocoa;
+      if (element.closest('.home-contact,.cinema-controls,.cinema-rail')) ink = tokens.colors.ink;
       element.setAttribute('data-scene-ink', '');
       known.add(element);
       inks.push({ element, ink });
@@ -158,8 +158,8 @@ export function createSceneContrast(stage: HTMLElement) {
       fills.forEach((element, index) => {
         const { bounds, width } = fillBounds[index],
           scale = bounds.width / width || 1;
-        const a = baseDark ? tokens.colors.cream : tokens.colors.cocoa,
-          b = nextDark ? tokens.colors.cream : tokens.colors.cocoa;
+        const a = baseDark ? tokens.colors.cream : tokens.colors.ink,
+          b = nextDark ? tokens.colors.cream : tokens.colors.ink;
         const x = (rect.left + field.cx - bounds.left) / scale,
           y = rect.top + field.cy - bounds.top;
         const r = Math.max(0.001, field.outer);
@@ -174,8 +174,8 @@ export function createSceneContrast(stage: HTMLElement) {
             box.left + 18.5 - rect.left,
             box.top + (parseFloat(rail.style.getPropertyValue('--rail-offset')) || 0) - rect.top,
             23,
-            baseDark ? tokens.colors.cream : tokens.colors.cocoa,
-            nextDark ? tokens.colors.cream : tokens.colors.cocoa,
+            baseDark ? tokens.colors.cream : tokens.colors.ink,
+            nextDark ? tokens.colors.cream : tokens.colors.ink,
           ),
         );
       }

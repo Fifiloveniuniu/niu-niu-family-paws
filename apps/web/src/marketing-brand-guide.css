@@ -15,7 +15,7 @@
 }
 .marketing-guide-specimen {
   color: var(--marketing-ink);
-  background: var(--marketing-cream);
+  background: var(--marketing-white);
   font-family: var(--marketing-font-body);
   border-radius: var(--marketing-radius);
   padding: 24px;
@@ -65,10 +65,10 @@
   padding: 12px 24px;
   border-radius: 8px;
   background: var(--marketing-primary);
-  color: var(--marketing-cream);
+  color: var(--marketing-white);
 }
 .marketing-guide-specimen .guide-primary:hover {
-  background: var(--marketing-night);
+  background: var(--marketing-primaryHover);
 }
 .marketing-guide-specimen .guide-secondary {
   min-height: 44px;
@@ -87,7 +87,7 @@
   border-radius: 8px;
   border: 1px solid var(--marketing-border);
   color: var(--marketing-muted);
-  background: var(--marketing-sage);
+  background: var(--marketing-surface);
 }
 .marketing-guide-controls details {
   flex-basis: 100%;

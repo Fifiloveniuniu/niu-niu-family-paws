@@ -1,0 +1,404 @@
+/* White-first website refinement. The existing cinematic timeline and artwork stay intact. */
+body:has(.marketing-site) {
+  background: var(--marketing-white, #fff);
+}
+.marketing-site,
+.marketing-site .home-story,
+.marketing-footer {
+  background: var(--marketing-white);
+}
+header.marketing-header:not([data-app-header]) {
+  background: var(--marketing-white);
+  border-bottom: 1px solid var(--marketing-border);
+  box-shadow: none;
+}
+.marketing-header:not([data-app-header]) nav > a,
+.marketing-header:not([data-app-header]) .nav-dropdown > a {
+  color: var(--marketing-ink);
+  font-weight: 500;
+}
+.marketing-header:not([data-app-header]) nav [aria-current='page'] {
+  color: var(--marketing-primary);
+}
+.marketing-header:not([data-app-header]) .nav-submenu {
+  background: var(--marketing-white);
+  border-color: var(--marketing-border);
+}
+.marketing-site :is(h1, h2, h3),
+.marketing-site.public-page :is(h1, h2, h3) {
+  font-family: var(--marketing-font-heading);
+  font-style: normal;
+  font-weight: 600;
+  color: var(--marketing-ink);
+}
+.marketing-site .home-story :is(h1, h2, h3) {
+  letter-spacing: -0.04em;
+}
+.marketing-site .home-story .hero-message h1,
+.marketing-site .home-story[data-cinema-enabled] .hero-message h1,
+.marketing-site #home-title {
+  font-family: var(--marketing-font-heading);
+  font-size: clamp(46px, 5vw, 72px);
+  font-weight: 650;
+  line-height: 1.06;
+  letter-spacing: -0.055em;
+  margin: 20px 0 24px;
+}
+.marketing-site .home-story .hero-message h1 .title-love {
+  font-family: inherit;
+  font-style: normal;
+  color: var(--marketing-ink);
+}
+.marketing-site #home-title > span {
+  font-family: inherit;
+  font-style: normal;
+  color: var(--marketing-ink);
+}
+.marketing-site .home-story .hero-message .eyebrow {
+  display: block;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: var(--marketing-muted);
+  font-family: var(--marketing-font-body);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  line-height: 1.6;
+}
+.marketing-site .home-story .home-lead {
+  max-width: 36ch;
+  color: var(--marketing-muted);
+  font-size: clamp(17px, 1.6vw, 20px);
+  line-height: 1.6;
+  margin-bottom: 28px;
+}
+.marketing-site .hero-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+}
+.marketing-site .hero-actions .text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.marketing-site .button {
+  color: var(--marketing-white);
+  box-shadow: none;
+  font-weight: 600;
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease;
+}
+.marketing-site .button:hover {
+  color: var(--marketing-white);
+  background: var(--marketing-primaryHover);
+  border-color: var(--marketing-primaryHover);
+}
+.marketing-site .home-story .world-note {
+  box-shadow: none;
+  border-color: var(--marketing-border);
+  background: var(--marketing-white);
+}
+.marketing-site .home-story .eyebrow {
+  color: var(--marketing-muted);
+}
+.marketing-site .home-story :is(.home-section-intro, .experience-heading) > p:not(.eyebrow) {
+  color: var(--marketing-muted);
+  max-width: 54ch;
+  margin-inline: auto;
+  line-height: 1.65;
+}
+.marketing-site .home-story .home-services .service-path[href] {
+  background: transparent;
+  box-shadow: none;
+  border: 0;
+  border-radius: 0;
+}
+.marketing-site .home-story .home-services .service-path[href]:hover {
+  background: var(--marketing-surface);
+}
+.marketing-site .home-story .trust-principles article {
+  background: transparent;
+  box-shadow: none;
+}
+.marketing-site .home-story .trust-symbol,
+.marketing-site .home-story .metric-art {
+  background: transparent;
+  color: var(--marketing-primary);
+}
+.marketing-site .home-story .chapter-number {
+  color: var(--marketing-muted);
+  font-family: var(--marketing-font-body);
+}
+.marketing-site .home-story .step-marker {
+  background: var(--marketing-white);
+  border-color: var(--marketing-border);
+  color: var(--marketing-primary);
+  font-family: var(--marketing-font-body);
+}
+.marketing-site .home-story .home-stories blockquote {
+  font-family: var(--marketing-font-body);
+  font-style: normal;
+  border-left-color: var(--marketing-border);
+}
+.marketing-site .home-story .home-contact {
+  background: var(--marketing-surface);
+}
+.marketing-site .home-story .home-contact :is(h2, p, .eyebrow) {
+  color: var(--marketing-ink);
+}
+.marketing-site .home-story .home-contact .contact-status {
+  background: var(--marketing-primary);
+  border: 1px solid var(--marketing-primary);
+  border-radius: var(--marketing-controlRadius);
+  padding: 12px 24px;
+  color: var(--marketing-white);
+  font-family: var(--marketing-font-body);
+  font-weight: 600;
+  font-size: 16px;
+}
+.marketing-site .home-story .home-contact .contact-bloom {
+  color: var(--marketing-primary);
+}
+.marketing-site .home-story[data-cinema-enabled] .cinema-controls {
+  background: color-mix(in srgb, var(--marketing-white) 94%, transparent);
+  border: 1px solid var(--marketing-border);
+  border-radius: var(--marketing-controlRadius);
+  box-shadow: none;
+  color: var(--marketing-ink);
+  font-family: var(--marketing-font-body);
+}
+.marketing-site .home-story[data-cinema-enabled] .cinema-controls a {
+  min-height: 44px;
+}
+.marketing-site .home-story[data-cinema-enabled] .cinema-rail {
+  color: var(--marketing-primary);
+}
+.marketing-site .home-story .cinema-progress {
+  background: var(--marketing-border);
+}
+.marketing-footer {
+  background: var(--marketing-surface);
+  border-top: 1px solid var(--marketing-border);
+  color: var(--marketing-muted);
+}
+.marketing-site.public-page :is(.page-lead, .section-heading > p:not(.eyebrow)) {
+  line-height: 1.65;
+}
+@media (max-width: 760px) {
+  .marketing-site .home-story .hero-message {
+    text-align: center;
+  }
+  .marketing-site .home-story .hero-message h1,
+  .marketing-site .home-story[data-cinema-enabled] .hero-message h1,
+  .marketing-site #home-title {
+    font-size: clamp(32px, 8.2vw, 42px);
+    line-height: 1.08;
+    margin-block: 14px 16px;
+  }
+  .marketing-site .home-story .home-lead {
+    font-size: 15px;
+    line-height: 1.55;
+    margin: 0 auto 20px;
+  }
+  .marketing-site .hero-actions {
+    justify-content: center;
+    gap: 8px 20px;
+  }
+  .marketing-site .hero-actions :is(.button, .text-link) {
+    font-size: 14px;
+  }
+  .marketing-site .home-story .hero-message .eyebrow {
+    font-size: 10px;
+  }
+  .marketing-site .home-story[data-cinema-enabled] .cinema-controls {
+    bottom: 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .marketing-site .button {
+    transition: none;
+  }
+}
+
+/* Shared editorial rhythm across every public route. */
+.marketing-site.public-page > section[data-scroll-scene] {
+  background: var(--marketing-white);
+}
+.marketing-site.public-page > section + section {
+  padding-top: 40px;
+}
+.marketing-site.public-page .eyebrow {
+  font-family: var(--marketing-font-body);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: var(--marketing-muted);
+}
+.marketing-site.public-page .marketing-illustrated-heading {
+  gap: clamp(32px, 6vw, 80px);
+  margin-bottom: 48px;
+}
+.marketing-site .marketing-topic-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  margin: 0 0 48px;
+  padding: 16px 0;
+  border-block: 1px solid var(--marketing-border);
+}
+.marketing-site .marketing-topic-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--marketing-primary);
+  font-size: 14px;
+  font-weight: 600;
+  text-underline-offset: 5px;
+}
+.marketing-site .service-guide-grid {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+}
+.marketing-site .service-guide-grid > article:nth-child(n) {
+  display: grid;
+  grid-template-columns: minmax(180px, 280px) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(32px, 6vw, 80px);
+  padding: 48px 0;
+}
+.marketing-site .service-guide-grid .service-guide-art {
+  width: 100%;
+  height: 240px;
+  align-self: center;
+  margin: 0;
+}
+.marketing-site .service-guide-grid .service-guide-art .service-illustration {
+  background: transparent;
+}
+.marketing-site .service-guide-copy {
+  max-width: 58ch;
+}
+.marketing-site .service-guide-copy > p {
+  line-height: 1.65;
+}
+.marketing-site .service-guide-copy h2 {
+  margin: 12px 0 16px;
+}
+.marketing-site .service-guide-copy .service-detail {
+  color: var(--marketing-muted);
+  font-size: 14px;
+  border-color: var(--marketing-border);
+}
+.marketing-site .service-guide-copy .text-link {
+  margin-top: 12px;
+}
+.marketing-site
+  :is(
+    .pet-story,
+    .stay-planning,
+    .care-story,
+    .student-stories,
+    .package-note,
+    .space-previews article
+  ) {
+  background: transparent;
+  box-shadow: none;
+}
+.marketing-site .space-previews article {
+  border: 0;
+  padding: 0;
+}
+.marketing-site :is(.space-illustration, .academy-symbol) {
+  background: var(--marketing-surface);
+}
+.marketing-site .contact-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  border-top: 1px solid var(--marketing-border);
+  margin-top: 32px;
+  padding-top: 24px;
+}
+.marketing-site .contact-options a {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  color: var(--marketing-primary);
+  font-size: 15px;
+}
+.marketing-site .marketing-follow-up {
+  margin-top: 32px;
+}
+.marketing-site .photo-gallery {
+  padding-block: 48px;
+}
+.marketing-site .photo-grid {
+  gap: 32px;
+}
+.marketing-site .photo-grid figcaption {
+  margin-top: 16px;
+}
+.marketing-site .price-list {
+  margin-top: 48px;
+  border-top: 1px solid var(--marketing-border);
+}
+.marketing-site .price-list article {
+  border-color: var(--marketing-border);
+  padding-block: 24px;
+}
+.marketing-site :is(.package-note, .student-stories) {
+  border: 0;
+  border-top: 1px solid var(--marketing-border);
+  border-radius: 0;
+  padding: 32px 0;
+}
+.marketing-site .policy-milestones article {
+  background: var(--marketing-surface);
+  border: 0;
+  border-radius: var(--marketing-cardRadius);
+  padding: 24px;
+}
+.marketing-footer .footer-main {
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 48px;
+}
+.marketing-footer .footer-links {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-content: center;
+  gap: 8px 32px;
+}
+.marketing-footer .footer-links a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--marketing-ink);
+  font-size: 14px;
+}
+@media (max-width: 760px) {
+  .marketing-site.public-page .marketing-illustrated-heading {
+    gap: 24px;
+    margin-bottom: 32px;
+  }
+  .marketing-site .service-guide-grid > article:nth-child(n) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+    padding: 32px 0;
+  }
+  .marketing-site .service-guide-grid .service-guide-art {
+    max-width: 280px;
+    height: 200px;
+    margin-inline: auto;
+  }
+  .marketing-site .marketing-topic-links {
+    gap: 4px 20px;
+    margin-bottom: 24px;
+  }
+  .marketing-footer .footer-main {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+}

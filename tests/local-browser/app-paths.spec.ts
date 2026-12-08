@@ -58,7 +58,7 @@ test('app tabs and asset dialogs use paths with reload, history and scroll prese
   await page.goto('/app/branding/?lang=en&cardStyle=halo');
   await expect(page).toHaveURL(/\/app\/branding\/cards\/halo\/\?lang=en$/);
   await expect(page.locator('#card-halo')).toBeInViewport();
-  await page.getByRole('tab', { name: 'Marketing assets', exact: true }).click();
+  await page.getByRole('tab', { name: 'Assets', exact: true }).click();
   await expect(page).toHaveURL(/\/app\/branding\/assets\/\?lang=en$/);
   const trigger = page.locator('.branding-asset').last().getByRole('button');
   await trigger.scrollIntoViewIfNeeded();

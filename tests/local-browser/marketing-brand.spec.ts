@@ -56,7 +56,7 @@ async function sign(page: Page) {
 test('complete localized guide and every editable website asset render on desktop and phone', async ({
   page,
 }) => {
-  test.setTimeout(180_000);
+  test.setTimeout(300_000);
   await sign(page);
   for (const width of [1440, 390, 320]) {
     await page.setViewportSize({ width, height: 1000 });
@@ -73,6 +73,7 @@ test('complete localized guide and every editable website asset render on deskto
         'geometry',
         'spacing',
         'components',
+        'calculator',
         'pages',
         'imagery',
         'logo',
@@ -179,11 +180,8 @@ test('all public pages use shared readable typography and responsive composition
         await page.goto(`/${route}/?lang=${lang}`);
         await page.evaluate(() => document.fonts.ready);
         await expect(page.locator('main h1')).toHaveCount(1);
-        await expect(page.locator('main')).toHaveCSS('font-family', /Paws Nunito/);
-        await expect(page.locator('main h1')).toHaveCSS(
-          'font-family',
-          route === 'home' ? /Paws Caveat/ : /Paws Lora/,
-        );
+        await expect(page.locator('main')).toHaveCSS('font-family', /system|Segoe UI/);
+        await expect(page.locator('main h1')).toHaveCSS('font-family', /system|Segoe UI/);
         expect(
           await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
           `${route}/${lang}/${width}`,
