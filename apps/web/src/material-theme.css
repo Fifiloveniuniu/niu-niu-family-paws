@@ -359,7 +359,7 @@ html[data-ui-style]
 }
 
 /* Color communicates the same state in every shared control. */
-html[data-ui-style] :is(.portal, .saved-workspace) :is(.button, .hc-apply):disabled {
+html[data-ui-style] :is(.portal, .saved-workspace, .app-dialog) :is(.button, .hc-apply):disabled {
   background: var(--md-disabled-container);
   color: var(--md-on-disabled);
   border-color: var(--md-disabled-container);
@@ -367,7 +367,7 @@ html[data-ui-style] :is(.portal, .saved-workspace) :is(.button, .hc-apply):disab
   box-shadow: none;
 }
 html[data-ui-style]
-  :is(.portal, .saved-workspace)
+  :is(.portal, .saved-workspace, .app-dialog)
   :is(.language, .hc-manage, .icon-button, .custom-select-trigger):disabled {
   background: var(--md-surface-container);
   color: var(--md-on-disabled);
