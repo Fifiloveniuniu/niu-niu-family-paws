@@ -1,3 +1,7 @@
+## Solid white progress and lighter background — local, 2026-12-08
+
+Branch `fix/white-progress-transparent-controls` follows footerdca7b87. Owner requested white progress and more transparency. Found cinematic contrast still wrote an inline radial gradient to the fill, overriding white CSS. Removed that fill recoloring path; progress now stays solid white across scenery. Shared scrim token alpha reduced184→115 (about72%→45% black opacity). Build/format pass; browser regression now requires no fill background image. Native localhost Chrome opened, but screenshot timed out, so final paint review remains pending. Follow09:00–17:00 PST delivery restriction and preserve original photo deletions/servers.
+
 ## Removed duplicate footer navigation — local, 2026-12-08
 
 Branch `fix/remove-duplicate-footer-navigation` follows alignmentbf86961. Owner removed footer navigation because the navbar already covers those destinations. Shared footer now contains only centered logo, tagline/supporting line and copyright/note across all marketing pages and locales. Header navigation unchanged. Build/format pass; actual localhost Chrome accessibility review confirms no footer navigation. Delivery window, running servers and original deleted photos remain unchanged.

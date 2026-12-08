@@ -703,12 +703,13 @@ test('chapter controls retain white paint and service icons articulate with scro
   const controls = page.locator('.cinema-controls');
   await expect(controls).toHaveCSS('color', 'rgb(255, 255, 255)');
   expect(await controls.evaluate((node) => getComputedStyle(node).backgroundColor)).toMatch(
-    /^rgba\(0, 0, 0, 0\.72/,
+    /^rgba\(0, 0, 0, 0\.45/,
   );
   await expect(controls.locator('.cinema-progress > span')).toHaveCSS(
     'background-color',
     'rgb(255, 255, 255)',
   );
+  await expect(controls.locator('.cinema-progress > span')).toHaveCSS('background-image', 'none');
   await controls.locator('[data-cinema-next]').click();
   await expect(controls.locator('a').last()).toHaveCSS('color', 'rgb(255, 255, 255)');
   await page.goto('/services/?lang=en#grooming');
