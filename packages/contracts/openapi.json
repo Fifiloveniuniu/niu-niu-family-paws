@@ -12,6 +12,105 @@
       }
     },
     "schemas": {
+      "BrandCardPreferences": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "order",
+          "deleted",
+          "version",
+          "updatedAt"
+        ],
+        "properties": {
+          "order": {
+            "type": "array",
+            "maxItems": 4,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "enum": [
+                "classic",
+                "soft",
+                "minimal",
+                "illustrated"
+              ]
+            }
+          },
+          "deleted": {
+            "type": "array",
+            "maxItems": 4,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "enum": [
+                "classic",
+                "soft",
+                "minimal",
+                "illustrated"
+              ]
+            }
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "updatedAt": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "BrandCardPreferencesWrite": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "order",
+          "deleted",
+          "version",
+          "operationId"
+        ],
+        "properties": {
+          "order": {
+            "type": "array",
+            "maxItems": 4,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "enum": [
+                "classic",
+                "soft",
+                "minimal",
+                "illustrated"
+              ]
+            }
+          },
+          "deleted": {
+            "type": "array",
+            "maxItems": 4,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "enum": [
+                "classic",
+                "soft",
+                "minimal",
+                "illustrated"
+              ]
+            }
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000000000
+          },
+          "operationId": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      },
       "BusinessMetricsQuery": {
         "type": "object",
         "additionalProperties": false,
@@ -1303,6 +1402,68 @@
     }
   ],
   "paths": {
+    "/api/settings/brand-cards": {
+      "get": {
+        "security": [
+          {
+            "firebase": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Business card ranking and deleted designs",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BrandCardPreferences"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Administrator required"
+          }
+        }
+      },
+      "put": {
+        "security": [
+          {
+            "firebase": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BrandCardPreferencesWrite"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Business card ranking and deleted designs",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BrandCardPreferences"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid fields"
+          },
+          "403": {
+            "description": "Administrator required"
+          },
+          "409": {
+            "description": "Version or retry conflict"
+          }
+        }
+      }
+    },
     "/api/business-metrics": {
       "get": {
         "summary": "Administrator-only aggregate operational metrics; no customer records or inferred revenue",

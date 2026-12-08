@@ -1,3 +1,7 @@
+## Shared administrator card preferences — 2026-12-07
+
+`GET/PUT /api/settings/brand-cards` requires the current verified administrator role. Firestore stores the complete ordered/deleted partition at `businessSettings/brandCards`. Version checks prevent lost updates; actor-bound operation receipts make uncertain retries idempotent, and immutable history records each change. The client retains the pending operation on unknown outcomes and offers retry/reload. No customer data or financial rules change.
+
 ## Scoped payment-history filters and card presentation — 2026-11-25
 
 The demo-only payment-history GET accepts optional `from` and exclusive `through` instants and case-insensitive booking-reference/card-ending `search` (80 characters maximum). Date bounds are applied in Firestore; substring matching scans at most 250 candidates per request, yielding a continuation even across empty scan windows. Unfiltered reads stay at page-size-plus-one. Reads retain owner/admin authorization on every request and the existing demo-emulator guard. The OpenAPI route and generated contract expose the query together; no charge writes or stored-card schema change.

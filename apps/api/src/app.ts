@@ -1,3 +1,4 @@
+import { brandCardRoutes, type BrandCardStore } from './brand-cards.ts';
 import {
   AccessError,
   accessManagementRoutes,
@@ -49,6 +50,7 @@ export interface CustomerStore {
 export class Conflict extends Error {}
 export function buildApp(deps: {
   accessManagement?: AccessManagementStore;
+  brandCards?: BrandCardStore;
   holidayCatalog?: ReturnType<typeof holidayCatalogStore>;
   testPayments?: ReturnType<typeof testPaymentStore>;
   businessMetrics?: BusinessMetricsStore;
@@ -130,6 +132,7 @@ export function buildApp(deps: {
       if (deps.employeeAssignments) employeeAssignmentRoutes(api, deps.employeeAssignments);
       if (deps.operations) operationsRoutes(api, deps.operations);
       if (deps.pricing) pricingRoutes(api, deps.pricing);
+      if (deps.brandCards) brandCardRoutes(api, deps.brandCards);
       if (deps.cancellationDraft) cancellationDraftRoutes(api, deps.cancellationDraft);
       if (deps.validityTemplates) validityTemplateRoutes(api, deps.validityTemplates);
       if (deps.workspace) workspaceRoutes(api, deps.workspace);

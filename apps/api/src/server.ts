@@ -1,3 +1,4 @@
+import { brandCardStore } from './brand-cards.ts';
 import { accessManagementStore } from './access-management.ts';
 import { holidayCatalogStore } from './holiday-catalog.ts';
 import { testPaymentStore } from './test-payments.ts';
@@ -40,6 +41,7 @@ initializeApp(
 );
 const auth = getAuth();
 const app = buildApp({
+  brandCards: brandCardStore(getFirestore()),
   holidayCatalog: holidayCatalogStore(getFirestore()),
   businessMetrics: businessMetricsStore(getFirestore()),
   verify: firebaseIdentity(auth, getFirestore()),
