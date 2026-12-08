@@ -116,3 +116,7 @@ The opening arch uses Butter Light (#fff4d6) with White and Apricot hills and a 
 Preparation uses four original editable scenes: food and bowl, care notes, blanket and toy, and arrival carrier. All paints come from shared tokens; each scene is downloadable in Assets. Family-story headings center across the content width. The estimate dialog is capped at1080px, with services left and costs right on desktop; phones stack and reveal costs after adding. Service-specific forms share the published price groups and never infer unpublished rates.
 
 Estimate inputs stay on the left; current-service prices, itemized add-ons and boarding breakdowns appear on the right. Add-ons are checkboxes within a care service, not a separate service type. Grooming uses weight and coat type to match its published price row. Unpublished combinations require a quote.
+
+### Artwork-first introductions
+
+About, Services, Pricing, FAQ and Contact lead with compact artwork, then eyebrow/title, introduction and actions. Use240px desktop and176px phone artwork with16px to the text group, centered on the shared content axis. Service details and preparation cards place their artwork above titles. The cinematic homepage retains its desktop side-by-side composition. The calculator keeps art outside its working dialog. About's introduction and following flower-led care section share a48px spacing rhythm.

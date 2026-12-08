@@ -133,17 +133,18 @@ test('all editorial pages have matched artwork and details keep deliberate spaci
       ['pricing', 'pricing'],
       ['faqs', 'faq'],
       ['contact', 'contact'],
+      ['services', 'services'],
     ]) {
       await page.goto('/' + route + '/?lang=en');
       const hero = page.locator('.marketing-illustrated-heading');
       await expect(hero).toBeVisible();
       await expect(hero.locator('.marketing-page-artwork-' + kind)).toBeVisible();
       const geometry = await hero.evaluate((node) => {
-        const copy = node.firstElementChild!.getBoundingClientRect();
-        const art = node.lastElementChild!.getBoundingClientRect();
+        const art = node.firstElementChild!.getBoundingClientRect();
+        const copy = node.lastElementChild!.getBoundingClientRect();
         return { copy: copy.toJSON(), art: art.toJSON() };
       });
-      expect(geometry.art.top).toBeGreaterThanOrEqual(geometry.copy.bottom + 15);
+      expect(geometry.copy.top).toBeGreaterThanOrEqual(geometry.art.bottom + 15);
       expect(
         Math.abs(
           (geometry.copy.left + geometry.copy.right) / 2 -

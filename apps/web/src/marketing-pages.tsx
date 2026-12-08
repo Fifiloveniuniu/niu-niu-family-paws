@@ -119,10 +119,19 @@ export function ServicesPage() {
   const zh = i18n.language === 'zh';
   return (
     <section data-scroll-scene className="services service-guide">
-      <div className="section-heading">
-        <p className="eyebrow">{uiText('ui.marketingPages.careNewBeginnings')}</p>
-        <h1>{uiText('ui.marketingPages.careForEveryChapter')}</h1>
-        <p>{uiText('ui.marketingPages.fromDaysTogetherAndOvernightStaysToFreshCoats')}</p>
+      <div className="marketing-illustrated-heading">
+        <img
+          className="marketing-page-artwork marketing-page-artwork-services"
+          src="/images/marketing/illustrations/playfulFriends.webp"
+          alt=""
+          width="240"
+          height="180"
+        />
+        <div className="section-heading">
+          <p className="eyebrow">{uiText('ui.marketingPages.careNewBeginnings')}</p>
+          <h1>{uiText('ui.marketingPages.careForEveryChapter')}</h1>
+          <p>{uiText('ui.marketingPages.fromDaysTogetherAndOvernightStaysToFreshCoats')}</p>
+        </div>
       </div>
       <div className="service-guide-grid">
         {serviceContent().map((service, index) => (
@@ -161,11 +170,11 @@ export function PricingPage() {
     <>
       <section className="editorial-page pricing-page" data-scroll-scene>
         <div className="marketing-illustrated-heading">
+          <MarketingPageArtwork kind="pricing" />
           <div>
             <h1>{uiText('ui.marketingPages.goodPlansStartWithClarity')}</h1>
             <p className="page-lead">{uiText('ui.publicPrices.intro')}</p>
           </div>
-          <MarketingPageArtwork kind="pricing" />
         </div>
         <PublicPrices />
       </section>
@@ -205,12 +214,12 @@ export function ContactPage() {
   return (
     <section className="editorial-page contact-page" data-scroll-scene>
       <div className="marketing-illustrated-heading">
+        <MarketingPageArtwork kind="contact" />
         <div>
           <p className="eyebrow">{uiText('ui.marketingPages.everyGoodStoryStartsWithHello')}</p>
           <h1>{uiText('ui.marketingPages.letSTalkAboutYourLittleOne')}</h1>
           <p className="page-lead">{uiText('ui.marketingPages.tellUsAboutYourPetTheCareYouRe')}</p>
         </div>
-        <MarketingPageArtwork kind="contact" />
       </div>
       <dl className="contact-details">
         {businessContacts(i18n.language).map(({ kind, label, value, href }) => (

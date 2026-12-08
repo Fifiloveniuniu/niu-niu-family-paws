@@ -1295,11 +1295,11 @@ body:has(.marketing-site) :is(.custom-select-options, .custom-date-options) {
   }
 }
 
-/* Page introductions center on the shared content axis, not a leftover side column. */
+/* Compact artwork leads centered introductions in the same DOM and visual order. */
 .marketing-site.public-page .marketing-illustrated-heading {
   grid-template-columns: minmax(0, 1fr);
   justify-items: center;
-  gap: 24px;
+  gap: 16px;
   width: 100%;
 }
 .marketing-site.public-page .marketing-illustrated-heading > div,
@@ -1316,8 +1316,8 @@ body:has(.marketing-site) :is(.custom-select-options, .custom-date-options) {
   margin-inline: auto;
 }
 .marketing-site.public-page .marketing-illustrated-heading > .marketing-page-artwork {
-  width: min(100%, 320px);
-  max-width: 320px;
+  width: min(100%, 240px);
+  max-width: 240px;
   height: auto;
   margin: 0 auto;
 }
@@ -1331,7 +1331,7 @@ body:has(.marketing-site) :is(.custom-select-options, .custom-date-options) {
 }
 @media (max-width: 760px) {
   .marketing-site.public-page .marketing-illustrated-heading > .marketing-page-artwork {
-    width: min(100%, 260px);
+    width: min(100%, 176px);
   }
 }
 
@@ -1392,6 +1392,16 @@ body:has(.marketing-site) :is(.custom-select-options, .custom-date-options) {
 .marketing-site.public-page #about .marketing-illustrated-heading h1 {
   margin-top: 0;
 }
+.marketing-site.public-page > #about {
+  padding-bottom: 24px;
+}
+.marketing-site.public-page #about .marketing-illustrated-heading,
+.marketing-site.public-page #about .page-lead {
+  margin-bottom: 0;
+}
+.marketing-site.public-page > #about + .care-story {
+  padding-top: 24px;
+}
 .marketing-site.public-page .care-story .eyebrow {
   margin-bottom: 8px;
 }
@@ -1404,4 +1414,28 @@ body:has(.marketing-site) :is(.custom-select-options, .custom-date-options) {
   height: 130px;
   flex: none;
   margin: 0 auto;
+}
+
+/* Service details use the same artwork-first rhythm as preparation cards. */
+.marketing-site .service-guide-grid > article:nth-child(n) {
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  text-align: center;
+  gap: 20px;
+}
+.marketing-site .service-guide-grid .service-guide-art {
+  width: min(100%, 240px);
+  height: 180px;
+}
+.marketing-site .service-guide-copy {
+  margin-inline: auto;
+}
+.marketing-site .service-guide-title {
+  justify-content: center;
+}
+@media (max-width: 760px) {
+  .marketing-site .service-guide-grid .service-guide-art {
+    width: min(100%, 176px);
+    height: 132px;
+  }
 }

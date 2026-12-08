@@ -202,12 +202,12 @@ export function App({ initialPath = '/' }: { initialPath?: string } = {}) {
             {page === 'about' && (
               <section data-scroll-scene id="about" className="about">
                 <div className="marketing-illustrated-heading">
+                  <MarketingPageArtwork kind="about" />
                   <div>
                     <p className="eyebrow">{t('aboutLabel')}</p>
                     <SectionHeading>{t('approach')}</SectionHeading>
                     <p className="page-lead">{t('aboutBody')}</p>
                   </div>
-                  <MarketingPageArtwork kind="about" />
                 </div>
               </section>
             )}
@@ -216,11 +216,11 @@ export function App({ initialPath = '/' }: { initialPath?: string } = {}) {
             {page === 'faqs' && (
               <section data-scroll-scene id="faq" className="faq">
                 <div className="marketing-illustrated-heading">
+                  <MarketingPageArtwork kind="faq" />
                   <div>
                     <p className="eyebrow">{t('faqLabel')}</p>
                     <SectionHeading>{t('questions')}</SectionHeading>
                   </div>
-                  <MarketingPageArtwork kind="faq" />
                 </div>
                 <div>
                   {[4].map((n) => (
