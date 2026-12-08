@@ -507,7 +507,10 @@ test('all formats download both sides with working QR, matching cute type and lo
     expect(result.download.suggestedFilename()).toContain('-' + language + '.pdf');
     const pdf = await PDFDocument.load(result.bytes);
     expect(pdf.getPageCount()).toBe(1);
-    expect(pdf.getPages().map((p) => p.getSize())).toEqual([{ width: 288, height: 342 }]);
+    expect(pdf.getSubject()).toBe(
+      `${cardStyles.indexOf(id) + 1}. ${catalog[('ui.branding.style' + id) as keyof typeof catalog]}`,
+    );
+    expect(pdf.getPages().map((p) => p.getSize())).toEqual([{ width: 288, height: 366 }]);
     await result.download.saveAs(`output/pdf/niu-niu-${language}-${id}.pdf`);
     const zip = await downloadBytes(page, card, 'png', catalog);
     expect(Object.keys(unzipSync(zip.bytes))).toEqual(sides.map((s) => s + '.png'));
@@ -718,8 +721,13 @@ test('export all creates a single 50-page paired PDF and a bordered PNG contact 
     if (format === 'pdf') {
       const pdf = await PDFDocument.load(bytes);
       expect(pdf.getPageCount()).toBe(50);
+      expect(pdf.getSubject()?.split('\n')).toEqual(
+        cardStyles.map(
+          (id, index) => `${index + 1}. ${en[('ui.branding.style' + id) as keyof typeof en]}`,
+        ),
+      );
       expect(
-        pdf.getPages().every((page) => page.getWidth() === 288 && page.getHeight() === 342),
+        pdf.getPages().every((page) => page.getWidth() === 288 && page.getHeight() === 366),
       ).toBe(true);
     } else {
       const info = await sharp(bytes).metadata();

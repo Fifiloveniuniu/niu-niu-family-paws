@@ -1,6 +1,6 @@
 import { PDFDocument } from 'pdf-lib';
-import { raster } from './card-downloads';
-import { addCardPairPage } from '../../../packages/brand/card-downloads.mjs';
+import { raster, rasterCardTitle, cardTitleFont } from './card-downloads';
+import { addCardPairPage, cardDesignLabel } from '../../../packages/brand/card-downloads.mjs';
 
 type Entry = { name: string; files: Record<string, string> };
 export async function downloadCardCollection(
@@ -24,13 +24,17 @@ export async function downloadCardCollection(
   ctx.fillStyle = '#fff8ef';
   ctx.fillRect(0, 0, canvas.width, canvas.height);
   let index = 0;
+  const labels: string[] = [];
   for await (const entry of entries) {
     const x = (index % 5) * 420,
       y = Math.floor(index / 5) * 520;
     ctx.fillStyle = '#4b3028';
     ctx.textAlign = 'center';
-    ctx.font = 'bold 18px sans-serif';
-    ctx.fillText(`${index + 1}. ${entry.name}`, x + 210, y + 28, 400);
+    const label = cardDesignLabel(index, entry.name);
+    labels.push(label);
+    await document.fonts.load(cardTitleFont(language, 18), label);
+    ctx.font = cardTitleFont(language, 18);
+    ctx.fillText(label, x + 210, y + 28, 400);
     const pair: Uint8Array[] = [];
     for (const [side, key] of ['front.svg', 'back.svg'].entries()) {
       const png = await raster(entry.files[key]);
@@ -50,9 +54,11 @@ export async function downloadCardCollection(
         bitmap.close();
       }
     }
-    if (pdf) await addCardPairPage(pdf, pair);
+    if (pdf)
+      await addCardPairPage(pdf, pair, { image: await rasterCardTitle(label, language), label });
     index++;
   }
+  if (pdf) pdf.setSubject(labels.join('\n'));
   const blob = pdf
     ? new Blob([new Uint8Array(await pdf.save())], { type: 'application/pdf' })
     : await new Promise<Blob>((resolve, reject) =>

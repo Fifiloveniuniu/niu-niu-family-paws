@@ -34,14 +34,20 @@ test('paired downloads retain two localized images, 300ppi metadata and one pair
       sides.map((side) => side + '.svg'),
     );
     assert.equal(strFromU8(svgs[sides[1] + '.svg']), '<svg>back</svg>');
-    const pdf = await PDFDocument.load(await pdfCardPair([png, png], 'Niu Niu', language));
+    const pdf = await PDFDocument.load(
+      await pdfCardPair([png, png], 'Niu Niu', language, {
+        image: png,
+        label: '1. Apricot Embrace',
+      }),
+    );
     assert.equal(pdf.getPageCount(), 1);
     assert.deepEqual(
       pdf.getPages().map((page) => page.getSize()),
-      [{ width: 288, height: 342 }],
+      [{ width: 288, height: 366 }],
     );
     const images = pdf.getPage(0).node.Resources().lookup(PDFName.of('XObject'), PDFDict);
-    assert.equal(images.keys().length, 2, 'Both card images share the same page');
+    assert.equal(images.keys().length, 3, 'Both card images and the title share the same page');
+    assert.equal(pdf.getSubject(), '1. Apricot Embrace');
   }
   await assert.rejects(pdfCardPair([png], 'Niu Niu', 'en'), /both sides/);
   await assert.rejects(zipCardPair([png], 'en', 'png'), /both sides/);

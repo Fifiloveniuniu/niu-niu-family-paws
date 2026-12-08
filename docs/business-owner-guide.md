@@ -676,3 +676,7 @@ Each card's download icon offers both sides together as PDF, PNG ZIP or editable
 
 
 PDF 现将同一款名片的正反面放在同一页（正面在上、背面在下），每面仍为 3.5 × 2 英寸。“导出全部”生成 50 页 PDF；PNG 对照图为每个名片面添加边框，浅色卡面也能看清边缘。
+
+Every PDF design page uses the same number and localized title as the PNG contact sheet, in the same order. Individual PDFs retain the design’s collection number.
+
+每页 PDF 均显示与 PNG 对照图一致的款式编号和当前语言标题，顺序也保持一致。单独下载 PDF 时仍保留该款式在完整系列中的编号。

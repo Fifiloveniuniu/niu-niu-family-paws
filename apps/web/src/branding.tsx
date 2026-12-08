@@ -174,6 +174,8 @@ export default function Branding() {
   }, [collection, styleChoice]);
   const download = async (id: string, format: CardDownloadFormat) => {
     if (!sourceAssets || pendingDownload) return;
+    const language = i18n.language;
+    const designName = uiText('ui.branding.style' + id, {}, language);
     setPendingDownload(id);
     setDownloadError(undefined);
     try {
@@ -184,18 +186,11 @@ export default function Branding() {
       const illustrations = illustrationPath
         ? { [assetName!]: await dataUrl(illustrationPath, new AbortController().signal) }
         : {};
-      const files = renderBusinessCard(
-        business,
-        { ...sourceAssets, illustrations },
-        i18n.language,
-        id,
-      );
-      await downloadCardPair(
-        files,
-        i18n.language,
-        businessName(i18n.language) + '-' + text('style' + id),
-        format,
-      );
+      const files = renderBusinessCard(business, { ...sourceAssets, illustrations }, language, id);
+      await downloadCardPair(files, language, businessName(language) + '-' + designName, format, {
+        index: cardStyles.indexOf(id),
+        name: designName,
+      });
     } catch {
       setDownloadError(id);
     } finally {
