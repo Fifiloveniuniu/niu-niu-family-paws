@@ -361,7 +361,7 @@ header.marketing-header nav {
 }
 .space-illustration {
   height: 260px;
-  border-radius: 140px 140px 24px 24px;
+  border-radius: var(--component-radius);
   background: #e7eddf;
   display: grid;
   place-items: center;
