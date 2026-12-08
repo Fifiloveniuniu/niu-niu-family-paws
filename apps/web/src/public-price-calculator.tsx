@@ -88,9 +88,20 @@ export default function PublicPriceCalculator({
     );
     setSelectedPetId('');
     setDraft(newEstimatePet('pet-' + sequence.current++));
-    requestAnimationFrame(() =>
-      document.querySelector<HTMLElement>('.estimate-form-scroll input')?.focus(),
-    );
+    requestAnimationFrame(() => {
+      const receipt = document.querySelector<HTMLElement>('.estimate-live-receipt');
+      if (window.matchMedia('(max-width: 760px)').matches) {
+        receipt?.focus({ preventScroll: true });
+        receipt?.scrollIntoView({ block: 'start', behavior: 'instant' });
+      } else {
+        const form = document.querySelector<HTMLElement>('.estimate-form-scroll');
+        if (form) form.scrollTop = 0;
+        if (receipt) receipt.scrollTop = receipt.scrollHeight;
+        document
+          .querySelector<HTMLElement>('.estimate-pet-choice [role=combobox]')
+          ?.focus({ preventScroll: true });
+      }
+    });
   };
   const removeItem = (petId: string, serviceId: string) => {
     setPets((current) =>
@@ -459,7 +470,12 @@ export default function PublicPriceCalculator({
               </div>
               <p className="price-calculator-note">{t('estimateRules')}</p>
             </div>
-            <aside className="estimate-live-receipt" aria-label={t('itemized')}>
+            <aside
+              className="estimate-live-receipt"
+              aria-label={t('itemized')}
+              aria-live="polite"
+              tabIndex={-1}
+            >
               <h3>{t('itemized')}</h3>
               {!pets.length && <p className="estimate-receipt-empty">{t('emptyItems')}</p>}
               {pets.map((pet, index) => (

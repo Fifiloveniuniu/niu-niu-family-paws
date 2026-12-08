@@ -396,7 +396,7 @@
   color: var(--marketing-muted);
 }
 
-/* A single reading order: service form, then the grouped itemized estimate. */
+/* The entry stays centered; the dialog pairs services with their itemized costs. */
 .marketing-site .estimate-entry {
   flex-direction: column-reverse;
   text-align: center;
@@ -407,19 +407,20 @@
   justify-content: center;
 }
 .public-estimate-dialog .estimate-dialog-content {
-  display: block;
-  overflow: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 0.8fr);
+  overflow: hidden;
   overscroll-behavior: contain;
   scroll-padding-block: 24px;
 }
 .public-estimate-dialog .estimate-form-scroll {
-  overflow: visible;
+  overflow: auto;
 }
 .public-estimate-dialog .estimate-live-receipt {
-  overflow: visible;
+  overflow: auto;
   max-height: none;
-  border-left: 0;
-  border-top: 1px solid var(--marketing-border);
+  border-left: 1px solid var(--marketing-border);
+  border-top: 0;
   border-bottom: 0;
   padding: 24px;
 }
@@ -429,11 +430,25 @@
   }
 }
 .public-estimate-dialog.app-dialog {
-  width: min(760px, calc(100vw - 32px));
-  max-width: 760px;
+  width: min(1080px, calc(100vw - 48px));
+  max-width: 1080px;
 }
 .public-estimate-dialog .price-calculator-fields {
   grid-template-columns: minmax(0, 1fr);
+}
+@media (max-width: 760px) {
+  .public-estimate-dialog .estimate-dialog-content {
+    display: block;
+    overflow: auto;
+  }
+  .public-estimate-dialog .estimate-form-scroll,
+  .public-estimate-dialog .estimate-live-receipt {
+    overflow: visible;
+  }
+  .public-estimate-dialog .estimate-live-receipt {
+    border-left: 0;
+    border-top: 1px solid var(--marketing-border);
+  }
 }
 @media (max-width: 560px) {
   .public-estimate-dialog.app-dialog {

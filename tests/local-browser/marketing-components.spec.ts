@@ -675,8 +675,14 @@ test('pricing tables are centered and estimate headings stay outside the scrolli
     const initial = await close.boundingBox();
     const form = await dialog.locator('.estimate-form-scroll').boundingBox();
     const receipt = await dialog.locator('.estimate-live-receipt').boundingBox();
-    expect(receipt!.y).toBeGreaterThanOrEqual(form!.y + form!.height - 1);
-    expect(Math.abs(receipt!.x - form!.x)).toBeLessThan(2);
+    if (width > 760) {
+      expect(receipt!.x).toBeGreaterThanOrEqual(form!.x + form!.width - 1);
+      expect(Math.abs(receipt!.y - form!.y)).toBeLessThan(2);
+      expect((await dialog.boundingBox())!.width).toBeGreaterThan(1000);
+    } else {
+      expect(receipt!.y).toBeGreaterThanOrEqual(form!.y + form!.height - 1);
+      expect(Math.abs(receipt!.x - form!.x)).toBeLessThan(2);
+    }
     await dialog.getByLabel('Weight', { exact: true }).fill('8');
     await dialog.getByLabel('Arrival date', { exact: true }).fill('2030-01-01');
     await dialog.getByLabel('Pickup date', { exact: true }).fill('2030-01-03');

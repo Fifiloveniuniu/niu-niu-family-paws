@@ -1,3 +1,7 @@
+## Wider services/costs estimate dialog — local, 2026-12-08
+
+Owner superseded the single-column modal: expanded to1080px desktop, services left and independently scrolling itemized costs right, fixed title/close/total. Phones retain stacked responsive layout and reveal costs after adding; desktop clears/returns form to pet picker and reveals latest receipt items. Receipt announces updates. Actual localhost Chrome verified Add to estimate: existing d1 boarding$241.10 + published$75 service = $316.10, new item visible on right, form cleared. Original reported failure appears to have been hidden below-form receipt; no broken add-handler reproduced. Build/format and4 pricing units pass; submission-boundary geometry updated but browser suite deferred. Further owner request pending: explicitly list individual services with appropriate inputs. Preserve photo deletions/servers/daytime delivery restriction.
+
 ## Corrected hero text/action center — local, 2026-12-08
 
 Owner clarified the button still looked right aligned. Centered the hero heading and introduction on the same axis as its action, gave the action row full column width, and cleared button inline margins. Build/format pass. Native Chrome preview remained on the owner's detached DevTools while they switched pages; final page paint review remains pending. Existing delivery restriction and unrelated deletions preserved.
