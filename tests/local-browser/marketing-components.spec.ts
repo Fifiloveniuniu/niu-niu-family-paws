@@ -803,3 +803,71 @@ test('grooming uses weight and coat while all draft costs stay in the receipt', 
   await expect(receipt.locator('.estimate-line-total')).toHaveText('$85.00');
   await expect(editor.locator('output, .estimate-breakdown')).toHaveCount(0);
 });
+
+test('illustrated page backdrops have distinct brand colors', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  const fills: string[] = [];
+  for (const [route, color] of [
+    ['home', '#fff4d6'],
+    ['services', '#d4ecfa'],
+    ['about', '#ffdfd4'],
+    ['pricing', '#ead8bc'],
+    ['faqs', '#e6d6f6'],
+    ['contact', '#bfe2cf'],
+  ]) {
+    await page.goto(`/${route}/?lang=en`);
+    const backdrop = page
+      .locator(
+        route === 'home'
+          ? '.garden-arch > path'
+          : '.marketing-illustrated-heading .page-artwork-backdrop',
+      )
+      .first();
+    await expect(backdrop).toHaveAttribute('fill', color);
+    fills.push((await backdrop.getAttribute('fill'))!);
+    if (route === 'home')
+      await expect(page.locator('.world-note')).toHaveCSS('color', 'rgb(135, 83, 56)');
+    if (['about', 'pricing', 'contact'].includes(route)) {
+      await page
+        .locator('.marketing-illustrated-heading')
+        .screenshot({ path: `docs/review/marketing-system/${route}-unique-backdrop-1440.png` });
+    }
+  }
+  expect(new Set(fills).size).toBe(fills.length);
+});
+
+test('Services shows two items per desktop row and one on phones without overflow', async ({
+  page,
+}) => {
+  for (const width of [1440, 900, 390, 320]) {
+    await page.setViewportSize({ width, height: 1000 });
+    for (const lang of ['en', 'zh']) {
+      await page.goto(`/services/?lang=${lang}`);
+      const grid = page.locator('.service-guide-grid');
+      const rows = await grid.locator(':scope > article').evaluateAll((nodes) =>
+        nodes.map((node) => {
+          const b = node.getBoundingClientRect();
+          return { x: b.x, y: b.y, right: b.right, bottom: b.bottom };
+        }),
+      );
+      expect(rows).toHaveLength(5);
+      if (width > 760) {
+        expect(Math.abs(rows[0].y - rows[1].y)).toBeLessThan(2);
+        expect(rows[1].x - rows[0].right).toBeGreaterThanOrEqual(39);
+        expect(rows[2].y).toBeGreaterThan(rows[0].bottom);
+        const bounds = (await grid.boundingBox())!;
+        const last = rows.at(-1)!;
+        expect(Math.abs((last.x + last.right) / 2 - bounds.x - bounds.width / 2)).toBeLessThan(2);
+        expect(Math.abs(last.right - last.x - rows[0].right + rows[0].x)).toBeLessThan(2);
+      } else {
+        expect(rows[1].y).toBeGreaterThan(rows[0].bottom);
+        expect(Math.abs(rows[0].x - rows[1].x)).toBeLessThan(2);
+      }
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(
+        true,
+      );
+      if (lang === 'en' && [1440, 390].includes(width))
+        await grid.screenshot({ path: `docs/review/marketing-system/services-grid-${width}.png` });
+    }
+  }
+});
