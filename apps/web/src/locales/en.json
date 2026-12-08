@@ -1633,7 +1633,7 @@
   "ui.branding.grooming": "Grooming photograph",
   "ui.branding.washing": "Washing photograph",
   "ui.branding.shared": "Shared with your website",
-  "ui.branding.size": "3.5 × 2 inches · English / 简体中文",
+  "ui.branding.size": "3.5 × 2 inches · English",
   "ui.branding.qr": "Scan the QR code to open your website.",
   "ui.branding.loading": "Preparing your business card…",
   "ui.branding.error": "The card could not be prepared. Please try again.",
@@ -1643,5 +1643,10 @@
   "ui.branding.website": "Website",
   "ui.branding.name": "Business name",
   "ui.branding.tagline": "Tagline",
-  "ui.branding.preview": "Preview"
+  "ui.branding.preview": "Preview",
+  "ui.branding.style": "Card style",
+  "ui.branding.styleclassic": "Botanical Atelier",
+  "ui.branding.stylesoft": "Meadow Study",
+  "ui.branding.styleminimal": "Modern Editorial",
+  "ui.branding.actualSize": "Actual-size preview · 100% browser zoom"
 }

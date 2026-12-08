@@ -1633,7 +1633,7 @@
   "ui.branding.grooming": "Fotografía de peluquería",
   "ui.branding.washing": "Fotografía de baño",
   "ui.branding.shared": "Compartido con tu sitio web",
-  "ui.branding.size": "3.5 × 2 pulgadas · English / 简体中文",
+  "ui.branding.size": "3.5 × 2 pulgadas · Español",
   "ui.branding.qr": "Escanea el código QR para abrir tu sitio web.",
   "ui.branding.loading": "Preparando tu tarjeta…",
   "ui.branding.error": "No se pudo preparar la tarjeta. Inténtalo de nuevo.",
@@ -1643,5 +1643,10 @@
   "ui.branding.website": "Sitio web",
   "ui.branding.name": "Nombre comercial",
   "ui.branding.tagline": "Lema",
-  "ui.branding.preview": "Vista previa"
+  "ui.branding.preview": "Vista previa",
+  "ui.branding.style": "Estilo de tarjeta",
+  "ui.branding.styleclassic": "Atelier botánico",
+  "ui.branding.stylesoft": "Estudio de pradera",
+  "ui.branding.styleminimal": "Editorial moderno",
+  "ui.branding.actualSize": "Vista a tamaño real · Zoom del navegador al 100 %"
 }

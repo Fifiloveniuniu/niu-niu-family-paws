@@ -284,11 +284,15 @@ export default function SavedWorkspace({
                   ? [
                       ['/app/pricing/', 'pricing', 'balance'],
                       ['/app/metrics/', 'businessMetrics', 'metrics'],
-                      ['/app/branding/', 'branding', 'palette'],
                     ]
                   : []),
                 ['/app/payments/', 'payments', 'balance'],
-                ...(admin && !scope ? [['/app/access/', 'identity-access', 'customers']] : []),
+                ...(admin && !scope
+                  ? [
+                      ['/app/access/', 'identity-access', 'customers'],
+                      ['/app/branding/', 'branding', 'palette'],
+                    ]
+                  : []),
               ].map(([path, label, icon]) => (
                 <a
                   key={path}

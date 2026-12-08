@@ -6,6 +6,7 @@ import { currentRoute, updateQuery } from './routing';
 import { renderBusinessCard } from '../../../packages/brand/render-card.mjs';
 import SegmentedTabs from './segmented-tabs';
 import Button from './button';
+import CustomSelect from './custom-select';
 import Icon from './icons';
 import Modal from './modal';
 import { useDialogState } from './dialog-routing';
@@ -33,9 +34,20 @@ async function dataUrl(path: string, signal: AbortSignal) {
 
 export default function Branding() {
   const { i18n } = useTranslation();
-  const requested = new URLSearchParams(currentRoute().search).get('brand');
+  const query = new URLSearchParams(currentRoute().search);
+  const requested = query.get('brand');
+  const styleChoice = query.get('cardStyle');
+  const style = styleChoice === 'soft' || styleChoice === 'minimal' ? styleChoice : 'classic';
   const section = requested === 'assets' || requested === 'details' ? requested : 'card';
-  const [assets, setAssets] = React.useState<Record<string, string>>();
+  const [generated, setGenerated] = React.useState<{
+    language: string;
+    style: string;
+    files: Record<string, string>;
+  }>();
+  const assets =
+    generated?.language === i18n.language && generated.style === style
+      ? generated.files
+      : undefined;
   const [failed, setFailed] = React.useState(false);
   const [attempt, setAttempt] = React.useState(0);
   const [selected, setSelected] = useDialogState<Asset | null>('brand-asset', null, {
@@ -46,9 +58,11 @@ export default function Branding() {
     },
   });
   React.useEffect(() => {
+    const language = i18n.language;
     const controller = new AbortController();
     const { signal } = controller;
     setFailed(false);
+    setGenerated(undefined);
     void Promise.all([
       dataUrl(business.logo, signal),
       dataUrl('/fonts/lora.ttf', signal),
@@ -58,26 +72,33 @@ export default function Branding() {
     ])
       .then(([logo, lora, nunito, loraLicense, nunitoLicense]) => {
         if (!signal.aborted)
-          setAssets(
-            renderBusinessCard(business, {
-              logo,
-              lora: lora.split(',')[1],
-              nunito: nunito.split(',')[1],
-              licenses: loraLicense + '\n\n' + nunitoLicense,
-            }),
-          );
+          setGenerated({
+            language,
+            style,
+            files: renderBusinessCard(
+              business,
+              {
+                logo,
+                lora: lora.split(',')[1],
+                nunito: nunito.split(',')[1],
+                licenses: loraLicense + '\n\n' + nunitoLicense,
+              },
+              language,
+              style,
+            ),
+          });
       })
       .catch(() => {
         if (!signal.aborted) setFailed(true);
       });
     return () => controller.abort();
-  }, [attempt]);
+  }, [attempt, i18n.language, style]);
   const download = (name: string) => {
     if (!assets?.[name]) return;
     const url = URL.createObjectURL(new Blob([assets[name]], { type: 'image/svg+xml' }));
     const link = document.createElement('a');
     link.href = url;
-    link.download = 'niu-niu-business-card-' + name;
+    link.download = 'niu-niu-business-card-' + i18n.language + '-' + style + '-' + name;
     link.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   };
@@ -98,7 +119,30 @@ export default function Branding() {
         {section === 'card' && (
           <>
             <div className="branding-toolbar">
-              <p className="branding-subtitle">{text('size')}</p>
+              <div className="branding-card-settings">
+                <label>
+                  {text('style')}
+                  <CustomSelect
+                    aria-label={text('style')}
+                    value={style}
+                    onChange={(event) =>
+                      updateQuery({
+                        cardStyle: event.target.value === 'classic' ? null : event.target.value,
+                      })
+                    }
+                  >
+                    {['classic', 'soft', 'minimal'].map((value) => (
+                      <option key={value} value={value}>
+                        {text('style' + value)}
+                      </option>
+                    ))}
+                  </CustomSelect>
+                </label>
+                <div>
+                  <p className="branding-subtitle">{text('size')}</p>
+                  <p className="branding-size-note">{text('actualSize')}</p>
+                </div>
+              </div>
               <div className="branding-actions">
                 <Button icon="download" disabled={!assets} onClick={() => download('front.svg')}>
                   {text('downloadFront')}

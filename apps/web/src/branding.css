@@ -25,12 +25,16 @@
 }
 .branding-card-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  max-width: 100%;
+  overflow: auto;
+  padding: 2px;
+  grid-template-columns: repeat(2, 3.5in);
   gap: 24px;
 }
 .branding-card-grid figure {
   margin: 0;
-  min-width: 0;
+  width: 3.5in;
+  min-width: 3.5in;
 }
 .branding-card-grid figcaption {
   margin-bottom: 12px;
@@ -39,10 +43,13 @@
 }
 .branding-card-grid img {
   display: block;
-  width: 100%;
-  height: auto;
-  border: 1px solid var(--md-outline-variant);
-  border-radius: var(--component-radius);
+  width: 3.5in;
+  height: 2in;
+  max-width: none;
+  box-sizing: content-box;
+  border: 0;
+  border-radius: 0;
+  outline: 1px solid var(--md-outline-variant);
   box-shadow: 0 4px 16px #0000000a;
 }
 .branding-qr-note {
@@ -165,7 +172,7 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .branding-card-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: 3.5in;
   }
 }
 @media (max-width: 600px) {
@@ -182,4 +189,21 @@
   .branding-page {
     gap: 16px;
   }
+}
+
+.branding-card-settings {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+.branding-card-settings label {
+  display: grid;
+  gap: 6px;
+  min-width: 160px;
+}
+.branding-size-note {
+  margin: 6px 0 0;
+  color: var(--md-on-surface-variant);
+  font-size: 13px;
 }

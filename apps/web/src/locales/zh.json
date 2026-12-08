@@ -1627,7 +1627,7 @@
   "ui.branding.grooming": "美容照片",
   "ui.branding.washing": "洗护照片",
   "ui.branding.shared": "与网站共用品牌资料",
-  "ui.branding.size": "3.5 × 2 英寸 · English / 简体中文",
+  "ui.branding.size": "3.5 × 2 英寸 · 简体中文",
   "ui.branding.qr": "扫描二维码即可打开您的网站。",
   "ui.branding.loading": "正在准备名片……",
   "ui.branding.error": "暂时无法生成名片，请重试。",
@@ -1637,5 +1637,10 @@
   "ui.branding.website": "网站",
   "ui.branding.name": "商家名称",
   "ui.branding.tagline": "品牌标语",
-  "ui.branding.preview": "预览"
+  "ui.branding.preview": "预览",
+  "ui.branding.style": "名片风格",
+  "ui.branding.styleclassic": "植物手绘",
+  "ui.branding.stylesoft": "原野随笔",
+  "ui.branding.styleminimal": "现代杂志",
+  "ui.branding.actualSize": "原尺寸预览 · 浏览器缩放 100%"
 }
