@@ -1,0 +1,98 @@
+@font-face {
+  font-family: 'Brand-fredoka';
+  src: url('/fonts/fredoka.ttf');
+  font-weight: 300 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Brand-baloo2';
+  src: url('/fonts/baloo2.ttf');
+  font-weight: 400 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Brand-quicksand';
+  src: url('/fonts/quicksand.ttf');
+  font-weight: 300 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Brand-fraunces';
+  src: url('/fonts/fraunces.ttf');
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Brand-bricolagegrotesque';
+  src: url('/fonts/bricolagegrotesque.ttf');
+  font-weight: 200 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Brand-mali';
+  src: url('/fonts/mali.ttf');
+  font-weight: 400 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Brand-zcoolkuaile';
+  src: url('/fonts/zcoolkuaile.ttf');
+  font-weight: 400 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Brand-notosanssc';
+  src: url('/fonts/notosanssc.ttf');
+  font-weight: 100 900;
+  font-display: swap;
+}
+.branding-font-library {
+  display: grid;
+  gap: 20px;
+}
+.branding-font-sample {
+  font-size: 30px;
+  overflow-wrap: anywhere;
+  line-height: 1.5;
+  color: #4b3028;
+  background: #fff8ef;
+  padding: 16px;
+  border-radius: var(--component-radius);
+}
+.branding-font-links {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.branding-font-card {
+  border-top: 1px solid var(--md-outline-variant);
+  padding-top: 16px;
+}
+.branding-font-card h3 {
+  margin: 0;
+}
+.branding-guide .branding-font-library p {
+  margin-block: 8px;
+}
+.branding-guide .branding-details > section:has(.branding-font-library) {
+  grid-row: span 3;
+}
+
+.branding-guide .branding-details > section:has(.branding-font-library) {
+  grid-column: 1 / -1;
+  grid-row: auto;
+  order: 1;
+}
+.branding-font-library {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+.branding-font-library > p {
+  grid-column: 1 / -1;
+}
+@media (max-width: 600px) {
+  .branding-font-library {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

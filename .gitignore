@@ -26,3 +26,6 @@ __pycache__/
 gha-creds-*.json
 
 output/business-card/
+
+output/brand-research/
+output/pdf/
