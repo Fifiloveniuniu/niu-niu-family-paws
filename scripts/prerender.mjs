@@ -23,6 +23,7 @@ const publicPages = [
   ['/academy/', 'Grooming Academy'],
   ['/contact/', 'Contact us'],
   ['/404/', 'Page not found'],
+  ['/500/', 'Something went wrong'],
 ];
 
 function pageTitle(template, title) {
@@ -35,7 +36,10 @@ function pageTitle(template, title) {
 function publicPageHtml(template, routePath, title, markup) {
   const canonicalPath = routePath === '/' ? '/home/' : routePath;
   return pageTitle(template, title)
-    .replace('</head>', `<link rel="canonical" href="${canonicalPath}"/></head>`)
+    .replace(
+      '</head>',
+      `${['/404/', '/500/'].includes(routePath) ? '<meta name="robots" content="noindex, nofollow"/>' : `<link rel="canonical" href="${canonicalPath}"/>`}</head>`,
+    )
     .replace(
       '<div id="root"></div>',
       () => `<div id="root" data-page="${routePath}">${markup}</div>`,
@@ -45,11 +49,13 @@ function publicPageHtml(template, routePath, title, markup) {
 async function writePublicPage(App, template, routePath, title) {
   const markup = renderToString(createElement(App, { initialPath: routePath }));
   if (!/<h1(?:\s[^>]*)?>/.test(markup)) throw new Error('Missing public heading: ' + routePath);
-  const isNotFound = routePath === '/404/';
-  const directory = isNotFound || routePath === '/' ? 'dist' : 'dist' + routePath;
-  const destination = isNotFound ? 'dist/404.html' : directory + '/index.html';
+  const directory = routePath === '/' ? 'dist' : 'dist' + routePath;
+  const destination = directory + '/index.html';
   await mkdir(directory, { recursive: true });
-  await writeFile(destination, publicPageHtml(template, routePath, title, markup));
+  const html = publicPageHtml(template, routePath, title, markup);
+  await writeFile(destination, html);
+  if (routePath === '/404/' || routePath === '/500/')
+    await writeFile('dist/' + routePath.slice(1, -1) + '.html', html);
 }
 
 const server = await createServer({

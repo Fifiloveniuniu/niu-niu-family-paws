@@ -1,3 +1,4 @@
+import { ErrorArtwork } from './marketing-error-page';
 /** Original site artwork. Exported from the components used by the public pages. */
 import { createElement, type ReactNode } from 'react';
 import HomeIllustration from './home-illustration';
@@ -19,6 +20,8 @@ import Icon from './icons';
 import { AccountArtwork } from './site-account-link';
 
 export const marketingArtwork: { id: string; node: ReactNode }[] = [
+  { id: 'error-404', node: <ErrorArtwork code={404} /> },
+  { id: 'error-500', node: <ErrorArtwork code={500} /> },
   ...['personal', 'expectations', 'answers'].map((name, index) => ({
     id: 'care-' + name,
     node: <CarePrincipleArtwork kind={index + 1} />,

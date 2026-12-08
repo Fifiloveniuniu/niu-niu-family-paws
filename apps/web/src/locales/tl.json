@@ -1879,5 +1879,13 @@
   "ui.publicCalculator.currentService": "Kasalukuyang serbisyo",
   "ui.publicCalculator.serviceTotal": "Kabuuan ng serbisyo",
   "ui.publicCalculator.chooseCoat": "Piliin ang balahibo",
-  "ui.marketingTypography.quotes": "Mga sipi"
+  "ui.marketingTypography.quotes": "Mga sipi",
+  "ui.errors.notFound": "Hindi makita ang pahina",
+  "ui.errors.serverError": "May nangyaring problema",
+  "ui.errors.lostTitle": "Naligaw ang pahinang ito.",
+  "ui.errors.lostBody": "Hindi namin makita ang pahinang ito. Suriin ang address o bumalik sa home page.",
+  "ui.errors.tangleTitle": "May kaunting gusot sa amin.",
+  "ui.errors.tangleBody": "Nagkaproblema sa pag-load ng pahinang ito. Subukan muli o bumalik sa home page.",
+  "ui.errors.tryAgain": "Subukan muli",
+  "ui.errors.contact": "Kailangan ng tulong? Makipag-ugnayan"
 }

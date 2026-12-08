@@ -1879,5 +1879,13 @@
   "ui.publicCalculator.currentService": "Current service",
   "ui.publicCalculator.serviceTotal": "Service total",
   "ui.publicCalculator.chooseCoat": "Choose coat type",
-  "ui.marketingTypography.quotes": "Quotes"
+  "ui.marketingTypography.quotes": "Quotes",
+  "ui.errors.notFound": "Page not found",
+  "ui.errors.serverError": "Something went wrong",
+  "ui.errors.lostTitle": "This page wandered off.",
+  "ui.errors.lostBody": "We couldn’t find this page. Check the address, or let’s head home.",
+  "ui.errors.tangleTitle": "A little tangle on our side.",
+  "ui.errors.tangleBody": "Something went wrong while loading this page. Please try again, or head home.",
+  "ui.errors.tryAgain": "Try again",
+  "ui.errors.contact": "Need a hand? Contact us"
 }

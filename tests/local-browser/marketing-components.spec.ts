@@ -1229,3 +1229,75 @@ test('care columns, complete dividers, unique preparation art and centered polic
     }
   }
 });
+
+test('branded error pages keep readable recovery actions in all languages and sizes', async ({
+  page,
+}) => {
+  test.setTimeout(120_000);
+  for (const width of [1440, 390, 320]) {
+    await page.setViewportSize({ width, height: 950 });
+    for (const lang of ['en', 'zh', 'es', 'tl', 'vi', 'ko']) {
+      for (const code of [404, 500]) {
+        await page.goto(`/${code}/?lang=${lang}`);
+        const error = page.locator(`[data-error-code="${code}"]`);
+        await expect(error).toBeVisible();
+        await expect(error.locator('h1')).toBeVisible();
+        await expect(page.locator('meta[name="robots"]')).toHaveAttribute(
+          'content',
+          'noindex, nofollow',
+        );
+        await expect(error.locator('a[href*="/home/"]')).toHaveAttribute(
+          'href',
+          `/home/?lang=${lang}`,
+        );
+        await expect(error.locator('a[href*="/contact/"]')).toHaveAttribute(
+          'href',
+          `/contact/?lang=${lang}`,
+        );
+        const image = await error.locator('image').getAttribute('href');
+        expect((await page.request.get(image!)).ok()).toBe(true);
+        expect(
+          await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1),
+        ).toBe(true);
+        const actions = await error.locator('.error-actions').boundingBox();
+        expect(actions!.width).toBeLessThanOrEqual(width);
+      }
+    }
+  }
+  await page.goto('/unknown-family-paws-page/?lang=zh');
+  await expect(page.locator('[data-error-code="404"]')).toBeVisible();
+  await page.locator('.error-actions a').click();
+  await expect(page).toHaveURL(/\/home\/\?lang=zh/);
+  await page.goto('/500/?lang=en');
+  const navigation = page.waitForEvent('load');
+  await page.getByRole('button', { name: 'Try again', exact: true }).click();
+  await navigation;
+  await expect(page.locator('[data-error-code="500"]')).toBeVisible();
+});
+
+test('render failure shows the branded 500 fallback and retry recovers the original page', async ({
+  page,
+}) => {
+  let fail = true;
+  await page.route('**/apps/web/src/marketing-pages.tsx*', async (route) => {
+    const response = await route.fetch();
+    const body = await response.text();
+    await route.fulfill({
+      response,
+      body: fail
+        ? body.replace(
+            'export function ServicesPage() {',
+            'export function ServicesPage() { throw new Error("Injected browser-only render failure");',
+          )
+        : body,
+    });
+  });
+  await page.goto('/services/?lang=zh');
+  await expect(page.locator('[data-error-code="500"]')).toBeVisible();
+  await expect(page.locator('#error-title')).toContainText('小结');
+  await expect(page).toHaveURL(/\/services\/\?lang=zh/);
+  fail = false;
+  await page.locator('.error-actions button').click();
+  await expect(page.locator('[data-error-code]')).toHaveCount(0);
+  await expect(page.locator('.service-guide')).toBeVisible();
+});

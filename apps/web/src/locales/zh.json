@@ -1873,5 +1873,13 @@
   "ui.publicCalculator.currentService": "当前服务",
   "ui.publicCalculator.serviceTotal": "服务小计",
   "ui.publicCalculator.chooseCoat": "选择毛发类型",
-  "ui.marketingTypography.quotes": "引言"
+  "ui.marketingTypography.quotes": "引言",
+  "ui.errors.notFound": "找不到页面",
+  "ui.errors.serverError": "页面出现问题",
+  "ui.errors.lostTitle": "这个页面走丢了。",
+  "ui.errors.lostBody": "我们找不到这个页面。请检查网址，或回到首页继续浏览。",
+  "ui.errors.tangleTitle": "我们这边打了个小结。",
+  "ui.errors.tangleBody": "加载页面时出现了问题。请重试，或先回到首页。",
+  "ui.errors.tryAgain": "重试",
+  "ui.errors.contact": "需要帮助？联系我们"
 }

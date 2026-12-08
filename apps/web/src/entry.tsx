@@ -1,3 +1,4 @@
+import SiteErrorBoundary from './site-error-boundary';
 import { initializeAppearance } from './theme-preferences';
 import React from 'react';
 import { createRoot, hydrateRoot } from 'react-dom/client';
@@ -10,7 +11,9 @@ if (canonical !== location.pathname + location.search + location.hash)
 const root = document.getElementById('root')!;
 const app = (
   <React.StrictMode>
-    <App />
+    <SiteErrorBoundary>
+      <App />
+    </SiteErrorBoundary>
   </React.StrictMode>
 );
 if (root.hasChildNodes() && root.dataset.page === location.pathname) hydrateRoot(root, app);

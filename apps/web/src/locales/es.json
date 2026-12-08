@@ -1879,5 +1879,13 @@
   "ui.publicCalculator.currentService": "Servicio actual",
   "ui.publicCalculator.serviceTotal": "Total del servicio",
   "ui.publicCalculator.chooseCoat": "Elige el pelaje",
-  "ui.marketingTypography.quotes": "Citas"
+  "ui.marketingTypography.quotes": "Citas",
+  "ui.errors.notFound": "Página no encontrada",
+  "ui.errors.serverError": "Algo salió mal",
+  "ui.errors.lostTitle": "Esta página se fue de paseo.",
+  "ui.errors.lostBody": "No pudimos encontrar esta página. Revisa la dirección o volvamos al inicio.",
+  "ui.errors.tangleTitle": "Un pequeño enredo de nuestro lado.",
+  "ui.errors.tangleBody": "Algo salió mal al cargar esta página. Inténtalo de nuevo o vuelve al inicio.",
+  "ui.errors.tryAgain": "Intentar de nuevo",
+  "ui.errors.contact": "¿Necesitas ayuda? Contáctanos"
 }

@@ -1879,5 +1879,13 @@
   "ui.publicCalculator.currentService": "Dịch vụ hiện tại",
   "ui.publicCalculator.serviceTotal": "Tổng dịch vụ",
   "ui.publicCalculator.chooseCoat": "Chọn loại lông",
-  "ui.marketingTypography.quotes": "Trích dẫn"
+  "ui.marketingTypography.quotes": "Trích dẫn",
+  "ui.errors.notFound": "Không tìm thấy trang",
+  "ui.errors.serverError": "Đã xảy ra lỗi",
+  "ui.errors.lostTitle": "Trang này đi lạc rồi.",
+  "ui.errors.lostBody": "Chúng tôi không tìm thấy trang này. Hãy kiểm tra địa chỉ hoặc trở về trang chủ.",
+  "ui.errors.tangleTitle": "Có chút rắc rối ở phía chúng tôi.",
+  "ui.errors.tangleBody": "Đã xảy ra lỗi khi tải trang này. Vui lòng thử lại hoặc về trang chủ.",
+  "ui.errors.tryAgain": "Thử lại",
+  "ui.errors.contact": "Cần hỗ trợ? Liên hệ với chúng tôi"
 }

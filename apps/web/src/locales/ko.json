@@ -1873,5 +1873,13 @@
   "ui.publicCalculator.currentService": "현재 서비스",
   "ui.publicCalculator.serviceTotal": "서비스 합계",
   "ui.publicCalculator.chooseCoat": "털 유형 선택",
-  "ui.marketingTypography.quotes": "인용문"
+  "ui.marketingTypography.quotes": "인용문",
+  "ui.errors.notFound": "페이지를 찾을 수 없어요",
+  "ui.errors.serverError": "문제가 발생했어요",
+  "ui.errors.lostTitle": "이 페이지가 길을 잃었어요.",
+  "ui.errors.lostBody": "페이지를 찾을 수 없어요. 주소를 확인하거나 홈으로 돌아가 주세요.",
+  "ui.errors.tangleTitle": "저희 쪽에서 조금 꼬였어요.",
+  "ui.errors.tangleBody": "페이지를 불러오는 중 문제가 발생했어요. 다시 시도하거나 홈으로 돌아가 주세요.",
+  "ui.errors.tryAgain": "다시 시도",
+  "ui.errors.contact": "도움이 필요하신가요? 문의해 주세요"
 }

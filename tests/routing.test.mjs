@@ -65,3 +65,11 @@ test('retired operations and location settings pages redirect to Calendar with l
   assert.equal(canonicalUrl('/#/settings?lang=zh'), '/app/calendar/?lang=zh');
   assert.equal(parseRoute('/app/settings/cancellation/').cancellation, true);
 });
+
+test('public error previews distinguish server errors from unknown destinations', () => {
+  assert.equal(parseRoute('/500/?lang=zh').kind, 'server-error');
+  assert.equal(parseRoute('/500.html').kind, 'server-error');
+  assert.equal(parseRoute('/404/').kind, 'not-found');
+  assert.equal(parseRoute('/missing-care-page/?lang=es').kind, 'not-found');
+  assert.equal(safeReturnTo('/500/'), null);
+});

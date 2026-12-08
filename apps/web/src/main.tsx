@@ -1,3 +1,4 @@
+import MarketingErrorPage from './marketing-error-page';
 import MarketingPageArtwork, { MarketingDetailIcon } from './marketing-page-artwork';
 import AnimatedDisclosure from './animated-disclosure';
 import marketingTokens from '../../../packages/brand/marketing-tokens.json';
@@ -39,6 +40,7 @@ import './marketing-system.css';
 import './marketing-tokens.css';
 import './marketing-consistency.css';
 import './marketing-refinement.css';
+import './marketing-error-page.css';
 import './material-theme.css';
 import './theme-presets.css';
 import './theme-components.css';
@@ -107,6 +109,7 @@ export function App({ initialPath = '/' }: { initialPath?: string } = {}) {
       personal: uiText('ui.main.myProfile'),
       login: uiText('ui.main.signIn'),
       'not-found': uiText('ui.main.pageNotFound'),
+      'server-error': uiText('ui.errors.serverError'),
     };
     document.title = names[page] + ' · ' + business.name;
   }, [page, route.path, chinese, t]);
@@ -247,15 +250,8 @@ export function App({ initialPath = '/' }: { initialPath?: string } = {}) {
             {page === 'contact' && <ContactPage />}
             {page === 'spaces' && <SpacesPage />}
             {page === 'academy' && <AcademyPage />}
-            {page === 'not-found' && (
-              <section data-scroll-scene className="public-policy">
-                <h1>{uiText('ui.main.pageNotFound')}</h1>
-                <p>{uiText('ui.main.checkTheLinkOrReturnToTheHomePage')}</p>
-                <a className="button" href="/home/">
-                  {uiText('ui.main.backToHome')}
-                </a>
-              </section>
-            )}
+            {page === 'not-found' && <MarketingErrorPage code={404} />}
+            {page === 'server-error' && <MarketingErrorPage code={500} />}
           </main>
           <MarketingFooter />
         </>
