@@ -25,24 +25,53 @@ export default function MarketingPageArtwork({
       focusable="false"
     >
       <g stroke={c.cocoa} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-        {(kind === 'spaces' || kind === 'academy') && (
+        {kind === 'spaces' && (
           <>
             <path
               className="page-artwork-backdrop"
               d="M57 185C36 91 121 38 214 46C321 18 429 74 430 180C452 277 354 330 245 315C134 339 43 290 57 185Z"
-              fill={marketingPageBackdrops[kind]}
+              fill={marketingPageBackdrops.spaces}
+              stroke="none"
+            />
+            <rect x="108" y="126" width="264" height="180" rx="18" fill={c.cream} stroke={c.gold} />
+            <path
+              d="M82 143 231 44q9-6 18 0l149 99-14 21L240 69 96 164Z"
+              fill={c.peach}
+              stroke={c.primary}
+            />
+            <path d="M172 306v-76a68 68 0 0 1 136 0v76" fill={c.mint} stroke={c.primary} />
+            <rect x="124" y="165" width="34" height="44" rx="7" fill={c.sky} stroke={c.gold} />
+            <path d="M141 165v44m-17-22h34" stroke={c.gold} />
+            <image
+              href="/images/marketing/illustrations/tinyTeam.webp"
+              x="154"
+              y="171"
+              width="180"
+              height="140"
+            />
+            <path d="M354 276h43l-7 33h-29Z" fill={c.peach} stroke={c.gold} />
+            <path d="M376 277v-55" fill="none" stroke={c.primary} />
+            <path
+              d="M376 257q-34-1-26-25 24-1 26 25Zm0-13q28-2 22-25-22 0-22 25Z"
+              fill={c.mint}
+              stroke={c.primary}
+            />
+          </>
+        )}
+        {kind === 'academy' && (
+          <>
+            <path
+              className="page-artwork-backdrop"
+              d="M57 185C36 91 121 38 214 46C321 18 429 74 430 180C452 277 354 330 245 315C134 339 43 290 57 185Z"
+              fill={marketingPageBackdrops.academy}
               stroke="none"
             />
             <image
-              href={
-                '/images/marketing/illustrations/' +
-                (kind === 'spaces' ? 'catWindow' : 'groomingTools') +
-                '.webp'
-              }
-              x={kind === 'spaces' ? 100 : 42}
-              y={kind === 'spaces' ? 12 : 48}
-              width={kind === 'spaces' ? 280 : 396}
-              height={kind === 'spaces' ? 336 : 276}
+              href="/images/marketing/illustrations/groomingTools.webp"
+              x="42"
+              y="48"
+              width="396"
+              height="276"
             />
           </>
         )}
