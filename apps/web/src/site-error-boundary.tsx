@@ -1,4 +1,4 @@
-import { Component, useEffect, useLayoutEffect, type ReactNode } from 'react';
+import { Component, useEffect, useLayoutEffect, useRef, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import MarketingErrorPage from './marketing-error-page';
 import { MarketingHeader, MarketingFooter } from './marketing-shell';
@@ -7,8 +7,41 @@ import { htmlLanguage, uiText } from './i18n';
 import { withLanguage, urlLanguage } from './language-url';
 import business from './business-brand';
 
-function ErrorRecoveryShell() {
+export function ErrorRecoveryShell({ onRetry }: { onRetry?: () => void }) {
   const { i18n } = useTranslation();
+  const active = useRef(false);
+  const suspended = useRef<{
+    dialogs: HTMLDialogElement[];
+    popovers: HTMLElement[];
+    title: string;
+  } | null>(null);
+  useLayoutEffect(() => {
+    active.current = true;
+    suspended.current ??= {
+      dialogs: [...document.querySelectorAll<HTMLDialogElement>('dialog[open]')],
+      popovers: [...document.querySelectorAll<HTMLElement>(':popover-open')],
+      title: document.title,
+    };
+    suspended.current.dialogs.forEach((dialog) => {
+      if (dialog.open) dialog.close();
+    });
+    suspended.current.popovers.forEach((popover) => {
+      if (popover.matches(':popover-open')) popover.hidePopover();
+    });
+    return () => {
+      active.current = false;
+      queueMicrotask(() => {
+        if (active.current) return;
+        document.title = suspended.current!.title;
+        suspended.current!.dialogs.forEach((dialog) => {
+          if (dialog.isConnected && !dialog.open) dialog.showModal();
+        });
+        suspended.current!.popovers.forEach((popover) => {
+          if (popover.isConnected && !popover.matches(':popover-open')) popover.showPopover();
+        });
+      });
+    };
+  }, []);
   useLayoutEffect(() => {
     const language = urlLanguage(location.href);
     if (language && language !== i18n.language) void i18n.changeLanguage(language);
@@ -42,7 +75,7 @@ function ErrorRecoveryShell() {
         }
       />
       <main id="main" className="marketing-site public-page">
-        <MarketingErrorPage code={500} />
+        <MarketingErrorPage code={500} onRetry={onRetry} />
       </main>
       <MarketingFooter />
     </>

@@ -93,6 +93,10 @@ export function App({ initialPath = '/' }: { initialPath?: string } = {}) {
     document.addEventListener('click', click);
     return () => document.removeEventListener('click', click);
   }, []);
+  React.useEffect(() => {
+    if (page === 'not-found' && route.path !== '/errors/404/')
+      navigate(withLanguage('/errors/404/', i18n.language), true);
+  }, [page, route.path, i18n.language]);
   const marketingRoot = React.useRef<HTMLElement>(null);
   const appVisible = route.path.startsWith('/app/') && page !== 'not-found';
   React.useLayoutEffect(() => setAppearanceScope(appVisible), [appVisible]);

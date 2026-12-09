@@ -26,7 +26,8 @@ export default function MarketingBrandGuide({ topic = 'overview' }: { topic?: st
     ['/spaces/', 'ui.marketingHome.ourSpaces', 'gallery'],
     ['/academy/', 'ui.marketingShell.groomingAcademy', 'academy'],
     ['/contact/', 'contact', 'contact'],
-    ['/404/', '404', 'missing'],
+    ['/errors/404/', '404', 'missing'],
+    ['/errors/500/', '500', 'missing'],
   ] as const;
   const labels: Record<string, string> = {
     overview: c.overview,
@@ -291,7 +292,7 @@ export default function MarketingBrandGuide({ topic = 'overview' }: { topic?: st
                 {pages.map(([href, key, rule]) => (
                   <tr key={href}>
                     <th>
-                      <a href={href}>{key === '404' ? '404' : uiText(key)}</a>
+                      <a href={href}>{key === '404' || key === '500' ? key : uiText(key)}</a>
                       <code>{href}</code>
                     </th>
                     <td>{c[rule]}</td>

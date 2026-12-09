@@ -1,4 +1,6 @@
+import { checkApiConnection } from './service-health';
 import { trackActivity } from './site-analytics';
+import { authServiceFailure, serviceUnavailable } from './service-recovery';
 import { useDialogState } from './dialog-routing';
 import Button from './button';
 import { uiText } from './i18n.ts';
@@ -11,6 +13,30 @@ export default function SiteAccountLink({ app = false }: { app?: boolean }) {
   const [open, setOpen] = useDialogState(app ? 'app-sign-in' : 'sign-in', false);
   const [busy, setBusy] = React.useState(false);
   const [error, setError] = React.useState('');
+  const [checking, setChecking] = React.useState(false);
+  React.useEffect(() => {
+    if (!open) return;
+    let disposed = false;
+    const abort = new AbortController();
+    setChecking(true);
+    const timeout = setTimeout(() => abort.abort(), 8000);
+    void checkApiConnection(abort.signal)
+      .then(() => {
+        if (!disposed) setChecking(false);
+      })
+      .catch(() => {
+        if (!disposed) {
+          setOpen(false);
+          serviceUnavailable(true);
+        }
+      })
+      .finally(() => clearTimeout(timeout));
+    return () => {
+      disposed = true;
+      clearTimeout(timeout);
+      abort.abort();
+    };
+  }, [open]);
 
   async function signIn() {
     void trackActivity('sign_in_start');
@@ -26,6 +52,11 @@ export default function SiteAccountLink({ app = false }: { app?: boolean }) {
       await signInWithPopup(auth, provider);
       location.assign('/app/');
     } catch (cause) {
+      if (authServiceFailure(cause)) {
+        setOpen(false);
+        serviceUnavailable(true);
+        return;
+      }
       const code = (cause as { code?: string }).code;
       if (code !== 'auth/popup-closed-by-user' && code !== 'auth/cancelled-popup-request')
         setError(uiText('ui.siteAccountLink.signInCouldNotFinishAllowTheGooglePopup'));
@@ -37,11 +68,18 @@ export default function SiteAccountLink({ app = false }: { app?: boolean }) {
   React.useEffect(() => {
     let active = true;
     let stop: (() => void) | undefined;
-    void Promise.all([import('./auth-client'), import('firebase/auth')]).then(
-      ([{ auth }, { onIdTokenChanged }]) => {
-        if (active) stop = onIdTokenChanged(auth, (user) => setSignedIn(!!user));
-      },
-    );
+    void Promise.all([import('./auth-client'), import('firebase/auth')])
+      .then(([{ auth }, { onIdTokenChanged }]) => {
+        if (active)
+          stop = onIdTokenChanged(
+            auth,
+            (user) => setSignedIn(!!user),
+            () => setSignedIn(false),
+          );
+      })
+      .catch(() => {
+        if (active) setSignedIn(false);
+      });
     return () => {
       active = false;
       stop?.();
@@ -79,12 +117,14 @@ export default function SiteAccountLink({ app = false }: { app?: boolean }) {
             <Button
               icon="chevron-right"
               variant="primary"
-              disabled={busy}
+              disabled={busy || checking}
               onClick={() => void signIn()}
             >
-              {busy
-                ? uiText('ui.siteAccountLink.signingIn')
-                : uiText('ui.siteAccountLink.continueWithGoogle')}
+              {checking
+                ? uiText('ui.apiConnection.connecting')
+                : busy
+                  ? uiText('ui.siteAccountLink.signingIn')
+                  : uiText('ui.siteAccountLink.continueWithGoogle')}
             </Button>
             <p className="sign-in-note">
               {uiText('ui.siteAccountLink.oneSecureSignInForPetFamiliesAndOur')}

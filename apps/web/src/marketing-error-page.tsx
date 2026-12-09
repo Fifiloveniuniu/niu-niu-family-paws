@@ -1,3 +1,4 @@
+import { retryService } from './service-recovery';
 import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { uiText } from './i18n';
@@ -18,7 +19,13 @@ export function ErrorArtwork({ code }: { code: 404 | 500 }) {
   );
 }
 
-export default function MarketingErrorPage({ code }: { code: 404 | 500 }) {
+export default function MarketingErrorPage({
+  code,
+  onRetry = retryService,
+}: {
+  code: 404 | 500;
+  onRetry?: () => void;
+}) {
   const { i18n } = useTranslation();
   useEffect(() => {
     const existing = document.querySelector<HTMLMetaElement>('meta[name="robots"]');
@@ -55,7 +62,7 @@ export default function MarketingErrorPage({ code }: { code: 404 | 500 }) {
       </p>
       <div className="error-actions">
         {code === 500 && (
-          <button className="button" type="button" onClick={() => window.location.reload()}>
+          <button className="button" type="button" onClick={onRetry}>
             {uiText('ui.errors.tryAgain')}
           </button>
         )}

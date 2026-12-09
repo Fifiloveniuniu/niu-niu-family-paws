@@ -23,8 +23,8 @@ const publicPages = [
   ['/spaces/', 'Our Spaces'],
   ['/academy/', 'Grooming Academy'],
   ['/contact/', 'Contact us'],
-  ['/404/', 'Page not found'],
-  ['/500/', 'Something went wrong'],
+  ['/errors/404/', 'Page not found'],
+  ['/errors/500/', 'Something went wrong'],
 ];
 
 function pageTitle(template, title) {
@@ -39,7 +39,7 @@ function publicPageHtml(template, routePath, title, markup) {
   return pageTitle(template, title)
     .replace(
       '</head>',
-      `${['/404/', '/500/'].includes(routePath) ? '<meta name="robots" content="noindex, nofollow"/>' : `<link rel="canonical" href="${canonicalPath}"/>`}</head>`,
+      `${['/errors/404/', '/errors/500/'].includes(routePath) ? '<meta name="robots" content="noindex, nofollow"/>' : `<link rel="canonical" href="${canonicalPath}"/>`}</head>`,
     )
     .replace(
       '<div id="root"></div>',
@@ -55,7 +55,7 @@ async function writePublicPage(App, template, routePath, title) {
   await mkdir(directory, { recursive: true });
   const html = publicPageHtml(template, routePath, title, markup);
   await writeFile(destination, html);
-  if (routePath === '/404/' || routePath === '/500/')
+  if (routePath === '/errors/404/' || routePath === '/errors/500/')
     await writeFile('dist/' + routePath.split('/').filter(Boolean).at(-1) + '.html', html);
 }
 

@@ -1,3 +1,4 @@
+import { authServiceFailure, serviceUnavailable } from './service-recovery';
 import { auth } from './auth-client';
 
 export class ApiError extends Error {
@@ -23,7 +24,12 @@ export async function apiResponse(
   if (!token) {
     const user = auth.currentUser;
     if (!user) throw new ApiError(401);
-    token = await user.getIdToken();
+    try {
+      token = await user.getIdToken();
+    } catch (cause) {
+      if (authServiceFailure(cause)) serviceUnavailable();
+      throw cause;
+    }
   }
   const hasBody = options.body !== undefined;
   const response = await fetch('/api' + path, {
@@ -35,7 +41,11 @@ export async function apiResponse(
       ...(hasBody ? { 'Content-Type': 'application/json' } : {}),
     },
     ...(hasBody ? { body: JSON.stringify(options.body) } : {}),
+  }).catch((cause) => {
+    if (!options.signal?.aborted) serviceUnavailable();
+    throw cause;
   });
+  if (response.status >= 500) serviceUnavailable();
   if (!response.ok) {
     let payload: { code?: unknown; issue?: unknown } = {};
     try {

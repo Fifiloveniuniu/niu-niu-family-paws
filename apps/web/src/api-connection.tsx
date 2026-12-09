@@ -1,16 +1,10 @@
-import Button from './button';
+import { ErrorRecoveryShell } from './site-error-boundary';
+import { setAppearanceScope } from './theme-preferences';
 import { type Language, uiText } from './i18n.ts';
 import React from 'react';
-import { useTranslation } from 'react-i18next';
-import { MarketingHeader } from './marketing-shell';
 
-/** An unauthenticated request checks API reachability without reading private records. */
-export async function checkApiConnection(signal: AbortSignal) {
-  const response = await fetch('/api/profile', { cache: 'no-store', signal });
-  if (response.status !== 401) throw new Error('API unavailable');
-  const body = await response.json();
-  if (body.code !== 'unauthenticated') throw new Error('Invalid API response');
-}
+export { checkApiConnection } from './service-health';
+import { checkApiConnection } from './service-health';
 
 export default function ApiConnection({
   active,
@@ -21,11 +15,21 @@ export default function ApiConnection({
   onLanguageChange: (language: Language) => void;
   children: React.ReactNode;
 }) {
-  const { i18n } = useTranslation();
-
   const [status, setStatus] = React.useState<'checking' | 'ready' | 'offline'>('checking');
   const [connectedOnce, setConnectedOnce] = React.useState(false);
+  const [failedOnce, setFailedOnce] = React.useState(false);
   const [retry, setRetry] = React.useState(0);
+  React.useEffect(() => {
+    const unavailable = () => {
+      setFailedOnce(true);
+      setStatus('offline');
+    };
+    window.addEventListener('family-paws:service-unavailable', unavailable);
+    return () => window.removeEventListener('family-paws:service-unavailable', unavailable);
+  }, []);
+  React.useEffect(() => {
+    if (active && status === 'ready') setAppearanceScope(true);
+  }, [active, status]);
   React.useEffect(() => {
     if (!active) return;
     let disposed = false;
@@ -43,7 +47,10 @@ export default function ApiConnection({
           setConnectedOnce(true);
         }
       } catch {
-        if (!disposed) setStatus('offline');
+        if (!disposed) {
+          setFailedOnce(true);
+          setStatus('offline');
+        }
       } finally {
         clearTimeout(timeout);
         pending = false;
@@ -64,36 +71,20 @@ export default function ApiConnection({
   }, [active, retry]);
   return (
     <>
-      {status !== 'ready' && (
-        <>
-          <MarketingHeader showNavigation={false} page="app" onLanguageChange={onLanguageChange} />
-          <main className="portal">
-            <section className="portal-card" role={status === 'offline' ? 'alert' : 'status'}>
-              <h1>
-                {status === 'checking'
-                  ? uiText('ui.apiConnection.connecting')
-                  : uiText('ui.apiConnection.unableToConnect')}
-              </h1>
-              {status === 'offline' && (
-                <>
-                  <p>{uiText('ui.apiConnection.weCanTReachTheServerRightNowCheck')}</p>
-                  <Button
-                    variant="primary"
-                    onClick={() => {
-                      setStatus('checking');
-                      setRetry((value) => value + 1);
-                    }}
-                  >
-                    {uiText('ui.apiConnection.tryAgain')}
-                  </Button>
-                  <p>
-                    <a href="/home/">{uiText('ui.apiConnection.backToWebsite')}</a>
-                  </p>
-                </>
-              )}
-            </section>
-          </main>
-        </>
+      {(status === 'offline' || (status === 'checking' && failedOnce)) && (
+        <ErrorRecoveryShell
+          onRetry={() => {
+            setStatus('checking');
+            setRetry((value) => value + 1);
+          }}
+        />
+      )}
+      {status === 'checking' && !failedOnce && (
+        <main className="marketing-site public-page">
+          <section className="editorial-page">
+            <p role="status">{uiText('ui.apiConnection.connecting')}</p>
+          </section>
+        </main>
       )}
       {connectedOnce && <div hidden={status !== 'ready'}>{children}</div>}
     </>

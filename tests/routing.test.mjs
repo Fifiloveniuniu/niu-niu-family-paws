@@ -73,3 +73,11 @@ test('public error previews distinguish server errors from unknown destinations'
   assert.equal(parseRoute('/missing-care-page/?lang=es').kind, 'not-found');
   assert.equal(safeReturnTo('/500/'), null);
 });
+
+test('error preview aliases upgrade to the dedicated error route namespace', () => {
+  assert.equal(canonicalUrl('/404/?lang=zh'), '/errors/404/?lang=zh');
+  assert.equal(canonicalUrl('/500.html?lang=en'), '/errors/500/?lang=en');
+  assert.equal(parseRoute('/errors/404/').kind, 'not-found');
+  assert.equal(parseRoute('/errors/500/').kind, 'server-error');
+  assert.equal(parseRoute('/missing/').path, '/missing/');
+});

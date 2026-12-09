@@ -1242,7 +1242,7 @@ test('branded error pages keep readable recovery actions in all languages and si
     await page.setViewportSize({ width, height: 950 });
     for (const lang of ['en', 'zh', 'es', 'tl', 'vi', 'ko']) {
       for (const code of [404, 500]) {
-        await page.goto(`/${code}/?lang=${lang}`);
+        await page.goto(`/errors/${code}/?lang=${lang}`);
         const error = page.locator(`[data-error-code="${code}"]`);
         await expect(error).toBeVisible();
         await expect(error.locator('h1')).toBeVisible();
@@ -1265,14 +1265,17 @@ test('branded error pages keep readable recovery actions in all languages and si
         ).toBe(true);
         const actions = await error.locator('.error-actions').boundingBox();
         expect(actions!.width).toBeLessThanOrEqual(width);
+        const primary = await error.locator('.error-actions .button').boundingBox();
+        expect(Math.abs(primary!.x + primary!.width / 2 - width / 2)).toBeLessThan(2);
       }
     }
   }
   await page.goto('/unknown-family-paws-page/?lang=zh');
+  await expect(page).toHaveURL(/\/errors\/404\/\?lang=zh/);
   await expect(page.locator('[data-error-code="404"]')).toBeVisible();
   await page.locator('.error-actions a').click();
   await expect(page).toHaveURL(/\/home\/\?lang=zh/);
-  await page.goto('/500/?lang=en');
+  await page.goto('/errors/500/?lang=en');
   const navigation = page.waitForEvent('load');
   await page.getByRole('button', { name: 'Try again', exact: true }).click();
   await navigation;
@@ -1304,4 +1307,30 @@ test('render failure shows the branded 500 fallback and retry recovers the origi
   await page.locator('.error-actions button').click();
   await expect(page.locator('[data-error-code]')).toHaveCount(0);
   await expect(page.locator('.service-guide')).toBeVisible();
+});
+
+test('backend and auth outages show a centered branded recovery view without exposing the account workspace', async ({
+  page,
+}) => {
+  let down = true;
+  await page.route('**/api/profile', (route) =>
+    down
+      ? route.abort('connectionrefused')
+      : route.fulfill({
+          status: 401,
+          contentType: 'application/json',
+          body: JSON.stringify({ code: 'unauthenticated' }),
+        }),
+  );
+  await page.goto('/app/sign-in/?lang=zh');
+  await expect(page.locator('[data-error-code="500"]')).toBeVisible();
+  await expect(page.locator('#error-title')).toContainText('小结');
+  await expect(page.locator('.portal-card')).toHaveCount(0);
+  down = false;
+  await page.locator('.error-actions button').click();
+  await expect(page.locator('[data-error-code="500"]')).toHaveCount(0);
+  await expect(page.getByRole('button', { name: /Google/ }).first()).toBeVisible();
+  await page.route('http://127.0.0.1:9099/**', (route) => route.abort('connectionrefused'));
+  await page.reload();
+  await expect(page.locator('[data-error-code="500"]')).toBeVisible();
 });
