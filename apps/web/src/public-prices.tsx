@@ -8,6 +8,7 @@ import {
   CoatCueArtwork,
   CareInclusionArtwork,
   AddOnArtwork,
+  PackageArtwork,
   type CoatCueKind,
 } from './marketing-page-artwork';
 import { displayPriceName as priceName } from './price-label';
@@ -95,16 +96,52 @@ export default function PublicPrices() {
       )}
       {groups.map(([key, label]) => {
         const rows = rates.filter((rate) => rate.active && belongs(rate, key));
-        if (!rows.length)
-          return key === 'package' && status === 'ready' ? (
-            <section key={key} id="boarding-packages" aria-label={t(label)}>
+        if (key === 'package' && status === 'ready')
+          return (
+            <section
+              key={key}
+              className="public-price-group package-offers"
+              id="boarding-packages"
+              aria-label={t(label)}
+            >
               <h2>
                 <PricingServiceIcon kind={key} />
                 {t(label)}
               </h2>
-              <p className="price-package-note">{t('packagesPending')}</p>
+              {rows.length ? (
+                <div className="package-offer-grid">
+                  {rows.map((rate) => {
+                    const savings = packageSavings(rate, rates);
+                    return (
+                      <article key={rate.id} className="package-offer-card">
+                        <PackageArtwork />
+                        <span className="package-day-count">
+                          {t('packageDays', { count: rate.days })}
+                        </span>
+                        <h3>{priceName(rate, i18n.language)}</h3>
+                        <strong className="package-offer-price">{money(rate.minCents)}</strong>
+                        {savings && savings.savingsCents > 0 && (
+                          <p className="package-offer-savings">
+                            {t('packageSavings', {
+                              amount: money(savings.savingsCents),
+                              percent: savings.percent.toFixed(2),
+                            })}
+                          </p>
+                        )}
+                        <p className="package-purchase-status">{t('purchasePending')}</p>
+                      </article>
+                    );
+                  })}
+                </div>
+              ) : (
+                <div className="package-empty-state">
+                  <PackageArtwork />
+                  <p>{t('packagesPending')}</p>
+                </div>
+              )}
             </section>
-          ) : null;
+          );
+        if (!rows.length) return null;
         return (
           <section
             key={key}
@@ -113,14 +150,13 @@ export default function PublicPrices() {
             id={
               key === 'boarding'
                 ? 'service-prices'
-                : key === 'package'
-                  ? 'boarding-packages'
-                  : {
-                      'price2.jpg': 'dog-bath',
-                      'price3.jpg': 'dog-grooming',
-                      'price4.jpg': 'cat-bath',
-                      other: 'other-care',
-                    }[key]
+                : {
+                    'price2.jpg': 'dog-bath',
+                    'price3.jpg': 'dog-grooming',
+                    'price4.jpg': 'cat-bath',
+                    package: 'boarding-packages',
+                    other: 'other-care',
+                  }[key]
             }
             aria-label={t(label)}
           >
