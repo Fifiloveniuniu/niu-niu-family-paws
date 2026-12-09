@@ -183,7 +183,7 @@
   "ui.publicPrices.packages": "Boarding-day packages",
   "ui.publicPrices.other": "Other configured services",
   "ui.publicPrices.service": "Service / category",
-  "ui.publicPrices.daily": "USD per day",
+  "ui.publicPrices.daily": "per day",
   "ui.publicPrices.price": "Price",
   "ui.publicPrices.savings": "Savings (USD / %)",
   "ui.publicPrices.addon": "Add-on",

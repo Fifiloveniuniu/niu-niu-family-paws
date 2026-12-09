@@ -366,6 +366,17 @@
   gap: 18px;
   margin-inline: auto;
 }
+.marketing-site.public-page .cancellation-section > h2 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+.marketing-site.public-page .cancellation-section .policy-title-icon {
+  width: 40px;
+  height: 40px;
+  flex: none;
+}
 .marketing-site.public-page .cancellation-section .policy-milestones article {
   padding: 18px 16px 20px;
 }

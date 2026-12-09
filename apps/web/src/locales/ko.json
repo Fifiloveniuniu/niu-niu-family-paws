@@ -183,7 +183,7 @@
   "ui.publicPrices.packages": "탑승일 패키지",
   "ui.publicPrices.other": "기타 구성된 서비스",
   "ui.publicPrices.service": "서비스/카테고리",
-  "ui.publicPrices.daily": "USD/일",
+  "ui.publicPrices.daily": "하루당",
   "ui.publicPrices.price": "가격",
   "ui.publicPrices.savings": "절감액 (USD / %)",
   "ui.publicPrices.addon": "애드온",

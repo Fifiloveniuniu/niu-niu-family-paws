@@ -157,7 +157,39 @@ export function PricingPage() {
         id="cancellation-policy"
         data-scroll-scene
       >
-        <h2>{uiText('ui.marketingPages.cancellationPolicy')}</h2>
+        <h2>
+          <svg
+            className="policy-title-icon"
+            viewBox="0 0 40 40"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <circle cx="20" cy="20" r="17" fill="var(--marketing-mint)" />
+            <path
+              d="M12 17a9 9 0 1 1-1 8"
+              fill="none"
+              stroke="var(--marketing-primary)"
+              strokeWidth="2.6"
+              strokeLinecap="round"
+            />
+            <path
+              d="m11 11 1 6 6-1"
+              fill="none"
+              stroke="var(--marketing-primary)"
+              strokeWidth="2.6"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+            <path
+              d="M20 14v12m3-9h-5a2 2 0 0 0 0 4h4a2 2 0 0 1 0 4h-5"
+              fill="none"
+              stroke="var(--marketing-primary)"
+              strokeWidth="1.8"
+              strokeLinecap="round"
+            />
+          </svg>
+          {uiText('ui.marketingPages.cancellationPolicy')}
+        </h2>
         <div className="policy-milestones">
           <article>
             <RefundArtwork percent={100} />
