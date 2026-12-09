@@ -167,5 +167,40 @@
     "file": "walking/walking-07.jpg",
     "collection": "walk",
     "captionKey": "ui.marketingPhotos.walking_07"
+  },
+  {
+    "id": "pet_boarding_07",
+    "asset": "pet_boarding_07",
+    "file": "pet-boarding/pet-boarding-07.jpg",
+    "collection": "night",
+    "captionKey": "ui.marketingPhotos.pet_boarding_03"
+  },
+  {
+    "id": "pet_boarding_08",
+    "asset": "pet_boarding_08",
+    "file": "pet-boarding/pet-boarding-08.jpg",
+    "collection": "night",
+    "captionKey": "ui.marketingPhotos.pet_boarding_03"
+  },
+  {
+    "id": "pet_boarding_09",
+    "asset": "pet_boarding_09",
+    "file": "pet-boarding/pet-boarding-09.jpg",
+    "collection": "night",
+    "captionKey": "ui.marketingPhotos.pet_boarding_03"
+  },
+  {
+    "id": "pet_boarding_10",
+    "asset": "pet_boarding_10",
+    "file": "pet-boarding/pet-boarding-10.jpg",
+    "collection": "night",
+    "captionKey": "ui.marketingPhotos.pet_boarding_03"
+  },
+  {
+    "id": "groomer_niu_niu_02",
+    "asset": "groomerNiuNiu2",
+    "file": "groomer/groomer-niu-niu-02.jpg",
+    "collection": "about",
+    "captionKey": "ui.marketingPhotos.owner_1"
   }
 ]

@@ -3,7 +3,7 @@ import { trackPage, trackActivity } from './site-analytics';
 import MarketingErrorPage from './marketing-error-page';
 import { MarketingDetailIcon } from './marketing-page-artwork';
 import MarketingPageHeading from './marketing-page-heading';
-import { ownerPhotos } from './marketing-photos';
+import { servicePhotos } from './marketing-photos';
 import AnimatedDisclosure from './animated-disclosure';
 import marketingTokens from '../../../packages/brand/marketing-tokens.json';
 import business from './business-brand';
@@ -267,7 +267,8 @@ export function App({ initialPath = '/' }: { initialPath?: string } = {}) {
                   <p>{uiText('ui.marketingPhotos.founderIntroduction')}</p>
                 </div>
                 <PhotoGallery
-                  photos={[ownerPhotos.owner_1]}
+                  photos={servicePhotos('about')}
+                  compact
                   heading={uiText('ui.marketingPhotos.meetNiuNiu')}
                   hideHeading
                   galleryId="about-care"
