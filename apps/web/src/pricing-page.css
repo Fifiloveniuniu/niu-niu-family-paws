@@ -57,6 +57,67 @@
   gap: 12px;
   margin-bottom: 20px;
 }
+.marketing-site.public-page .pricing-page .package-offer-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+.marketing-site.public-page .pricing-page .package-offer-card,
+.marketing-site.public-page .pricing-page .package-empty-state {
+  border: 1px solid var(--marketing-border);
+  border-radius: 24px;
+  background: var(--marketing-creamPrint);
+  padding: 28px;
+}
+.marketing-site.public-page .pricing-page .package-offer-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.marketing-site.public-page .pricing-page .package-artwork {
+  width: 128px;
+  height: 96px;
+  flex: none;
+}
+.marketing-site.public-page .pricing-page .package-day-count {
+  color: var(--marketing-primary);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+.marketing-site.public-page .pricing-page .package-offer-card h3 {
+  margin: 10px 0 14px;
+  color: var(--marketing-cocoa);
+  font-size: 22px;
+}
+.marketing-site.public-page .pricing-page .package-offer-price {
+  color: var(--marketing-ink);
+  font-size: 28px;
+}
+.marketing-site.public-page .pricing-page .package-offer-savings {
+  margin: 8px 0 0;
+  color: var(--marketing-primary);
+  font-size: 14px;
+}
+.marketing-site.public-page .pricing-page .package-purchase-status {
+  margin: 22px 0 0;
+  padding-top: 16px;
+  width: 100%;
+  border-top: 1px solid var(--marketing-border);
+  color: var(--marketing-muted);
+  font-size: 13px;
+}
+.marketing-site.public-page .pricing-page .package-empty-state {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+.marketing-site.public-page .pricing-page .package-empty-state p {
+  margin: 0;
+  color: var(--marketing-cocoa);
+  font-size: 17px;
+  line-height: 1.5;
+}
 .marketing-site.public-page .pricing-page .public-source-prices .public-price-group th {
   background: var(--marketing-surface);
   padding: 14px 16px;
@@ -180,6 +241,14 @@
   line-height: 1.7;
 }
 @media (max-width: 760px) {
+  .marketing-site.public-page .pricing-page .package-offer-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .marketing-site.public-page .pricing-page .package-empty-state {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
   .marketing-site.public-page .pricing-page .public-source-prices {
     gap: 88px;
   }

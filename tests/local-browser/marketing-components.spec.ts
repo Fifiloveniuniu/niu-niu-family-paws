@@ -1838,6 +1838,55 @@ test('cancellation policy shows three clear refund bands', async ({ page }) => {
   }
 });
 
+test('package section presents empty and published offers clearly', async ({ page }) => {
+  const config = await (await page.request.get('/api/public/pricing')).json();
+  config.rates = config.rates.filter((rate: { kind: string }) => rate.kind !== 'package');
+  let shown = config;
+  await page.route('**/api/public/pricing', (route) => route.fulfill({ json: shown }));
+  for (const width of [1440, 390]) {
+    await page.setViewportSize({ width, height: 950 });
+    shown = config;
+    await page.goto('/pricing/?lang=en');
+    const packages = page.locator('#boarding-packages');
+    await expect(packages.locator('.package-empty-state')).toBeVisible();
+    await expect(packages.locator('.package-artwork')).toBeVisible();
+    const boarding = config.rates.find((rate: { kind: string }) => rate.kind === 'boarding');
+    shown = {
+      ...config,
+      rates: [
+        ...config.rates,
+        {
+          ...boarding,
+          id: '969dcd16-e772-43ce-94a4-22bc1f4ec097',
+          kind: 'package',
+          name: 'Thirty-day dog boarding',
+          nameZh: '30 天狗狗寄养',
+          minWeightLb: null,
+          maxWeightLb: null,
+          minCents: 60000,
+          maxCents: 60000,
+          days: 30,
+          comparisonRateId: null,
+          comparisonWeightLb: null,
+          active: true,
+          source: 'browser-test',
+        },
+      ],
+    };
+    await page.reload();
+    await expect(packages.locator('.package-offer-card')).toHaveCount(1);
+    await expect(packages.locator('.package-day-count')).toHaveText('30 boarding days');
+    await expect(packages.locator('.package-offer-price')).toHaveText('$600.00');
+    await expect(packages.locator('.package-purchase-status')).toHaveText(
+      'Online purchase is not available yet.',
+    );
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(
+      true,
+    );
+    await packages.screenshot({ path: `docs/review/package-offers/${width}.png` });
+  }
+});
+
 test('estimate labels activate custom dropdowns with visual text choices', async ({ page }) => {
   for (const width of [1440, 390]) {
     await page.setViewportSize({ width, height: 950 });
