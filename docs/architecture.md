@@ -54,6 +54,10 @@ GET /api/customers combines case-insensitive customer-field substring search wit
 
 Latest owner direction supersedes earlier manual/final-batch-only release notes: successful validation of a push to main automatically deploys the matching API and frontend. PRs validate without deploying. Manual workflow dispatch on main remains a release/retry path without a separate deploy toggle. Main runs are not cancelled by newer pushes; queued stale commits skip deployment via the existing latest-main guard. PR validation still cancels superseded PR runs. Existing production-job serialization, Workload Identity Federation, immutable API image, API health check, index wait, pinned Hosting revision and live release verification remain required.
 
+## Holiday calendar annotations — 2026-12-09
+
+The shared booking calendar axis reads saved holiday fee dates from public pricing. Day, week and month ticks mark exact configured days; year ticks mark months containing configured dates, display a count and expose the dates in a tooltip. Reference catalog entries remain suggestions until an administrator saves selected dates.
+
 ## Dialog URLs, field focus and database holiday catalogs — 2026-11-20
 
 `useDialogState` stores only dialog flags and canonical record identifiers in `dialog.*` query parameters. Existing path routes cover pages/booking details; dialog routes preserve filters, language and sign-in return paths. Accepted navigation events hydrate dialogs, with cancellable authorized API reads and pending-data sentinel support. Unsaved drafts stay in component memory; the existing discard guard handles Back/Forward before hydration. Parent closure removes nested child query state. Invalid or unauthorized records show a localized unavailable notice. Canonical pet lookup uses scoped workspace API reads, not an unsupported individual GET endpoint. Customer pickers preserve selected text on opening and resolve selected records beyond the first directory page through authorized pagination.
@@ -111,7 +115,6 @@ Metrics has no frontend sample-data path. The guarded local metrics seed writes 
 ## Browser appearance preferences
 
 Appearance is frontend-only: version-2 `family-paws:appearance` contains a supported palette name, with a bundled component style defined by `theme-catalog.ts`, `theme-presets.css` and `theme-components.css`. Migrate legacy custom and retired preset names to supported presets. Validate malformed/unknown data and fall back to Google. Scope root palette/style attributes to app routes; remove them and restore original marketing metadata on public routes. Restore the saved choice on app navigation/history. Cross-tab storage events update app appearance without recoloring marketing pages. Storage failures leave working session-only changes with an explanation. Initialize before React mounting without inline scripts or CSP changes. No API, Firestore, account synchronization or authorization changes.
-
 
 ## Request path
 
@@ -233,33 +236,27 @@ Date/time pickers immediately expose the selected day as a partial wall value, w
 
 The local fixture preparation script guards the demo emulator addresses/project, migrates only still-marked synthetic pets with absent (not explicitly cleared) species from their recorded testSpecies, preserves images/credits and existing accounts/bookings, and creates one clearly labeled practice house/room only if absent. It cannot run against production.
 
-
 ## Current-account role display (implemented; deployment deferred)
 
 `GET /api/identity` returns only the authenticated actor UID and role names, with private/no-store caching and no caller-selected scope. Current Firebase account state supplies exact-boolean Admin/Employee claims; verified Google identities have the existing personal Customer access. This display endpoint grants no permissions and has no write operation. Profile uses the generated contract, keeps account roles distinct from view-as customer records, refreshes on visibility resume, and omits unverified roles on errors without blocking ordinary profile editing. Location management is reachable from Calendar and cancellation configuration from Balances after removal of the Settings header action. Pricing navigation and management are implemented through the separate boarding-configuration feature.
-
 
 ## Local pricing, paging and assigned-house operations — 2026-11-18
 
 The new versioned pricing configuration, bounded record-list reads, filter-bound statement cursors and employee operational transactions are described in [pricing-and-operations.md](pricing-and-operations.md). Added composite indexes remain undeployed. The canonical Pet read contract now includes optional verification weight/date; the actor/reference stays in trusted storage/history. Employee role is checked against current Auth state and current trusted house assignments, including inside operational write transactions. No financial permissions or paid-booking lifecycle are granted by operational access. Public pricing exposes active configuration only. All local e2e runs use isolated headless Chrome, never the owner's Chrome profile.
 
-
 ## Shared presentation layer
 
 The public site and authenticated pages use shared Material color roles in `apps/web/src/material-theme.css`, alongside existing fonts and branding. Dialogs and form controls reuse the existing React components. The saved main calendar and booking wizard share viewport, frame, axis and track components from `calendar-timeline.tsx`; `timeline-layout.ts` owns timezone-aware day boundaries, visible interval clipping and grid positioning. Use these components for new timeline views instead of independently calculating dates or percentages. See [UI conventions](ui-design.md) for usage and validation boundaries. This presentation work does not change the Google Cloud architecture or financial rules.
 
-
 ## Business metrics
 
 `GET /api/business-metrics` requires the current verified administrator role. Firestore count/sum aggregations return only explicit aggregate fields, never customer/pet records. Current customer/pet/in-care/overdue counts and recorded boarding days are independent of the selected period. Period counts use scheduled arrival/pickup (excluding cancelled bookings) and actual arrival/pickup separately, with an inclusive lower and exclusive upper UTC boundary. The UI resolves inclusive date-only selections in the chosen IANA timezone. Requests are bounded to 366 days; no first-page/client-side totals or inferred revenue. Recorded days include every saved validity range and are not labeled spendable days. Error/refresh states clear old results. Aggregate queries are individually current, not one transactionally frozen cross-metric snapshot. New group/composite indexes are recorded in firestore.indexes.json and remain undeployed.
-
 
 ## Local Metrics charts and grouped filters — 2026-11-19
 
 Administrator navigation begins with Metrics; explicit return destinations and customer routes retain their existing scope. Calendar filter groups remain mounted when collapsed to preserve filter state. Balances/Activity reuse Pricing segmented styles; secondary icon controls retain accessible names and tooltips.
 
 MetricsQuery accepts an optional IANA timeZone. Shared pure packages/time helpers split the inclusive-lower/exclusive-upper range at real zoned midnights into at most 12 intervals, including DST. Counts and sums run server-side with bounded interval concurrency. Series include active scheduled arrivals, customer creation and net recorded balance changes. Separate before.days and after.days aggregations preserve initial credits with missing/null before snapshots: Firestore multiple-field aggregates exclude documents missing any aggregated field ([Firebase aggregation documentation](https://firebase.google.com/docs/firestore/query-data/aggregation-queries?hl=en)). Usage counts actual boarding arrivals by recorded species, without inventing grooming records. Current snapshot counts are separate from period graphs. Revenue is explicitly unavailable, with null monetary values. New collection indexes remain undeployed. API Docker copies all packages, including shared time/metrics/pricing code. No booking/payment/refund transaction is activated by these graphs.
-
 
 ## Isolated dashboard presentation samples — 2026-11-19
 
