@@ -187,6 +187,7 @@
   "ui.publicPrices.interpolation": "La tarifa varía por peso. En los límites se aplica la franja superior; otros pesos requieren cotización.",
   "ui.publicPrices.holiday": "Los festivos añaden un {{percent}}%, pagado aparte con tarjeta. El pago con tarjeta en la app aún no está disponible.",
   "ui.publicPrices.eligibility": "Los festivos pueden requerir un paquete. Consúltanos.",
+  "ui.publicPrices.includedIn": "Incluido en {{service}}",
   "ui.publicPrices.includes.price2.jpg": [
     "Baño con champú de avena",
     "Cepillado",

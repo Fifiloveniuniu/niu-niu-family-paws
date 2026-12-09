@@ -252,6 +252,41 @@
   margin-top: 20px;
 }
 
+.marketing-site.public-page .pricing-page .price-inclusion-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+}
+.marketing-site.public-page .pricing-page .price-inclusion-grid article {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 10px;
+  border: 1px solid var(--marketing-border);
+  border-radius: 16px;
+  text-align: center;
+  background: var(--marketing-white);
+}
+.marketing-site.public-page .pricing-page .price-inclusion-grid .care-inclusion-artwork {
+  width: 64px;
+  height: 64px;
+  flex: none;
+}
+.marketing-site.public-page .pricing-page .price-inclusion-grid h4 {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.4;
+}
+@media (max-width: 760px) {
+  .marketing-site.public-page .pricing-page .price-inclusion-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .marketing-site.public-page .pricing-page .price-inclusion-grid article + article {
+    border: 1px solid var(--marketing-border);
+  }
+}
+
 .marketing-site.public-page .pricing-page .estimate-entry :is(h2, p) {
   text-align: left;
   justify-content: flex-start;

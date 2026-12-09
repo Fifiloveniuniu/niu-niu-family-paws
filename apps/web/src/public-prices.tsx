@@ -6,6 +6,7 @@ import {
   PriceCategoryArtwork,
   WeightBandArtwork,
   CoatCueArtwork,
+  CareInclusionArtwork,
   type CoatCueKind,
 } from './marketing-page-artwork';
 import { displayPriceName as priceName } from './price-label';
@@ -292,14 +293,39 @@ export default function PublicPrices() {
               </table>
             </div>
             {['price2.jpg', 'price3.jpg', 'price4.jpg'].includes(key) && (
-              <p className="price-included-care">
-                {(
-                  uiValue(
-                    ('ui.publicPrices.includes.' + key) as keyof typeof englishCatalog,
-                    i18n.language,
-                  ) as string[]
-                ).join(' · ')}
-              </p>
+              <aside className="pricing-policy-notes price-inclusions">
+                <h3>{t('includedIn', { service: t(label) })}</h3>
+                <div className="pricing-policy-grid price-inclusion-grid">
+                  {(
+                    uiValue(
+                      ('ui.publicPrices.includes.' + key) as keyof typeof englishCatalog,
+                      i18n.language,
+                    ) as string[]
+                  ).map((item, index) => (
+                    <article key={index}>
+                      <CareInclusionArtwork
+                        kind={
+                          (key === 'price2.jpg'
+                            ? ['bath', 'brush', 'nails', 'ears', 'paws']
+                            : key === 'price3.jpg'
+                              ? ['bath', 'haircut', 'brush', 'nails', 'ears']
+                              : ['bath', 'dry', 'deshed', 'nails', 'eyes'])[index] as
+                            | 'bath'
+                            | 'brush'
+                            | 'nails'
+                            | 'ears'
+                            | 'paws'
+                            | 'haircut'
+                            | 'dry'
+                            | 'deshed'
+                            | 'eyes'
+                        }
+                      />
+                      <h4>{item}</h4>
+                    </article>
+                  ))}
+                </div>
+              </aside>
             )}
             {key === 'boarding' && (
               <aside className="pricing-policy-notes" aria-labelledby="pricing-care-notes">

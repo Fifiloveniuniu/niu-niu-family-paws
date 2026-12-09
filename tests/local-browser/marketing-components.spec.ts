@@ -1709,7 +1709,7 @@ test('solid pricing visuals align content and care-note text has readable contra
   for (const width of [1440, 390]) {
     await page.setViewportSize({ width, height: 950 });
     await page.goto('/pricing/?lang=en');
-    const cards = page.locator('.pricing-policy-grid article');
+    const cards = page.locator('#service-prices .pricing-policy-grid article');
     await expect(cards).toHaveCount(3);
     const contrast = await cards.evaluateAll((nodes) => {
       const lum = (color: string) => {
@@ -1745,6 +1745,22 @@ test('solid pricing visuals align content and care-note text has readable contra
     await page
       .locator('#service-prices')
       .screenshot({ path: `docs/review/marketing-system/pricing-visual-sheet-${width}.png` });
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(
+      true,
+    );
+  }
+});
+
+test('grooming care inclusions are visible as illustrated cards', async ({ page }) => {
+  for (const width of [1440, 390]) {
+    await page.setViewportSize({ width, height: 950 });
+    await page.goto('/pricing/?lang=en');
+    for (const group of ['price2.jpg', 'price3.jpg', 'price4.jpg']) {
+      const section = page.locator(`.public-price-group[data-price-group="${group}"]`);
+      await expect(section.locator('.price-inclusion-grid article')).toHaveCount(5);
+      await expect(section.locator('.care-inclusion-artwork')).toHaveCount(5);
+      await expect(section.locator('.price-inclusions h3')).toContainText('Included in');
+    }
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(
       true,
     );

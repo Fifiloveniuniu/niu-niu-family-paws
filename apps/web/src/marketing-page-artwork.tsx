@@ -713,6 +713,91 @@ export function PriceCategoryArtwork({
   );
 }
 
+export function CareInclusionArtwork({
+  kind,
+}: {
+  kind: 'bath' | 'brush' | 'nails' | 'ears' | 'paws' | 'haircut' | 'dry' | 'deshed' | 'eyes';
+}) {
+  const c = tokens.colors;
+  return (
+    <svg
+      className="care-inclusion-artwork"
+      data-care-kind={kind}
+      viewBox="0 0 64 64"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <circle cx="32" cy="32" r="29" fill={c.roseMist} />
+      <g fill="none" stroke={c.cocoa} strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+        {kind === 'bath' && (
+          <>
+            <path d="M12 34h40l-4 14a9 9 0 0 1-9 7H25a9 9 0 0 1-9-7Z" fill={c.white} />
+            <path d="M18 34V20a8 8 0 0 1 16 0v4" />
+            <circle cx="41" cy="18" r="4" />
+            <circle cx="49" cy="25" r="2" />
+          </>
+        )}
+        {kind === 'brush' && (
+          <>
+            <rect x="25" y="8" width="14" height="28" rx="6" fill={c.white} />
+            <path d="M32 36v19M24 22h-8m8 7h-8m32-7h-8m8 7h-8" />
+          </>
+        )}
+        {kind === 'nails' && (
+          <>
+            <path d="M17 18c7 0 7 9 15 14 8-5 8-14 15-14M32 32v20M16 18l8 20m24-20-8 20" />
+            <circle cx="16" cy="14" r="5" fill={c.white} />
+            <circle cx="48" cy="14" r="5" fill={c.white} />
+          </>
+        )}
+        {kind === 'ears' && (
+          <>
+            <path
+              d="M13 14q-6 24 13 30V24q-4-9-13-10Zm38 0q6 24-13 30V24q4-9 13-10Z"
+              fill={c.white}
+            />
+            <path d="M25 46q7 7 14 0" />
+          </>
+        )}
+        {kind === 'paws' && (
+          <>
+            <path d="M17 43q1-8 7-7l8-7 8 7q6-1 7 7 0 8-8 8H25q-8 0-8-8Z" fill={c.white} />
+            <circle cx="19" cy="25" r="4" />
+            <circle cx="28" cy="18" r="4" />
+            <circle cx="38" cy="18" r="4" />
+            <circle cx="47" cy="25" r="4" />
+          </>
+        )}
+        {kind === 'haircut' && (
+          <>
+            <path d="m15 13 34 38m0-38L15 51" />
+            <circle cx="15" cy="12" r="6" fill={c.white} />
+            <circle cx="49" cy="12" r="6" fill={c.white} />
+          </>
+        )}
+        {kind === 'dry' && (
+          <>
+            <rect x="11" y="20" width="30" height="19" rx="5" fill={c.white} />
+            <path d="M41 25h10v9H41M22 39v13h10V39m17 5q5-3 0-6m-31-4h12" />
+          </>
+        )}
+        {kind === 'deshed' && (
+          <>
+            <path d="M14 19q18-11 36 0M14 30q18-11 36 0M14 41q18-11 36 0M21 12v38m11-38v38m11-38v38" />
+          </>
+        )}
+        {kind === 'eyes' && (
+          <>
+            <path d="M9 33q23-25 46 0-23 25-46 0Z" fill={c.white} />
+            <circle cx="32" cy="33" r="8" />
+            <circle cx="32" cy="33" r="2" fill={c.cocoa} />
+          </>
+        )}
+      </g>
+    </svg>
+  );
+}
+
 export type CoatCueKind =
   | 'short'
   | 'long'
