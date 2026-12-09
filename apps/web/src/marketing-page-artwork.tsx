@@ -25,24 +25,46 @@ export default function MarketingPageArtwork({
       focusable="false"
     >
       <g stroke={c.cocoa} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-        {(kind === 'spaces' || kind === 'academy') && (
+        {kind === 'spaces' && (
           <>
             <path
               className="page-artwork-backdrop"
               d="M57 185C36 91 121 38 214 46C321 18 429 74 430 180C452 277 354 330 245 315C134 339 43 290 57 185Z"
-              fill={marketingPageBackdrops[kind]}
+              fill={marketingPageBackdrops.spaces}
+              stroke="none"
+            />
+            <g strokeWidth="4" strokeLinejoin="round">
+              <path d="M116 143v157h248V143L240 61Z" fill={c.cream} stroke={c.gold} />
+              <path
+                d="M82 143 231 44q9-6 18 0l149 99-14 21L240 69 96 164Z"
+                fill={c.peach}
+                stroke={c.primary}
+              />
+              <path d="M178 300v-74a62 62 0 0 1 124 0v74Z" fill={c.mint} stroke={c.primary} />
+            </g>
+            <g fill={c.primary} stroke="none" transform="translate(240 239) scale(1.5)">
+              <ellipse cx="-16" cy="-8" rx="5" ry="7" transform="rotate(-24 -16 -8)" />
+              <ellipse cx="-6" cy="-18" rx="5" ry="7" />
+              <ellipse cx="7" cy="-18" rx="5" ry="7" />
+              <ellipse cx="17" cy="-8" rx="5" ry="7" transform="rotate(24 17 -8)" />
+              <path d="M-15 8Q0-14 15 8q6 14-8 10l-7-2-7 2q-14 4-8-10Z" />
+            </g>
+          </>
+        )}
+        {kind === 'academy' && (
+          <>
+            <path
+              className="page-artwork-backdrop"
+              d="M57 185C36 91 121 38 214 46C321 18 429 74 430 180C452 277 354 330 245 315C134 339 43 290 57 185Z"
+              fill={marketingPageBackdrops.academy}
               stroke="none"
             />
             <image
-              href={
-                '/images/marketing/illustrations/' +
-                (kind === 'spaces' ? 'catWindow' : 'groomingTools') +
-                '.webp'
-              }
-              x={kind === 'spaces' ? 100 : 42}
-              y={kind === 'spaces' ? 12 : 48}
-              width={kind === 'spaces' ? 280 : 396}
-              height={kind === 'spaces' ? 336 : 276}
+              href="/images/marketing/illustrations/groomingTools.webp"
+              x="42"
+              y="48"
+              width="396"
+              height="276"
             />
           </>
         )}

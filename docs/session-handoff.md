@@ -1,3 +1,9 @@
+## Our Spaces house illustration — local, 2026-12-08
+
+Replaced the window-cat title composition with a simple house-and-paw icon. Owner found the first house/dogs/plant composition too detailed; final version has only a peach roof, cream house and mint arched doorway with an evergreen paw. Fully editable original vectors; conceptual symbol, not a depiction of actual premises. Distinct from the body’s cozyReading/grooming artwork. Shared centered column sizing/title/spacing remain unchanged. Generated page-spaces SVG matches the website.
+
+Validation: production build, scoped format/diff and two headless Chrome public regressions pass, including seven-page title/body non-repetition. Actual localhost EN/zh×1440/390/320 walkthrough checks the new illustration, overflow and care-home/shop/gallery sections; desktop EN/phone zh screenshots inspected in `docs/review/spaces-home-art/`. Logs `/tmp/spaces-home-art-{build,browser}.log`. Submit as next focused layer in stack268without waiting on merges. Owner subsequently requested a clearer dog-walking icon; continue in the next layer. Preserve unrelated owner photos/local servers.
+
 ## Distinct title artwork — local, 2026-12-08
 
 Owner requires title illustrations to differ from other visuals on the same page. Services now uses the existing carePets resting-pets illustration; Spaces uses catWindow; Academy uses groomingTools. Their former playfulFriends/cozyReading/academyPup artwork remains in the corresponding body sections. Existing About, Pricing, FAQ and Contact titles already use distinct subjects. Shared centered column layout and all lower-page content stay unchanged. Three new optimized WebPs are generated from existing approved original PNGs; the corresponding page SVG downloads update from the same renderers.
