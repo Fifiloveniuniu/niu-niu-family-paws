@@ -2029,5 +2029,8 @@
   "ui.marketingPhotos.next": "Mga susunod na larawan",
   "ui.marketingPhotos.count": "{{count}} larawan",
   "ui.marketingPhotos.show": "Ipakita ang larawan: ",
-  "ui.marketingPhotos.position": "{{current}} sa {{count}}"
+  "ui.marketingPhotos.position": "{{current}} sa {{count}}",
+  "ui.branding.spacesHouse": "Ilustrasyon ng mga lugar",
+  "ui.branding.walkingCompanion": "Ilustrasyon ng paglalakad ng aso",
+  "ui.branding.pricingReceipt": "Ilustrasyon ng presyo"
 }

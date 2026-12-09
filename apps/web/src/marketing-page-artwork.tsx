@@ -120,35 +120,13 @@ export default function MarketingPageArtwork({
               fill={marketingPageBackdrops[kind]}
               stroke="none"
             />
-            <g transform="rotate(-8 220 180)">
-              <path
-                d="M94 64h234v229l-18-10-18 10-18-10-18 10-18-10-18 10-18-10-18 10-18-10-18 10-18-10-18 10Z"
-                fill={c.white}
-                stroke={c.gold}
-              />
-              <path d="M126 97h108m-108 20h144" stroke={c.sand} strokeWidth="5" />
-            </g>
             <image
-              href="/images/marketing/illustrations/petPicnic.webp"
-              x="73"
-              y="112"
-              width="292"
-              height="182"
+              href="/images/marketing/illustrations/pricingReceipt.webp"
+              x="34"
+              y="0"
+              width="412"
+              height="360"
             />
-            <g transform="rotate(8 365 139)">
-              <rect
-                x="321"
-                y="94"
-                width="87"
-                height="90"
-                rx="15"
-                fill={c.white}
-                stroke={c.primary}
-              />
-              <path d="M321 120h87m-65-35v19m43-19v19" stroke={c.primary} />
-              <path d="m345 150 13 13 27-29" fill="none" stroke={c.primary} strokeWidth="5" />
-            </g>
-            <path d="m386 267 5-14 5 14 14 5-14 5-5 14-5-14-14-5Z" fill={c.white} stroke={c.gold} />
           </>
         )}
         {kind === 'faq' && (
@@ -308,9 +286,10 @@ export function DogWalkingArtwork() {
   );
 }
 
-/** Quiet editorial scale, using the same geometry and paints as the care notes. */
+/** Original compact scale graphic for the live pricing component. */
 export function PricingCalculatorArtwork() {
   const c = tokens.colors;
+  const stroke = tokens.geometry.illustrationStrokeWidth;
   return (
     <svg
       className="pricing-calculator-artwork"
@@ -318,19 +297,41 @@ export function PricingCalculatorArtwork() {
       aria-hidden="true"
       focusable="false"
     >
-      <g
-        stroke={c.primary}
-        strokeWidth={tokens.geometry.illustrationStrokeWidth}
-        strokeLinecap="round"
-        strokeLinejoin="round"
+      <ellipse cx="80" cy="100" rx="60" ry="10" fill={c.sky} />
+      <rect
+        x="23"
+        y="35"
+        width="114"
+        height="67"
+        rx="16"
         fill={c.cream}
-      >
-        <rect x="28" y="25" width="104" height="78" rx="18" />
-        <path d="M49 65a31 31 0 0 1 62 0Z" fill={c.sand} />
-        <path d="m80 61 15-17" />
-        <circle cx="80" cy="61" r="3" fill={c.primary} />
-        <path d="M67 84h26" />
+        stroke={c.primary}
+        strokeWidth={stroke}
+        vectorEffect="non-scaling-stroke"
+      />
+      <path
+        d="M46 64a34 34 0 0 1 68 0Z"
+        fill={c.butter}
+        stroke={c.primary}
+        strokeWidth={stroke}
+        vectorEffect="non-scaling-stroke"
+      />
+      <path
+        d="m80 60 15-16"
+        stroke={c.primary}
+        strokeWidth={stroke}
+        vectorEffect="non-scaling-stroke"
+        strokeLinecap="round"
+      />
+      <circle cx="80" cy="60" r="4" fill={c.primary} />
+      <g fill={c.coral}>
+        <ellipse cx="62" cy="82" rx="4" ry="5" />
+        <ellipse cx="74" cy="78" rx="4" ry="5" />
+        <ellipse cx="86" cy="78" rx="4" ry="5" />
+        <ellipse cx="98" cy="82" rx="4" ry="5" />
+        <path d="M67 92q13-18 26 0 3 9-9 5l-4-1-4 1q-12 4-9-5Z" />
       </g>
+      <path d="m125 16 3 8 8 3-8 3-3 8-3-8-8-3 8-3Z" fill={c.sunshine} />
     </svg>
   );
 }

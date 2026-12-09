@@ -2029,5 +2029,8 @@
   "ui.marketingPhotos.next": "Next photos",
   "ui.marketingPhotos.count": "{{count}} photos",
   "ui.marketingPhotos.show": "Show photo: ",
-  "ui.marketingPhotos.position": "{{current}} of {{count}}"
+  "ui.marketingPhotos.position": "{{current}} of {{count}}",
+  "ui.branding.spacesHouse": "Spaces illustration",
+  "ui.branding.walkingCompanion": "Dog-walking illustration",
+  "ui.branding.pricingReceipt": "Pricing illustration"
 }

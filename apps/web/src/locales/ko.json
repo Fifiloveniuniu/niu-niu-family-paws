@@ -2023,5 +2023,8 @@
   "ui.marketingPhotos.next": "다음 사진",
   "ui.marketingPhotos.count": "사진 {{count}}장",
   "ui.marketingPhotos.show": "사진 보기: ",
-  "ui.marketingPhotos.position": "{{current}} / {{count}}"
+  "ui.marketingPhotos.position": "{{current}} / {{count}}",
+  "ui.branding.spacesHouse": "공간 일러스트",
+  "ui.branding.walkingCompanion": "강아지 산책 일러스트",
+  "ui.branding.pricingReceipt": "요금 일러스트"
 }

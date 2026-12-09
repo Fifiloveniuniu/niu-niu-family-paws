@@ -2029,5 +2029,8 @@
   "ui.marketingPhotos.next": "Ảnh tiếp theo",
   "ui.marketingPhotos.count": "{{count}} ảnh",
   "ui.marketingPhotos.show": "Xem ảnh: ",
-  "ui.marketingPhotos.position": "{{current}} / {{count}}"
+  "ui.marketingPhotos.position": "{{current}} / {{count}}",
+  "ui.branding.spacesHouse": "Minh họa không gian",
+  "ui.branding.walkingCompanion": "Minh họa dắt chó đi dạo",
+  "ui.branding.pricingReceipt": "Minh họa giá dịch vụ"
 }
