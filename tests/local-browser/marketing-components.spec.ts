@@ -811,6 +811,37 @@ test('pricing tables are centered and estimate headings stay outside the scrolli
   }
 });
 
+test('pricing row artwork stays visible before its labels on desktop and phones', async ({
+  page,
+}) => {
+  for (const width of [1440, 390, 320]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/pricing/?lang=en');
+    const boarding = page.locator('#service-prices .price-weight-visual').first();
+    await expect(boarding).toBeVisible();
+    const weightArt = (await boarding.locator('svg').boundingBox())!;
+    const weightText = (await boarding.locator('.price-row-label').boundingBox())!;
+    expect(weightArt.width).toBeGreaterThanOrEqual(width > 560 ? 149 : width > 360 ? 95 : 79);
+    expect(weightText.x).toBeGreaterThanOrEqual(weightArt.x + weightArt.width);
+    for (const group of ['#dog-bath', '#dog-grooming', '#cat-bath']) {
+      const row = page.locator(`${group} .price-category-cell`).first();
+      await expect(row.locator('.price-category-artwork')).toBeVisible();
+      const icons = (await row.locator('.price-row-icons').boundingBox())!;
+      const label = (await row.locator('.price-row-label').boundingBox())!;
+      expect(label.x).toBeGreaterThanOrEqual(icons.x + icons.width);
+      expect(icons.width).toBeGreaterThanOrEqual(width > 560 ? 169 : 113);
+      const starts = await page
+        .locator(`${group} .price-row-label`)
+        .evaluateAll((nodes) => nodes.map((node) => node.getBoundingClientRect().x));
+      expect(Math.max(...starts) - Math.min(...starts)).toBeLessThan(1);
+    }
+    await expect(page.locator('#dog-bath .price-row-cue').first()).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
+      width,
+    );
+  }
+});
+
 test('chapter controls retain white paint and service icons articulate with scroll', async ({
   page,
 }) => {

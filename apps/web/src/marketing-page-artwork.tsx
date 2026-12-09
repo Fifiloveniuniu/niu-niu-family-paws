@@ -566,15 +566,19 @@ export function PriceCategoryArtwork({
   size = 2,
   coat,
   deep = false,
+  prominent = false,
 }: {
   species: 'dog' | 'cat' | 'rabbit';
   size?: number;
   coat?: 'short' | 'long' | 'curly' | 'straight';
   deep?: boolean;
+  prominent?: boolean;
 }) {
   const c = tokens.colors,
     stroke = tokens.geometry.illustrationStrokeWidth;
-  const scale = 0.58 + Math.max(0, Math.min(4, size)) * 0.09;
+  const scale = prominent
+    ? 0.84 + Math.max(0, Math.min(4, size)) * 0.1
+    : 0.58 + Math.max(0, Math.min(4, size)) * 0.09;
   return (
     <svg
       className="price-category-artwork"

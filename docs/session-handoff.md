@@ -1,3 +1,7 @@
+## Visible pricing row artwork — local, 2026-12-09
+
+Public Pricing table rows now keep their existing weight-band, pet and coat artwork visible on phones and larger on desktop. All category/coat cues sit in a fixed left icon rail, so every rate name starts in the same left-aligned text column; boarding weight text starts after its artwork. The pet artwork scales up inside its SVG only in pricing rows so estimate modal choices keep their prior size. Published prices and row labels are unchanged. Validate production build and focused headless Chrome at 1440/390/320px; deliver as a focused signed PR after the section-spacing layer. Preserve unrelated legacy WebP deletions.
+
 ## Pricing section spacing and boarding notes — local, 2026-12-09
 
 The public Pricing page now separates its service sections by 112px on desktop and 88px on phones. The existing care-note block remains inside the Dog boarding section and is explicitly titled Boarding care notes in all six languages, clarifying the association before Dog bath starts. Rate tables, prices and note content are unchanged. Validate build, a focused desktop/phone headless Chrome geometry test and localhost preview; deliver as a separate signed PR above the View holidays modal layout change. Preserve unrelated legacy WebP deletions.
