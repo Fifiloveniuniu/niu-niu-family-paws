@@ -1642,8 +1642,16 @@ test('ZIP tax and holiday dialogs retain chronological boarding ranges and form 
     await expect(rows.nth(2)).toContainText('Jan 2, 2030');
     await dialog.getByRole('button', { name: 'View holidays', exact: true }).click();
     const list = page.locator('.public-holiday-dialog');
-    await expect(list.locator('.public-holiday-dates li')).toHaveCount(2);
+    const holidayCards = list.locator('.public-holiday-dates li');
+    await expect(holidayCards).toHaveCount(2);
     await expect(list).toContainText('Independence Day');
+    await expect(holidayCards.locator('.pricing-service-icon')).toHaveCount(0);
+    const firstCard = (await holidayCards.first().boundingBox())!;
+    const secondCard = (await holidayCards.nth(1).boundingBox())!;
+    const holidayName = (await holidayCards.first().locator('strong').boundingBox())!;
+    expect(holidayName.x - firstCard.x).toBeCloseTo(24, 0);
+    expect(secondCard.y - firstCard.y - firstCard.height).toBeGreaterThanOrEqual(18);
+    await list.screenshot({ path: `docs/review/view-holidays-layout/${width}.png` });
     await page.keyboard.press('Escape');
     await expect(list).toHaveCount(0);
     await expect(dialog.getByLabel('Weight', { exact: true })).toHaveValue('8');

@@ -2076,18 +2076,16 @@ body:has(.marketing-site) :is(.custom-select-options, .custom-date-options) {
 .public-holiday-body .public-holiday-dates {
   list-style: none;
   padding: 0;
-  margin: 24px 0;
+  margin: 28px 0;
   display: grid;
-  gap: 12px;
+  gap: 20px;
 }
 .public-holiday-body .public-holiday-dates li {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  padding: 16px;
+  padding: 20px 24px;
   border-radius: 16px;
   background: var(--marketing-cream);
   color: var(--marketing-ink);
+  text-align: left;
 }
 .public-holiday-body time {
   display: block;
