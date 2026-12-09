@@ -155,14 +155,19 @@ export function PricingPage() {
         <h2>{uiText('ui.marketingPages.cancellationPolicy')}</h2>
         <div className="policy-milestones">
           <article>
-            <span className="policy-number">14</span>
+            <span className="policy-number">14+</span>
             <h3>{uiText('ui.marketingPages.daysAhead')}</h3>
             <p>{uiText('ui.marketingPages.cancellationReceivesAFullRefund')}</p>
           </article>
           <article>
-            <span className="policy-number">7</span>
-            <h3>{uiText('ui.marketingPages.daysAhead2')}</h3>
+            <span className="policy-number">7–13</span>
+            <h3>{uiText('ui.marketingPages.daysAhead')}</h3>
             <p>{uiText('ui.marketingPages.cancellationReceivesAHalfRefund')}</p>
+          </article>
+          <article>
+            <span className="policy-number">&lt;7</span>
+            <h3>{uiText('ui.marketingPages.daysAhead')}</h3>
+            <p>{uiText('ui.marketingPages.cancellationReceivesNoRefund')}</p>
           </article>
         </div>
         <p className="policy-note">

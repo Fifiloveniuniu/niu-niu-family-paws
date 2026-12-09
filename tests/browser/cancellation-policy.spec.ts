@@ -5,14 +5,12 @@ test('public cancellation policy has a routable marketing page in both languages
 }) => {
   await page.goto('/cancellation-policy/');
   await expect(page.getByRole('heading', { name: 'Cancellation policy', level: 1 })).toBeVisible();
-  await expect(
-    page.getByText('Cancellation receives a full refund.', { exact: true }),
-  ).toBeVisible();
-  await expect(
-    page.getByText('Cancellation receives a half refund.', { exact: true }),
-  ).toBeVisible();
+  await expect(page.getByText('100% refund.', { exact: true })).toBeVisible();
+  await expect(page.getByText('50% refund.', { exact: true })).toBeVisible();
+  await expect(page.getByText('No refund.', { exact: true })).toBeVisible();
+  await expect(page.locator('.policy-number')).toHaveText(['14+', '7–13', '<7']);
   await expect(page.getByRole('button', { name: 'Edit policy' })).toHaveCount(0);
-  await expect(page.getByText(/Exact deadlines, shorter-notice/)).toBeVisible();
+  await expect(page.getByText(/Please confirm the complete terms/)).toBeVisible();
   await chooseOption(page.getByRole('button', { name: /^Language \/ 语言:/ }), 'zh');
   await page.setViewportSize({ width: 390, height: 844 });
   await page.reload();

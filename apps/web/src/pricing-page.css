@@ -305,3 +305,12 @@
   text-align: left;
   justify-content: flex-start;
 }
+
+.marketing-site.public-page .cancellation-section .policy-milestones {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+@media (max-width: 760px) {
+  .marketing-site.public-page .cancellation-section .policy-milestones {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
