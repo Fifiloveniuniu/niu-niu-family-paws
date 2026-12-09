@@ -294,7 +294,7 @@ export default function PublicPrices() {
             </div>
             {['price2.jpg', 'price3.jpg', 'price4.jpg'].includes(key) && (
               <aside className="pricing-policy-notes price-inclusions">
-                <h3>{t('includedIn', { service: t(label) })}</h3>
+                <h3>{t('includedIn')}</h3>
                 <div className="pricing-policy-grid price-inclusion-grid">
                   {(
                     uiValue(

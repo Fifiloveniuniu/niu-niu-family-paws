@@ -269,8 +269,8 @@
   background: var(--marketing-white);
 }
 .marketing-site.public-page .pricing-page .price-inclusion-grid .care-inclusion-artwork {
-  width: 64px;
-  height: 64px;
+  width: 88px;
+  height: 66px;
   flex: none;
 }
 .marketing-site.public-page .pricing-page .price-inclusion-grid h4 {
