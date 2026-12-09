@@ -1,0 +1,17 @@
+/* Swap actual silhouettes rather than filling the outline paths. Geometry stays fixed. */
+.marketing-header nav a:is(:hover, :focus, [aria-current='page']) .nav-icon-outline,
+.marketing-header
+  nav
+  .nav-dropdown:is(:hover, :focus-within, [data-dropdown-open])
+  > a
+  .nav-icon-outline {
+  opacity: 0;
+}
+.marketing-header nav a:is(:hover, :focus, [aria-current='page']) .nav-icon-filled,
+.marketing-header
+  nav
+  .nav-dropdown:is(:hover, :focus-within, [data-dropdown-open])
+  > a
+  .nav-icon-filled {
+  opacity: 1;
+}

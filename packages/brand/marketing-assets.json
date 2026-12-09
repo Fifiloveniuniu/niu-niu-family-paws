@@ -90,5 +90,12 @@
   "navigation-about": "/images/marketing/vectors/navigation-about.svg",
   "navigation-pricing": "/images/marketing/vectors/navigation-pricing.svg",
   "navigation-faqs": "/images/marketing/vectors/navigation-faqs.svg",
-  "navigation-contact": "/images/marketing/vectors/navigation-contact.svg"
+  "navigation-contact": "/images/marketing/vectors/navigation-contact.svg",
+  "navigation-home-filled": "/images/marketing/vectors/navigation-home-filled.svg",
+  "navigation-services-filled": "/images/marketing/vectors/navigation-services-filled.svg",
+  "navigation-spaces-filled": "/images/marketing/vectors/navigation-spaces-filled.svg",
+  "navigation-about-filled": "/images/marketing/vectors/navigation-about-filled.svg",
+  "navigation-pricing-filled": "/images/marketing/vectors/navigation-pricing-filled.svg",
+  "navigation-faqs-filled": "/images/marketing/vectors/navigation-faqs-filled.svg",
+  "navigation-contact-filled": "/images/marketing/vectors/navigation-contact-filled.svg"
 }
