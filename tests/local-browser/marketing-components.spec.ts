@@ -1794,6 +1794,20 @@ test('grooming care inclusions are visible as illustrated cards', async ({ page 
   }
 });
 
+test('cancellation policy shows three clear refund bands', async ({ page }) => {
+  for (const width of [1440, 390]) {
+    await page.setViewportSize({ width, height: 950 });
+    await page.goto('/pricing/?lang=en');
+    const cards = page.locator('.cancellation-section .policy-milestones article');
+    await expect(cards).toHaveCount(3);
+    await expect(cards.locator('.policy-number')).toHaveText(['14+', '7–13', '<7']);
+    await expect(cards.locator('p')).toHaveText(['100% refund.', '50% refund.', 'No refund.']);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(
+      true,
+    );
+  }
+});
+
 test('estimate labels activate custom dropdowns with visual text choices', async ({ page }) => {
   for (const width of [1440, 390]) {
     await page.setViewportSize({ width, height: 950 });

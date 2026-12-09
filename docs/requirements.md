@@ -325,12 +325,13 @@ Proposed UX, not a resolved deduction policy: show **available**, **reserved for
 
 - Provide a dedicated Cancellation policy page and a separate Transactions / Statement page with navigation from the calendar and balance management. Policy edits use a focused dialog; unresolved rules stay unconfigured, and no draft activates financial operations.
 
-- Cancellation 14 days ahead receives a **full refund**.
-- Cancellation seven days ahead receives a **half refund**.
+- Cancellation at least 14 days ahead receives a **100% refund**.
+- Cancellation 7–13 days ahead receives a **50% refund**.
+- Cancellation less than 7 days ahead receives **no refund**.
 - Show exact deadline and refund consequences before the customer confirms cancellation.
 - Retain cancelled visit history and release its reserved capacity consistently with the approved lifecycle.
 
-Proposed cutoff interpretation, awaiting confirmation: at least 14 days before scheduled drop-off → full; seven to fewer than 14 days → half. Do not invent the under-seven-day/no-show policy or whether refunds return money or package days.
+The percentage bands are owner confirmed. Exact hour versus calendar-day cutoff calculation, no-show details, and whether refunds return money or package days remain unresolved. Do not activate financial refunds until those details are confirmed.
 
 ## 8. Extensions — confirmed
 
@@ -409,7 +410,7 @@ Latest approved clean design (2026-11-16; supersedes earlier navigation proposal
 | Capacity groups    | Category definitions, group values and weight boundaries; precedence/overlap/gaps between groups; group selection versus automatic matching; override effective dates; which weight verification state applies           |
 | Room scheduling    | Back-to-back boundary handling, cleaning/turnover buffers, permitted room moves, closures and changes affecting existing confirmed stays; how early arrival/late pickup affects conflicts                                |
 | Holidays           | Actual dates/rates, house/service scope, money versus extra-day charging, overlaps and multi-rate stays                                                                                                                  |
-| Refunds            | Confirm 14-/7-day boundary interpretation; exact hours versus calendar days; refund money versus days; under-seven-day/no-show policy; rounding; returned-day expiry; holiday/extension refunds                          |
+| Refunds            | Exact hours versus calendar days; refund money versus days; rounding; returned-day expiry; holiday/extension refunds; no-show details                                                                                    |
 | Actual handoffs    | Correction permissions; early/late fees or extra-day use; review of unexpected occupancy                                                                                                                                 |
 | Rule changes       | Effective dates, purchased/confirmed terms, retroactive application and conflict resolution                                                                                                                              |
 | Missing photos     | Labelled species samples versus actual owner photos for real pets; whether photo becomes mandatory for new real pets                                                                                                     |
