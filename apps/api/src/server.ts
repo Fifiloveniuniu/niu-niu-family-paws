@@ -1,3 +1,5 @@
+import { discoveryStore } from './discovery.ts';
+import { analyticsStore } from './site-analytics.ts';
 import { brandCardStore } from './brand-cards.ts';
 import { accessManagementStore } from './access-management.ts';
 import { holidayCatalogStore } from './holiday-catalog.ts';
@@ -41,6 +43,9 @@ initializeApp(
 );
 const auth = getAuth();
 const app = buildApp({
+  localTesting: emulated,
+  discovery: discoveryStore(getFirestore()),
+  analytics: analyticsStore(getFirestore()),
   brandCards: brandCardStore(getFirestore()),
   holidayCatalog: holidayCatalogStore(getFirestore()),
   businessMetrics: businessMetricsStore(getFirestore()),

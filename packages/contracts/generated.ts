@@ -4,6 +4,235 @@
  */
 
 export interface paths {
+    "/api/public/discovery": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Public discovery configuration (no audit or user data) */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Result */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["DiscoveryConfig"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/settings/discovery": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Administrator discovery settings */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Result */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["DiscoveryConfig"];
+                    };
+                };
+                /** @description Administrator required */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        /** Versioned, idempotent administrator discovery update */
+        put: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["DiscoveryWrite"];
+                };
+            };
+            responses: {
+                /** @description Result */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["DiscoveryConfig"];
+                    };
+                };
+                /** @description Invalid configuration */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description Administrator required */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description Version or operation conflict */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/public/analytics": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Record a whitelisted aggregate event without visitor identity or URL parameters */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["AnalyticsEvent"];
+                };
+            };
+            responses: {
+                /** @description Accepted, or collection disabled */
+                204: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description Invalid event */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description Rate limited */
+                429: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/site-analytics": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Administrator-only UTC aggregate report, up to 90 days */
+        get: {
+            parameters: {
+                query: {
+                    from: string;
+                    through: string;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Result */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["AnalyticsReport"];
+                    };
+                };
+                /** @description Invalid range */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description Administrator required */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/settings/brand-card-approvals": {
         parameters: {
             query?: never;
@@ -1740,6 +1969,78 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        DiscoveryPageCopy: {
+            title: string;
+            description: string;
+            answer: string;
+        };
+        DiscoveryLocalizedPage: {
+            en: components["schemas"]["DiscoveryPageCopy"];
+            zh: components["schemas"]["DiscoveryPageCopy"];
+            es: components["schemas"]["DiscoveryPageCopy"];
+            tl: components["schemas"]["DiscoveryPageCopy"];
+            vi: components["schemas"]["DiscoveryPageCopy"];
+            ko: components["schemas"]["DiscoveryPageCopy"];
+        };
+        DiscoveryConfig: {
+            version: number;
+            updatedAt: string | null;
+            /**
+             * Format: uri
+             * @description HTTPS origin only, without a trailing slash or path
+             */
+            canonicalOrigin: string;
+            analyticsEnabled: boolean;
+            providers: string[];
+            pages: {
+                home: components["schemas"]["DiscoveryLocalizedPage"];
+                services: components["schemas"]["DiscoveryLocalizedPage"];
+                about: components["schemas"]["DiscoveryLocalizedPage"];
+                pricing: components["schemas"]["DiscoveryLocalizedPage"];
+                spaces: components["schemas"]["DiscoveryLocalizedPage"];
+                academy: components["schemas"]["DiscoveryLocalizedPage"];
+                faqs: components["schemas"]["DiscoveryLocalizedPage"];
+                contact: components["schemas"]["DiscoveryLocalizedPage"];
+            };
+        };
+        DiscoveryWrite: {
+            version: number;
+            /** Format: uuid */
+            operationId: string;
+            config: components["schemas"]["DiscoveryConfig"];
+        };
+        AnalyticsEvent: {
+            /** Format: uuid */
+            eventId: string;
+            /** @enum {string} */
+            surface: "marketing" | "app";
+            /** @enum {string} */
+            page: "home" | "services" | "about" | "pricing" | "spaces" | "academy" | "faqs" | "contact" | "error404" | "error500" | "app-calendar" | "app-metrics" | "app-customers" | "app-balances" | "app-pricing" | "app-branding" | "app-access" | "app-profile" | "app-sign-in" | "app-other";
+            /** @enum {string} */
+            event: "page_view" | "contact_click" | "estimate_open" | "sign_in_start" | "card_download";
+            /** @enum {string} */
+            language: "en" | "zh" | "es" | "tl" | "vi" | "ko";
+            /** @enum {string} */
+            source: "direct" | "google" | "bing" | "chatgpt" | "claude" | "pinterest" | "other";
+        };
+        AnalyticsReport: {
+            /** Format: date */
+            from: string;
+            /** Format: date */
+            through: string;
+            enabled: boolean;
+            retentionDays: number;
+            rows: {
+                /** Format: date */
+                day?: string;
+                count?: number;
+                surface?: string;
+                page?: string;
+                event?: string;
+                language?: string;
+                source?: string;
+            }[];
+        };
         BrandCardApprovals: {
             approved: ("classic" | "soft" | "minimal" | "illustrated" | "artist" | "portrait" | "pop" | "journey" | "tangerine" | "mosaic" | "abstract" | "confetti" | "rosette" | "modern" | "cuddle" | "atelier" | "ribbon" | "pebble" | "pawpath" | "window" | "sunrise" | "scallop" | "postage" | "keepsake" | "brushwork" | "bubblebath" | "nightlight" | "quilt" | "playdate" | "halo" | "wavelet" | "monogram" | "terrace" | "bowtie" | "pocket" | "gingham" | "sketchbook" | "sweetheart" | "oval" | "terrazzo" | "spotlight" | "gallery" | "honey" | "companion" | "groomer" | "feline" | "comfort" | "carousel" | "folded" | "cloudnine")[];
             version: number;
