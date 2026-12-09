@@ -49,11 +49,14 @@ for (const id of imageIds)
 const ownerPhotos = JSON.parse(await readFile('packages/brand/owner-photos.json', 'utf8'));
 await mkdir('public/images/marketing/photos', { recursive: true });
 for (const photo of ownerPhotos) {
+  await mkdir('public' + business.graphics[photo.asset].replace(/\/[^/]+$/, ''), {
+    recursive: true,
+  });
   await sharp('public/images/marketing/' + photo.file)
     .rotate()
     .resize({ width: 1280, height: 1600, fit: 'inside', withoutEnlargement: true })
     .webp({ quality: 84 })
-    .toFile('public/images/marketing/photos/' + photo.id + '.webp');
+    .toFile('public' + business.graphics[photo.asset]);
 }
 
 const tokens = JSON.parse(await readFile('packages/brand/marketing-tokens.json', 'utf8'));

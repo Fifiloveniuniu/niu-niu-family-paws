@@ -2,7 +2,7 @@
   {
     "id": "dog_cat_1",
     "asset": "petsTogether",
-    "file": "dog_cat_1.jpg",
+    "file": "pet-boarding/pet-boarding-01.jpg",
     "collection": "night",
     "captionKey": "ui.marketingPhotos.dog_cat_1",
     "inset": true
@@ -10,99 +10,162 @@
   {
     "id": "dog_2",
     "asset": "dog2",
-    "file": "dog_2.jpg",
+    "file": "walking/walking-01.jpg",
     "collection": "walk",
     "captionKey": "ui.marketingPhotos.dog_2"
   },
   {
     "id": "cat_2",
     "asset": "cat2",
-    "file": "cat_2.jpg",
+    "file": "drop-in-visit/drop-in-visit-01.jpg",
     "collection": "visit",
     "captionKey": "ui.marketingPhotos.cat_2"
   },
   {
     "id": "dog_walking_1",
     "asset": "walking1",
-    "file": "dog_walking_1.jpg",
+    "file": "walking/walking-02.jpg",
     "collection": "walk",
     "captionKey": "ui.marketingPhotos.dog_walking_1"
   },
   {
     "id": "dog_walking_2",
     "asset": "walking2",
-    "file": "dog_walking_2.jpg",
+    "file": "walking/walking-03.jpg",
     "collection": "walk",
     "captionKey": "ui.marketingPhotos.dog_walking_2"
   },
   {
     "id": "dog_5",
     "asset": "dog5",
-    "file": "dog_5.jpg",
+    "file": "walking/walking-04.jpg",
     "collection": "walk",
     "captionKey": "ui.marketingPhotos.dog_5"
   },
   {
     "id": "dog_grooming_1",
     "asset": "grooming",
-    "file": "dog_grooming_1.jpg",
+    "file": "pet-grooming/pet-grooming-01.jpg",
     "collection": "grooming",
     "captionKey": "ui.marketingPhotos.dog_grooming_1"
   },
   {
     "id": "cat_1",
     "asset": "cat1",
-    "file": "cat_1.jpg",
+    "file": "pet-grooming/pet-grooming-02.jpg",
     "collection": "grooming",
     "captionKey": "ui.marketingPhotos.cat_1"
   },
   {
     "id": "dog_1",
     "asset": "dog1",
-    "file": "dog_1.jpg",
+    "file": "pet-boarding/pet-boarding-02.jpg",
     "collection": "night",
     "captionKey": "ui.marketingPhotos.dog_1"
   },
   {
     "id": "dog_3",
     "asset": "dog3",
-    "file": "dog_3.jpg",
+    "file": "pet-grooming/pet-grooming-03.jpg",
     "collection": "grooming",
     "captionKey": "ui.marketingPhotos.dog_3"
   },
   {
     "id": "dog_4",
     "asset": "dog4",
-    "file": "dog_4.jpg",
+    "file": "pet-grooming/pet-grooming-04.jpg",
     "collection": "grooming",
     "captionKey": "ui.marketingPhotos.dog_4"
   },
   {
     "id": "cat_drying_1",
     "asset": "washing",
-    "file": "cat_drying_1.jpg",
+    "file": "pet-grooming/pet-grooming-05.jpg",
     "collection": "grooming",
     "captionKey": "ui.marketingPhotos.cat_drying_1"
   },
   {
     "id": "grooming_store_1",
     "asset": "groomingStore",
-    "file": "grooming_store_1.jpg",
+    "file": "premises/premises-01.jpg",
     "collection": "spaces",
     "captionKey": "ui.marketingPhotos.grooming_store_1"
   },
   {
     "id": "grooming_equipment_1",
     "asset": "groomingEquipment",
-    "file": "grooming_equipment_1.jpg",
+    "file": "equipment/equipment-01.jpg",
     "collection": "spaces",
     "captionKey": "ui.marketingPhotos.grooming_equipment_1"
   },
   {
     "id": "owner_1",
     "asset": "careAtWork",
-    "file": "owner_1.jpg",
+    "file": "groomer/groomer-niu-niu-01.jpg",
     "collection": "about",
     "captionKey": "ui.marketingPhotos.owner_1"
+  },
+  {
+    "id": "pet_boarding_03",
+    "asset": "pet_boarding_03",
+    "file": "pet-boarding/pet-boarding-03.jpg",
+    "collection": "night",
+    "captionKey": "ui.marketingPhotos.pet_boarding_03"
+  },
+  {
+    "id": "pet_boarding_04",
+    "asset": "pet_boarding_04",
+    "file": "pet-boarding/pet-boarding-04.jpg",
+    "collection": "night",
+    "captionKey": "ui.marketingPhotos.pet_boarding_04"
+  },
+  {
+    "id": "pet_boarding_05",
+    "asset": "pet_boarding_05",
+    "file": "pet-boarding/pet-boarding-05.jpg",
+    "collection": "night",
+    "captionKey": "ui.marketingPhotos.pet_boarding_05"
+  },
+  {
+    "id": "pet_boarding_06",
+    "asset": "pet_boarding_06",
+    "file": "pet-boarding/pet-boarding-06.jpg",
+    "collection": "night",
+    "captionKey": "ui.marketingPhotos.pet_boarding_06"
+  },
+  {
+    "id": "pet_grooming_06",
+    "asset": "pet_grooming_06",
+    "file": "pet-grooming/pet-grooming-06.png",
+    "collection": "grooming",
+    "captionKey": "ui.marketingPhotos.pet_grooming_06"
+  },
+  {
+    "id": "pet_grooming_07",
+    "asset": "pet_grooming_07",
+    "file": "pet-grooming/pet-grooming-07.png",
+    "collection": "grooming",
+    "captionKey": "ui.marketingPhotos.pet_grooming_07"
+  },
+  {
+    "id": "walking_05",
+    "asset": "walking_05",
+    "file": "walking/walking-05.jpg",
+    "collection": "walk",
+    "captionKey": "ui.marketingPhotos.walking_05"
+  },
+  {
+    "id": "walking_06",
+    "asset": "walking_06",
+    "file": "walking/walking-06.jpg",
+    "collection": "walk",
+    "captionKey": "ui.marketingPhotos.walking_06"
+  },
+  {
+    "id": "walking_07",
+    "asset": "walking_07",
+    "file": "walking/walking-07.jpg",
+    "collection": "walk",
+    "captionKey": "ui.marketingPhotos.walking_07"
   }
 ]
