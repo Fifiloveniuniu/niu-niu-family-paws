@@ -1962,7 +1962,6 @@
   "ui.publicCalculator.includesCurrent": "현재 서비스 포함",
   "ui.publicCalculator.taxPending": "세금 확인 예정",
   "ui.publicCalculator.taxRulesPending": "지역 세율을 찾았습니다. 과세 대상 서비스는 아직 확인이 필요합니다.",
-  "ui.publicCalculator.illustrativeTax": "모든 항목에 세금을 더하고 가장 가까운 센트로 반올림한 참고용 금액입니다. 최종 세금은 달라질 수 있습니다.",
   "ui.publicCalculator.subtotalBeforeTax": "세전 소계",
   "ui.publicCalculator.tax": "세금",
   "ui.publicCalculator.includedTax": "표시된 가격에 세금이 포함되어 있습니다.",

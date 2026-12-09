@@ -1968,7 +1968,6 @@
   "ui.publicCalculator.includesCurrent": "Kasama ang kasalukuyang serbisyo",
   "ui.publicCalculator.taxPending": "Kukumpirmahin pa ang buwis",
   "ui.publicCalculator.taxRulesPending": "Nakuha ang lokal na rate; kailangan pang kumpirmahin ang mga serbisyong may buwis.",
-  "ui.publicCalculator.illustrativeTax": "Halimbawang buwis sa lahat ng item, idinagdag sa presyo at ni-round sa pinakamalapit na sentimo. Maaaring iba ang pinal na buwis.",
   "ui.publicCalculator.subtotalBeforeTax": "Subtotal bago ang buwis",
   "ui.publicCalculator.tax": "Buwis",
   "ui.publicCalculator.includedTax": "Kasama na ang buwis sa mga nakalistang presyo.",

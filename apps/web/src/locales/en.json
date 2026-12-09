@@ -1968,7 +1968,6 @@
   "ui.publicCalculator.includesCurrent": "Includes the current item",
   "ui.publicCalculator.taxPending": "Tax pending confirmation",
   "ui.publicCalculator.taxRulesPending": "Location rate found; taxable services still need confirmation.",
-  "ui.publicCalculator.illustrativeTax": "Illustrative tax on all items, added to prices and rounded to the nearest cent. Final tax may differ.",
   "ui.publicCalculator.subtotalBeforeTax": "Subtotal before tax",
   "ui.publicCalculator.tax": "Tax",
   "ui.publicCalculator.includedTax": "Tax is included in the listed prices.",

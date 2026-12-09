@@ -1962,7 +1962,6 @@
   "ui.publicCalculator.includesCurrent": "包含当前项目",
   "ui.publicCalculator.taxPending": "税费待确认",
   "ui.publicCalculator.taxRulesPending": "已查询到所在地税率；应税服务仍待确认。",
-  "ui.publicCalculator.illustrativeTax": "示例税额按所有项目计税、在标价外加收，并四舍五入至美分；最终税额可能不同。",
   "ui.publicCalculator.subtotalBeforeTax": "税前小计",
   "ui.publicCalculator.tax": "税费",
   "ui.publicCalculator.includedTax": "所列价格已含税。",

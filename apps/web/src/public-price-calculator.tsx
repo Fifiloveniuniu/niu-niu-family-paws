@@ -58,6 +58,9 @@ export default function PublicPriceCalculator({
   const visit = estimatePublicVisit(config, pets);
   const [holidayCatalogs, setHolidayCatalogs] = useState<Record<string, HolidayCatalog | null>>({});
   const existing = pets.find((pet) => pet.id === selectedPetId);
+  const draftPetLabel =
+    draft.name.trim() ||
+    t('petNumber', { number: existing ? pets.indexOf(existing) + 1 : pets.length + 1 });
   const draftVisit = estimatePublicVisit(config, [
     { ...draft, services: [...(existing?.services ?? []), ...draft.services] },
   ]);
@@ -118,9 +121,7 @@ export default function PublicPriceCalculator({
     if (draftLine.totalCents === null) return;
     setAdded(
       t('added', {
-        name:
-          draft.name.trim() ||
-          t('petNumber', { number: existing ? pets.indexOf(existing) + 1 : pets.length + 1 }),
+        name: draftPetLabel,
         service:
           draft.services[0].kind === 'boarding'
             ? t('boarding')
@@ -316,7 +317,6 @@ export default function PublicPriceCalculator({
         <strong className="estimate-pending-total">{pending}</strong>
       )}
       {draftLine.totalCents !== null && <p>{t('includesCurrent')}</p>}
-      {tax.illustrative && <p>{t('illustrativeTax')}</p>}
       {!tax.configured && (
         <p>
           {taxLocation?.status === 'matched' && !config?.estimateTax
@@ -364,8 +364,8 @@ export default function PublicPriceCalculator({
           <div className="estimate-dialog-content">
             <div className="estimate-form-scroll">
               <div className="estimate-pets">
-                {[draft].map((pet, petIndex) => {
-                  const label = pet.name.trim() || t('petNumber', { number: petIndex + 1 });
+                {[draft].map((pet) => {
+                  const label = draftPetLabel;
                   const petLines = [draftLine];
                   const choices = listedEstimateServices(config, pet.species, pet.services[0].kind);
                   return (
@@ -764,22 +764,6 @@ export default function PublicPriceCalculator({
                 />
               </div>
               <div className="estimate-dialog-actions">
-                <Button
-                  id="estimate-add-pet"
-                  type="button"
-                  icon="plus"
-                  onClick={addPet}
-                  disabled={loading || draftLine.totalCents === null}
-                  aria-describedby={
-                    !config
-                      ? 'estimate-rates-message'
-                      : draftLine.issue
-                        ? 'estimate-add-error'
-                        : undefined
-                  }
-                >
-                  {t('addBundle')}
-                </Button>
                 {added && (
                   <p className="estimate-add-confirmation" role="status">
                     {added}
@@ -811,51 +795,29 @@ export default function PublicPriceCalculator({
               aria-live="polite"
               tabIndex={-1}
             >
-              <h3>{t('itemized')}</h3>
-              {running.totalCents !== null && (
-                <dl className="estimate-tax-breakdown">
-                  <div>
-                    <dt>{t('subtotalBeforeTax')}</dt>
-                    <dd>{money(tax.subtotalCents ?? running.totalCents)}</dd>
-                  </div>
-                  <div>
-                    <dt>
-                      {t('tax')}
-                      {tax.configured
-                        ? ' (' +
-                          (tax.illustrative || config!.estimateTax!.useLocationRate
-                            ? taxLocation!.percent
-                            : config!.estimateTax!.percent) +
-                          '%)'
-                        : ''}
-                    </dt>
-                    <dd>{tax.taxCents === null ? t('taxPending') : money(tax.taxCents)}</dd>
-                  </div>
-                  {tax.configured && (
-                    <div>
-                      <dt>{t('combinedTotal')}</dt>
-                      <dd>
-                        {tax.totalCents === null ? t('quoteRequired') : money(tax.totalCents)}
-                      </dd>
-                    </div>
-                  )}
-                  {tax.illustrative && (
-                    <div className="estimate-tax-assumption">
-                      <dt>{t('illustrativeTax')}</dt>
-                    </div>
-                  )}
-                  {config?.estimateTax?.included && (
-                    <div>
-                      <dt>{t('includedTax')}</dt>
-                    </div>
-                  )}
-                </dl>
-              )}
-
               {(!pets.length || hasDraftDetails) && (
                 <div className="estimate-current-cost">
-                  <h4>{t('currentService')}</h4>
-                  <p>{draft.name.trim() || t('petNumber', { number: pets.length + 1 })}</p>
+                  <div className="estimate-current-heading">
+                    <h4>{t('currentService')}</h4>
+                    <Button
+                      id="estimate-add-pet"
+                      type="button"
+                      icon="plus"
+                      className="estimate-add-button"
+                      aria-label={t('addBundle')}
+                      title={t('addBundle')}
+                      onClick={addPet}
+                      disabled={loading || draftLine.totalCents === null}
+                      aria-describedby={
+                        !config
+                          ? 'estimate-rates-message'
+                          : draftLine.issue
+                            ? 'estimate-add-error'
+                            : undefined
+                      }
+                    />
+                  </div>
+                  <p>{draftPetLabel}</p>
                   {draftLine.totalCents === null ? (
                     <p className="estimate-pending-item">{pending}</p>
                   ) : (
@@ -887,6 +849,42 @@ export default function PublicPriceCalculator({
                   {holidayItems(draftLine, draft.services[0].arrival)}
                 </div>
               )}
+              <h3>{t('itemized')}</h3>
+              {running.totalCents !== null && (
+                <dl className="estimate-tax-breakdown">
+                  <div>
+                    <dt>{t('subtotalBeforeTax')}</dt>
+                    <dd>{money(tax.subtotalCents ?? running.totalCents)}</dd>
+                  </div>
+                  <div>
+                    <dt>
+                      {t('tax')}
+                      {tax.configured
+                        ? ' (' +
+                          (tax.illustrative || config!.estimateTax!.useLocationRate
+                            ? taxLocation!.percent
+                            : config!.estimateTax!.percent) +
+                          '%)'
+                        : ''}
+                    </dt>
+                    <dd>{tax.taxCents === null ? t('taxPending') : money(tax.taxCents)}</dd>
+                  </div>
+                  {tax.configured && (
+                    <div>
+                      <dt>{t('combinedTotal')}</dt>
+                      <dd>
+                        {tax.totalCents === null ? t('quoteRequired') : money(tax.totalCents)}
+                      </dd>
+                    </div>
+                  )}
+                  {config?.estimateTax?.included && (
+                    <div>
+                      <dt>{t('includedTax')}</dt>
+                    </div>
+                  )}
+                </dl>
+              )}
+
               {!pets.length && draftLine.totalCents === null && (
                 <p className="estimate-receipt-empty">{t('emptyItems')}</p>
               )}
