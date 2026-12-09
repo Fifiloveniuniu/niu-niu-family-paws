@@ -1,3 +1,7 @@
+## Holiday calendar dropdown — local, 2026-12-09
+
+The administrator holiday editor now offers one Holiday calendar dropdown for the six reference groups (United States, China, India, South Korea, Vietnam, Mexico). It shows the selected group’s checkboxes while keeping checked dates across group and year changes; custom dates and the configured fee remain separate. The label supports future religious calendars without treating them as countries. Owner clarification on whether to include a Jewish holiday group is pending. Validate and deliver as a separate signed PR stacked above #291, then verify the hosted release. Preserve unrelated legacy WebP deletions.
+
 ## Compact receipt action and tax note removal — local, 2026-12-09
 
 The Add to estimate action now sits beside Current service, above Itemized costs in the right-hand receipt, as a compact plus icon with an accessible name and tooltip; its visible text label was removed at the owner’s request. Selecting an existing unnamed pet now keeps its correct number in Current service and the form label. The owner-requested illustrative tax sentence was removed from the header and receipt in all six languages; the detected-rate tax calculation remains. Validate the local build and headless Chrome, then deliver as a focused signed PR and verify automatic release. Preserve the unrelated three deleted legacy WebPs.

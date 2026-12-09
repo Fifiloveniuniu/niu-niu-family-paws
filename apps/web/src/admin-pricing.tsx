@@ -71,6 +71,7 @@ function Editor({
   const [dates, setDates] = React.useState(config.holidays);
   const [date, setDate] = React.useState('');
   const [year, setYear] = React.useState(new Date().getFullYear());
+  const [calendar, setCalendar] = React.useState('US');
   const [catalogs, setCatalogs] = React.useState<Record<number, HolidayCatalog>>({});
   const [catalogError, setCatalogError] = React.useState(false);
   React.useEffect(() => {
@@ -101,6 +102,8 @@ function Editor({
     return () => abort.abort();
   }, [year, holidays, dates.map((day) => day.slice(0, 4)).join(',')]);
   const holidayText = (key: string) => uiText('ui.holidayPresets.' + key);
+  const currentGroup =
+    catalogs[year]?.groups.find((group) => group.country === calendar) ?? catalogs[year]?.groups[0];
   const holidayName = (day: string) =>
     catalogs[Number(day.slice(0, 4))]?.groups
       .flatMap((group) => group.entries)
@@ -248,18 +251,32 @@ function Editor({
                 {catalogs[year] && !catalogs[year].available && (
                   <p role="status">{holidayText('unavailable')}</p>
                 )}
-                {catalogs[year]?.groups.map((group) => (
+                {!!catalogs[year]?.groups.length && (
+                  <label>
+                    {holidayText('calendar')}
+                    <CustomSelect
+                      value={currentGroup?.country ?? ''}
+                      onChange={(event) => setCalendar(event.target.value)}
+                    >
+                      {catalogs[year].groups.map((group) => (
+                        <option key={group.country} value={group.country}>
+                          {holidayText('country.' + group.country)}
+                        </option>
+                      ))}
+                    </CustomSelect>
+                  </label>
+                )}
+                {currentGroup && (
                   <section
                     className="holiday-country-group"
-                    key={group.country}
-                    aria-label={holidayText('country.' + group.country)}
+                    key={currentGroup.country}
+                    aria-label={holidayText('country.' + currentGroup.country)}
                   >
-                    <h3>{holidayText('country.' + group.country)}</h3>
-                    {!group.complete && (
+                    {!currentGroup.complete && (
                       <p className="workspace-field-note">{holidayText('partial')}</p>
                     )}
                     <div className="holiday-preset-list">
-                      {group.entries.map((item) => (
+                      {currentGroup.entries.map((item) => (
                         <label key={item.key + ':' + item.date}>
                           <input
                             type="checkbox"
@@ -280,7 +297,7 @@ function Editor({
                       ))}
                     </div>
                   </section>
-                ))}
+                )}
                 <details className="holiday-custom-date">
                   <summary>{holidayText('custom')}</summary>
                   <div className="workspace-field-pair">
