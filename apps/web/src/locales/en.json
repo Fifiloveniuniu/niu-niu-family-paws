@@ -1887,5 +1887,7 @@
   "ui.errors.tangleTitle": "A little tangle on our side.",
   "ui.errors.tangleBody": "Something went wrong while loading this page. Please try again, or head home.",
   "ui.errors.tryAgain": "Try again",
-  "ui.errors.contact": "Need a hand? Contact us"
+  "ui.errors.contact": "Need a hand? Contact us",
+  "ui.branding.stylepawparty": "Paw Party",
+  "ui.branding.pawPartyRule": "Paw Party pairs the original logo with a balanced four-picture strip and soft shared accent colors. Keep artwork inside its frame, text inside the print-safe area, and clear space around the QR. Both faces export together."
 }

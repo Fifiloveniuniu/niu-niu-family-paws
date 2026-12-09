@@ -1,3 +1,4 @@
+import { pawPartyCard } from './paw-party-card.mjs';
 import { coordinateCardBacks } from './card-backs.mjs';
 import { expandedCardDesigns } from './expanded-card-designs.mjs';
 // Original SVG compositions. Reference research lives in docs/business-card.md.
@@ -223,4 +224,5 @@ export const cardDesigns = {
 };
 Object.assign(cardDesigns, expandedCardDesigns(design));
 coordinateCardBacks(cardDesigns);
+cardDesigns.pawparty = pawPartyCard(design);
 export const cardStyles = Object.keys(cardDesigns);

@@ -167,7 +167,13 @@
     "剪指甲及打磨",
     "拔耳毛及清洁耳朵"
   ],
-  "ui.publicPrices.includes.price4.jpg": ["洗浴", "吹干", "去浮毛", "修剪指甲", "耳部及眼部清洁"],
+  "ui.publicPrices.includes.price4.jpg": [
+    "洗浴",
+    "吹干",
+    "去浮毛",
+    "修剪指甲",
+    "耳部及眼部清洁"
+  ],
   "ui.pagination.pageSize": "每页条数",
   "ui.pagination.range": "第 {{page}} 页 · 显示 {{first}}–{{last}} 条",
   "ui.pagination.previous": "上一页",
@@ -1881,5 +1887,7 @@
   "ui.errors.tangleTitle": "我们这边打了个小结。",
   "ui.errors.tangleBody": "加载页面时出现了问题。请重试，或先回到首页。",
   "ui.errors.tryAgain": "重试",
-  "ui.errors.contact": "需要帮助？联系我们"
+  "ui.errors.contact": "需要帮助？联系我们",
+  "ui.branding.stylepawparty": "缤纷爪印",
+  "ui.branding.pawPartyRule": "“缤纷爪印”将原标志、四幅均衡排列的插画与共用柔和配色结合。插画保持在框内，文字位于印刷安全区，二维码周围保留净空。正反面始终一同导出。"
 }

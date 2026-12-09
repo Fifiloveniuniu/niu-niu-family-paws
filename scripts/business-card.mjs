@@ -1,7 +1,7 @@
 import { readFile, mkdir, writeFile } from 'node:fs/promises';
 import { resolve, relative, sep, extname } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { cardArtworkAsset, renderBusinessCard } from '../packages/brand/render-card.mjs';
+import { cardArtworkAssets, renderBusinessCard } from '../packages/brand/render-card.mjs';
 
 const root = resolve(import.meta.dirname, '..');
 export const businessConfigPath = resolve(root, 'packages/brand/business.json');
@@ -42,9 +42,8 @@ export async function businessCardAssets(config, language = 'en', style = 'class
       ].map((name) => readFile(resolve(publicRoot, 'fonts', name), 'utf8')),
     )
   ).join('\n\n');
-  const assetName = cardArtworkAsset(style);
   const illustrations = {};
-  if (assetName && business.marketingArtwork?.[assetName]) {
+  for (const assetName of cardArtworkAssets(style)) {
     const path = resolve(publicRoot, '.' + business.marketingArtwork[assetName]);
     if (relative(publicRoot, path).startsWith('..' + sep)) throw Error('Artwork must be local.');
     illustrations[assetName] = 'data:image/png;base64,' + (await readFile(path)).toString('base64');

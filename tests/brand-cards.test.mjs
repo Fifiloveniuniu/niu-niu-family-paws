@@ -174,6 +174,6 @@ test('owner card approvals are administrator-only, validate all fifty IDs and de
     payload: write,
   });
   assert.equal(saved.statusCode, 200);
-  assert.equal(saved.json().approved.length, 50);
+  assert.equal(saved.json().approved.length, 51);
   assert.equal(actor, 'trusted-admin');
 });

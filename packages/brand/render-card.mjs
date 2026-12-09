@@ -2,7 +2,8 @@ import QRCode from 'qrcode';
 import { cardIcons, cardIconLicense } from './card-icons.mjs';
 import { cardDesigns, cardStyles } from './card-designs.mjs';
 export { cardStyles } from './card-designs.mjs';
-export const cardArtworkAsset = (style) => cardDesigns[style]?.illustration?.asset;
+export const cardArtworkAssets = (style) => [...new Set([cardDesigns[style]?.illustration, ...(cardDesigns[style]?.illustrations ?? []), cardDesigns[style]?.backIllustration].filter(Boolean).map(art => art.asset))];
+export const cardArtworkAsset = (style) => cardArtworkAssets(style)[0];
 const xml = (value) =>
   String(value).replace(
     /[&<>"']/g,
@@ -391,7 +392,7 @@ export function renderBusinessCard(
     const photo = art.asset === 'careComfort';
     return `${photo ? `<defs><clipPath id="${clip}"><rect x="${art.x}" y="${art.y}" width="${art.width}" height="${art.height}" rx="${art.radius ?? 24}"/></clipPath></defs>` : ''}<image data-card-illustration="${xml(art.asset)}" x="${art.x}" y="${art.y}" width="${art.width}" height="${art.height}" href="${xml(source)}" preserveAspectRatio="xMidYMid ${photo ? 'slice' : 'meet'}" ${photo ? `clip-path="url(#${clip})"` : ''}/>`;
   };
-  const illustration = drawIllustration(design.illustration, 'front');
+  const illustration = drawIllustration(design.illustration, 'front') + (design.illustrations ?? []).map(art => drawIllustration(art, 'front')).join('');
   const reverseIllustration = drawIllustration(design.backIllustration, 'back');
   const servicePositions = design.positions;
   const serviceIcons = `<g data-card-element="services" fill="none" stroke="${elements.services.fill}" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><title>${xml(localized(business.card.services))}</title>${business.card.serviceIcons.map((service, index) => `<g data-card-service="${service.id}" transform="translate(${servicePositions[index][0]} ${servicePositions[index][1]}) scale(2.5)" aria-label="${xml(localized(service.label))}"><title>${xml(localized(service.label))}</title>${cardIcons[service.icon]}</g>`).join('')}</g>`;

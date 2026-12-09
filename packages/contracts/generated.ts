@@ -2042,13 +2042,13 @@ export interface components {
             }[];
         };
         BrandCardApprovals: {
-            approved: ("classic" | "soft" | "minimal" | "illustrated" | "artist" | "portrait" | "pop" | "journey" | "tangerine" | "mosaic" | "abstract" | "confetti" | "rosette" | "modern" | "cuddle" | "atelier" | "ribbon" | "pebble" | "pawpath" | "window" | "sunrise" | "scallop" | "postage" | "keepsake" | "brushwork" | "bubblebath" | "nightlight" | "quilt" | "playdate" | "halo" | "wavelet" | "monogram" | "terrace" | "bowtie" | "pocket" | "gingham" | "sketchbook" | "sweetheart" | "oval" | "terrazzo" | "spotlight" | "gallery" | "honey" | "companion" | "groomer" | "feline" | "comfort" | "carousel" | "folded" | "cloudnine")[];
+            approved: ("classic" | "soft" | "minimal" | "illustrated" | "artist" | "portrait" | "pop" | "journey" | "tangerine" | "mosaic" | "abstract" | "confetti" | "rosette" | "modern" | "cuddle" | "atelier" | "ribbon" | "pebble" | "pawpath" | "window" | "sunrise" | "scallop" | "postage" | "keepsake" | "brushwork" | "bubblebath" | "nightlight" | "quilt" | "playdate" | "halo" | "wavelet" | "monogram" | "terrace" | "bowtie" | "pocket" | "gingham" | "sketchbook" | "sweetheart" | "oval" | "terrazzo" | "spotlight" | "gallery" | "honey" | "companion" | "groomer" | "feline" | "comfort" | "carousel" | "folded" | "cloudnine" | "pawparty")[];
             version: number;
             /** Format: date-time */
             updatedAt: string | null;
         };
         BrandCardApprovalsWrite: {
-            approved: ("classic" | "soft" | "minimal" | "illustrated" | "artist" | "portrait" | "pop" | "journey" | "tangerine" | "mosaic" | "abstract" | "confetti" | "rosette" | "modern" | "cuddle" | "atelier" | "ribbon" | "pebble" | "pawpath" | "window" | "sunrise" | "scallop" | "postage" | "keepsake" | "brushwork" | "bubblebath" | "nightlight" | "quilt" | "playdate" | "halo" | "wavelet" | "monogram" | "terrace" | "bowtie" | "pocket" | "gingham" | "sketchbook" | "sweetheart" | "oval" | "terrazzo" | "spotlight" | "gallery" | "honey" | "companion" | "groomer" | "feline" | "comfort" | "carousel" | "folded" | "cloudnine")[];
+            approved: ("classic" | "soft" | "minimal" | "illustrated" | "artist" | "portrait" | "pop" | "journey" | "tangerine" | "mosaic" | "abstract" | "confetti" | "rosette" | "modern" | "cuddle" | "atelier" | "ribbon" | "pebble" | "pawpath" | "window" | "sunrise" | "scallop" | "postage" | "keepsake" | "brushwork" | "bubblebath" | "nightlight" | "quilt" | "playdate" | "halo" | "wavelet" | "monogram" | "terrace" | "bowtie" | "pocket" | "gingham" | "sketchbook" | "sweetheart" | "oval" | "terrazzo" | "spotlight" | "gallery" | "honey" | "companion" | "groomer" | "feline" | "comfort" | "carousel" | "folded" | "cloudnine" | "pawparty")[];
             version: number;
             /** Format: uuid */
             operationId: string;

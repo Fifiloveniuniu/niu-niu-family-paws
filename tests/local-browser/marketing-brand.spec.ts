@@ -216,3 +216,40 @@ test('quote typography is documented in every language without crowding the guid
     }
   }
 });
+
+test('Paw Party keeps text, artwork and QR fully inside both faces in all six languages', async ({
+  page,
+}) => {
+  test.setTimeout(120_000);
+  await sign(page);
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  for (const lang of ['en', 'zh', 'es', 'tl', 'vi', 'ko']) {
+    await page.goto('/app/branding/cards/pawparty/?lang=' + lang);
+    const card = page.locator('[data-card-design="pawparty"]');
+    await expect(card.locator('svg').first()).toBeVisible();
+    await page.evaluate(() => document.fonts.ready);
+    const bounds = await card.locator('svg').evaluateAll((nodes) =>
+      nodes.flatMap((svg) =>
+        [...svg.querySelectorAll('text,image')].map((node) => {
+          const r = (node as SVGGraphicsElement).getBBox();
+          return {
+            text: node.textContent,
+            x: r.x,
+            y: r.y,
+            right: r.x + r.width,
+            bottom: r.y + r.height,
+          };
+        }),
+      ),
+    );
+    for (const item of bounds) {
+      expect(item.x, lang + ': ' + item.text).toBeGreaterThanOrEqual(10);
+      expect(item.y, lang + ': ' + item.text).toBeGreaterThanOrEqual(10);
+      expect(item.right, lang + ': ' + item.text).toBeLessThanOrEqual(1040);
+      expect(item.bottom, lang + ': ' + item.text).toBeLessThanOrEqual(590);
+    }
+    await card.screenshot({
+      path: `docs/review/marketing-system/pawparty-${lang}-print-review.png`,
+    });
+  }
+});

@@ -220,7 +220,7 @@ test('clean QR remains readable under reduced size, desaturation and mild blur',
 });
 
 test('the fifty-card collection preserves the original fourteen and uses original local campaign artwork', async () => {
-  assert.equal(cardStyles.length, 50);
+  assert.equal(cardStyles.length, 51);
   assert.deepEqual(cardStyles.slice(0, 14), [
     'classic',
     'soft',
@@ -245,7 +245,7 @@ test('the fifty-card collection preserves the original fourteen and uses origina
   }
   const { cardDesigns } = await import('../packages/brand/card-designs.mjs');
   const signatures = cardStyles.map((id) => JSON.stringify(cardDesigns[id]));
-  assert.equal(new Set(signatures).size, 50);
+  assert.equal(new Set(signatures).size, 51);
   const rendered = await businessCardAssets(undefined, 'zh', 'cuddle');
   assert.ok(rendered['front.svg'].includes('data-card-illustration="carePets"'));
   assert.ok(!/href="\//.test(rendered['front.svg']), 'Editable export must embed its illustration');
