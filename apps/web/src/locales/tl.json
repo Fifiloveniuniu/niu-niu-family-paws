@@ -183,7 +183,7 @@
   "ui.publicPrices.packages": "Mga boarding-day na package",
   "ui.publicPrices.other": "Iba pang mga naka-configure na serbisyo",
   "ui.publicPrices.service": "Serbisyo / kategorya",
-  "ui.publicPrices.daily": "USD bawat araw",
+  "ui.publicPrices.daily": "bawat araw",
   "ui.publicPrices.price": "Presyo",
   "ui.publicPrices.savings": "Pagtitipid (USD / %)",
   "ui.publicPrices.addon": "Add-on",
