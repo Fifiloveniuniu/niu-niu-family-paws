@@ -355,20 +355,31 @@ test('administrator can configure estimate tax without writing business data dur
   await page.goto('/app/pricing/?lang=en');
   await page.getByRole('button', { name: 'Holidays & tax', exact: true }).click();
   const dialog = page.locator('dialog');
-  await expect(dialog.locator('.holiday-country-group')).toHaveCount(6);
-  for (const country of ['United States', 'China', 'India', 'South Korea', 'Vietnam', 'Mexico'])
+  const calendar = dialog.getByRole('combobox', { name: 'Holiday calendar', exact: true });
+  await expect(dialog.locator('.holiday-country-group')).toHaveCount(1);
+  for (const country of ['United States', 'China', 'India', 'South Korea', 'Vietnam', 'Mexico']) {
+    await calendar.click();
+    await page.getByRole('option', { name: country, exact: true }).click();
     await expect(dialog.getByRole('region', { name: country, exact: true })).toBeVisible();
-  await mkdir('docs/review/six-country-holidays', { recursive: true });
+  }
+  await mkdir('docs/review/holiday-calendar-dropdown', { recursive: true });
   await page.setViewportSize({ width: 1440, height: 900 });
-  await page.screenshot({ path: 'docs/review/six-country-holidays/desktop.png' });
+  await page.screenshot({ path: 'docs/review/holiday-calendar-dropdown/desktop.png' });
   await page.setViewportSize({ width: 390, height: 844 });
-  await dialog.getByRole('region', { name: 'Mexico', exact: true }).scrollIntoViewIfNeeded();
-  await page.screenshot({ path: 'docs/review/six-country-holidays/phone.png' });
+  await calendar.scrollIntoViewIfNeeded();
+  await page.screenshot({ path: 'docs/review/holiday-calendar-dropdown/phone.png' });
   await page.setViewportSize({ width: 1440, height: 900 });
   await dialog
     .getByRole('region', { name: 'Mexico', exact: true })
     .getByRole('checkbox', { name: 'Constitution Day (Mexico) 2026-02-05', exact: true })
     .check();
+  await calendar.click();
+  await page.getByRole('option', { name: 'United States', exact: true }).click();
+  await calendar.click();
+  await page.getByRole('option', { name: 'Mexico', exact: true }).click();
+  await expect(
+    dialog.getByRole('checkbox', { name: 'Constitution Day (Mexico) 2026-02-05', exact: true }),
+  ).toBeChecked();
   await dialog.getByRole('checkbox', { name: 'The tax policy is confirmed', exact: true }).check();
   await dialog.getByLabel('Tax rate (%)', { exact: true }).fill('9.375');
   await dialog.locator('.estimate-tax-settings fieldset input[type=checkbox]').first().check();
