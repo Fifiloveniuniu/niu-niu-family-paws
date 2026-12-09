@@ -580,41 +580,13 @@ export function RefundArtwork({ percent }: { percent: 100 | 50 | 0 }) {
 }
 
 export function PackageArtwork() {
-  const c = tokens.colors;
-  const stroke = tokens.geometry.illustrationStrokeWidth;
   return (
-    <svg className="package-artwork" viewBox="0 0 160 120" aria-hidden="true" focusable="false">
-      <rect
-        x="24"
-        y="29"
-        width="112"
-        height="78"
-        rx="14"
-        fill={c.cream}
-        stroke={c.primary}
-        strokeWidth={stroke}
-        vectorEffect="non-scaling-stroke"
-      />
-      <path
-        d="M24 43q0-14 14-14h84q14 0 14 14v9H24Z"
-        fill={c.mint}
-        stroke={c.primary}
-        strokeWidth={stroke}
-        vectorEffect="non-scaling-stroke"
-      />
-      <rect x="42" y="19" width="7" height="21" rx="3" fill={c.primary} />
-      <rect x="111" y="19" width="7" height="21" rx="3" fill={c.primary} />
-      {[51, 80, 109].map((x, index) => (
-        <g key={x}>
-          <circle cx={x} cy="77" r="15" fill={[c.sky, c.roseMist, c.butter][index]} />
-          <circle cx={x - 5} cy="74" r="2" fill={c.primary} />
-          <circle cx={x + 1} cy="70" r="2" fill={c.primary} />
-          <circle cx={x + 7} cy="74" r="2" fill={c.primary} />
-          <path d={`M${x - 5} 84q5-10 10 0 1 3-3 2l-2-1-2 1q-4 1-3-2Z`} fill={c.primary} />
-        </g>
-      ))}
-      <path d="m133 15 3 7 7 3-7 3-3 7-3-7-7-3 7-3Z" fill={c.sunshine} />
-    </svg>
+    <img
+      className="package-artwork"
+      src="/images/marketing/illustrations/carePets.webp"
+      alt=""
+      aria-hidden="true"
+    />
   );
 }
 
