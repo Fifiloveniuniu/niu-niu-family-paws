@@ -49,7 +49,18 @@ export function CalendarAxis({
             through,
           );
           const dateKey = zonedValue(tick.at, zone).slice(0, 10);
-          const holiday = view !== 'year' && holidays.includes(dateKey);
+          const holidayDates =
+            view === 'year'
+              ? holidays.filter((day) => day.startsWith(dateKey.slice(0, 7)))
+              : holidays.includes(dateKey)
+                ? [dateKey]
+                : [];
+          const holiday = holidayDates.length > 0;
+          const dateTitle = new Intl.DateTimeFormat(locale, {
+            timeZone: zone,
+            dateStyle: 'full',
+            ...(view === 'day' ? { timeStyle: 'short' as const } : {}),
+          }).format(date);
           return (
             <div
               key={tick.key}
@@ -58,11 +69,11 @@ export function CalendarAxis({
               data-today={dateKey === today}
               data-holiday={holiday}
               style={{ left: `${left}%`, width: `${right - left}%` }}
-              title={new Intl.DateTimeFormat(locale, {
-                timeZone: zone,
-                dateStyle: 'full',
-                ...(view === 'day' ? { timeStyle: 'short' as const } : {}),
-              }).format(date)}
+              title={
+                holiday
+                  ? `${dateTitle}\n${uiText('ui.calendarAnnotations.holiday')}: ${holidayDates.join(', ')}`
+                  : dateTitle
+              }
             >
               <span>
                 {new Intl.DateTimeFormat(locale, {
@@ -78,6 +89,7 @@ export function CalendarAxis({
               {holiday && (
                 <small className="calendar-holiday">
                   {uiText('ui.calendarAnnotations.holiday')}
+                  {view === 'year' ? ` · ${holidayDates.length}` : ''}
                 </small>
               )}
               {view !== 'day' && view !== 'year' && (
