@@ -1877,6 +1877,11 @@ test('package section presents empty and published offers clearly', async ({ pag
     await expect(packages.locator('.package-offer-card')).toHaveCount(1);
     await expect(packages.locator('.package-day-count')).toHaveText('30 boarding days');
     await expect(packages.locator('.package-offer-price')).toHaveText('$600.00');
+    const sectionBox = (await packages.boundingBox())!;
+    const cardBox = (await packages.locator('.package-offer-card').boundingBox())!;
+    expect(
+      Math.abs(cardBox.x + cardBox.width / 2 - (sectionBox.x + sectionBox.width / 2)),
+    ).toBeLessThan(2);
     await expect(packages.locator('.package-purchase-status')).toHaveText(
       'Online purchase is not available yet.',
     );

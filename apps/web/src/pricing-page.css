@@ -58,9 +58,13 @@
   margin-bottom: 20px;
 }
 .marketing-site.public-page .pricing-page .package-offer-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: 20px;
+}
+.marketing-site.public-page .pricing-page .package-offer-grid .package-offer-card {
+  width: min(100%, 390px);
 }
 .marketing-site.public-page .pricing-page .package-offer-card,
 .marketing-site.public-page .pricing-page .package-empty-state {
@@ -110,6 +114,8 @@
 .marketing-site.public-page .pricing-page .package-empty-state {
   display: flex;
   align-items: center;
+  justify-content: center;
+  text-align: center;
   gap: 28px;
 }
 .marketing-site.public-page .pricing-page .package-empty-state p {
@@ -241,12 +247,8 @@
   line-height: 1.7;
 }
 @media (max-width: 760px) {
-  .marketing-site.public-page .pricing-page .package-offer-grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
   .marketing-site.public-page .pricing-page .package-empty-state {
     flex-direction: column;
-    align-items: flex-start;
     gap: 12px;
   }
   .marketing-site.public-page .pricing-page .public-source-prices {
