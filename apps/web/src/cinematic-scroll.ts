@@ -297,7 +297,7 @@ export function installCinematicStory(story: HTMLElement) {
       if (index === 0) {
         // Finish the twenty-beat grooming gesture while the full scene is visible.
         const heroFrame = Math.round(clamp(distance / 0.27) * 19);
-        const departure = ease(clamp((distance - 0.3) / 0.35));
+        const departure = ease(clamp((distance - 0.28) / 0.1));
         panel.style.setProperty('--hero-frame', String(heroFrame));
         panel.style.setProperty('--hero-hold-offset', `${-shift}px`);
         panel.style.setProperty('--hero-departure', String(departure));

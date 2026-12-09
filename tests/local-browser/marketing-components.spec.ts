@@ -219,7 +219,8 @@ test('the grooming gesture finishes in view before its chapter departs', async (
       .poll(() =>
         page.locator('.hero-world').evaluate((world) => Number(getComputedStyle(world).opacity)),
       )
-      .toBeLessThan(0.8);
+      .toBe(0);
+    await expect(page.locator('.home-story')).toHaveAttribute('data-active-chapter', '0');
     const fading = await page.locator('.hero-world').boundingBox();
     expect(Math.abs(fading!.y - held!.y)).toBeLessThan(2);
     await page.evaluate(() => scrollTo(0, 660));
