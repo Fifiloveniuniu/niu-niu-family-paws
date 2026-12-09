@@ -68,9 +68,7 @@
 }
 .marketing-site.public-page .pricing-page .package-offer-card,
 .marketing-site.public-page .pricing-page .package-empty-state {
-  border: 1px solid var(--marketing-border);
-  border-radius: 24px;
-  background: var(--marketing-creamPrint);
+  background: transparent;
   padding: 28px;
 }
 .marketing-site.public-page .pricing-page .package-offer-card {
@@ -79,8 +77,9 @@
   align-items: flex-start;
 }
 .marketing-site.public-page .pricing-page .package-artwork {
-  width: 128px;
-  height: 96px;
+  width: 180px;
+  height: 140px;
+  object-fit: contain;
   flex: none;
 }
 .marketing-site.public-page .pricing-page .package-day-count {
