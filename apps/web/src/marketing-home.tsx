@@ -8,7 +8,7 @@ import './cinematic-story.css';
 import HomeIllustration from './home-illustration';
 import StoryLandscape, { CareSymbol } from './story-landscape';
 import { PetPortrait } from './marketing-sections';
-import { GardenArch, GardenBlossom, GardenFlower, GardenTrail } from './garden-art';
+import { GardenArch, GardenBlossom, GardenTrail } from './garden-art';
 
 export default function MarketingHome() {
   const { t, i18n } = useTranslation();
@@ -214,7 +214,7 @@ export default function MarketingHome() {
           aria-labelledby="home-questions-title"
         >
           <div className="question-art" aria-hidden="true">
-            <GardenFlower />
+            <img src="/images/marketing/illustrations/rabbitCare.webp" alt="" />
           </div>
           <div data-scroll-object="rise">
             <p className="eyebrow">{t('homeQuestionsLabel')}</p>

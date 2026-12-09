@@ -1340,6 +1340,32 @@ body:has(.marketing-site) :is(.custom-select-options, .custom-date-options) {
 .marketing-site .home-story .hero-world .garden-leaves {
   opacity: 0.78;
 }
+.marketing-site .home-story .hero-world .garden-leaf {
+  width: 86px;
+  bottom: 6%;
+  opacity: 0.55;
+}
+.marketing-site .home-story .hero-world .leaf-left {
+  left: 2%;
+}
+.marketing-site .home-story .hero-world .leaf-right {
+  right: 1%;
+}
+.marketing-site .home-story .hero-world .hero-flower {
+  width: 66px;
+  opacity: 0.65;
+}
+.marketing-site .home-story .experience-vine {
+  width: 88px;
+  opacity: 0.2;
+}
+.marketing-site .home-story .question-art img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 20px;
+}
 .marketing-site .home-story .hero-world .world-spark {
   color: var(--marketing-primary);
 }
