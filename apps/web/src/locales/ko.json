@@ -167,7 +167,13 @@
     "손톱 잘리고 정리됨",
     "귀를 뽑아서 청소함"
   ],
-  "ui.publicPrices.includes.price4.jpg": ["욕조", "드라이", "탈피", "네일 트림", "귀 및 눈 청소"],
+  "ui.publicPrices.includes.price4.jpg": [
+    "욕조",
+    "드라이",
+    "탈피",
+    "네일 트림",
+    "귀 및 눈 청소"
+  ],
   "ui.pagination.pageSize": "페이지당 행 수",
   "ui.pagination.range": "페이지 {{page}} · {{first}}–{{last}} 표시됨",
   "ui.pagination.previous": "이전 페이지",
@@ -187,7 +193,7 @@
   "ui.pricingAdmin.categories": "가격 카테고리",
   "ui.pricingAdmin.add": "가격 추가",
   "ui.pricingAdmin.edit": "가격 수정",
-  "ui.pricingAdmin.holidays": "휴일 날짜 및 추가 요금",
+  "ui.pricingAdmin.holidays": "공휴일 및 세금",
   "ui.pricingAdmin.name": "이름 (영어)",
   "ui.pricingAdmin.nameZh": "이름(중국어 간체)",
   "ui.pricingAdmin.species": "애완동물 종류",
@@ -1935,5 +1941,16 @@
   "ui.analytics.signIns": "로그인 시작",
   "ui.analytics.downloads": "명함 다운로드",
   "ui.analytics.direct": "직접 / 내부",
-  "ui.analytics.other": "기타 유입"
+  "ui.analytics.other": "기타 유입",
+  "ui.estimateTax.settings": "견적 세금",
+  "ui.estimateTax.scope": "안내용 견적에만 적용됩니다. 활성화 전에 적용할 세금 정책을 확인하세요.",
+  "ui.estimateTax.confirmed": "세금 정책을 확인했습니다",
+  "ui.estimateTax.percent": "세율 (%)",
+  "ui.estimateTax.included": "표시된 가격에 세금 포함",
+  "ui.estimateTax.rounding": "세금 반올림 방식",
+  "ui.estimateTax.floor": "센트 단위로 내림",
+  "ui.estimateTax.nearest": "가장 가까운 센트로 반올림",
+  "ui.estimateTax.taxable": "과세 대상 가격",
+  "ui.estimateTax.selectRates": "확인된 세금 정책이 적용되는 가격만 선택하세요.",
+  "ui.estimateTax.locationRate": "확인된 ZIP/위치 세율 사용(캘리포니아만)"
 }

@@ -28,6 +28,20 @@ export interface PricingStore {
 }
 export function validatePricing(input: Write) {
   const ids = new Set<string>();
+  if (input.estimateTax) {
+    const tax = input.estimateTax;
+    if (
+      !Number.isFinite(tax.percent) ||
+      tax.percent < 0 ||
+      tax.percent > 100 ||
+      Math.abs(tax.percent * 1000 - Math.round(tax.percent * 1000)) > 1e-7 ||
+      typeof tax.included !== 'boolean' ||
+      !['floor', 'nearest'].includes(tax.rounding) ||
+      new Set(tax.taxableRateIds).size !== tax.taxableRateIds.length ||
+      tax.taxableRateIds.some((id) => !input.rates.some((rate) => rate.id === id))
+    )
+      throw new PetInvalid();
+  }
   for (const rate of input.rates) {
     if (
       ids.has(rate.id) ||
@@ -116,7 +130,13 @@ export function pricingStore(db: Firestore): PricingStore {
         // Preserve referenced historical rows: archive instead of erasing them from configuration.
         if (previous.rates.some((rate) => !input.rates.some((next) => next.id === rate.id)))
           throw new PetInvalid();
-        const next = { ...fields, version: input.version + 1, updatedAt: new Date().toISOString() };
+        const next = {
+          ...fields,
+          estimateTax:
+            input.estimateTax === undefined ? (previous.estimateTax ?? null) : input.estimateTax,
+          version: input.version + 1,
+          updatedAt: new Date().toISOString(),
+        };
         tx.set(ref, next);
         tx.create(ref.collection('history').doc(String(next.version)), {
           actor,

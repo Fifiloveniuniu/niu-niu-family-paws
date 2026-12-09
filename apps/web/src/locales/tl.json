@@ -193,7 +193,7 @@
   "ui.pricingAdmin.categories": "Mga kategorya ng pagpepresyo",
   "ui.pricingAdmin.add": "Magdagdag ng presyo",
   "ui.pricingAdmin.edit": "I-edit ang presyo",
-  "ui.pricingAdmin.holidays": "Mga petsa ng bakasyon at dagdag na bayad",
+  "ui.pricingAdmin.holidays": "Mga holiday at buwis",
   "ui.pricingAdmin.name": "Pangalan (Ingles)",
   "ui.pricingAdmin.nameZh": "Pangalan (Simplified Chinese)",
   "ui.pricingAdmin.species": "Uri ng alagang hayop",
@@ -1941,5 +1941,16 @@
   "ui.analytics.signIns": "Sinimulang pag-sign in",
   "ui.analytics.downloads": "Download ng card",
   "ui.analytics.direct": "Direkta / panloob",
-  "ui.analytics.other": "Ibang pinagmulan"
+  "ui.analytics.other": "Ibang pinagmulan",
+  "ui.estimateTax.settings": "Buwis sa pagtatantya",
+  "ui.estimateTax.scope": "Para lamang sa pagtatantya. Kumpirmahin ang patakaran sa buwis bago paganahin.",
+  "ui.estimateTax.confirmed": "Nakumpirma ang patakaran sa buwis",
+  "ui.estimateTax.percent": "Rate ng buwis (%)",
+  "ui.estimateTax.included": "Kasama ang buwis sa mga presyo",
+  "ui.estimateTax.rounding": "Pag-round ng buwis",
+  "ui.estimateTax.floor": "I-round pababa sa sentimo",
+  "ui.estimateTax.nearest": "I-round sa pinakamalapit na sentimo",
+  "ui.estimateTax.taxable": "Mga presyong may buwis",
+  "ui.estimateTax.selectRates": "Piliin lamang ang mga presyong sakop ng nakumpirmang patakaran sa buwis.",
+  "ui.estimateTax.locationRate": "Gamitin ang beripikadong ZIP/lokasyon rate (California lamang)"
 }
