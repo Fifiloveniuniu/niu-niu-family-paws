@@ -719,42 +719,80 @@ export function CareInclusionArtwork({
   kind: 'bath' | 'brush' | 'nails' | 'ears' | 'paws' | 'haircut' | 'dry' | 'deshed' | 'eyes';
 }) {
   const c = tokens.colors;
+  const backdrop = {
+    bath: c.sky,
+    brush: c.butter,
+    nails: c.mint,
+    ears: c.roseMist,
+    paws: c.peach,
+    haircut: c.lavender,
+    dry: c.butter,
+    deshed: c.mint,
+    eyes: c.sky,
+  }[kind];
   return (
     <svg
       className="care-inclusion-artwork"
       data-care-kind={kind}
-      viewBox="0 0 64 64"
+      viewBox="0 0 160 120"
       aria-hidden="true"
       focusable="false"
     >
-      <circle cx="32" cy="32" r="29" fill={c.roseMist} />
-      <g fill="none" stroke={c.cocoa} strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+      <ellipse cx="80" cy="106" rx="59" ry="8" fill={c.sky} />
+      <rect
+        x="20"
+        y="88"
+        width="120"
+        height="15"
+        rx="7"
+        fill={backdrop}
+        stroke={c.primary}
+        strokeWidth={tokens.geometry.illustrationStrokeWidth}
+        vectorEffect="non-scaling-stroke"
+      />
+      <circle cx="31" cy="28" r="6" fill={c.mint} />
+      <path d="m128 18 3 7 7 3-7 3-3 7-3-7-7-3 7-3Z" fill={c.sunshine} />
+      <g transform="translate(127 65) scale(.45)" fill={c.coral}>
+        <ellipse cx="-13" cy="-7" rx="4" ry="5" />
+        <ellipse cx="-4" cy="-13" rx="4" ry="5" />
+        <ellipse cx="6" cy="-13" rx="4" ry="5" />
+        <ellipse cx="15" cy="-6" rx="4" ry="5" />
+        <path d="M-12 8Q1-12 14 8q4 10-8 6l-5-2-5 2q-12 4-8-6Z" />
+      </g>
+      <g
+        transform="translate(35 8) scale(1.4)"
+        fill="none"
+        stroke={c.primary}
+        strokeWidth="2.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      >
         {kind === 'bath' && (
           <>
-            <path d="M12 34h40l-4 14a9 9 0 0 1-9 7H25a9 9 0 0 1-9-7Z" fill={c.white} />
+            <path d="M12 34h40l-4 14a9 9 0 0 1-9 7H25a9 9 0 0 1-9-7Z" fill={c.cream} />
             <path d="M18 34V20a8 8 0 0 1 16 0v4" />
-            <circle cx="41" cy="18" r="4" />
-            <circle cx="49" cy="25" r="2" />
+            <circle cx="41" cy="18" r="4" fill={c.white} />
+            <circle cx="49" cy="25" r="2" fill={c.white} />
           </>
         )}
         {kind === 'brush' && (
           <>
-            <rect x="25" y="8" width="14" height="28" rx="6" fill={c.white} />
+            <rect x="25" y="8" width="14" height="28" rx="6" fill={c.coral} />
             <path d="M32 36v19M24 22h-8m8 7h-8m32-7h-8m8 7h-8" />
           </>
         )}
         {kind === 'nails' && (
           <>
             <path d="M17 18c7 0 7 9 15 14 8-5 8-14 15-14M32 32v20M16 18l8 20m24-20-8 20" />
-            <circle cx="16" cy="14" r="5" fill={c.white} />
-            <circle cx="48" cy="14" r="5" fill={c.white} />
+            <circle cx="16" cy="14" r="5" fill={c.coral} />
+            <circle cx="48" cy="14" r="5" fill={c.coral} />
           </>
         )}
         {kind === 'ears' && (
           <>
             <path
               d="M13 14q-6 24 13 30V24q-4-9-13-10Zm38 0q6 24-13 30V24q4-9 13-10Z"
-              fill={c.white}
+              fill={c.peach}
             />
             <path d="M25 46q7 7 14 0" />
           </>
@@ -762,35 +800,36 @@ export function CareInclusionArtwork({
         {kind === 'paws' && (
           <>
             <path d="M17 43q1-8 7-7l8-7 8 7q6-1 7 7 0 8-8 8H25q-8 0-8-8Z" fill={c.white} />
-            <circle cx="19" cy="25" r="4" />
-            <circle cx="28" cy="18" r="4" />
-            <circle cx="38" cy="18" r="4" />
-            <circle cx="47" cy="25" r="4" />
+            <circle cx="19" cy="25" r="4" fill={c.coral} />
+            <circle cx="28" cy="18" r="4" fill={c.coral} />
+            <circle cx="38" cy="18" r="4" fill={c.coral} />
+            <circle cx="47" cy="25" r="4" fill={c.coral} />
           </>
         )}
         {kind === 'haircut' && (
           <>
             <path d="m15 13 34 38m0-38L15 51" />
-            <circle cx="15" cy="12" r="6" fill={c.white} />
-            <circle cx="49" cy="12" r="6" fill={c.white} />
+            <circle cx="15" cy="12" r="6" fill={c.coral} />
+            <circle cx="49" cy="12" r="6" fill={c.butter} />
           </>
         )}
         {kind === 'dry' && (
           <>
-            <rect x="11" y="20" width="30" height="19" rx="5" fill={c.white} />
+            <rect x="11" y="20" width="30" height="19" rx="5" fill={c.sky} />
             <path d="M41 25h10v9H41M22 39v13h10V39m17 5q5-3 0-6m-31-4h12" />
           </>
         )}
         {kind === 'deshed' && (
           <>
+            <rect x="10" y="9" width="44" height="43" rx="10" fill={c.cream} stroke="none" />
             <path d="M14 19q18-11 36 0M14 30q18-11 36 0M14 41q18-11 36 0M21 12v38m11-38v38m11-38v38" />
           </>
         )}
         {kind === 'eyes' && (
           <>
-            <path d="M9 33q23-25 46 0-23 25-46 0Z" fill={c.white} />
-            <circle cx="32" cy="33" r="8" />
-            <circle cx="32" cy="33" r="2" fill={c.cocoa} />
+            <path d="M9 33q23-25 46 0-23 25-46 0Z" fill={c.cream} />
+            <circle cx="32" cy="33" r="8" fill={c.coral} />
+            <circle cx="32" cy="33" r="2" fill={c.primary} />
           </>
         )}
       </g>

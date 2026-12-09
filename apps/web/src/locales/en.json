@@ -187,7 +187,7 @@
   "ui.publicPrices.interpolation": "Rates vary within each weight band. Shared boundaries use the higher band; other weights need a quote.",
   "ui.publicPrices.holiday": "Holiday dates add {{percent}}%, paid separately by card. In-app card payment is not available yet.",
   "ui.publicPrices.eligibility": "Holiday stays may require a package. Please confirm with us.",
-  "ui.publicPrices.includedIn": "Included in {{service}}",
+  "ui.publicPrices.includedIn": "Included",
   "ui.publicPrices.includes.price2.jpg": [
     "Bath with oatmeal shampoo",
     "Brush-out",

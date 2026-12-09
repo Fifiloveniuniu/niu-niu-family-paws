@@ -1759,7 +1759,14 @@ test('grooming care inclusions are visible as illustrated cards', async ({ page 
       const section = page.locator(`.public-price-group[data-price-group="${group}"]`);
       await expect(section.locator('.price-inclusion-grid article')).toHaveCount(5);
       await expect(section.locator('.care-inclusion-artwork')).toHaveCount(5);
-      await expect(section.locator('.price-inclusions h3')).toContainText('Included in');
+      await expect(section.locator('.price-inclusions h3')).toHaveText('Included');
+      await expect(section.locator('.care-inclusion-artwork').first()).toHaveAttribute(
+        'viewBox',
+        '0 0 160 120',
+      );
+      await section.screenshot({
+        path: `docs/review/pricing-inclusion-artwork/${group}-${width}.png`,
+      });
     }
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(
       true,

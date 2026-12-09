@@ -187,7 +187,7 @@
   "ui.publicPrices.interpolation": "체중 구간 안에서 요금이 비례 계산됩니다. 경계 체중은 상위 구간을 적용하며, 그 외 체중은 문의해 주세요.",
   "ui.publicPrices.holiday": "지정 휴일은 {{percent}}%가 추가되며 카드로 별도 결제합니다. 앱 내 카드 결제는 아직 지원되지 않습니다.",
   "ui.publicPrices.eligibility": "휴일 숙박은 패키지가 필요할 수 있습니다. 문의해 주세요.",
-  "ui.publicPrices.includedIn": "{{service}}에 포함",
+  "ui.publicPrices.includedIn": "포함 항목",
   "ui.publicPrices.includes.price2.jpg": [
     "오트밀 샴푸가 포함된 목욕",
     "브러시아웃",
