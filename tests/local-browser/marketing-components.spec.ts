@@ -1656,3 +1656,37 @@ test('estimate labels activate custom dropdowns with visual text choices', async
     await page.keyboard.press('Escape');
   }
 });
+
+test('navbar tabs use filled icons for active, hover and keyboard focus without shifting', async ({
+  page,
+}) => {
+  for (const width of [1440, 390]) {
+    await page.setViewportSize({ width, height: 950 });
+    for (const route of ['home', 'services', 'pricing', 'spaces', 'about', 'faqs', 'contact']) {
+      await page.goto(`/${route}/?lang=en`);
+      if (width === 390) await page.locator('.marketing-menu-toggle').click();
+      const active = page.locator('.marketing-header nav a[aria-current=page]');
+      await expect(active.locator('.nav-icon-filled')).toHaveCSS('opacity', '1');
+      await expect(active.locator('.nav-icon-outline')).toHaveCSS('opacity', '0');
+      const other = page
+        .locator(
+          '.marketing-header nav > a:not([aria-current]), .marketing-header nav > .nav-dropdown > a:not([aria-current])',
+        )
+        .first();
+      const icon = other.locator('.nav-icon');
+      const before = await icon.boundingBox();
+      if (width === 1440) {
+        await other.hover();
+        await expect(other.locator('.nav-icon-filled')).toHaveCSS('opacity', '1');
+        await page.mouse.move(1, 1);
+      }
+      await other.focus();
+      await expect(other.locator('.nav-icon-filled')).toHaveCSS('opacity', '1');
+      const after = await icon.boundingBox();
+      expect(after!.width).toBe(before!.width);
+      expect(after!.height).toBe(before!.height);
+      await page.locator('.marketing-header .brand').focus();
+      await expect(other.locator('.nav-icon-filled')).toHaveCSS('opacity', '0');
+    }
+  }
+});

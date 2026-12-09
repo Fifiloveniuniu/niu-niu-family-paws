@@ -21,7 +21,20 @@ export const navIcons: Record<string, string> = {
   contact: 'M3 5h18v14H3ZM3 5l9 8 9-8',
 };
 
-export function NavIcon({ kind }: { kind: string }) {
+/** Filled silhouettes preserve the same subjects and clear interior cutouts. */
+export const filledNavIcons: Record<string, string> = {
+  home: 'M2 10 12 2l10 8v2h-3v10h-5v-7h-4v7H5V12H2Z',
+  services:
+    'M12 22c-6 0-9-3-7-6l4-5c2-2 4-2 6 0l4 5c2 3-1 6-7 6ZM5 4a2 3 0 1 0 0 6 2 3 0 1 0 0-6ZM11 1a2 3 0 1 0 0 6 2 3 0 1 0 0-6ZM18 3a2 3 0 1 0 0 6 2 3 0 1 0 0-6ZM21 9a1.5 3 0 1 0 0 6 1.5 3 0 1 0 0-6Z',
+  spaces: 'M3 22V6l9-4 9 4v16ZM7 8v4h3V8Zm7 0v4h3V8Zm-4 8v6h4v-6Z',
+  about:
+    'M13 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM2 22v-3a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v3Zm15-10a5 5 0 0 0 0-10v3a2 2 0 0 1 0 4Zm1 10v-3q0-3-2-5h2a4 4 0 0 1 4 4v4Z',
+  pricing: 'M2 2h11l10 10-11 11L2 13ZM9 7a2 2 0 1 0-4 0 2 2 0 0 0 4 0Z',
+  faqs: 'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0ZM8 8h2c0-3 4-3 4-1 0 2-3 2-3 6h2c0-3 3-3 3-6 0-5-8-5-8 1Zm5 9a1 1 0 1 0-2 0 1 1 0 0 0 2 0Z',
+  contact: 'M2 4h20v16H2Zm2 3 8 7 8-7-1-1-7 6-7-6Z',
+};
+
+export function NavIcon({ kind, filled = false }: { kind: string; filled?: boolean }) {
   return (
     <svg
       className="nav-icon"
@@ -33,7 +46,18 @@ export function NavIcon({ kind }: { kind: string }) {
       strokeLinecap="round"
       strokeLinejoin="round"
     >
-      <path d={navIcons[kind]} />
+      <g className="nav-icon-outline" opacity={filled ? 0 : 1}>
+        <path d={navIcons[kind]} />
+      </g>
+      <g
+        className="nav-icon-filled"
+        opacity={filled ? 1 : 0}
+        fill="currentColor"
+        fillRule="evenodd"
+        stroke="none"
+      >
+        <path d={filledNavIcons[kind]} />
+      </g>
     </svg>
   );
 }

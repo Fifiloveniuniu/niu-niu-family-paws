@@ -131,4 +131,8 @@ export const marketingArtwork: { id: string; node: ReactNode }[] = [
     id: 'navigation-' + kind,
     node: createElement(NavIcon, { kind }),
   })),
+  ...Object.keys(navIcons).map((kind) => ({
+    id: 'navigation-' + kind + '-filled',
+    node: createElement(NavIcon, { kind, filled: true }),
+  })),
 ];

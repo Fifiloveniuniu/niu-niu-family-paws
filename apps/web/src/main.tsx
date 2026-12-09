@@ -45,6 +45,7 @@ import './marketing-consistency.css';
 import './marketing-refinement.css';
 import './pricing-page.css';
 import './marketing-page-heading.css';
+import './marketing-navigation-icons.css';
 import './marketing-error-page.css';
 import './material-theme.css';
 import './theme-presets.css';
