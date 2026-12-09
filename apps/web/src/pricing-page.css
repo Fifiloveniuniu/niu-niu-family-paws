@@ -74,8 +74,8 @@
   margin: 0;
 }
 .marketing-site.public-page .pricing-page .public-source-prices > section > h2 {
-  justify-content: flex-start;
-  text-align: left;
+  justify-content: center;
+  text-align: center;
   font-size: clamp(26px, 3vw, 32px);
   gap: 12px;
   margin-bottom: 20px;
