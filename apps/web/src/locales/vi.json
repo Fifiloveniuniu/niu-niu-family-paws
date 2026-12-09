@@ -187,6 +187,7 @@
   "ui.publicPrices.interpolation": "Giá thay đổi theo cân nặng trong từng khoảng. Tại ranh giới áp dụng mức cao hơn; cân nặng khác cần báo giá.",
   "ui.publicPrices.holiday": "Ngày lễ phụ thu {{percent}}%, thanh toán riêng bằng thẻ. Chưa hỗ trợ trả thẻ trong ứng dụng.",
   "ui.publicPrices.eligibility": "Lưu trú ngày lễ có thể cần gói. Vui lòng xác nhận với chúng tôi.",
+  "ui.publicPrices.includedIn": "Bao gồm trong {{service}}",
   "ui.publicPrices.includes.price2.jpg": [
     "Tắm bằng dầu gội yến mạch",
     "Đánh bóng",

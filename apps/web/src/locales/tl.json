@@ -187,6 +187,7 @@
   "ui.publicPrices.interpolation": "Nagbabago ang presyo ayon sa timbang. Sa hangganan, mas mataas na kategorya ang gamit; humingi ng quote para sa ibang timbang.",
   "ui.publicPrices.holiday": "May dagdag na {{percent}}% sa holiday, hiwalay na bayad sa card. Hindi pa puwede ang card payment sa app.",
   "ui.publicPrices.eligibility": "Maaaring kailangan ng package sa holiday. Kumpirmahin sa amin.",
+  "ui.publicPrices.includedIn": "Kasama sa {{service}}",
   "ui.publicPrices.includes.price2.jpg": [
     "Paliguan gamit ang oatmeal shampoo",
     "Brush-out",

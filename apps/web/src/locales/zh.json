@@ -187,6 +187,7 @@
   "ui.publicPrices.interpolation": "价格随体重档位内的体重变化；交界处按较高档计费，其他体重请询价。",
   "ui.publicPrices.holiday": "假期加收 {{percent}}%，另以银行卡支付。应用内暂不支持银行卡付款。",
   "ui.publicPrices.eligibility": "假期入住可能需要套餐，请与我们确认。",
+  "ui.publicPrices.includedIn": "{{service}}包含",
   "ui.publicPrices.includes.price2.jpg": [
     "燕麦香波洗浴",
     "梳毛",
