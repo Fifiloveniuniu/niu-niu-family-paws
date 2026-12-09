@@ -1,0 +1,108 @@
+[
+  {
+    "id": "dog_cat_1",
+    "asset": "petsTogether",
+    "file": "dog_cat_1.jpg",
+    "collection": "night",
+    "captionKey": "ui.marketingPhotos.dog_cat_1",
+    "inset": true
+  },
+  {
+    "id": "dog_2",
+    "asset": "dog2",
+    "file": "dog_2.jpg",
+    "collection": "night",
+    "captionKey": "ui.marketingPhotos.dog_2"
+  },
+  {
+    "id": "cat_2",
+    "asset": "cat2",
+    "file": "cat_2.jpg",
+    "collection": "visit",
+    "captionKey": "ui.marketingPhotos.cat_2"
+  },
+  {
+    "id": "dog_walking_1",
+    "asset": "walking1",
+    "file": "dog_walking_1.jpg",
+    "collection": "walk",
+    "captionKey": "ui.marketingPhotos.dog_walking_1"
+  },
+  {
+    "id": "dog_walking_2",
+    "asset": "walking2",
+    "file": "dog_walking_2.jpg",
+    "collection": "walk",
+    "captionKey": "ui.marketingPhotos.dog_walking_2"
+  },
+  {
+    "id": "dog_5",
+    "asset": "dog5",
+    "file": "dog_5.jpg",
+    "collection": "walk",
+    "captionKey": "ui.marketingPhotos.dog_5"
+  },
+  {
+    "id": "dog_grooming_1",
+    "asset": "grooming",
+    "file": "dog_grooming_1.jpg",
+    "collection": "grooming",
+    "captionKey": "ui.marketingPhotos.dog_grooming_1"
+  },
+  {
+    "id": "cat_1",
+    "asset": "cat1",
+    "file": "cat_1.jpg",
+    "collection": "grooming",
+    "captionKey": "ui.marketingPhotos.cat_1"
+  },
+  {
+    "id": "dog_1",
+    "asset": "dog1",
+    "file": "dog_1.jpg",
+    "collection": "grooming",
+    "captionKey": "ui.marketingPhotos.dog_1"
+  },
+  {
+    "id": "dog_3",
+    "asset": "dog3",
+    "file": "dog_3.jpg",
+    "collection": "grooming",
+    "captionKey": "ui.marketingPhotos.dog_3"
+  },
+  {
+    "id": "dog_4",
+    "asset": "dog4",
+    "file": "dog_4.jpg",
+    "collection": "grooming",
+    "captionKey": "ui.marketingPhotos.dog_4"
+  },
+  {
+    "id": "cat_drying_1",
+    "asset": "washing",
+    "file": "cat_drying_1.jpg",
+    "collection": "grooming",
+    "captionKey": "ui.marketingPhotos.cat_drying_1"
+  },
+  {
+    "id": "grooming_store_1",
+    "asset": "groomingStore",
+    "file": "grooming_store_1.jpg",
+    "collection": "spaces",
+    "captionKey": "ui.marketingPhotos.grooming_store_1"
+  },
+  {
+    "id": "grooming_equipment_1",
+    "asset": "groomingEquipment",
+    "file": "grooming_equipment_1.jpg",
+    "collection": "spaces",
+    "captionKey": "ui.marketingPhotos.grooming_equipment_1"
+  },
+  {
+    "id": "owner_1",
+    "asset": "careAtWork",
+    "file": "owner_1.jpg",
+    "collection": "about",
+    "captionKey": "ui.marketingPhotos.owner_1"
+  }
+]

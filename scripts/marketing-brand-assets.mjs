@@ -44,6 +44,17 @@ for (const id of imageIds)
     .resize({ width: 960, height: 720, fit: 'inside', withoutEnlargement: true })
     .webp({ quality: 88, alphaQuality: 100 })
     .toFile('public/images/marketing/illustrations/' + id + '.webp');
+// Only the explicitly selected owner photos are published; do not glob future uploads.
+const ownerPhotos = JSON.parse(await readFile('packages/brand/owner-photos.json', 'utf8'));
+await mkdir('public/images/marketing/photos', { recursive: true });
+for (const photo of ownerPhotos) {
+  await sharp('public/images/marketing/' + photo.file)
+    .rotate()
+    .resize({ width: 1280, height: 1600, fit: 'inside', withoutEnlargement: true })
+    .webp({ quality: 84 })
+    .toFile('public/images/marketing/photos/' + photo.id + '.webp');
+}
+
 const tokens = JSON.parse(await readFile('packages/brand/marketing-tokens.json', 'utf8'));
 const vars = Object.entries(tokens.colors).map(
   ([name, value]) => `  --marketing-${name}: ${value};`,

@@ -1,4 +1,4 @@
-import business from './business-brand';
+import { servicePhotos } from './marketing-photos';
 import { useDialogState } from './dialog-routing';
 import { localeFor, localizedText, publicText, uiText } from './i18n.ts';
 import { marketingPreview } from './marketing-preview';
@@ -10,24 +10,25 @@ import {
   type PublicPhoto,
   type PublicStory,
 } from './public-marketing-content';
-const suppliedPhotos = [
-  {
-    src: business.graphics.grooming,
-    caption: localizedText('ui.marketingGalleries.atTheGroomingTable'),
-    alt: localizedText('ui.marketingGalleries.petGroomingAndCoatCare'),
-  },
-  {
-    src: business.graphics.washing,
-    caption: localizedText('ui.marketingGalleries.aLittleTimeForGentleCare'),
-    alt: localizedText('ui.marketingGalleries.aGentleWashAndCoatCare'),
-  },
-];
-export function PhotoGallery({ student = false }: { student?: boolean }) {
+const suppliedPhotos = servicePhotos('spaces');
+export function PhotoGallery({
+  student = false,
+  photos,
+  heading,
+  compact = false,
+  galleryId,
+}: {
+  student?: boolean;
+  photos?: PublicPhoto[];
+  heading?: string;
+  compact?: boolean;
+  galleryId?: string;
+}) {
   const { i18n } = useTranslation();
   const lang = i18n.language;
   const zh = lang === 'zh';
   const content = usePublicMarketingContent();
-  const actual = student ? content.studentPhotos : content.spacePhotos;
+  const actual = photos ?? (student ? content.studentPhotos : content.spacePhotos);
   const entries: (PublicPhoto & { credit?: string; url?: string; sample: boolean })[] =
     actual.length
       ? actual.map((photo) => ({ ...photo, sample: false }))
@@ -35,7 +36,7 @@ export function PhotoGallery({ student = false }: { student?: boolean }) {
         ? []
         : suppliedPhotos.map((photo) => ({ ...photo, sample: false }));
   const [selected, setSelected] = useDialogState<number | null>(
-    student ? 'student-photo' : 'photo',
+    galleryId ? 'photo-' + galleryId : student ? 'student-photo' : 'photo',
     null,
     {
       encode: (value) => (value === null ? null : String(value)),
@@ -53,17 +54,31 @@ export function PhotoGallery({ student = false }: { student?: boolean }) {
     setSelected(null);
   };
   return (
-    <section className="photo-gallery" aria-labelledby={title}>
-      <p className="eyebrow">{uiText('ui.marketingGalleries.aCloserLook')}</p>
-      <h2 id={title}>
-        {student
-          ? uiText('ui.marketingGalleries.aCraftWorthACloserLook')
-          : uiText('ui.marketingGalleries.theLittleDetailsOfCare')}
-      </h2>
+    <section
+      className={
+        'photo-gallery' +
+        (compact ? ' service-photo-gallery' : '') +
+        (!student ? ' owner-photo-gallery' : '')
+      }
+      data-photo-count={entries.length}
+      aria-labelledby={compact ? undefined : title}
+      aria-label={compact ? heading : undefined}
+    >
+      {!compact && (
+        <>
+          <p className="eyebrow">{uiText('ui.marketingGalleries.aCloserLook')}</p>
+          <h2 id={title}>
+            {heading ??
+              (student
+                ? uiText('ui.marketingGalleries.aCraftWorthACloserLook')
+                : uiText('ui.marketingGalleries.theLittleDetailsOfCare'))}
+          </h2>
+        </>
+      )}
       {student && !actual.length && (
         <p className="sample-explanation">{uiText('ui.marketingGalleries.studentPhotosPending')}</p>
       )}
-      <div className="photo-grid">
+      <div className="photo-grid" tabIndex={compact && entries.length > 2 ? 0 : undefined}>
         {entries.map((photo, index) => (
           <figure key={photo.src}>
             <button
@@ -79,6 +94,7 @@ export function PhotoGallery({ student = false }: { student?: boolean }) {
                 width="600"
                 height="700"
                 loading="lazy"
+                data-inset={photo.inset || undefined}
               />
               <span aria-hidden="true">↗</span>
             </button>
@@ -104,7 +120,9 @@ export function PhotoGallery({ student = false }: { student?: boolean }) {
           dismissOnBackdrop
         >
           <div>
-            <img src={entries[selected].src} alt={publicText(entries[selected].alt, lang)} />
+            <div className="photo-viewer-frame" data-inset={entries[selected].inset || undefined}>
+              <img src={entries[selected].src} alt={publicText(entries[selected].alt, lang)} />
+            </div>
             <p>
               {publicText(entries[selected].caption, lang)}
               {entries[selected].sample ? uiText('ui.marketingGalleries.stockPhoto') : ''}
