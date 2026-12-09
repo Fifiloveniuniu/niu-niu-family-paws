@@ -1,3 +1,7 @@
+## Public error recovery — 2026-12-08
+
+Unknown public routes render MarketingErrorPage404; explicit /500/ and /500.html show the matching500 design. Root SiteErrorBoundary in entry.tsx catches React rendering/lifecycle failures and renders a simplified shared marketing header, error page and footer, keeping the original URL for reload retry. Its locale derives from the URL before normal App language effects can run. API failure handling and server response contracts are unchanged. Firebase platform failures are outside the client boundary. Static error documents contain full SSR markup and noindex metadata;404.html supplies Hosting’s real unknown-public-path HTTP404 fallback. Explicit error preview URLs return200.
+
 ## App view and dialog paths — 2026-12-08
 
 The shared `app-url-state.ts` codec moves app view and dialog context into canonical path segments. Branding uses `/app/branding/{cards|info|assets|guide}/` with optional card ID after cards; Access uses `/app/access/{accounts|invitations|history}/`; Pricing uses `/app/pricing/{boarding|package|service|addon}/`; Balances uses `/app/balances/{current|activity}/`. App dialogs append `/dialogs/<name>/<encoded record token>/` pairs. Legacy query links migrate while language, filters and scoped authorization context stay in the query. Public marketing dialogs retain their existing URLs.

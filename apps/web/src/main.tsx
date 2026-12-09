@@ -1,5 +1,6 @@
+import MarketingErrorPage from './marketing-error-page';
 import MarketingPageArtwork, { MarketingDetailIcon } from './marketing-page-artwork';
-import Icon from './icons';
+import AnimatedDisclosure from './animated-disclosure';
 import marketingTokens from '../../../packages/brand/marketing-tokens.json';
 import business from './business-brand';
 import { DialogRouteErrors } from './dialog-routing';
@@ -18,7 +19,7 @@ import {
 import { marketingPreview, previewMessages } from './marketing-preview';
 import { FamilyStories } from './marketing-galleries';
 import MarketingHome from './marketing-home';
-import { CareStory, PetCareStories, VisitPreparation, StayPlanning } from './marketing-sections';
+import { CareStory, PetCareStories, VisitPreparation } from './marketing-sections';
 import useRoute from './use-route';
 import {
   scrollMarketingTarget,
@@ -39,6 +40,7 @@ import './marketing-system.css';
 import './marketing-tokens.css';
 import './marketing-consistency.css';
 import './marketing-refinement.css';
+import './marketing-error-page.css';
 import './material-theme.css';
 import './theme-presets.css';
 import './theme-components.css';
@@ -107,6 +109,7 @@ export function App({ initialPath = '/' }: { initialPath?: string } = {}) {
       personal: uiText('ui.main.myProfile'),
       login: uiText('ui.main.signIn'),
       'not-found': uiText('ui.main.pageNotFound'),
+      'server-error': uiText('ui.errors.serverError'),
     };
     document.title = names[page] + ' · ' + business.name;
   }, [page, route.path, chinese, t]);
@@ -202,53 +205,40 @@ export function App({ initialPath = '/' }: { initialPath?: string } = {}) {
             {page === 'about' && (
               <section data-scroll-scene id="about" className="about">
                 <div className="marketing-illustrated-heading">
+                  <MarketingPageArtwork kind="about" />
                   <div>
                     <p className="eyebrow">{t('aboutLabel')}</p>
                     <SectionHeading>{t('approach')}</SectionHeading>
                     <p className="page-lead">{t('aboutBody')}</p>
                   </div>
-                  <MarketingPageArtwork kind="about" />
                 </div>
-                <ol>
-                  {[1, 2, 3].map((n) => (
-                    <li data-scroll-object="rise" key={n}>
-                      <span className="about-step-symbol">
-                        {n === 1 ? (
-                          <MarketingDetailIcon kind="heart" />
-                        ) : (
-                          <Icon name={n === 2 ? 'calendar' : 'check'} />
-                        )}
-                      </span>
-                      <div>
-                        <h3>{t('step' + n)}</h3>
-                        <p>{t('step' + n + 'Body')}</p>
-                      </div>
-                    </li>
-                  ))}
-                </ol>
               </section>
             )}
             {page === 'about' && <CareStory />}
             {page === 'about' && <FamilyStories />}
-            {page === 'services' && <StayPlanning />}
             {page === 'faqs' && (
               <section data-scroll-scene id="faq" className="faq">
                 <div className="marketing-illustrated-heading">
+                  <MarketingPageArtwork kind="faq" />
                   <div>
                     <p className="eyebrow">{t('faqLabel')}</p>
                     <SectionHeading>{t('questions')}</SectionHeading>
                   </div>
-                  <MarketingPageArtwork kind="faq" />
                 </div>
                 <div>
-                  {[1, 2, 3, 4, 5, 6, 7, 8].map((n) => (
-                    <details data-scroll-object="rise" key={n}>
-                      <summary>
-                        <MarketingDetailIcon kind="question" />
-                        {t('q' + n)}
-                      </summary>
+                  {[4].map((n) => (
+                    <AnimatedDisclosure
+                      data-scroll-object="rise"
+                      key={n}
+                      summary={
+                        <>
+                          <MarketingDetailIcon kind="question" />
+                          {t('q' + n)}
+                        </>
+                      }
+                    >
                       <p>{t('a' + n)}</p>
-                    </details>
+                    </AnimatedDisclosure>
                   ))}
                 </div>
                 <a className="text-link marketing-follow-up" href="/contact/">
@@ -260,15 +250,8 @@ export function App({ initialPath = '/' }: { initialPath?: string } = {}) {
             {page === 'contact' && <ContactPage />}
             {page === 'spaces' && <SpacesPage />}
             {page === 'academy' && <AcademyPage />}
-            {page === 'not-found' && (
-              <section data-scroll-scene className="public-policy">
-                <h1>{uiText('ui.main.pageNotFound')}</h1>
-                <p>{uiText('ui.main.checkTheLinkOrReturnToTheHomePage')}</p>
-                <a className="button" href="/home/">
-                  {uiText('ui.main.backToHome')}
-                </a>
-              </section>
-            )}
+            {page === 'not-found' && <MarketingErrorPage code={404} />}
+            {page === 'server-error' && <MarketingErrorPage code={500} />}
           </main>
           <MarketingFooter />
         </>

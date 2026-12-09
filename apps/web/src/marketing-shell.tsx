@@ -1,3 +1,4 @@
+import { serviceContent } from './marketing-services';
 import useNavigationIndicator from './use-navigation-indicator';
 import business, { brandText } from './business-brand';
 import Icon from './icons';
@@ -198,26 +199,27 @@ export function MarketingHeader({
             <span className="nav-indicator" aria-hidden="true" />
             {link('/home/', t('home'), 'home')}
             {submenu('services', '/services/', t('services'), [
-              ['/services/#boarding', t('night')],
-              ['/services/#drop-in', uiText('ui.marketingShell.dropInVisits')],
-              ['/services/#dog-walking', uiText('ui.marketingShell.dogWalking')],
-              ['/services/#grooming', uiText('ui.marketingShell.petGrooming')],
-              ['/academy/', uiText('ui.marketingShell.groomingAcademy')],
+              ...serviceContent().map((service) => [`/services/#${service.id}`, service.name]),
+              ['/services/#prepare', t('prepareTitle')],
+              ['/services/#pet-routines', t('petsTitle')],
             ])}
             {submenu('pricing', '/pricing/', uiText('ui.marketingShell.pricing'), [
-              ['/pricing/#price-calculator', uiText('ui.publicCalculator.componentName')],
-              ['/pricing/#service-prices', uiText('ui.marketingShell.servicePrices')],
-              ['/pricing/#boarding-packages', uiText('ui.marketingShell.boardingPackages')],
-              ['/pricing/#cancellation-policy', uiText('ui.marketingShell.cancellationPolicy')],
+              ['/pricing/#price-calculator', uiText('ui.publicCalculator.title')],
+              ['/pricing/#service-prices', uiText('ui.publicPrices.boarding')],
+              ['/pricing/#dog-bath', uiText('ui.publicPrices.dogBath')],
+              ['/pricing/#dog-grooming', uiText('ui.publicPrices.dogGrooming')],
+              ['/pricing/#cat-bath', uiText('ui.publicPrices.catBath')],
+              ['/pricing/#boarding-packages', uiText('ui.publicPrices.packages')],
+              ['/pricing/#cancellation-policy', uiText('ui.marketingPages.cancellationPolicy')],
             ])}
             {submenu('spaces', '/spaces/', uiText('ui.marketingShell.ourSpaces'), [
-              ['/spaces/#care-homes', uiText('ui.marketingShell.ourCareHomes')],
-              ['/spaces/#grooming-shop', uiText('ui.marketingShell.groomingShopEquipment')],
-              ['/spaces/#space-gallery', uiText('ui.marketingShell.spaceGallery')],
+              ['/spaces/#care-homes', uiText('ui.marketingPages.ourCareHomes')],
+              ['/spaces/#grooming-shop', uiText('ui.marketingPages.theGroomingShopEquipment')],
+              ['/spaces/#space-gallery', uiText('ui.marketingGalleries.theLittleDetailsOfCare')],
             ])}
             {submenu('about', '/about/', t('approach'), [
               ['/about/#care-approach', uiText('ui.marketingShell.ourApproach')],
-              ['/about/#family-stories', uiText('ui.marketingShell.familyStories')],
+              ['/about/#family-stories', uiText('ui.marketingGalleries.kindWordsFromOurFamilies')],
             ])}
             {link('/faqs/', t('questions'), 'faqs')}
             {link('/contact/', t('contact'), 'contact')}
@@ -235,7 +237,6 @@ export function MarketingHeader({
 
 export function MarketingFooter() {
   const { t, i18n } = useTranslation();
-  const zh = i18n.language === 'zh';
   return (
     <footer className="marketing-footer">
       <div className="footer-main">
@@ -253,20 +254,6 @@ export function MarketingFooter() {
           <p className="cute-note">{brandText(business.tagline, i18n.language)}</p>
           <p>{uiText('ui.marketingShell.thoughtfulCareForPetsAPlaceForNewBeginnings')}</p>
         </div>
-        <nav className="footer-links" aria-label={uiText('ui.marketingShell.mainNavigation')}>
-          {[
-            ['/services/', t('services')],
-            ['/pricing/', uiText('ui.marketingShell.pricing')],
-            ['/spaces/', uiText('ui.marketingShell.ourSpaces')],
-            ['/about/', t('approach')],
-            ['/faqs/', t('questions')],
-            ['/contact/', t('contact')],
-          ].map(([href, label]) => (
-            <a href={href} key={href}>
-              {label}
-            </a>
-          ))}
-        </nav>
       </div>
       <div className="footer-bottom">
         <span>

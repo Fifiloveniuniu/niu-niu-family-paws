@@ -1,3 +1,4 @@
+import { CarePrincipleArtwork } from './marketing-page-artwork';
 import { ServiceArtwork, ServiceSymbol } from './marketing-pages';
 import { uiText } from './i18n.ts';
 import { HomeSpaces, HomeNumbers, HomeStories, HomeServiceExtras } from './marketing-home-sections';
@@ -62,9 +63,6 @@ export default function MarketingHome() {
                 <a className="button" href="#services">
                   {t('homeDiscover')} <span aria-hidden="true">↓</span>
                 </a>
-                <a className="text-link" href="/pricing/">
-                  {uiText('ui.marketingShell.pricing')} <span aria-hidden="true">↗</span>
-                </a>
               </div>
             </div>
             <div className="hero-world" aria-hidden="true">
@@ -116,7 +114,6 @@ export default function MarketingHome() {
               <ServiceSymbol kind="night" />
             </span>
             <span>
-              <span className="eyebrow">{t('homeNightLabel')}</span>
               <h3>{t('night')}</h3>
               <p>{t('homeNightBody')}</p>
             </span>
@@ -161,7 +158,7 @@ export default function MarketingHome() {
               {(['dog', 'cat', 'rabbit'] as const).map((species, index) => (
                 <li key={species}>
                   <div className={`experience-pet experience-${species}`} aria-hidden="true">
-                    <PetPortrait species={species} />
+                    <PetPortrait species={species} experience />
                   </div>
                   <div className="experience-step-copy">
                     <span className="step-marker">0{index + 1}</span>
@@ -196,7 +193,7 @@ export default function MarketingHome() {
             {[1, 2, 3].map((number) => (
               <article key={number} data-scroll-object="rise">
                 <span className="trust-symbol" aria-hidden="true">
-                  <CareSymbol kind={(['heart', 'orbit', 'check'] as const)[number - 1]} />
+                  <CarePrincipleArtwork kind={number} />
                 </span>
                 <div>
                   <h3>{t('trust' + number)}</h3>

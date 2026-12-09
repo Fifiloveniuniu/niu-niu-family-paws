@@ -55,8 +55,8 @@ export function GardenBlossom() {
         </mask>
       </defs>
       <g
-        fill={tokens.colors.white}
-        stroke={tokens.colors.mint}
+        fill={tokens.colors.rose}
+        stroke={tokens.colors.rose}
         strokeWidth="1"
         mask={`url(#${mask})`}
       >
@@ -106,7 +106,7 @@ export function GardenFlower() {
         />
         <path
           d="M120 218Q49 219 51 161q67 3 69 57ZM120 253q70-4 69-62-65 5-69 62Z"
-          fill={tokens.colors.coral}
+          fill={tokens.colors.leaf}
         />
         <path
           d="m120 218-46-35m46 70 46-39"
@@ -132,14 +132,14 @@ export function GardenFlower() {
 export function GardenArch() {
   return (
     <svg className="garden-arch" viewBox="0 0 600 650" aria-hidden="true" focusable="false">
-      <path d="M48 612V286a252 252 0 0 1 504 0v326Z" fill={tokens.colors.butter} />
+      <path d="M48 612V286a252 252 0 0 1 504 0v326Z" fill={tokens.colors.butterLight} />
       <path
         d="M72 586V288a228 228 0 0 1 456 0v298Z"
         fill="none"
         stroke={tokens.colors.primary}
-        opacity=".4"
+        opacity=".12"
       />
-      <circle className="garden-sun" cx="430" cy="166" r="58" fill={tokens.colors.sunshine} />
+      <circle className="garden-sun" cx="430" cy="166" r="46" fill={tokens.colors.peach} />
       <path
         className="garden-hill-back"
         d="M48 471q160-135 296-27t208-25v193H48Z"
@@ -148,10 +148,10 @@ export function GardenArch() {
       <path
         className="garden-hill-front"
         d="M48 558q125-95 249-26t255-24v104H48Z"
-        fill={tokens.colors.coral}
+        fill={tokens.colors.apricot}
       />
-      <path d="M48 612h504" stroke={tokens.colors.primary} strokeWidth="2" />
-      <g fill="#fff8ef" opacity=".9">
+      <path d="M48 612h504" stroke={tokens.colors.primary} strokeWidth="1" opacity=".2" />
+      <g fill={tokens.colors.white} opacity=".9">
         <path d="m180 116 4 10 11 4-11 4-4 10-4-10-11-4 11-4z" />
         <path d="m370 275 3 7 8 3-8 3-3 8-3-8-8-3 8-3z" />
       </g>

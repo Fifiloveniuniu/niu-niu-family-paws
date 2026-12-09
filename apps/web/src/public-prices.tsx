@@ -1,5 +1,5 @@
 import PublicPriceCalculator from './public-price-calculator';
-import { MarketingDetailIcon } from './marketing-page-artwork';
+import { PricingServiceIcon } from './marketing-page-artwork';
 import { priceName } from './price-label';
 import Button from './button';
 import React from 'react';
@@ -15,7 +15,7 @@ export default function PublicPrices() {
   const { i18n } = useTranslation();
   const [rates, setRates] = React.useState<PriceRate[]>(supplied as PriceRate[]);
   const [config, setConfig] = React.useState<PricingConfig | null>(null);
-  const [matchedRateId, setMatchedRateId] = React.useState<string | null>(null);
+  const [matchedRateIds, setMatchedRateIds] = React.useState<string[]>([]);
   const [fee, setFee] = React.useState(20);
   const [status, setStatus] = React.useState<'loading' | 'ready' | 'error'>('loading');
   const [revision, retry] = React.useReducer((value) => value + 1, 0);
@@ -70,7 +70,7 @@ export default function PublicPrices() {
       <PublicPriceCalculator
         config={config}
         loading={status === 'loading'}
-        onRateChange={setMatchedRateId}
+        onRateChange={setMatchedRateIds}
       />
       {status === 'loading' && <p role="status">{t('checking')}</p>}
       {status === 'error' && (
@@ -83,15 +83,35 @@ export default function PublicPrices() {
       )}
       {groups.map(([key, label]) => {
         const rows = rates.filter((rate) => rate.active && belongs(rate, key));
-        if (!rows.length) return null;
+        if (!rows.length)
+          return key === 'package' && status === 'ready' ? (
+            <section key={key} id="boarding-packages" aria-label={t(label)}>
+              <h2>
+                <PricingServiceIcon kind={key} />
+                {t(label)}
+              </h2>
+              <p>{t('packagesPending')}</p>
+            </section>
+          ) : null;
         return (
           <section
             key={key}
-            id={key === 'boarding' ? 'service-prices' : undefined}
+            id={
+              key === 'boarding'
+                ? 'service-prices'
+                : key === 'package'
+                  ? 'boarding-packages'
+                  : {
+                      'price2.jpg': 'dog-bath',
+                      'price3.jpg': 'dog-grooming',
+                      'price4.jpg': 'cat-bath',
+                      other: 'other-care',
+                    }[key]
+            }
             aria-label={t(label)}
           >
             <h2>
-              <MarketingDetailIcon kind="tag" />
+              <PricingServiceIcon kind={key} />
               {t(label)}
             </h2>
             <div className="public-price-scroll">
@@ -109,11 +129,11 @@ export default function PublicPrices() {
                     return (
                       <tr
                         key={rate.id}
-                        data-estimate-match={matchedRateId === rate.id || undefined}
+                        data-estimate-match={matchedRateIds.includes(rate.id) || undefined}
                       >
                         <td>
                           {priceName(rate, i18n.language)}
-                          {matchedRateId === rate.id && (
+                          {matchedRateIds.includes(rate.id) && (
                             <small className="price-estimate-match">
                               {uiText('ui.publicCalculator.match')}
                             </small>

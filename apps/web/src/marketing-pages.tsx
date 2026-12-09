@@ -1,8 +1,9 @@
+import { serviceContent } from './marketing-services';
 import MarketingPageArtwork, { MarketingDetailIcon } from './marketing-page-artwork';
 import { cardIcons, cardIconLicense } from '../../../packages/brand/card-icons.mjs';
-import business, { businessContacts, brandText } from './business-brand';
+import business, { businessContacts } from './business-brand';
 import PublicPrices from './public-prices';
-import { localeFor, publicText, uiText, uiValue } from './i18n.ts';
+import { localeFor, publicText, uiText } from './i18n.ts';
 import { marketingPreview } from './marketing-preview';
 import { PhotoGallery, StoryQuotes } from './marketing-galleries';
 import { usePublicMarketingContent } from './public-marketing-content';
@@ -10,45 +11,6 @@ import { useTranslation } from 'react-i18next';
 import { CareSymbol } from './story-landscape';
 import { GardenBlossom } from './garden-art';
 
-export function serviceContent() {
-  const services: {
-    id: string;
-    name: string;
-    tag: string;
-    body: string;
-    note: string;
-    kind: 'day' | 'night' | 'grooming' | 'academy' | 'visit' | 'walk';
-  }[] = uiValue('ui.marketingPages.content1') as {
-    id: string;
-    name: string;
-    tag: string;
-    body: string;
-    note: string;
-    kind: 'day' | 'night' | 'grooming' | 'academy' | 'visit' | 'walk';
-  }[];
-  const offered = services.filter((service) => service.id !== 'daycare');
-  offered.splice(
-    2,
-    0,
-    {
-      id: 'drop-in',
-      name: uiText('ui.marketingPages.dropInVisits'),
-      tag: uiText('ui.marketingPages.aLittleCareRightAtHome'),
-      body: uiText('ui.marketingPages.visitsToProvideCareForYourPetsInTheir'),
-      note: uiText('ui.marketingPages.confirmCareTasksServiceAreaVisitLengthAvailabilityAnd'),
-      kind: 'visit' as const,
-    },
-    {
-      id: 'dog-walking',
-      name: uiText('ui.marketingPages.dogWalking'),
-      tag: uiText('ui.marketingPages.aWalkAndALittleCompany'),
-      body: uiText('ui.marketingPages.walksForYourDogWithCompanyAlongTheWay'),
-      note: uiText('ui.marketingPages.confirmYourDogSNeedsServiceAreaWalkLength'),
-      kind: 'walk' as const,
-    },
-  );
-  return offered;
-}
 export function ServiceSymbol({
   kind,
 }: {
@@ -71,8 +33,22 @@ export function ServiceSymbol({
         strokeWidth="1.5"
         strokeLinecap="round"
         strokeLinejoin="round"
-        dangerouslySetInnerHTML={{ __html: cardIcons[icon as keyof typeof cardIcons] }}
-      />
+      >
+        {kind === 'grooming' ? (
+          <>
+            <g className="service-scissor-upper">
+              <circle cx="6" cy="6" r="3" />
+              <path d="M8.12 8.12 12 12M14.8 14.8 20 20" />
+            </g>
+            <g className="service-scissor-lower">
+              <path d="M20 4 8.12 15.88" />
+              <circle cx="6" cy="18" r="3" />
+            </g>
+          </>
+        ) : (
+          <g dangerouslySetInnerHTML={{ __html: cardIcons[icon as keyof typeof cardIcons] }} />
+        )}
+      </g>
     </svg>
   );
 }
@@ -86,7 +62,7 @@ export function ServiceArtwork({
     night: 'sleepySpaniel',
     grooming: 'gentleGrooming',
     academy: 'academyPup',
-    visit: 'careHands',
+    visit: 'catHammock',
     walk: 'walkTime',
   }[kind];
   return (
@@ -105,36 +81,39 @@ export function ServicesPage() {
   const zh = i18n.language === 'zh';
   return (
     <section data-scroll-scene className="services service-guide">
-      <div className="section-heading">
-        <p className="eyebrow">{uiText('ui.marketingPages.careNewBeginnings')}</p>
-        <h1>{uiText('ui.marketingPages.careForEveryChapter')}</h1>
-        <p>{uiText('ui.marketingPages.fromDaysTogetherAndOvernightStaysToFreshCoats')}</p>
+      <div className="marketing-illustrated-heading">
+        <MarketingPageArtwork kind="services" />
+        <div className="section-heading">
+          <p className="eyebrow">{uiText('ui.marketingPages.careNewBeginnings')}</p>
+          <h1>{uiText('ui.marketingPages.careForEveryChapter')}</h1>
+          <p>{uiText('ui.marketingPages.fromDaysTogetherAndOvernightStaysToFreshCoats')}</p>
+        </div>
       </div>
-      <nav className="marketing-topic-links" aria-label={uiText('services')}>
-        {serviceContent().map((service) => (
-          <a href={'#' + service.id} key={service.id}>
-            {service.name}
-          </a>
-        ))}
-      </nav>
       <div className="service-guide-grid">
-        {serviceContent().map((service, index) => (
-          <article key={service.id} id={service.id}>
-            <div className="service-guide-art" data-icon-scene>
+        {serviceContent().map((service) => (
+          <article key={service.id} id={service.id} data-icon-scene>
+            <div className="service-guide-art">
               <ServiceArtwork kind={service.kind} />
-              <ServiceSymbol kind={service.kind} />
-              <span>0{index + 1}</span>
             </div>
             <div className="service-guide-copy">
               <p className="cute-note">{service.tag}</p>
-              <h2>{service.name}</h2>
+              <h2 className="service-guide-title">
+                <span className="service-title-mark" aria-hidden="true">
+                  <ServiceSymbol kind={service.kind} />
+                </span>
+                <span>{service.name}</span>
+              </h2>
               <p>{service.body}</p>
               <p className="service-detail">{service.note}</p>
               <a className="text-link" href={service.id === 'training' ? '/academy/' : '/pricing/'}>
-                {service.id === 'training'
-                  ? uiText('ui.marketingPages.exploreTheAcademy')
-                  : uiText('ui.marketingPages.pricingUsefulDetails')}{' '}
-                ↗
+                {service.id === 'training' ? (
+                  <>
+                    {uiText('ui.marketingPages.exploreTheAcademy')}{' '}
+                    <span aria-hidden="true">↗</span>
+                  </>
+                ) : (
+                  uiText('ui.marketingShell.pricing')
+                )}
               </a>
             </div>
           </article>
@@ -150,23 +129,13 @@ export function PricingPage() {
     <>
       <section className="editorial-page pricing-page" data-scroll-scene>
         <div className="marketing-illustrated-heading">
+          <MarketingPageArtwork kind="pricing" />
           <div>
             <h1>{uiText('ui.marketingPages.goodPlansStartWithClarity')}</h1>
             <p className="page-lead">{uiText('ui.publicPrices.intro')}</p>
           </div>
-          <MarketingPageArtwork kind="pricing" />
         </div>
-        <nav className="marketing-topic-links" aria-label={uiText('ui.marketingShell.pricing')}>
-          <a href="#price-calculator">{uiText('ui.publicCalculator.componentName')}</a>
-          <a href="#service-prices">{uiText('ui.marketingShell.servicePrices')}</a>
-          <a href="#boarding-packages">{uiText('ui.marketingShell.boardingPackages')}</a>
-          <a href="#cancellation-policy">{uiText('ui.marketingShell.cancellationPolicy')}</a>
-        </nav>
         <PublicPrices />
-        <aside id="boarding-packages" className="package-note">
-          <h2>{uiText('ui.marketingPages.boardingPackages')}</h2>
-          <p>{uiText('ui.publicPrices.packagesPending')}</p>
-        </aside>
       </section>
       <section
         className="editorial-page cancellation-section"
@@ -204,12 +173,12 @@ export function ContactPage() {
   return (
     <section className="editorial-page contact-page" data-scroll-scene>
       <div className="marketing-illustrated-heading">
+        <MarketingPageArtwork kind="contact" />
         <div>
           <p className="eyebrow">{uiText('ui.marketingPages.everyGoodStoryStartsWithHello')}</p>
           <h1>{uiText('ui.marketingPages.letSTalkAboutYourLittleOne')}</h1>
           <p className="page-lead">{uiText('ui.marketingPages.tellUsAboutYourPetTheCareYouRe')}</p>
         </div>
-        <MarketingPageArtwork kind="contact" />
       </div>
       <dl className="contact-details">
         {businessContacts(i18n.language).map(({ kind, label, value, href }) => (
@@ -222,12 +191,6 @@ export function ContactPage() {
           </div>
         ))}
       </dl>
-      <p>{brandText(business.card.services, i18n.language)}</p>
-      <div className="contact-options">
-        <a href="/services/">{uiText('ui.marketingPages.careForMyPet')} ↗</a>
-        <a href="/academy/">{uiText('ui.marketingPages.learnToGroom')} ↗</a>
-        <a href="/services/#prepare">{uiText('ui.marketingPages.prepareForAFirstVisit')} ↗</a>
-      </div>
     </section>
   );
 }
@@ -331,9 +294,6 @@ export function AcademyPage() {
         </p>
         <StoryQuotes stories={content.studentStories} student />
       </section>
-      <a className="text-link" href="/pricing/">
-        {uiText('ui.marketingPages.pricingUsefulDetails2')} ↗
-      </a>
     </section>
   );
 }

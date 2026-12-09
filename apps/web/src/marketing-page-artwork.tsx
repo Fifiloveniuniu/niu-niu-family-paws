@@ -1,11 +1,19 @@
 import tokens from '../../../packages/brand/marketing-tokens.json';
+export const marketingPageBackdrops = {
+  about: tokens.colors.roseMist,
+  services: tokens.colors.sky,
+  pricing: tokens.colors.sand,
+  faq: tokens.colors.lavender,
+  contact: tokens.colors.mint,
+} as const;
 /** Original web compositions assembled from approved brand illustrations and editable vectors. */
 export default function MarketingPageArtwork({
   kind,
 }: {
-  kind: 'about' | 'pricing' | 'faq' | 'contact';
+  kind: keyof typeof marketingPageBackdrops;
 }) {
   const c = tokens.colors;
+  const corner = tokens.geometry.artRadius;
   return (
     <svg
       className={'marketing-page-artwork marketing-page-artwork-' + kind}
@@ -14,9 +22,37 @@ export default function MarketingPageArtwork({
       focusable="false"
     >
       <g stroke={c.cocoa} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        {kind === 'services' && (
+          <>
+            <path
+              className="page-artwork-backdrop services-art-backdrop"
+              d="M62 176C40 106 96 51 172 48C232 14 350 28 395 87C455 112 465 203 427 266C391 329 301 334 233 318C162 343 71 313 54 253C42 221 49 197 62 176Z"
+              fill={marketingPageBackdrops[kind]}
+              stroke="none"
+            />
+            <image
+              href="/images/marketing/illustrations/playfulFriends.webp"
+              x="40"
+              y="45"
+              width="400"
+              height="280"
+            />
+            <path
+              d="M73 88q-14-17-24-5t24 34q35-22 24-34T73 88Z"
+              fill={c.peach}
+              stroke={c.primary}
+            />
+            <path d="m402 81 5-14 5 14 14 5-14 5-5 14-5-14-14-5Z" fill={c.white} stroke={c.gold} />
+          </>
+        )}
         {kind === 'about' && (
           <>
-            <path d="M65 305V148a175 175 0 0 1 350 0v157Z" fill={c.roseMist} stroke="none" />
+            <path
+              className="page-artwork-backdrop"
+              d={`M${65 + corner} 305Q65 305 65 ${305 - corner}V195a175 175 0 0 1 350 0v${110 - corner}q0 ${corner} -${corner} ${corner}Z`}
+              fill={marketingPageBackdrops[kind]}
+              stroke="none"
+            />
             <path d="M94 309q148-38 294 0" stroke={c.gold} fill="none" />
             <image
               href="/images/marketing/illustrations/careHands.webp"
@@ -36,7 +72,16 @@ export default function MarketingPageArtwork({
         )}
         {kind === 'pricing' && (
           <>
-            <rect x="35" y="35" width="410" height="290" rx="82" fill={c.butter} stroke="none" />
+            <rect
+              className="page-artwork-backdrop"
+              x="35"
+              y="35"
+              width="410"
+              height="290"
+              rx="82"
+              fill={marketingPageBackdrops[kind]}
+              stroke="none"
+            />
             <g transform="rotate(-8 220 180)">
               <path
                 d="M94 64h234v229l-18-10-18 10-18-10-18 10-18-10-18 10-18-10-18 10-18-10-18 10-18-10-18 10Z"
@@ -46,21 +91,40 @@ export default function MarketingPageArtwork({
               <path d="M126 97h108m-108 20h144" stroke={c.sand} strokeWidth="5" />
             </g>
             <image
-              href="/images/marketing/illustrations/sleepySpaniel.webp"
+              href="/images/marketing/illustrations/petPicnic.webp"
               x="73"
               y="112"
               width="292"
               height="182"
             />
-            <path d="m348 94 63 36-37 65-64-36 4-48Z" fill={c.peach} stroke={c.primary} />
-            <circle cx="332" cy="119" r="5" fill={c.cream} />
-            <path d="m345 145 24 14m-31-2 18 10" stroke={c.primary} />
+            <g transform="rotate(8 365 139)">
+              <rect
+                x="321"
+                y="94"
+                width="87"
+                height="90"
+                rx="15"
+                fill={c.white}
+                stroke={c.primary}
+              />
+              <path d="M321 120h87m-65-35v19m43-19v19" stroke={c.primary} />
+              <path d="m345 150 13 13 27-29" fill="none" stroke={c.primary} strokeWidth="5" />
+            </g>
             <path d="m386 267 5-14 5 14 14 5-14 5-5 14-5-14-14-5Z" fill={c.white} stroke={c.gold} />
           </>
         )}
         {kind === 'faq' && (
           <>
-            <rect x="35" y="42" width="410" height="282" rx="100" fill={c.lavender} stroke="none" />
+            <rect
+              className="page-artwork-backdrop"
+              x="35"
+              y="42"
+              width="410"
+              height="282"
+              rx="100"
+              fill={marketingPageBackdrops[kind]}
+              stroke="none"
+            />
             <path
               d="M83 44h153a25 25 0 0 1 25 25v48a25 25 0 0 1-25 25h-77l-34 26v-26H83a25 25 0 0 1-25-25V69a25 25 0 0 1 25-25Z"
               fill={c.white}
@@ -79,24 +143,25 @@ export default function MarketingPageArtwork({
             />
             <path d="m312 141 14 13 27-28" stroke={c.primary} strokeWidth="4" fill="none" />
             <image
-              href="/images/marketing/illustrations/kittenYarn.webp"
+              href="/images/marketing/illustrations/quietFriends.webp"
               x="60"
               y="146"
-              width="220"
+              width="360"
               height="180"
-            />
-            <image
-              href="/images/marketing/illustrations/rabbitCare.webp"
-              x="235"
-              y="177"
-              width="185"
-              height="150"
             />
           </>
         )}
         {kind === 'contact' && (
           <>
-            <ellipse cx="248" cy="194" rx="209" ry="142" fill={c.sky} stroke="none" />
+            <ellipse
+              className="page-artwork-backdrop"
+              cx="248"
+              cy="194"
+              rx="209"
+              ry="142"
+              fill={marketingPageBackdrops[kind]}
+              stroke="none"
+            />
             <path
               d="M48 255C-2 111 151 20 286 65s191 165 100 233"
               stroke={c.gold}
@@ -194,6 +259,75 @@ export function PricingCalculatorArtwork() {
         <path d="M67 92q13-18 26 0 3 9-9 5l-4-1-4 1q-12 4-9-5Z" />
       </g>
       <path d="m125 16 3 8 8 3-8 3-3 8-3-8-8-3 8-3Z" fill={c.sunshine} />
+    </svg>
+  );
+}
+
+/** Small preparation scenes, drawn with the shared brand palette. */
+/** Topic-specific illustrations; distinct from page heroes and service artwork. */
+export function PreparationArtwork({ kind }: { kind: number }) {
+  const image = ['prepareFood', 'prepareHealth', 'prepareComfort', 'prepareArrival'][kind - 1];
+  if (!image) return null;
+  return (
+    <svg viewBox="0 0 240 180" className="preparation-artwork" aria-hidden="true" focusable="false">
+      <image
+        href={`/images/marketing/illustrations/${image}.webp`}
+        x="20"
+        y="0"
+        width="200"
+        height="180"
+        preserveAspectRatio="xMidYMid meet"
+      />
+    </svg>
+  );
+}
+
+export function CarePrincipleArtwork({ kind }: { kind: number }) {
+  const image = ['carePersonal', 'careExpectations', 'careAnswers'][kind - 1];
+  if (!image) return null;
+  return (
+    <svg
+      viewBox="0 0 240 200"
+      className="care-principle-artwork"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <image
+        href={`/images/marketing/illustrations/${image}.webp`}
+        width="240"
+        height="200"
+        preserveAspectRatio="xMidYMid meet"
+      />
+    </svg>
+  );
+}
+
+/** Original service-specific symbols for rate headings and downloadable Assets. */
+export function PricingServiceIcon({ kind }: { kind: string }) {
+  const c = tokens.colors;
+  const paths: Record<string, string> = {
+    boarding: 'M3 11 12 3l9 8M5 10v11h14V10M9 21v-7h6v7',
+    'price2.jpg': 'M3 12h18l-2 7H5ZM6 12V6a3 3 0 0 1 6 0M8 22h.01M17 22h.01M16 5v2m4 0v2',
+    'price3.jpg':
+      'M8 8 20 20M8 16 20 4M8 8a3 3 0 1 1-6 0 3 3 0 0 1 6 0ZM8 16a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z',
+    'price4.jpg': 'M5 10 4 3l6 4h4l6-4-1 7v5a7 7 0 0 1-14 0ZM9 13h.01M16 13h.01M10 17l2 1 2-1',
+    package: 'M4 5h16v17H4ZM8 2v6m8-6v6M4 10h16m-12 4h2m4 0h2m-8 4h2m4 0h2',
+    other: 'M12 21C-3 12 4 1 12 8c8-7 15 4 0 13Z',
+  };
+  return (
+    <svg
+      className="marketing-detail-icon pricing-service-icon"
+      data-service={kind}
+      viewBox="0 0 24 24"
+      aria-hidden="true"
+      focusable="false"
+      fill="none"
+      stroke={c.primary}
+      strokeWidth="1.7"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <path d={paths[kind] ?? paths.other} />
     </svg>
   );
 }

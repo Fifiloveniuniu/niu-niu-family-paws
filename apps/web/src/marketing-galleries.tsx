@@ -31,7 +31,9 @@ export function PhotoGallery({ student = false }: { student?: boolean }) {
   const entries: (PublicPhoto & { credit?: string; url?: string; sample: boolean })[] =
     actual.length
       ? actual.map((photo) => ({ ...photo, sample: false }))
-      : suppliedPhotos.map((photo) => ({ ...photo, sample: false }));
+      : student
+        ? []
+        : suppliedPhotos.map((photo) => ({ ...photo, sample: false }));
   const [selected, setSelected] = useDialogState<number | null>(
     student ? 'student-photo' : 'photo',
     null,
@@ -58,12 +60,8 @@ export function PhotoGallery({ student = false }: { student?: boolean }) {
           ? uiText('ui.marketingGalleries.aCraftWorthACloserLook')
           : uiText('ui.marketingGalleries.theLittleDetailsOfCare')}
       </h2>
-      {student && !actual.length && !marketingPreview && (
-        <p className="sample-explanation">
-          {student
-            ? uiText('ui.marketingGalleries.aLookAtGroomingAndCoatCareStudentWork')
-            : uiText('ui.marketingGalleries.groomingInspirationShownWithStockPhotosTheseAreNot')}
-        </p>
+      {student && !actual.length && (
+        <p className="sample-explanation">{uiText('ui.marketingGalleries.studentPhotosPending')}</p>
       )}
       <div className="photo-grid">
         {entries.map((photo, index) => (
@@ -133,11 +131,15 @@ export function StoryQuotes({
       {stories.map((story, index) => (
         <figure key={index}>
           <blockquote>
-            “
+            <span className="story-quote-mark" aria-hidden="true">
+              “
+            </span>
             {preview && publicText(story.quote, lang).length > 200
               ? publicText(story.quote, lang).slice(0, 200).trimEnd() + '…'
               : publicText(story.quote, lang)}
-            ”
+            <span className="story-quote-mark story-quote-mark-close" aria-hidden="true">
+              ”
+            </span>
           </blockquote>
           <figcaption>— {publicText(story.attribution, lang)}</figcaption>
         </figure>

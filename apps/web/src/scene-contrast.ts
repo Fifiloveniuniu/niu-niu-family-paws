@@ -15,7 +15,11 @@ export function createSceneContrast(stage: HTMLElement) {
       ...root.querySelectorAll<HTMLElement>(selector),
     ] as HTMLElement[];
     for (const element of candidates) {
-      if (known.has(element) || element.closest('.button,.world-note,.service-path,svg')) continue;
+      if (
+        known.has(element) ||
+        element.closest('.button,.world-note,.service-path,.cinema-controls,svg')
+      )
+        continue;
       if (
         element.parentElement?.closest('[data-scene-ink]') &&
         !element.matches('.path-arrow,.text-link > span')
@@ -88,7 +92,6 @@ export function createSceneContrast(stage: HTMLElement) {
     svg.prepend(defs);
     definitions.push(defs);
   }
-  const fills = Array.from(stage.querySelectorAll<HTMLElement>('.cinema-progress > span'));
   const rail = stage.querySelector<HTMLElement>('.cinema-rail');
   return {
     update(base: number[], next: number[], field: ReturnType<typeof sceneField>) {
@@ -105,10 +108,6 @@ export function createSceneContrast(stage: HTMLElement) {
         ...item,
         matrix: item.shape.getScreenCTM(),
         ink: getComputedStyle(item.shape).color,
-      }));
-      const fillBounds = fills.map((element) => ({
-        bounds: element.getBoundingClientRect(),
-        width: element.clientWidth,
       }));
       const control = stage.querySelector('.cinema-controls')?.getBoundingClientRect();
       const safeTop = rect.top + 2,
@@ -155,16 +154,6 @@ export function createSceneContrast(stage: HTMLElement) {
         middle.setAttribute('offset', String(field.outer ? field.inner / field.outer : 0));
         last.setAttribute('stop-color', a);
       }
-      fills.forEach((element, index) => {
-        const { bounds, width } = fillBounds[index],
-          scale = bounds.width / width || 1;
-        const a = baseDark ? tokens.colors.cream : tokens.colors.ink,
-          b = nextDark ? tokens.colors.cream : tokens.colors.ink;
-        const x = (rect.left + field.cx - bounds.left) / scale,
-          y = rect.top + field.cy - bounds.top;
-        const r = Math.max(0.001, field.outer);
-        element.style.backgroundImage = `radial-gradient(ellipse ${r / scale}px ${r}px at ${x}px ${y}px,${mixInk(a, b, inkField.strength)} ${field.outer ? (field.inner / field.outer) * 100 : 0}%,${a} 100%)`;
-      });
       if (rail) {
         const box = rail.getBoundingClientRect();
         rail.style.setProperty(
@@ -193,7 +182,6 @@ export function createSceneContrast(stage: HTMLElement) {
           else shape.style.removeProperty(name);
         }
       definitions.forEach((element) => element.remove());
-      fills.forEach((element) => element.style.removeProperty('background-image'));
       rail?.style.removeProperty('--scene-rail-ink');
     },
   };

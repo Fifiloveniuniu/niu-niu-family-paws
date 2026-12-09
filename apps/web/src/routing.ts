@@ -20,6 +20,7 @@ export type RouteKind =
   | 'admin-pricing'
   | 'branding'
   | 'personal'
+  | 'server-error'
   | 'not-found';
 export type AppRoute = {
   kind: RouteKind;
@@ -99,6 +100,8 @@ export function parseRoute(input: string): AppRoute {
     '/spaces/': 'spaces',
     '/academy/': 'academy',
     '/contact/': 'contact',
+    '/500/': 'server-error',
+    '/500.html/': 'server-error',
     '/app/sign-in/': 'login',
     '/app/': 'calendar',
     '/app/calendar/': 'calendar',

@@ -1,8 +1,20 @@
+import { uiText } from './i18n';
+import { PreparationArtwork } from './marketing-page-artwork';
 import { useTranslation } from 'react-i18next';
 
 /** Decorative, original vector portraits; never presented as customer photos. */
-export function PetPortrait({ species }: { species: 'dog' | 'cat' | 'rabbit' }) {
-  const image = { dog: 'sleepySpaniel', cat: 'kittenYarn', rabbit: 'rabbitCare' }[species];
+export function PetPortrait({
+  species,
+  experience = false,
+}: {
+  species: 'dog' | 'cat' | 'rabbit';
+  experience?: boolean;
+}) {
+  const image = (
+    experience
+      ? { dog: 'tinyTeam', cat: 'threeCats', rabbit: 'rabbitCare' }
+      : { dog: 'sleepySpaniel', cat: 'kittenYarn', rabbit: 'rabbitCare' }
+  )[species];
   return (
     <svg viewBox="0 0 240 200" aria-hidden="true" focusable="false">
       <ellipse cx="120" cy="118" rx="105" ry="68" fill="#f2c8ad" opacity=".3" />
@@ -21,11 +33,15 @@ export function PetPortrait({ species }: { species: 'dog' | 'cat' | 'rabbit' }) 
 export function PetCareStories() {
   const { t } = useTranslation();
   return (
-    <section data-scroll-scene className="pet-stories" aria-labelledby="pet-stories-title">
+    <section
+      id="pet-routines"
+      data-scroll-scene
+      className="pet-stories"
+      aria-labelledby="pet-stories-title"
+    >
       <div className="section-heading">
         <p className="eyebrow">{t('petsLabel')}</p>
         <h2 id="pet-stories-title">{t('petsTitle')}</h2>
-        <p>{t('petsIntro')}</p>
       </div>
       <div className="pet-story-grid">
         {(['dog', 'cat', 'rabbit'] as const).map((species, index) => (
@@ -63,7 +79,7 @@ export function CareStory() {
       </span>
       <div data-scroll-object="rise">
         <p className="eyebrow">{t('storyLabel')}</p>
-        <h2 id="care-story-title">{t('storyTitle')}</h2>
+        <h2 id="care-story-title">{uiText('ui.marketingShell.ourApproach')}</h2>
         <p>{t('storyBody')}</p>
       </div>
       <a className="text-link" href="/services/#prepare" data-scroll-object="rise">
@@ -90,9 +106,7 @@ export function VisitPreparation() {
       <ol className="preparation-list">
         {[1, 2, 3, 4].map((number) => (
           <li data-scroll-object="rise" key={number}>
-            <span className="preparation-number" aria-hidden="true">
-              0{number}
-            </span>
+            <PreparationArtwork kind={number} />
             <div>
               <h3>{t('prepare' + number)}</h3>
               <p>{t('prepare' + number + 'Body')}</p>
@@ -100,24 +114,9 @@ export function VisitPreparation() {
           </li>
         ))}
       </ol>
-    </section>
-  );
-}
-
-export function StayPlanning() {
-  const { t } = useTranslation();
-  return (
-    <section data-scroll-scene className="stay-planning" aria-labelledby="planning-title">
-      <div data-scroll-object="rise">
-        <p className="eyebrow">{t('planningLabel')}</p>
-        <h2 id="planning-title">{t('planningTitle')}</h2>
-      </div>
-      <div data-scroll-object="rise">
-        <p>{t('planningBody')}</p>
-        <a className="text-link" href="/cancellation-policy/">
-          {t('planningLink')} <span aria-hidden="true">↗</span>
-        </a>
-      </div>
+      <a className="text-link" href="/pricing/#cancellation-policy">
+        {t('planningLink')} <span aria-hidden="true">↗</span>
+      </a>
     </section>
   );
 }

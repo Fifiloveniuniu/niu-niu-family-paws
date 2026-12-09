@@ -181,7 +181,16 @@
     "pawCelebration": "/images/branding/paw-celebration-original.png",
     "rabbitCare": "/images/branding/rabbit-care-original.png",
     "mouseCare": "/images/branding/mouse-care-original.png",
-    "quietFriends": "/images/branding/quiet-friends-original.png"
+    "quietFriends": "/images/branding/quiet-friends-original.png",
+    "prepareFood": "/images/branding/prepare-food-original.png",
+    "prepareHealth": "/images/branding/prepare-health-original.png",
+    "prepareComfort": "/images/branding/prepare-comfort-original.png",
+    "prepareArrival": "/images/branding/prepare-arrival-original.png",
+    "carePersonal": "/images/branding/care-personal-original.png",
+    "careExpectations": "/images/branding/care-expectations-original.png",
+    "careAnswers": "/images/branding/care-answers-original.png",
+    "errorLost": "/images/branding/error-lost-original.png",
+    "errorTangle": "/images/branding/error-tangle-original.png"
   },
   "cardPalette": {
     "white": "#ffffff",
