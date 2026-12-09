@@ -530,6 +530,55 @@ export function PricingNoteArtwork({
   );
 }
 
+export function RefundArtwork({ percent }: { percent: 100 | 50 | 0 }) {
+  const c = tokens.colors;
+  const color = percent === 100 ? c.primary : percent === 50 ? c.warning : c.error;
+  return (
+    <svg
+      className="refund-artwork"
+      data-refund={percent}
+      viewBox="0 0 160 120"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <circle cx="80" cy="60" r="49" fill={c.cream} />
+      <circle
+        cx="80"
+        cy="60"
+        r="40"
+        fill="none"
+        stroke={color}
+        strokeOpacity="0.2"
+        strokeWidth="8"
+      />
+      {percent === 100 && (
+        <circle cx="80" cy="60" r="40" fill="none" stroke={color} strokeWidth="8" />
+      )}
+      {percent === 50 && (
+        <path
+          d="M80 20a40 40 0 0 1 0 80"
+          fill="none"
+          stroke={color}
+          strokeWidth="8"
+          strokeLinecap="round"
+        />
+      )}
+      <text
+        x="80"
+        y="60"
+        dominantBaseline="middle"
+        textAnchor="middle"
+        fill={color}
+        fontFamily={tokens.fonts.heading}
+        fontSize="20"
+        fontWeight="700"
+      >
+        {percent}%
+      </text>
+    </svg>
+  );
+}
+
 export function WeightBandArtwork({
   minimum,
   maximum,

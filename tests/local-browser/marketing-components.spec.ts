@@ -1801,7 +1801,37 @@ test('cancellation policy shows three clear refund bands', async ({ page }) => {
     const cards = page.locator('.cancellation-section .policy-milestones article');
     await expect(cards).toHaveCount(3);
     await expect(cards.locator('.policy-number')).toHaveText(['14+', '7–13', '<7']);
-    await expect(cards.locator('p')).toHaveText(['100% refund.', '50% refund.', 'No refund.']);
+    await expect(cards.locator('.refund-artwork')).toHaveCount(3);
+    await expect(cards.locator('.refund-artwork').first()).toHaveAttribute(
+      'viewBox',
+      '0 0 160 120',
+    );
+    const centers = await cards.locator('.refund-artwork text').evaluateAll((nodes) =>
+      nodes.map((node) => {
+        const box = (node as SVGTextElement).getBBox();
+        return { x: box.x + box.width / 2, y: box.y + box.height / 2 };
+      }),
+    );
+    for (const center of centers) {
+      expect(Math.abs(center.x - 80)).toBeLessThan(2);
+      expect(Math.abs(center.y - 60)).toBeLessThan(3);
+    }
+    await expect(cards.locator('h3')).toHaveText(['Full refund', 'Half refund', 'No refund']);
+    const paints = await cards.evaluateAll((nodes) =>
+      nodes.map((node) => ({
+        background: getComputedStyle(node).backgroundColor,
+        number: getComputedStyle(node.querySelector('.policy-number')!).color,
+      })),
+    );
+    expect(new Set(paints.map((paint) => paint.background)).size).toBe(3);
+    expect(new Set(paints.map((paint) => paint.number)).size).toBe(3);
+    const columns = await page
+      .locator('.policy-milestones')
+      .evaluate((node) => getComputedStyle(node).gridTemplateColumns.split(' ').length);
+    expect(columns).toBe(width > 760 ? 3 : 1);
+    await page.locator('.cancellation-section').screenshot({
+      path: `docs/review/cancellation-colors/${width}.png`,
+    });
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(
       true,
     );
