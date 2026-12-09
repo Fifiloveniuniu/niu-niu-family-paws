@@ -1,3 +1,7 @@
+## Pricing section spacing and boarding notes — local, 2026-12-09
+
+The public Pricing page now separates its service sections by 112px on desktop and 88px on phones. The existing care-note block remains inside the Dog boarding section and is explicitly titled Boarding care notes in all six languages, clarifying the association before Dog bath starts. Rate tables, prices and note content are unchanged. Validate build, a focused desktop/phone headless Chrome geometry test and localhost preview; deliver as a separate signed PR above the View holidays modal layout change. Preserve unrelated legacy WebP deletions.
+
 ## View holidays modal spacing and alignment — local, 2026-12-09
 
 The public Pricing page’s View holidays modal now lists holiday names and dates flush left within each card, removes the repeated calendar icon from rows, and leaves more space between cards. The single icon in the modal introduction remains. Verify desktop/phone localhost Chrome, production build and focused holiday dialog regression, then deliver in its own signed PR after the table highlight fix. Preserve the unrelated three deleted legacy WebPs.

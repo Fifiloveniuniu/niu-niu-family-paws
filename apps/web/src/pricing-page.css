@@ -3,7 +3,7 @@
   --pricing-width: 880px;
 }
 .marketing-site.public-page .pricing-page .public-source-prices {
-  gap: 56px;
+  gap: 112px;
 }
 .marketing-site.public-page .pricing-page .public-source-prices > section:nth-of-type(n) {
   width: min(100%, var(--pricing-width));
@@ -148,6 +148,9 @@
   line-height: 1.7;
 }
 @media (max-width: 760px) {
+  .marketing-site.public-page .pricing-page .public-source-prices {
+    gap: 88px;
+  }
   .marketing-site.public-page .pricing-page .estimate-entry > div {
     display: block;
   }

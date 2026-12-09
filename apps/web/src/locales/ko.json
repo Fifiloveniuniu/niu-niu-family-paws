@@ -1989,7 +1989,7 @@
   "ui.estimateTax.nearest": "가장 가까운 센트로 반올림",
   "ui.estimateTax.taxable": "과세 대상 가격",
   "ui.estimateTax.selectRates": "확인된 세금 정책이 적용되는 가격만 선택하세요.",
-  "ui.publicPrices.careNotes": "돌봄 안내",
+  "ui.publicPrices.careNotes": "보딩 돌봄 안내",
   "ui.publicPrices.dailyCare": "일상 돌봄",
   "ui.publicPrices.holidayStays": "공휴일 숙박",
   "ui.publicPrices.beforeBooking": "예약 전",

@@ -752,6 +752,16 @@ test('pricing tables are centered and estimate headings stay outside the scrolli
     await page.setViewportSize({ width, height: 844 });
     await page.goto('/pricing/?lang=en');
     const group = page.locator('#service-prices');
+    const nextGroup = page.locator('#dog-bath');
+    await expect(group.getByRole('columnheader', { name: 'Service / category' })).toBeVisible();
+    await expect(nextGroup).toBeVisible();
+    const boardingBox = (await group.boundingBox())!;
+    const bathBox = (await nextGroup.boundingBox())!;
+    expect(bathBox.y - boardingBox.y - boardingBox.height).toBeGreaterThanOrEqual(
+      width > 760 ? 110 : 86,
+    );
+    await expect(group.locator('.pricing-policy-notes h3')).toHaveText('Boarding care notes');
+    await expect(nextGroup.locator('.pricing-policy-notes')).toHaveCount(0);
     const parent = await page.locator('.public-source-prices').boundingBox();
     const table = await group.locator('table').boundingBox();
     expect(Math.abs(table!.x + table!.width / 2 - parent!.x - parent!.width / 2)).toBeLessThan(2);
@@ -759,7 +769,6 @@ test('pricing tables are centered and estimate headings stay outside the scrolli
     const art = await entry.locator('.pricing-calculator-artwork').boundingBox();
     const heading = await entry.locator('h2').boundingBox();
     expect(art!.x + art!.width).toBeLessThanOrEqual(heading!.x - 10);
-    await expect(group.getByRole('columnheader', { name: 'Service / category' })).toBeVisible();
     await expect(group.getByRole('columnheader', { name: 'USD per day' })).toBeVisible();
     await entry.screenshot({ path: `docs/review/marketing-system/estimate-entry-${width}.png` });
     await page.getByRole('button', { name: 'Build estimate', exact: true }).click();
