@@ -72,6 +72,9 @@ export default function MarketingHome() {
               <div className="garden-leaf leaf-right" data-scroll-object="leaf-right">
                 <GardenBlossom color="#5aaecd" />
               </div>
+              <div className="garden-leaf leaf-top-right" data-scroll-object="leaf-right">
+                <GardenBlossom color="#9a83c9" />
+              </div>
               <div className="garden-flower hero-flower" data-scroll-object="bloom">
                 <GardenBlossom color="var(--marketing-sunshine)" />
               </div>
