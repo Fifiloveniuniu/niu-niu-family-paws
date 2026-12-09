@@ -1,3 +1,7 @@
+## Release verifier response cleanup — 2026-12-08
+
+Hosting replacement e3612a0 successfully published; independent live release verification and headless Chrome12public route/locale checks passed, including metadata, crawler resources, unknown404 redirect and no hydration/overflow errors. Logs /tmp/requirements-live-{browser,release}.log. The GitHub final verifier remained running: its page-header checks left large HTML response bodies unread. Cancel those bodies and bound each CLI request to15seconds; regression coverage asserts both page streams are canceled. This affects deployment verification only; live application behavior is unchanged. Latest main workflow is the authoritative completion record.
+
 ## Hosting pin consolidation — 2026-12-08
 
 Release48211099052 deployed and checked the API but frontend finalization failed when Firebase CLI14 attempted12concurrent updates of the same pinned Cloud Run service. Confirmed in node_modules/firebase-tools/lib/hosting/runTags.js: each rewrite is fetched and updated without deduplication. Consolidated exactly the same API/public page/discovery-resource routes into one anchored RE2 rule, retaining revision pinning, app/static routing, unknown404 handling and all security headers. Added routing/publication regression coverage. Production frontend stayed on its prior successful version during the failure; inspect the latest main workflow for the replacement release. Firebase regex documentation: https://firebase.google.com/docs/hosting/full-config#rewrites.
