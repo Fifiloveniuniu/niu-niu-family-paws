@@ -45,6 +45,57 @@ const dated = (year, entries) =>
   entries
     .map(([key, date]) => ({ key, date: date.length === 5 ? `${year}-${date}` : date }))
     .sort((a, b) => a.date.localeCompare(b.date));
+async function jewishDays(year) {
+  const urls = [year - 1, year].map(
+    (value) => `https://www.hebcal.com/hebcal?v=1&cfg=json&year=${value}&maj=on&i=off`,
+  );
+  const calendars = await Promise.all(
+    urls.map(async (url) => {
+      const response = await fetch(url);
+      if (!response.ok) throw Error('Hebcal major holiday calendar unavailable');
+      return response.json();
+    }),
+  );
+  const entries = calendars
+    .flatMap((calendar) => calendar.items)
+    .filter((item) => item.category === 'holiday' && !item.title.startsWith('Erev '))
+    .map((item) => {
+      const title = item.title;
+      const key = title.startsWith('Chanukah:')
+        ? /Candle/.test(title)
+          ? 'jewishChanukah'
+          : ''
+        : title === 'Purim'
+          ? 'jewishPurim'
+          : title.startsWith('Pesach ')
+            ? 'jewishPesach'
+            : title.startsWith('Shavuot ')
+              ? 'jewishShavuot'
+              : title.startsWith('Tish')
+                ? 'jewishTishaBav'
+                : title.startsWith('Rosh Hashana')
+                  ? 'jewishRoshHashana'
+                  : title === 'Yom Kippur'
+                    ? 'jewishYomKippur'
+                    : title.startsWith('Sukkot ')
+                      ? 'jewishSukkot'
+                      : title === 'Shmini Atzeret'
+                        ? 'jewishShminiAtzeret'
+                        : title === 'Simchat Torah'
+                          ? 'jewishSimchatTorah'
+                          : '';
+      return { key, date: key === 'jewishChanukah' ? shift(item.date, 1) : item.date };
+    })
+    .filter((item) => item.key && item.date.startsWith(`${year}-`));
+  return {
+    religion: 'jewish',
+    complete: false,
+    entries: [...new Map(entries.map((item) => [item.key + item.date, item])).values()].sort(
+      (a, b) => a.date.localeCompare(b.date),
+    ),
+    sources: urls,
+  };
+}
 const years = [2025, 2026, 2027, 2028];
 const catalogs = await Promise.all(
   years.map(async (year) => {
@@ -117,6 +168,7 @@ const catalogs = await Promise.all(
       ['mexicoRevolution', '11-20'],
       ['christmas', '12-25'],
     ]);
+    const jewish = await jewishDays(year);
     return {
       year,
       groups: [
@@ -160,6 +212,7 @@ const catalogs = await Promise.all(
           entries: mexico,
           sources: ['https://www.profedet.gob.mx/micrositio/index.php/dias-de-descanso'],
         },
+        jewish,
       ],
     };
   }),
@@ -189,6 +242,7 @@ console.log(
     mode: apply ? 'applied local catalog' : 'prepared reference',
     years,
     countries: ['US', 'CN', 'IN', 'KR', 'VN', 'MX'],
+    religions: ['jewish'],
     selectedFeeDatesChanged: false,
   }),
 );

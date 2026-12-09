@@ -336,12 +336,12 @@ html[data-ui-style] .hc .app-dialog.workflow-dialog > .dialog-heading {
   align-items: center;
 }
 
-.holiday-country-group {
+.holiday-calendar-group {
   display: grid;
   gap: 12px;
   min-width: 0;
 }
-.holiday-country-group h3 {
+.holiday-calendar-group h3 {
   margin: 0;
   font-size: 16px;
 }

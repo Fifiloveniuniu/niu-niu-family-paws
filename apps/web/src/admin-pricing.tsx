@@ -1,6 +1,6 @@
 import EstimateTaxSettings, { newTaxDraft, taxPolicy } from './estimate-tax-settings';
 import { currentRoute, updateQuery } from './routing';
-import type { HolidayCatalog } from '../../../packages/pricing/holiday-catalog';
+import { holidayGroupKey, type HolidayCatalog } from '../../../packages/pricing/holiday-catalog';
 import { useDialogState, DIALOG_PENDING } from './dialog-routing';
 import PriceNameEditor from './price-name-editor';
 import { priceName } from './price-label';
@@ -71,7 +71,7 @@ function Editor({
   const [dates, setDates] = React.useState(config.holidays);
   const [date, setDate] = React.useState('');
   const [year, setYear] = React.useState(new Date().getFullYear());
-  const [calendar, setCalendar] = React.useState('US');
+  const [calendar, setCalendar] = React.useState('country.US');
   const [catalogs, setCatalogs] = React.useState<Record<number, HolidayCatalog>>({});
   const [catalogError, setCatalogError] = React.useState(false);
   React.useEffect(() => {
@@ -103,7 +103,8 @@ function Editor({
   }, [year, holidays, dates.map((day) => day.slice(0, 4)).join(',')]);
   const holidayText = (key: string) => uiText('ui.holidayPresets.' + key);
   const currentGroup =
-    catalogs[year]?.groups.find((group) => group.country === calendar) ?? catalogs[year]?.groups[0];
+    catalogs[year]?.groups.find((group) => holidayGroupKey(group) === calendar) ??
+    catalogs[year]?.groups[0];
   const holidayName = (day: string) =>
     catalogs[Number(day.slice(0, 4))]?.groups
       .flatMap((group) => group.entries)
@@ -255,12 +256,12 @@ function Editor({
                   <label>
                     {holidayText('calendar')}
                     <CustomSelect
-                      value={currentGroup?.country ?? ''}
+                      value={currentGroup ? holidayGroupKey(currentGroup) : ''}
                       onChange={(event) => setCalendar(event.target.value)}
                     >
                       {catalogs[year].groups.map((group) => (
-                        <option key={group.country} value={group.country}>
-                          {holidayText('country.' + group.country)}
+                        <option key={holidayGroupKey(group)} value={holidayGroupKey(group)}>
+                          {holidayText(holidayGroupKey(group))}
                         </option>
                       ))}
                     </CustomSelect>
@@ -268,12 +269,16 @@ function Editor({
                 )}
                 {currentGroup && (
                   <section
-                    className="holiday-country-group"
-                    key={currentGroup.country}
-                    aria-label={holidayText('country.' + currentGroup.country)}
+                    className="holiday-calendar-group"
+                    key={holidayGroupKey(currentGroup)}
+                    aria-label={holidayText(holidayGroupKey(currentGroup))}
                   >
                     {!currentGroup.complete && (
-                      <p className="workspace-field-note">{holidayText('partial')}</p>
+                      <p className="workspace-field-note">
+                        {currentGroup.religion === 'jewish'
+                          ? holidayText('jewishNote')
+                          : holidayText('partial')}
+                      </p>
                     )}
                     <div className="holiday-preset-list">
                       {currentGroup.entries.map((item) => (
@@ -296,6 +301,13 @@ function Editor({
                         </label>
                       ))}
                     </div>
+                    {currentGroup.religion === 'jewish' && (
+                      <p className="workspace-field-note">
+                        <a href="https://www.hebcal.com/" target="_blank" rel="noreferrer">
+                          {holidayText('jewishSource')}
+                        </a>
+                      </p>
+                    )}
                   </section>
                 )}
                 <details className="holiday-custom-date">

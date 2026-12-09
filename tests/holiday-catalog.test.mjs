@@ -3,11 +3,11 @@ import assert from 'node:assert/strict';
 import data from '../packages/pricing/reference-holidays.json' with { type: 'json' };
 import { buildApp } from '../apps/api/src/app.ts';
 import { holidayCatalogStore } from '../apps/api/src/holiday-catalog.ts';
-test('reference catalogs group verified festival dates by country without substituting weekdays', () => {
+test('reference catalogs group verified festival dates by country and religion', () => {
   for (const catalog of data.catalogs) {
     assert.deepEqual(
-      catalog.groups.map((g) => g.country),
-      ['US', 'CN', 'IN', 'KR', 'VN', 'MX'],
+      catalog.groups.map((g) => g.country ?? g.religion),
+      ['US', 'CN', 'IN', 'KR', 'VN', 'MX', 'jewish'],
     );
     for (const group of catalog.groups) {
       assert.ok(group.sources.every((url) => url.startsWith('https://')));
@@ -35,12 +35,21 @@ test('reference catalogs group verified festival dates by country without substi
   assert.equal(dates(2026, 'MX').mexicoConstitution, '2026-02-05');
   assert.equal(dates(2026, 'MX').juarez, '2026-03-21');
   assert.equal(dates(2026, 'MX').mexicoRevolution, '2026-11-20');
+  const jewish = data.catalogs
+    .find((c) => c.year === 2026)
+    .groups.find((g) => g.religion === 'jewish');
+  assert.equal(jewish.entries.find((e) => e.key === 'jewishPurim').date, '2026-03-03');
+  assert.deepEqual(
+    jewish.entries.filter((e) => e.key === 'jewishChanukah').map((e) => e.date),
+    Array.from({ length: 8 }, (_, i) => `2026-12-${String(i + 5).padStart(2, '0')}`),
+  );
+  assert.ok(jewish.sources.every((url) => url.startsWith('https://www.hebcal.com/')));
   assert.equal(
     data.catalogs.find((c) => c.year === 2028).groups.find((g) => g.country === 'IN').complete,
     false,
   );
 });
-test('stored holiday groups stay intact while bundled countries appear without selecting dates', async () => {
+test('stored holiday groups stay intact while bundled calendars appear without selecting dates', async () => {
   const store = holidayCatalogStore({
     doc: (path) => ({
       get: async () =>
@@ -56,8 +65,8 @@ test('stored holiday groups stay intact while bundled countries appear without s
   });
   const catalog = await store.read(2026);
   assert.deepEqual(
-    catalog.groups.map((group) => group.country),
-    ['US', 'CN', 'IN', 'KR', 'VN', 'MX'],
+    catalog.groups.map((group) => group.country ?? group.religion),
+    ['US', 'CN', 'IN', 'KR', 'VN', 'MX', 'jewish'],
   );
   assert.deepEqual(catalog.groups[0].entries, []);
   assert.equal(

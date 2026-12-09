@@ -54,6 +54,10 @@ GET /api/customers combines case-insensitive customer-field substring search wit
 
 Latest owner direction supersedes earlier manual/final-batch-only release notes: successful validation of a push to main automatically deploys the matching API and frontend. PRs validate without deploying. Manual workflow dispatch on main remains a release/retry path without a separate deploy toggle. Main runs are not cancelled by newer pushes; queued stale commits skip deployment via the existing latest-main guard. PR validation still cancels superseded PR runs. Existing production-job serialization, Workload Identity Federation, immutable API image, API health check, index wait, pinned Hosting revision and live release verification remain required.
 
+## Country and religious holiday references — 2026-12-09
+
+Holiday reference groups use either a country code or a religion identifier. Existing Firestore country groups remain authoritative; bundled groups missing from storage are appended by identity on read. The Jewish reference uses Hebcal major Diaspora dates for 2025–2028, with source credit in the administrator picker. A reference date has no fee effect until an administrator selects and saves it in pricing.
+
 ## Holiday calendar annotations — 2026-12-09
 
 The shared booking calendar axis reads saved holiday fee dates from public pricing. Day, week and month ticks mark exact configured days; year ticks mark months containing configured dates, display a count and expose the dates in a tooltip. Reference catalog entries remain suggestions until an administrator saves selected dates.

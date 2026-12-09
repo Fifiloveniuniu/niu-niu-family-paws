@@ -1,3 +1,7 @@
+## Jewish holiday calendar — local, 2026-12-09
+
+The Holiday calendar dropdown now supports a religion group for major Jewish holidays alongside the six country groups. The bundled 2025–2028 dates use Hebcal’s Diaspora calendar (appropriate to the US business), with daytime Hanukkah dates derived from the preceding candle-lighting evening; the picker explicitly states the sunset convention and credits Hebcal under CC BY 4.0. Admins still select fee dates individually; no dates are activated by adding the reference. Legacy stored country groups remain untouched and missing religion groups are appended on read. Six-language festival names and guidance are included. Validate build, API/unit tests and focused headless Chrome desktop/phone review, then submit as a separate signed stack PR. Preserve unrelated legacy WebP deletions.
+
 ## Selected holidays in year calendar — local, 2026-12-09
 
 The main booking calendar already marked saved configured holiday dates in day/week/month views. Year view now marks each month containing selected dates, shows their count, and lists the exact selected dates in the month tooltip. Only saved pricing holiday dates appear; reference choices remain inactive until saved. Production build and a focused authenticated headless Chrome year/month test pass; desktop/phone previews are in `docs/review/calendar-holidays/`. Deliver as a focused signed PR above the holiday dropdown stack and verify the hosted release. Preserve unrelated legacy WebP deletions.

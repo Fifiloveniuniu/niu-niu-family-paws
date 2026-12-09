@@ -1,10 +1,5 @@
 {
-  "years": [
-    2025,
-    2026,
-    2027,
-    2028
-  ],
+  "years": [2025, 2026, 2027, 2028],
   "catalogs": [
     {
       "year": 2025,
@@ -58,9 +53,7 @@
               "key": "christmas"
             }
           ],
-          "sources": [
-            "https://www.opm.gov/policy-data-oversight/pay-leave/federal-holidays/"
-          ]
+          "sources": ["https://www.opm.gov/policy-data-oversight/pay-leave/federal-holidays/"]
         },
         {
           "country": "CN",
@@ -286,8 +279,152 @@
               "date": "2025-12-25"
             }
           ],
+          "sources": ["https://www.profedet.gob.mx/micrositio/index.php/dias-de-descanso"]
+        },
+        {
+          "religion": "jewish",
+          "complete": false,
+          "entries": [
+            {
+              "key": "jewishChanukah",
+              "date": "2025-01-01"
+            },
+            {
+              "key": "jewishChanukah",
+              "date": "2025-01-02"
+            },
+            {
+              "key": "jewishPurim",
+              "date": "2025-03-14"
+            },
+            {
+              "key": "jewishPesach",
+              "date": "2025-04-13"
+            },
+            {
+              "key": "jewishPesach",
+              "date": "2025-04-14"
+            },
+            {
+              "key": "jewishPesach",
+              "date": "2025-04-15"
+            },
+            {
+              "key": "jewishPesach",
+              "date": "2025-04-16"
+            },
+            {
+              "key": "jewishPesach",
+              "date": "2025-04-17"
+            },
+            {
+              "key": "jewishPesach",
+              "date": "2025-04-18"
+            },
+            {
+              "key": "jewishPesach",
+              "date": "2025-04-19"
+            },
+            {
+              "key": "jewishPesach",
+              "date": "2025-04-20"
+            },
+            {
+              "key": "jewishShavuot",
+              "date": "2025-06-02"
+            },
+            {
+              "key": "jewishShavuot",
+              "date": "2025-06-03"
+            },
+            {
+              "key": "jewishTishaBav",
+              "date": "2025-08-03"
+            },
+            {
+              "key": "jewishRoshHashana",
+              "date": "2025-09-23"
+            },
+            {
+              "key": "jewishRoshHashana",
+              "date": "2025-09-24"
+            },
+            {
+              "key": "jewishYomKippur",
+              "date": "2025-10-02"
+            },
+            {
+              "key": "jewishSukkot",
+              "date": "2025-10-07"
+            },
+            {
+              "key": "jewishSukkot",
+              "date": "2025-10-08"
+            },
+            {
+              "key": "jewishSukkot",
+              "date": "2025-10-09"
+            },
+            {
+              "key": "jewishSukkot",
+              "date": "2025-10-10"
+            },
+            {
+              "key": "jewishSukkot",
+              "date": "2025-10-11"
+            },
+            {
+              "key": "jewishSukkot",
+              "date": "2025-10-12"
+            },
+            {
+              "key": "jewishSukkot",
+              "date": "2025-10-13"
+            },
+            {
+              "key": "jewishShminiAtzeret",
+              "date": "2025-10-14"
+            },
+            {
+              "key": "jewishSimchatTorah",
+              "date": "2025-10-15"
+            },
+            {
+              "key": "jewishChanukah",
+              "date": "2025-12-15"
+            },
+            {
+              "key": "jewishChanukah",
+              "date": "2025-12-16"
+            },
+            {
+              "key": "jewishChanukah",
+              "date": "2025-12-17"
+            },
+            {
+              "key": "jewishChanukah",
+              "date": "2025-12-18"
+            },
+            {
+              "key": "jewishChanukah",
+              "date": "2025-12-19"
+            },
+            {
+              "key": "jewishChanukah",
+              "date": "2025-12-20"
+            },
+            {
+              "key": "jewishChanukah",
+              "date": "2025-12-21"
+            },
+            {
+              "key": "jewishChanukah",
+              "date": "2025-12-22"
+            }
+          ],
           "sources": [
-            "https://www.profedet.gob.mx/micrositio/index.php/dias-de-descanso"
+            "https://www.hebcal.com/hebcal?v=1&cfg=json&year=2024&maj=on&i=off",
+            "https://www.hebcal.com/hebcal?v=1&cfg=json&year=2025&maj=on&i=off"
           ]
         }
       ]
@@ -344,9 +481,7 @@
               "key": "christmas"
             }
           ],
-          "sources": [
-            "https://www.opm.gov/policy-data-oversight/pay-leave/federal-holidays/"
-          ]
+          "sources": ["https://www.opm.gov/policy-data-oversight/pay-leave/federal-holidays/"]
         },
         {
           "country": "CN",
@@ -451,9 +586,7 @@
               "date": "2026-12-25"
             }
           ],
-          "sources": [
-            "https://www.iirs.gov.in/holidaycalender"
-          ]
+          "sources": ["https://www.iirs.gov.in/holidaycalender"]
         },
         {
           "country": "KR",
@@ -596,8 +729,144 @@
               "date": "2026-12-25"
             }
           ],
+          "sources": ["https://www.profedet.gob.mx/micrositio/index.php/dias-de-descanso"]
+        },
+        {
+          "religion": "jewish",
+          "complete": false,
+          "entries": [
+            {
+              "key": "jewishPurim",
+              "date": "2026-03-03"
+            },
+            {
+              "key": "jewishPesach",
+              "date": "2026-04-02"
+            },
+            {
+              "key": "jewishPesach",
+              "date": "2026-04-03"
+            },
+            {
+              "key": "jewishPesach",
+              "date": "2026-04-04"
+            },
+            {
+              "key": "jewishPesach",
+              "date": "2026-04-05"
+            },
+            {
+              "key": "jewishPesach",
+              "date": "2026-04-06"
+            },
+            {
+              "key": "jewishPesach",
+              "date": "2026-04-07"
+            },
+            {
+              "key": "jewishPesach",
+              "date": "2026-04-08"
+            },
+            {
+              "key": "jewishPesach",
+              "date": "2026-04-09"
+            },
+            {
+              "key": "jewishShavuot",
+              "date": "2026-05-22"
+            },
+            {
+              "key": "jewishShavuot",
+              "date": "2026-05-23"
+            },
+            {
+              "key": "jewishTishaBav",
+              "date": "2026-07-23"
+            },
+            {
+              "key": "jewishRoshHashana",
+              "date": "2026-09-12"
+            },
+            {
+              "key": "jewishRoshHashana",
+              "date": "2026-09-13"
+            },
+            {
+              "key": "jewishYomKippur",
+              "date": "2026-09-21"
+            },
+            {
+              "key": "jewishSukkot",
+              "date": "2026-09-26"
+            },
+            {
+              "key": "jewishSukkot",
+              "date": "2026-09-27"
+            },
+            {
+              "key": "jewishSukkot",
+              "date": "2026-09-28"
+            },
+            {
+              "key": "jewishSukkot",
+              "date": "2026-09-29"
+            },
+            {
+              "key": "jewishSukkot",
+              "date": "2026-09-30"
+            },
+            {
+              "key": "jewishSukkot",
+              "date": "2026-10-01"
+            },
+            {
+              "key": "jewishSukkot",
+              "date": "2026-10-02"
+            },
+            {
+              "key": "jewishShminiAtzeret",
+              "date": "2026-10-03"
+            },
+            {
+              "key": "jewishSimchatTorah",
+              "date": "2026-10-04"
+            },
+            {
+              "key": "jewishChanukah",
+              "date": "2026-12-05"
+            },
+            {
+              "key": "jewishChanukah",
+              "date": "2026-12-06"
+            },
+            {
+              "key": "jewishChanukah",
+              "date": "2026-12-07"
+            },
+            {
+              "key": "jewishChanukah",
+              "date": "2026-12-08"
+            },
+            {
+              "key": "jewishChanukah",
+              "date": "2026-12-09"
+            },
+            {
+              "key": "jewishChanukah",
+              "date": "2026-12-10"
+            },
+            {
+              "key": "jewishChanukah",
+              "date": "2026-12-11"
+            },
+            {
+              "key": "jewishChanukah",
+              "date": "2026-12-12"
+            }
+          ],
           "sources": [
-            "https://www.profedet.gob.mx/micrositio/index.php/dias-de-descanso"
+            "https://www.hebcal.com/hebcal?v=1&cfg=json&year=2025&maj=on&i=off",
+            "https://www.hebcal.com/hebcal?v=1&cfg=json&year=2026&maj=on&i=off"
           ]
         }
       ]
@@ -654,9 +923,7 @@
               "key": "christmas"
             }
           ],
-          "sources": [
-            "https://www.opm.gov/policy-data-oversight/pay-leave/federal-holidays/"
-          ]
+          "sources": ["https://www.opm.gov/policy-data-oversight/pay-leave/federal-holidays/"]
         },
         {
           "country": "CN",
@@ -761,9 +1028,7 @@
               "date": "2027-12-25"
             }
           ],
-          "sources": [
-            "https://www.iirs.gov.in/holidaycalender"
-          ]
+          "sources": ["https://www.iirs.gov.in/holidaycalender"]
         },
         {
           "country": "KR",
@@ -906,8 +1171,140 @@
               "date": "2027-12-25"
             }
           ],
+          "sources": ["https://www.profedet.gob.mx/micrositio/index.php/dias-de-descanso"]
+        },
+        {
+          "religion": "jewish",
+          "complete": false,
+          "entries": [
+            {
+              "key": "jewishPurim",
+              "date": "2027-03-23"
+            },
+            {
+              "key": "jewishPesach",
+              "date": "2027-04-22"
+            },
+            {
+              "key": "jewishPesach",
+              "date": "2027-04-23"
+            },
+            {
+              "key": "jewishPesach",
+              "date": "2027-04-24"
+            },
+            {
+              "key": "jewishPesach",
+              "date": "2027-04-25"
+            },
+            {
+              "key": "jewishPesach",
+              "date": "2027-04-26"
+            },
+            {
+              "key": "jewishPesach",
+              "date": "2027-04-27"
+            },
+            {
+              "key": "jewishPesach",
+              "date": "2027-04-28"
+            },
+            {
+              "key": "jewishPesach",
+              "date": "2027-04-29"
+            },
+            {
+              "key": "jewishShavuot",
+              "date": "2027-06-11"
+            },
+            {
+              "key": "jewishShavuot",
+              "date": "2027-06-12"
+            },
+            {
+              "key": "jewishTishaBav",
+              "date": "2027-08-12"
+            },
+            {
+              "key": "jewishRoshHashana",
+              "date": "2027-10-02"
+            },
+            {
+              "key": "jewishRoshHashana",
+              "date": "2027-10-03"
+            },
+            {
+              "key": "jewishYomKippur",
+              "date": "2027-10-11"
+            },
+            {
+              "key": "jewishSukkot",
+              "date": "2027-10-16"
+            },
+            {
+              "key": "jewishSukkot",
+              "date": "2027-10-17"
+            },
+            {
+              "key": "jewishSukkot",
+              "date": "2027-10-18"
+            },
+            {
+              "key": "jewishSukkot",
+              "date": "2027-10-19"
+            },
+            {
+              "key": "jewishSukkot",
+              "date": "2027-10-20"
+            },
+            {
+              "key": "jewishSukkot",
+              "date": "2027-10-21"
+            },
+            {
+              "key": "jewishSukkot",
+              "date": "2027-10-22"
+            },
+            {
+              "key": "jewishShminiAtzeret",
+              "date": "2027-10-23"
+            },
+            {
+              "key": "jewishSimchatTorah",
+              "date": "2027-10-24"
+            },
+            {
+              "key": "jewishChanukah",
+              "date": "2027-12-25"
+            },
+            {
+              "key": "jewishChanukah",
+              "date": "2027-12-26"
+            },
+            {
+              "key": "jewishChanukah",
+              "date": "2027-12-27"
+            },
+            {
+              "key": "jewishChanukah",
+              "date": "2027-12-28"
+            },
+            {
+              "key": "jewishChanukah",
+              "date": "2027-12-29"
+            },
+            {
+              "key": "jewishChanukah",
+              "date": "2027-12-30"
+            },
+            {
+              "key": "jewishChanukah",
+              "date": "2027-12-31"
+            }
+          ],
           "sources": [
-            "https://www.profedet.gob.mx/micrositio/index.php/dias-de-descanso"
+            "https://www.hebcal.com/hebcal?v=1&cfg=json&year=2026&maj=on&i=off",
+            "https://www.hebcal.com/hebcal?v=1&cfg=json&year=2027&maj=on&i=off"
           ]
         }
       ]
@@ -964,9 +1361,7 @@
               "key": "christmas"
             }
           ],
-          "sources": [
-            "https://www.opm.gov/policy-data-oversight/pay-leave/federal-holidays/"
-          ]
+          "sources": ["https://www.opm.gov/policy-data-oversight/pay-leave/federal-holidays/"]
         },
         {
           "country": "CN",
@@ -1035,9 +1430,7 @@
               "date": "2028-12-25"
             }
           ],
-          "sources": [
-            "https://www.iirs.gov.in/holidaycalender"
-          ]
+          "sources": ["https://www.iirs.gov.in/holidaycalender"]
         },
         {
           "country": "KR",
@@ -1180,8 +1573,148 @@
               "date": "2028-12-25"
             }
           ],
+          "sources": ["https://www.profedet.gob.mx/micrositio/index.php/dias-de-descanso"]
+        },
+        {
+          "religion": "jewish",
+          "complete": false,
+          "entries": [
+            {
+              "key": "jewishChanukah",
+              "date": "2028-01-01"
+            },
+            {
+              "key": "jewishPurim",
+              "date": "2028-03-12"
+            },
+            {
+              "key": "jewishPesach",
+              "date": "2028-04-11"
+            },
+            {
+              "key": "jewishPesach",
+              "date": "2028-04-12"
+            },
+            {
+              "key": "jewishPesach",
+              "date": "2028-04-13"
+            },
+            {
+              "key": "jewishPesach",
+              "date": "2028-04-14"
+            },
+            {
+              "key": "jewishPesach",
+              "date": "2028-04-15"
+            },
+            {
+              "key": "jewishPesach",
+              "date": "2028-04-16"
+            },
+            {
+              "key": "jewishPesach",
+              "date": "2028-04-17"
+            },
+            {
+              "key": "jewishPesach",
+              "date": "2028-04-18"
+            },
+            {
+              "key": "jewishShavuot",
+              "date": "2028-05-31"
+            },
+            {
+              "key": "jewishShavuot",
+              "date": "2028-06-01"
+            },
+            {
+              "key": "jewishTishaBav",
+              "date": "2028-08-01"
+            },
+            {
+              "key": "jewishRoshHashana",
+              "date": "2028-09-21"
+            },
+            {
+              "key": "jewishRoshHashana",
+              "date": "2028-09-22"
+            },
+            {
+              "key": "jewishYomKippur",
+              "date": "2028-09-30"
+            },
+            {
+              "key": "jewishSukkot",
+              "date": "2028-10-05"
+            },
+            {
+              "key": "jewishSukkot",
+              "date": "2028-10-06"
+            },
+            {
+              "key": "jewishSukkot",
+              "date": "2028-10-07"
+            },
+            {
+              "key": "jewishSukkot",
+              "date": "2028-10-08"
+            },
+            {
+              "key": "jewishSukkot",
+              "date": "2028-10-09"
+            },
+            {
+              "key": "jewishSukkot",
+              "date": "2028-10-10"
+            },
+            {
+              "key": "jewishSukkot",
+              "date": "2028-10-11"
+            },
+            {
+              "key": "jewishShminiAtzeret",
+              "date": "2028-10-12"
+            },
+            {
+              "key": "jewishSimchatTorah",
+              "date": "2028-10-13"
+            },
+            {
+              "key": "jewishChanukah",
+              "date": "2028-12-13"
+            },
+            {
+              "key": "jewishChanukah",
+              "date": "2028-12-14"
+            },
+            {
+              "key": "jewishChanukah",
+              "date": "2028-12-15"
+            },
+            {
+              "key": "jewishChanukah",
+              "date": "2028-12-16"
+            },
+            {
+              "key": "jewishChanukah",
+              "date": "2028-12-17"
+            },
+            {
+              "key": "jewishChanukah",
+              "date": "2028-12-18"
+            },
+            {
+              "key": "jewishChanukah",
+              "date": "2028-12-19"
+            },
+            {
+              "key": "jewishChanukah",
+              "date": "2028-12-20"
+            }
+          ],
           "sources": [
-            "https://www.profedet.gob.mx/micrositio/index.php/dias-de-descanso"
+            "https://www.hebcal.com/hebcal?v=1&cfg=json&year=2027&maj=on&i=off",
+            "https://www.hebcal.com/hebcal?v=1&cfg=json&year=2028&maj=on&i=off"
           ]
         }
       ]

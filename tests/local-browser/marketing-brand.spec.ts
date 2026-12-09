@@ -356,7 +356,7 @@ test('administrator can configure estimate tax without writing business data dur
   await page.getByRole('button', { name: 'Holidays & tax', exact: true }).click();
   const dialog = page.locator('dialog');
   const calendar = dialog.getByRole('combobox', { name: 'Holiday calendar', exact: true });
-  await expect(dialog.locator('.holiday-country-group')).toHaveCount(1);
+  await expect(dialog.locator('.holiday-calendar-group')).toHaveCount(1);
   for (const country of ['United States', 'China', 'India', 'South Korea', 'Vietnam', 'Mexico']) {
     await calendar.click();
     await page.getByRole('option', { name: country, exact: true }).click();
@@ -389,4 +389,39 @@ test('administrator can configure estimate tax without writing business data dur
   expect(saved!.estimateTax.taxableRateIds).toHaveLength(1);
   expect(saved!.holidays).toContain('2026-02-05');
   expect(saved!.holidays).not.toContain('2026-02-02');
+});
+
+test('Jewish calendar shows major Diaspora dates without enabling them automatically', async ({
+  page,
+}) => {
+  await sign(page);
+  await page.goto('/app/pricing/?lang=en');
+  await page.getByRole('button', { name: 'Holidays & tax', exact: true }).click();
+  const dialog = page.locator('dialog');
+  const year = dialog.getByRole('combobox', { name: 'Year', exact: true });
+  await year.click();
+  await page.getByRole('option', { name: '2026', exact: true }).click();
+  const calendar = dialog.getByRole('combobox', { name: 'Holiday calendar', exact: true });
+  await calendar.click();
+  await page.getByRole('option', { name: 'Jewish holidays', exact: true }).click();
+  const jewish = dialog.getByRole('region', { name: 'Jewish holidays', exact: true });
+  await expect(jewish).toContainText('Diaspora calendar');
+  await expect(jewish.getByRole('link', { name: /Hebcal/ })).toHaveAttribute(
+    'href',
+    'https://www.hebcal.com/',
+  );
+  const purim = jewish.getByRole('checkbox', { name: 'Purim 2026-03-03', exact: true });
+  await expect(purim).not.toBeChecked();
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await calendar.scrollIntoViewIfNeeded();
+  await page.screenshot({ path: 'docs/review/jewish-holidays/desktop.png' });
+  await page.setViewportSize({ width: 390, height: 844 });
+  await calendar.scrollIntoViewIfNeeded();
+  await page.screenshot({ path: 'docs/review/jewish-holidays/phone.png' });
+  await purim.check();
+  await calendar.click();
+  await page.getByRole('option', { name: 'United States', exact: true }).click();
+  await calendar.click();
+  await page.getByRole('option', { name: 'Jewish holidays', exact: true }).click();
+  await expect(purim).toBeChecked();
 });
