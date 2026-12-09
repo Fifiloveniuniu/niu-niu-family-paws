@@ -1,10 +1,14 @@
+## Compact receipt action and tax note removal — local, 2026-12-09
+
+The Add to estimate action now sits beside Current service, above Itemized costs in the right-hand receipt, as a compact plus icon with an accessible name and tooltip; its visible text label was removed at the owner’s request. Selecting an existing unnamed pet now keeps its correct number in Current service and the form label. The owner-requested illustrative tax sentence was removed from the header and receipt in all six languages; the detected-rate tax calculation remains. Validate the local build and headless Chrome, then deliver as a focused signed PR and verify automatic release. Preserve the unrelated three deleted legacy WebPs.
+
 ## Six-country holiday reference — local, 2026-12-09
 
 Owner requested holiday presets for US, China, India, Korea, Vietnam and Mexico, with administrators choosing the dates that enable the fee. The existing checkbox picker now receives South Korea, Vietnam and Mexico reference groups for 2025–2028. Fixed observance dates and reviewed lunar festival dates are used rather than substitute office weekdays; the new groups are clearly marked partial. Existing Firestore country groups remain authoritative, with only missing countries appended from the bundled reference. Selected holiday dates and the surcharge are unchanged until an administrator saves. All six site languages have country/holiday names. Local API shows 2026 groups US11/CN9/IN13/KR16/VN6/MX7; production build, API types, three catalog unit tests and a headless Chrome admin dialog test pass. Actual localhost desktop/phone screenshots are in `docs/review/six-country-holidays/`. Submitted as signed [PR #289](https://github.com/Fifiloveniuniu/niu-niu-family-paws/pull/289) above tax [PR #288](https://github.com/Fifiloveniuniu/niu-niu-family-paws/pull/288) in stack #290. Verify their CI, stack merge and automatic hosted release. Preserve unrelated three legacy WebP deletions.
 
 ## Illustrative location tax and six-country holiday request — local, 2026-12-09
 
-Owner repeatedly requested that a detected ZIP/rate show an estimated tax instead of “Tax pending confirmation.” The public calculator now uses a display-only fallback when there is no saved business tax policy: it applies the found California rate to all active listed items, adds tax to the subtotal, rounds to the nearest cent and labels the assumption in the header and itemized receipt. A configured administrator tax policy still takes precedence; bookings, payments and stored pricing are unchanged. English/Chinese/Spanish/Tagalog/Vietnamese/Korean strings are added. Unit/build and two focused headless Chrome cases pass, including a local Sacramento example: $156.00 subtotal + $13.65 illustrative tax = $169.65; screenshots `docs/review/illustrative-tax/`. Submitted as signed [PR #288](https://github.com/Fifiloveniuniu/niu-niu-family-paws/pull/288), followed by the six-country holiday PR. Verify CI, stack merge and hosted release. Preserve the unrelated three deleted legacy WebPs.
+Owner repeatedly requested that a detected ZIP/rate show an estimated tax instead of “Tax pending confirmation.” The public calculator now uses a display-only fallback when there is no saved business tax policy: it applies the found California rate to all active listed items, adds tax to the subtotal, rounds to the nearest cent and displays the calculated amount in the header and itemized receipt. The owner later requested removal of the explanatory tax sentence from both places. A configured administrator tax policy still takes precedence; bookings, payments and stored pricing are unchanged. English/Chinese/Spanish/Tagalog/Vietnamese/Korean strings are added. Unit/build and two focused headless Chrome cases pass, including a local Sacramento example: $156.00 subtotal + $13.65 illustrative tax = $169.65; screenshots `docs/review/illustrative-tax/`. Submitted as signed [PR #288](https://github.com/Fifiloveniuniu/niu-niu-family-paws/pull/288), followed by the six-country holiday PR. Verify CI, stack merge and hosted release. Preserve the unrelated three deleted legacy WebPs.
 
 ## Automatic estimate location — local, 2026-12-08
 
@@ -178,7 +182,7 @@ Added Services visit preparation/pet routines and Pricing dog bath/dog grooming/
 
 Removed Services sequence numbers, retaining custom title icons. Centered Cancellation policy heading, milestones, note and link. Home chapter introductions now use a centered stack rather than split text columns; centered Trust content, Spaces and FAQ introductions while preserving hero text/art composition, nine cinematic chapters and controls. Care gallery now centers its entire photo row (including partial rows), captions and introduction. Preparation graphics reuse approved sleepySpaniel/careHands/kittenYarn/puppyMail illustrations with shared soft pebble backdrops and palette; regenerated four editable preparation SVGs in Assets.
 
-Validation: production build, formatting and diff checks pass. Six focused headless Chrome cases pass (gallery dialog/focus, cinematic9chapter viewport containment, progress/icon animation, Services6languages×4widths/no numbers, dropdown19links×8routes×6languages/full h2 coverage, gallery/contact alignment). Log /tmp/navigation-home-gallery-playwright.log. Actual localhost4180 Playwright additionally verified Cancellation EN/zh1440/390 including mobile Cat bath link, all Home h2 center geometry/no overflow EN/zh1440/900/390/320, preparation4image requests and centered2photo gallery EN/zh1440/390. Screenshots cancellation-centered-*, home-care-centered-*, preparation-style-* and care-gallery-centered-* in docs/review/marketing-system. Signed local commits1a4ad2d,d33af1e,b84835f. Preserve running servers, unrelated deleted photos and no09:00–17:00 PST pushes/new PRs; production unchanged.
+Validation: production build, formatting and diff checks pass. Six focused headless Chrome cases pass (gallery dialog/focus, cinematic9chapter viewport containment, progress/icon animation, Services6languages×4widths/no numbers, dropdown19links×8routes×6languages/full h2 coverage, gallery/contact alignment). Log /tmp/navigation-home-gallery-playwright.log. Actual localhost4180 Playwright additionally verified Cancellation EN/zh1440/390 including mobile Cat bath link, all Home h2 center geometry/no overflow EN/zh1440/900/390/320, preparation4image requests and centered2photo gallery EN/zh1440/390. Screenshots cancellation-centered-_, home-care-centered-_, preparation-style-* and care-gallery-centered-* in docs/review/marketing-system. Signed local commits1a4ad2d,d33af1e,b84835f. Preserve running servers, unrelated deleted photos and no09:00–17:00 PST pushes/new PRs; production unchanged.
 
 ## Custom Pricing symbols — local, 2026-12-08
 
@@ -526,7 +530,6 @@ Do not stage unrelated pre-existing deleted coat-care.webp/gentle-wash.webp. Fro
 ## Latest final scope — 2026-12-08
 
 Latest owner final total: 50 cards (supersedes 100). Keep the existing 14, add 36 distinct compositions with original graphics. Navbar language changes must immediately update live cards and paired exports. Business info first tab; logo shown in visual Brand guide and excluded from Marketing assets.
-
 
 ## Brand guide, fonts and original campaign assets — 2026-12-08
 
@@ -1870,13 +1873,11 @@ Home remains the full cinematic scroll story with its own right-side chapter con
 
 Validation: Node24 build, all34 unit tests, formatting and11 Chrome browser cases passed (10 marketing plus public routing/history). New regressions verify fixed Home navbar geometry/selection across chapters in EN/ZH390/1440, real page paths/current indicators/top alignment, animated entrances, rapid clicks, history, repeated Home and reduced motion. Existing motion/SVG/reverse/fit tests updated for Services-before-About chapter order. Routing test waits for dialog Close navigation before next goto to avoid a prior history/goto race. Extra EN/ZH320/390/760/1024/1440 checks passed all navbar routes, page-top alignment and no overflow. Actual localhost4180 Chrome background tab walked Home → Services → Home, then scrolled to About chapter3 and verified route /home/, Home selected and headerTop0. Screenshots: docs/screenshots/page-navigation-home.png (Home selected on its Services chapter), page-navigation-services.png and page-navigation-mobile.png. Review: https://github.com/Fifiloveniuniu/niu-niu-family-paws/pull/74. Implementationaed0021 is GitHub Verified (valid); routine merge authorized after required checks. Consult PR for final status. Deployment remains deferred.
 
-
 ## Purposeful resizing and a travelling sun — 2026-11-16
 
 Owner clarified “Shape should resize as need. Sun should move.” Sun now follows one smooth global right-to-left sky arc over the whole story, easing into/out of travel without repeated chapter zigzags. Its size stays constant within a viewport, with a smaller phone composition. Flower remains on its own side and likewise uses a phone-specific scale rather than automatic growth. Removed arbitrary service-glyph shrinking and sun-disc growing; perspective/exit resizing on the hero, arch, portraits and question frame remains purposeful. No scene fades, palette changes, scroll interception or app/API/data changes.
 
 Validation: Node24 build, formatting, all34 unit tests and10 Chrome cases passed (9 marketing plus public routing/history). Regression verifies one-way sun travel, a bounded gentle vertical arc, stable sun/flower size during scrolling, smaller sizes for both on phones, real arch resizing and no-opacity scene movement. Additional EN/ZH320/390/760/1024/1440×844 copy checks passed. Actual localhost4180 Chrome tab opened via Chrome DevTools in a separate background context, walked Home → Services, scrolled farther (sun position changed smoothly), then Home with full header and scroll0. Owner's active tab was not taken over. Updated animated-navigation and persistent-nav screenshots show the current composition. Preserve owner .gitignore edit, WIP#41, dist-dev and temporary Firebase config. Review: https://github.com/Fifiloveniuniu/niu-niu-family-paws/pull/73. Implementationbfee61e is GitHub Verified (valid); routine merge authorized after required checks. Consult PR for final status. Deployment remains deferred.
-
 
 ## Movement-only scenes, calm ornaments and resizing shapes — 2026-11-16
 
@@ -1886,13 +1887,11 @@ Shared sun and flower stay on their original sides with only20px/15px slow one-w
 
 Validation: Node24 build, formatting, all34 unit tests and9 Chrome cases passed (8 marketing plus public routing/history). New regression verifies all scene opacity remains1, adjacent scene edges stay aligned, click keyframes contain no opacity, sun/flower horizontal positions remain fixed with one-way vertical drift, their size changes are monotonic and the arch actually resizes. Additional localhost Chrome checks found no copy/control overlap at320/390/760/1024/1440×844 in EN/ZH. Screenshots refreshed: animated-navigation-services/mobile and persistent-nav-main/experience/mobile. Native Chrome walkthrough was attempted but the user changed Chrome and remained on another tab, so further native control stopped; do not claim a completed native walkthrough. Actual localhost Chrome automation and visual screenshot review completed. No deployment/API/data changes. Preserve concurrent owner .gitignore edit, WIP#41, dist-dev and temporary Firebase config. Review: https://github.com/Fifiloveniuniu/niu-niu-family-paws/pull/72. Implementation296d992 is GitHub Verified (valid); routine merge authorized after required checks. Consult PR for final merge status. Deployment deferred.
 
-
 ## Navbar destination entrance fix — 2026-11-16
 
 Owner still saw no navbar transition. Chrome frame sampling reproduced the actual bug: after the jump, the entrance animation selected the previous aria-visible panel before the scroll timeline updated; it then animated the hidden hero while Services appeared instantly. Fixed by resolving the destination directly from the chapter marker order, creating and pausing its entrance before jumping, waiting two animation frames for the timeline, then playing that entrance. The outgoing scene stays hidden until the new pose is ready. Cleanup cancels both animations, preserving rapid-click/manual-input/reduced-motion behavior.
 
 Made the transition more legible:180ms accelerating40px exit,360ms64px settling entrance plus frame synchronization. Navbar and right-side chapters share this fix; persistent landscape remains visible, colors and layouts unchanged. Build, all34 unit tests, formatting and all7 marketing Chrome cases pass. New regression inspects the destination's actual running animation, visible aria state, intermediate opacity/translation and settled cleanup, including a right-side chapter click. Native localhost4180 Chrome clicked navbar About from Services and visibly reached the correct destination. No screenshots needed for a timing-only bug fix. No deployment/API/data changes. Preserve concurrent owner .gitignore edit, WIP#41, dist-dev and temporary Firebase config. Review: https://github.com/Fifiloveniuniu/niu-niu-family-paws/pull/71. Implementationf4fb989 is GitHub Verified (valid); merge authorized after required checks. Consult PR for final status. Deployment remains deferred.
-
 
 ## Continuous living garden and changing SVG shapes — 2026-11-16
 
@@ -1902,7 +1901,6 @@ Original layered SVG care symbols replace Unicode sun/moon/trust marks. Rays rot
 
 Validation: Node24 build, formatting, all34 unit tests and7 Chrome cases pass (6 marketing plus public routing/history). Additional EN/ZH320/390/760/1024/1440×844 checks found no copy/control overlap. New regression verifies one persistent landscape, changing SVG path/attributes/internal transforms, continuity across a chapter boundary, exact reverse poses and reduced-motion cleanup. Existing checks preserve accelerating movement, short click transitions, rapid clicks, active nav, live reduced-motion cancellation, bilingual responsive copy/header bounds and history. Native localhost4180 Chrome clicked Home and scrolled into experience, visibly showing shared contours and layered artwork. Updated screenshots: animated-navigation-services.png and animated-navigation-mobile.png; persistent-nav-experience.png is refreshed by the QA capture. No API/data changes or deployment. Preserve concurrent owner .gitignore edit, WIP#41, dist-dev and temporary Firebase config. Review remains https://github.com/Fifiloveniuniu/niu-niu-family-paws/pull/70; final signed/check-passing merge authorized. Deployment deferred.
 
-
 ## Animated section navigation and active navbar — 2026-11-16
 
 Latest owner clarification supersedes instant-only clicks: navbar, right-side chapters and next/restart controls should animate, navbar should indicate the actual section, and no red background. PR#70 now includes accelerating manual artwork plus a short360ms destination transition (140ms accelerating exit, instant destination change,220ms settling entrance), skipping intervening chapters. Repeated/rapid clicks replace pending transitions. Manual wheel/touch/navigation keys cancel the transition; reduced-motion changes cancel and land directly. Route cleanup removes animation/listeners; initial direct URLs remain unanimated. Skip links retain direct behavior.
@@ -1911,13 +1909,11 @@ Navbar current-location state follows the actual cinematic chapter via a scoped 
 
 Validation: Node24 production build, formatting, all34 unit tests and6 Chrome cases pass (5 marketing plus public routing/history). Cases cover acceleration, reverse/stopped poses, animated clicks, current-section state from manual scrolling, rapid clicks, live reduced-motion cancellation, bilingual responsive copy/header fit, Home, refresh and history. Actual localhost4180 Chrome clicked navbar Services then right-side FAQs; Services visibly showed the neutral surface and active navbar. Screenshots: docs/screenshots/animated-navigation-services.png and animated-navigation-mobile.png. No API/data changes or deployment. Preserve owner .gitignore edit, WIP#41, dist-dev and temporary Firebase config. Review remains https://github.com/Fifiloveniuniu/niu-niu-family-paws/pull/70; final signed changes/checks and authorized merge follow. Deployment deferred.
 
-
 ## Accelerating downward story motion — 2026-11-16
 
 Owner requested acceleration when moving down. Cinematic artwork progress now uses quadratic ease-in: equal scroll distances move objects progressively farther, with signed quadratic settling for the scene. Scroll remains native; no momentum timers, wheel interception or delayed motion after stopping. Earlier reverse poses are exact. Sticky navbar, instant explicit navigation, colors, layouts and reduced-motion/short-screen fallbacks remain.
 
 Node24 production build, formatting, all34 unit tests and all4 marketing Chrome cases pass. New browser assertion measures progressively larger artwork travel over equal scroll distances; reverse/stopped pose, bilingual responsive copy fit, header bounds, direct anchors and history continue passing. Native localhost4180 Chrome opened Home and accepted an initial scroll; a further native scroll timed out and reconnect showed the user's current Services page, so do not claim full native acceleration verification. Automated Chrome verifies it. No screenshots needed for this timing-only refinement. No deployment/API/data changes. Preserve WIP#41, dist-dev, temporary Firebase config and the concurrent owner edit to .gitignore. Review: https://github.com/Fifiloveniuniu/niu-niu-family-paws/pull/70. Implementationf5f7256 is GitHub Verified (valid). Routine merge authorized after required checks; consult PR for final status. Deployment remains deferred.
-
 
 ## Persistent marketing navbar and fuller artwork motion — 2026-11-16
 
@@ -1927,13 +1923,11 @@ Dog illustration travels/scales/rotates more freely; foliage moves in opposite d
 
 Validation: Node24 build, all34 unit tests, formatting, all4 marketing Chrome cases and the public routing/history case passed. New assertions verify header always visible, stage fills viewport below header, no clipped copy, instant navbar clicks, both languages,320/390/760/1440 including320×810. Additional EN/ZH checks at320/390/760/1024/1440 ×844 found no copy/control overlap. Native localhost4180 Chrome clicked Services → Home then manually scrolled into experience with navbar visible. Screenshots: docs/screenshots/persistent-nav-main.png, persistent-nav-experience.png and persistent-nav-mobile.png. Review: https://github.com/Fifiloveniuniu/niu-niu-family-paws/pull/69. Implementation5f5af99 is GitHub Verified (valid); merge authorized after required checks. Consult PR for final merge status. Hosted deployment remains deferred.
 
-
 ## Direct marketing navigation — 2026-11-16
 
 Owner reported that navbar clicks replayed too much of the long scroll story and Home partially hid the navbar. Explicit marketing anchor navigation now jumps instantly; native wheel/touch scrolling retains reversible animation. Home/brand/restart return to document top, including repeated same-hash clicks, direct URLs and cross-page links. Public CSS removes smooth native anchor scrolling; routing explicitly handles same-page marketing destinations and uses the shared instant-scroll helper. App draft guards and routing remain unchanged.
 
 Owner subsequently said “undo color”; all attempted palette/artwork changes were restored before commit. The previous green/cream/clay palette is preserved. No data/API changes or deployment; WIP#41, dist-dev and temporary Firebase config preserved. Node24 build, all34 unit tests, formatting and four focused Chrome browser cases passed. New regression checks direct section arrival within two render frames, repeat Home, direct and cross-page Home and full header visibility in English/Chinese; existing cases cover mobile, reduced motion, exact reverse poses, deep links and history. Native localhost4180 Chrome visibly showed the whole navbar on Home and jumped to Services. A subsequent offscreen Home click timed out; do not claim that extra native return. Review: https://github.com/Fifiloveniuniu/niu-niu-family-paws/pull/68. Implementation7fbb4bf is GitHub Verified (valid). Merge authorized after required checks; consult PR for final status. Deployment remains deferred.
-
 
 ## Natural marketing rhythm — 2026-11-16
 
@@ -1943,7 +1937,6 @@ Marketing header is 69px on desktop and 107px on phones, with inline sign-in/lan
 
 Validation: Node24 production build, all34 unit tests and three focused Chrome browser cases passed. Additional EN/ZH checks at320/390/760/1024/1440 confirm compact header, visible controls and no overflow on all five public routes. Native localhost4180 Chrome walkthrough visibly moved Home → experience → Home with normal scroll. Screenshots: docs/screenshots/natural-marketing-1440.png and natural-marketing-390.png. Focused regression includes zero horizontal chapter translation, bounded vertical travel and header height. Final deployment remains deferred until all requested features are complete. Review: https://github.com/Fifiloveniuniu/niu-niu-family-paws/pull/67. Implementation213da58 is GitHub Verified (valid). Merge authorized after required checks; consult PR for final merge status.
 
-
 ## Continuous cinematic Home — 2026-11-16
 
 Latest owner referenced makeyourmoneymatter.org and the previous Apple Mac Pro site, then explicitly chose **Long cinematic scroll story**, not an endless loop. Branch feat/cinematic-marketing-story builds one pinned full-screen stage over six native-scroll chapters. Artwork, scene scale/position, background color and copy progression derive from one deterministic timeline; backward scrolling restores previous poses and stopping holds the frame. Copy exits before new copy arrives to avoid stacked text. Chapter rail, localized progress/next/restart controls and URL markers preserve direct anchors, refresh and history. Inactive/faded chapters are inert and hidden from assistive technology. Reduced motion/no-JS restores six semantic static sections and their original IDs; short screens retain normal page flow. No wheel/touch/key interception, duplicate content or animation dependency.
@@ -1951,7 +1944,6 @@ Latest owner referenced makeyourmoneymatter.org and the previous Apple Mac Pro s
 Home/Services/About/FAQ content separation, existing artwork/palette and app workflows preserved. Language switching now preserves the current scroll/chapter; title/language updates are separated from route scrolling. Chapter marker inset compensation lands at the full pose. Timeline uses actual stage height for consistent native viewport geometry. The original reference domain was unreachable via web/curl; archived Creative Bloq Make Your Money Matter coverage and a 2013 Mac Pro review informed pacing, with no copied assets. Approved testimonials remain pending as before.
 
 Validation: Node24 build, formatting, all34 unit tests and four focused Chrome cases passed; final cinematic/deep-link focused test also passed after stage geometry/inset refinements. Browser cases cover exact reverse poses/stopped motion, active/inert chapters, rail/next/refresh/back, language continuity, distinct public content, bilingual320/390/760/1440 layouts, reduced motion and short-screen cleanup. Extra checks verify all six chapters’ headings/copy/links fit above controls across those sizes in both languages. Production hydration/direct chapter/app entry/no-JS static access passed without page errors. Native localhost4180 Chrome visibly scrolled welcome into experience; further native actions stopped when Chrome reported user changes. Do not claim a native reverse walkthrough; exact reverse behavior is automated-test verified. Screenshots: docs/screenshots/cinematic-home.png, cinematic-experience.png, cinematic-services.png, cinematic-mobile-zh.png. No deployment, API/data/emulator changes; WIP#41/dist-dev/temporary Firebase config preserved. Review: https://github.com/Fifiloveniuniu/niu-niu-family-paws/pull/66. Implementation 41c0d61 is GitHub Verified (valid). Consult PR for current checks/merge status; routine signed/validated merge authorized.
-
 
 ## Botanical artwork and reversible scroll story — 2026-11-16
 
@@ -1961,13 +1953,11 @@ New Home has original native SVG garden artwork, arch/landscape, sage/porcelain/
 
 Validation: Node24 production build, formatting, all34 unit tests, three new Chrome browser regressions plus existing public routing/history case passed. Tests verify exact forward/back poses, stopped animation, content separation, reduced motion and reachable bilingual layouts. Additional normal-motion EN/ZH checks at320/390/760/1024/1440 across five scroll positions found/fixed a rotating botanical overflow; no remaining horizontal overflow or page errors. Production hydration, app entry and no-JS artwork/static layout passed. Native localhost4180 Chrome walked the art-directed hero forward/backward. Screenshots: docs/screenshots/marketing-art-home.png, marketing-art-experience.png, marketing-art-full.png and marketing-art-mobile-zh.png. No API/data/emulator changes or deployment. Existing WIP#41, dist-dev and temporary Firebase config preserved. Broader requested features remain incomplete; defer hosted deployment. Review: https://github.com/Fifiloveniuniu/niu-niu-family-paws/pull/65. Implementation f62fb7c is GitHub Verified (valid). Consult PR for current checks/merge status; routine merge authorized after required checks pass.
 
-
 ## Marketing navigation scrolls to sections — 2026-11-16
 
 Owner requested marketing links scroll to sections. Home/brand, Services, About us and FAQs now target /home/#main, #services, #about and #faq. Hero/service/preparation links likewise target home sections. Existing standalone public paths and app paths remain available. Removed the legacy bare-hash conversion that incorrectly redirected #services/#about/#faq to separate pages. Route parsing retains fragments, so cross-page links, refresh and history trigger the correct section scroll. Same-page anchors keep native repeated-click behavior. Active navigation uses aria-current=location; reduced motion still removes smooth scrolling.
 
 Node24 build, all34 unit tests and formatting passed. Updated routing unit/browser regression expectations; public routing/history browser case passed, including legacy app record routing. Additional Chrome checks passed desktop390/1440, all nav destinations and active states, direct root FAQ link, refresh, Back/Forward, Chinese, cross-page/preparation links and smooth scrolling without page errors. Actual native Chrome localhost4180 clicked Services and visibly showed the service section and /home/#services URL. No deployment, business-data writes or emulator changes. Preserve existing WIP/dist-dev/temporary config. Review: https://github.com/Fifiloveniuniu/niu-niu-family-paws/pull/64. Implementation 3d3d714 is GitHub Verified (valid). Consult PR for current merge/check status; routine merge authorized after checks pass.
-
 
 ## Richer marketing and scroll entrances — 2026-11-16
 
@@ -1977,13 +1967,11 @@ Added original decorative SVG dog/cat/rabbit portraits with care conversation st
 
 Validated Node24 production build, formatting and all34 unit tests. Native Chrome localhost4180 walkthrough scrolled Home through Services/pet guides and clicked through to Services preparation anchor. Automated Chrome checks confirmed one-time scroll entrances, absence of parallax, reduced motion, EN/ZH at320/390/760/1024/1440, preparation anchor, six FAQs/expansion, public pages, app sign-in, production no-JS prerender and no page errors. Screenshots: docs/screenshots/marketing-stories-desktop.png, marketing-stories-mobile-zh.png and marketing-preparation-desktop.png. Preserve WIP#41, dist-dev and temporary Firebase configuration. Final hosted delivery remains deferred with the broader incomplete requested features. Review: https://github.com/Fifiloveniuniu/niu-niu-family-paws/pull/63. Implementation c3b9811 is GitHub Verified (valid). Consult PR for current checks and merge status; routine merge is authorized after checks pass.
 
-
 ## Marketing motion — 2026-11-16
 
 Owner requested animation and scroll parallax. Public marketing pages now progressively animate hero copy, section headings, service cards, care steps, FAQs and policy content on first entry. The existing dog illustration and halo move at different bounded scroll speeds, with smaller travel on phones. Service cards/buttons have subtle hover feedback. Public content remains visible without animation; reduced-motion preference disables entrances/parallax and smooth scrolling, including preference changes during the session. Event/observer/frame/animation cleanup is scoped to the public route; authenticated workflows and bilingual copy are unchanged.
 
 Validation: Node24 production build, formatting and all34 unit tests pass. Actual native Chrome localhost4180 home walkthrough scrolled through the site and returned home. Automated Chrome checks confirmed scroll changes, live reduced-motion cancellation, no horizontal overflow at320/390/760/1440, Chinese layouts, public route navigation and app sign-in entry; no page errors. Desktop and Chinese phone screenshots are docs/screenshots/marketing-motion-desktop.png and marketing-motion-mobile-zh.png. No data/emulator reset or deployment; defer hosted delivery until the full requested feature set is complete. Review: https://github.com/Fifiloveniuniu/niu-niu-family-paws/pull/62. Implementation a91889d is GitHub Verified (valid); routine merge authorized once required checks pass. Consult PR for current merge status.
-
 
 ## Project readability refactor — 2026-11-16
 
@@ -1993,7 +1981,6 @@ Preserved payload fields, API routes, identity checks, transaction/retry/audit s
 
 Prior path-routing commit9349cec was GitHub Verified and merged via PR#60 (https://github.com/Fifiloveniuniu/niu-niu-family-paws/pull/60), squash5bad0df. Refactor review: https://github.com/Fifiloveniuniu/niu-niu-family-paws/pull/61. Local validation complete; consult PR for current GitHub checks/signature/merge status. Routine merge is authorized after GitHub verification and required checks pass. Temporary .firebase-routing-preview.json and dist-dev remain untracked.
 
-
 ## Path routing commit — 2026-11-16
 
 Owner requested committing the current work. Fixed undefined routable reference in PetSearch; search results link directly to canonical pet paths. Node 24 production build and all 32 unit tests pass; all three routing browser tests pass (public pages/history/reload, shared filters, authenticated record/location deep links). Commit includes existing path-based routing source/config/tests and bilingual Home navigation. Generated dist-dev and temporary .firebase-routing-preview.json remain untracked. Frontend4180/API8081/Auth9099 started as detached background processes; Firestore8085 preserved. Logs in /tmp/niu-niu-family-paws-servers/. No deployment.
@@ -2001,7 +1988,6 @@ Owner requested committing the current work. Fixed undefined routable reference 
 ## Home navigation follow-up — 2026-11-16
 
 Owner reported missing /home. Existing uncommitted feat/path-based-routes work already maps /home and /home/ to home and canonicalizes root to /home/. Added explicit bilingual Home / 首页 link to public main navigation with current-page state. Actual native Chrome localhost:4180/home/ visibly showed home hero, content and Home link. Routing unit tests (3) pass. Build is blocked by pre-existing undefined routable in PetSearch (apps/web/src/pets.tsx:157). No deployment or merge at that point; preserve dist-dev. Browser-host access failed, but native Chrome access succeeded. Further click was refused because the user changed Chrome; no further UI actions taken.
-
 
 ## Clean app design: unified balances and context links — pending native review
 
@@ -2172,7 +2158,6 @@ Added owner-requested dev-only **House calendar · Prototype / 房屋日历 · �
 Owner requested a house calendar prototype: House → Room → Pet rows with a horizontal date timeline, day/weeks/month/year scale, Now marker and actual check-in status. Implemented a dev-only `http://localhost:4180/#/house-calendar` route on `feat/calendar-balances`, with explicitly fictional inline sample stays, house/pet filters, collapsible rooms, date navigation, focused stay-detail dialog and English/Chinese responsive UI. Initials are used instead of inventing pet photos; no saved pet records or business configuration are created. No room WIP imported, business APIs called, attendance actions or balance/payment rules implemented. Browser-local timezone is explicitly labelled as sample timezone. Year view is an illustrative overview, not a booking engine.
 
 Production build passes. Automated headless Chrome checks cover desktop/mobile, both languages, scale switching, period navigation/Today, pet search, house filtering, room collapse and stay detail dialog. Screenshots: `docs/screenshots/house-calendar-desktop.png` and `docs/screenshots/house-calendar-mobile-zh.png`. Native actual owner Chrome walkthrough remains blocked: CUA reports browser access host unavailable; Chrome DevTools also did not return promptly. Do not claim the required actual walkthrough is complete. Prototype remains unmerged and undeployed pending that walkthrough; no commit/PR created yet. Local Vite preview runs at localhost:4180; prototype needs no API or sign-in. Preserve unrelated `dist-dev/` and WIP PR #41.
-
 
 ## Clean calendar/balance branch created — 2026-11-15
 
@@ -2492,16 +2477,13 @@ Owner requested a clear, prominent single sign-in entry for customers, administr
 
 Further owner requirements: administrators may impersonate any customer/employee and also manage their own pets as a customer. Avoid duplicate person/contact/pet information across roles or impersonation. Recorded in requirements.md with server authorization, actual/effective actor audit, and visible impersonation/exit requirements. These business features are not implemented in the sign-in release.
 
-
 Shared sign-in live verification: https://niu-niu-family-paws.web.app/#/login. Hosted HTML exactly matches the released production build. Real Google login as the approved administrator was verified from the local production preview. Live Chrome checks passed for exactly one homepage login link in English and Chinese, language persistence, 400px mobile overflow, FAQ expansion, shared login and legacy administrator routes, and no page errors. Two unit tests, three emulator browser tests, and PR #6 GitHub CI passed. Customer/staff pages explicitly describe their business features as pending. Administrator impersonation and own-pet context are requirements only.
 
 Before resuming customer-management PR #5, merge the latest main into its branch and resolve portal/test/documentation conflicts while preserving the single shared login entry. Do not deploy that branch's older administrator-only portal over the shared login release. The main workspace remains on `feat/customer-management`; the separate release worktree avoids disturbing its unfinished business-data work.
 
-
 HTML freshness fix: native Chrome exposed a cached pre-release homepage after the shared-login deploy; Hosting's default HTML response was `max-age=3600`. Follow-up configuration sets `Cache-Control: no-cache` on `/` and `/index.html` so future page loads revalidate against the current release. Existing cached responses may still require a one-time hard refresh. Hashed assets keep their existing behavior. Verify the response headers after deploying this configuration; this change does not alter application code.
 
 Cache follow-up PR #8 (https://github.com/Fifiloveniuniu/niu-niu-family-paws/pull/8) merged as `eeaf830` and deployed to Firebase Hosting. Live `/` and `/index.html` now return `Cache-Control: no-cache`, exactly match the released HTML, and retain the security headers. The code delivery is PR #6; documentation PR #7 is also merged. The original customer-management draft remains unmerged; merge current main before implementing/deploying it.
-
 
 ## Customer-management continuation — 2026-10-19
 
@@ -2510,7 +2492,6 @@ Merged current `origin/main` (`eeaf830`) into the customer-management branch, re
 Validation after integration: frontend build, API TypeScript check, five unit tests, Firestore emulator integration, and all four Chrome/Auth emulator browser tests passed. Browser customer operations mock the API; Firestore integration is tested separately. Running the two emulator suites concurrently caused a shared emulator hub conflict; sequential rerun passed. Node runtime was v26.12.0 (project declares Node 24); CI uses Node 24.
 
 Rechecked Cloud Billing API: `billingEnabled: false`. User said “continue” after discussing Cloud Run's free allowance; this does not resolve billing setup or region approval. Asked owner to link billing to `niu-niu-family-paws` and confirm `us-west1` (Oregon). Both remain pending. Continue only customer management; keep PR #5 draft until backend deployment and live validation are possible.
-
 
 ## Billing setup resolved — 2026-10-19
 

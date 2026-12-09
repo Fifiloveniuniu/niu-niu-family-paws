@@ -1968,7 +1968,6 @@
   "ui.publicCalculator.includesCurrent": "Incluye el servicio actual",
   "ui.publicCalculator.taxPending": "Impuestos por confirmar",
   "ui.publicCalculator.taxRulesPending": "Se encontró la tasa local; falta confirmar los servicios gravables.",
-  "ui.publicCalculator.illustrativeTax": "Impuesto ilustrativo sobre todos los conceptos, añadido al precio y redondeado al centavo más cercano. El impuesto final puede variar.",
   "ui.publicCalculator.subtotalBeforeTax": "Subtotal antes de impuestos",
   "ui.publicCalculator.tax": "Impuestos",
   "ui.publicCalculator.includedTax": "Los precios publicados incluyen impuestos.",

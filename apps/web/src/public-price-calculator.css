@@ -494,8 +494,27 @@
   padding-bottom: 24px;
   border-bottom: 1px solid var(--marketing-border);
 }
+.public-estimate-dialog .estimate-current-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.marketing-site .public-estimate-dialog .estimate-add-button {
+  flex: none;
+  width: 36px;
+  min-height: 36px;
+  margin: 0;
+  padding: 0;
+  border-radius: 50%;
+}
+.marketing-site .public-estimate-dialog .estimate-add-button > svg {
+  width: 16px;
+  height: 16px;
+}
 .public-estimate-dialog .estimate-current-cost h4 {
-  margin: 0 0 12px;
+  margin: 0;
 }
 .public-estimate-dialog .estimate-current-cost dl > div {
   display: flex;
