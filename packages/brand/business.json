@@ -153,8 +153,21 @@
     }
   },
   "graphics": {
-    "grooming": "/images/marketing/grooming.png",
-    "washing": "/images/marketing/washing.png"
+    "cat1": "/images/marketing/photos/cat_1.webp",
+    "cat2": "/images/marketing/photos/cat_2.webp",
+    "washing": "/images/marketing/photos/cat_drying_1.webp",
+    "dog1": "/images/marketing/photos/dog_1.webp",
+    "dog2": "/images/marketing/photos/dog_2.webp",
+    "dog3": "/images/marketing/photos/dog_3.webp",
+    "dog4": "/images/marketing/photos/dog_4.webp",
+    "dog5": "/images/marketing/photos/dog_5.webp",
+    "petsTogether": "/images/marketing/photos/dog_cat_1.webp",
+    "grooming": "/images/marketing/photos/dog_grooming_1.webp",
+    "walking1": "/images/marketing/photos/dog_walking_1.webp",
+    "walking2": "/images/marketing/photos/dog_walking_2.webp",
+    "groomingEquipment": "/images/marketing/photos/grooming_equipment_1.webp",
+    "groomingStore": "/images/marketing/photos/grooming_store_1.webp",
+    "careAtWork": "/images/marketing/photos/owner_1.webp"
   },
   "marketingArtwork": {
     "carePets": "/images/branding/care-pets-original.png",

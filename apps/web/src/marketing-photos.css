@@ -1,0 +1,90 @@
+/* Real photos accompany the relevant service; illustrations retain their own role. */
+.marketing-site .service-guide-grid > article > .service-photo-gallery {
+  width: 100%;
+  min-width: 0;
+  margin-top: 8px;
+}
+.marketing-site.public-page .photo-gallery.service-photo-gallery .photo-grid {
+  display: flex;
+  flex-wrap: nowrap;
+  margin-top: 0;
+  justify-content: flex-start;
+  gap: 16px;
+  overflow-x: auto;
+  padding-bottom: 12px;
+  scroll-snap-type: x proximity;
+  scrollbar-width: thin;
+  scrollbar-color: var(--marketing-sand) transparent;
+}
+.marketing-site.public-page .photo-gallery.service-photo-gallery .photo-grid > figure {
+  flex: 0 0 calc((100% - 16px) / 2);
+  min-width: 0;
+  margin: 0;
+  scroll-snap-align: start;
+}
+.marketing-site .owner-photo-gallery .photo-open {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border-radius: 16px;
+}
+.marketing-site .owner-photo-gallery .photo-open img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: center 35%;
+  border-radius: 16px;
+}
+.marketing-site .owner-photo-gallery figcaption {
+  overflow-wrap: anywhere;
+  padding-top: 10px;
+}
+.marketing-site .service-photo-gallery figcaption .cute-note {
+  font: 400 14px/1.5 var(--marketing-font-body);
+  color: var(--marketing-muted);
+}
+.marketing-site .about-care-photo .photo-grid > figure {
+  flex-basis: 320px;
+  max-width: 100%;
+}
+.marketing-site .service-guide-grid > article > .service-photo-gallery {
+  padding-block: 0;
+}
+.marketing-site .service-photo-gallery .photo-grid figcaption {
+  margin: 8px 0 0;
+  padding-top: 0;
+}
+.marketing-site.public-page .about-care-photo .photo-gallery .photo-grid > figure {
+  flex-basis: 320px;
+}
+.marketing-site.public-page .photo-gallery.service-photo-gallery[data-photo-count='1'] .photo-grid {
+  justify-content: center;
+}
+.marketing-site.public-page
+  .photo-gallery.service-photo-gallery[data-photo-count='1']
+  .photo-grid
+  > figure {
+  flex-basis: min(260px, 100%);
+}
+.marketing-site .owner-photo-gallery .photo-open {
+  border: 0;
+  box-shadow: none;
+  background: var(--marketing-white);
+}
+/* The supplied pets-together JPEG includes a decorative black film frame.
+   Crop only its presentation, preserving the owner's original file. */
+.marketing-site .owner-photo-gallery .photo-open img[data-inset] {
+  transform: scale(1.1);
+}
+.photo-dialog .photo-viewer-frame {
+  width: fit-content;
+  max-width: 100%;
+  margin-inline: auto;
+  overflow: hidden;
+  border-radius: 16px;
+}
+.photo-dialog .photo-viewer-frame[data-inset] img {
+  transform: scale(1.1);
+}

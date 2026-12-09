@@ -1690,3 +1690,58 @@ test('navbar tabs use filled icons for active, hover and keyboard focus without 
     }
   }
 });
+
+test('owner photos appear with matching services and each viewer has its own URL', async ({
+  page,
+}) => {
+  for (const width of [1440, 390]) {
+    await page.setViewportSize({ width, height: 950 });
+    await page.goto('/services/?lang=en');
+    for (const [id, count] of [
+      ['boarding', 2],
+      ['grooming', 6],
+      ['drop-in', 1],
+      ['dog-walking', 3],
+    ] as const)
+      await expect(page.locator(`#${id} .photo-open`)).toHaveCount(count);
+    const walking = await page
+      .locator('#dog-walking .photo-open img')
+      .evaluateAll((nodes) => nodes.map((n) => n.getAttribute('src')));
+    expect(walking).toEqual([
+      '/images/marketing/photos/dog_walking_1.webp',
+      '/images/marketing/photos/dog_walking_2.webp',
+      '/images/marketing/photos/dog_5.webp',
+    ]);
+    const grooming = page.locator('#grooming .photo-open');
+    await grooming.first().click();
+    await expect(page.locator('.photo-dialog')).toHaveCount(1);
+    await expect(page.locator('.photo-dialog img')).toHaveAttribute(
+      'src',
+      '/images/marketing/photos/dog_grooming_1.webp',
+    );
+    expect(page.url()).toContain('photo-grooming');
+    await page.reload();
+    await expect(page.locator('.photo-dialog')).toBeVisible();
+    await page.getByRole('button', { name: 'Close', exact: true }).click();
+    await page.locator('#boarding .photo-open').first().click();
+    await expect(page.locator('.photo-dialog')).toHaveCount(1);
+    await expect(page.locator('.photo-dialog img')).toHaveAttribute(
+      'src',
+      '/images/marketing/photos/dog_cat_1.webp',
+    );
+    await page.keyboard.press('Escape');
+    await page.goto('/spaces/?lang=zh');
+    await expect(page.locator('.photo-gallery .photo-open')).toHaveCount(2);
+    await expect(page.locator('.photo-gallery img').first()).toHaveAttribute(
+      'src',
+      '/images/marketing/photos/grooming_store_1.webp',
+    );
+    await page.goto('/about/?lang=zh');
+    await expect(page.locator('.about-care-photo .photo-open img')).toHaveAttribute(
+      'src',
+      '/images/marketing/photos/owner_1.webp',
+    );
+    await page.goto('/academy/?lang=en');
+    await expect(page.locator('.photo-open')).toHaveCount(0);
+  }
+});

@@ -7,6 +7,7 @@ import PublicPrices from './public-prices';
 import { localeFor, publicText, uiText } from './i18n.ts';
 import { marketingPreview } from './marketing-preview';
 import { PhotoGallery, StoryQuotes } from './marketing-galleries';
+import { servicePhotos } from './marketing-photos';
 import { usePublicMarketingContent } from './public-marketing-content';
 import { useTranslation } from 'react-i18next';
 import { CareSymbol } from './story-landscape';
@@ -118,6 +119,14 @@ export function ServicesPage() {
                 )}
               </a>
             </div>
+            {servicePhotos(service.kind).length > 0 && (
+              <PhotoGallery
+                photos={servicePhotos(service.kind)}
+                compact
+                heading={service.name}
+                galleryId={service.id}
+              />
+            )}
           </article>
         ))}
       </div>

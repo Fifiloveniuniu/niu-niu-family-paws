@@ -2,7 +2,7 @@ import { marketingPreview, previewContent } from './marketing-preview.ts';
 import { useEffect, useState } from 'react';
 export type PublicText = { en: string; zh: string; [language: string]: string };
 export type PublicStory = { quote: PublicText; attribution: PublicText };
-export type PublicPhoto = { src: string; caption: PublicText; alt: PublicText };
+export type PublicPhoto = { src: string; caption: PublicText; alt: PublicText; inset?: boolean };
 export type StatKey = 'petsCaredFor' | 'groomingAppointments' | 'groomersTrained';
 export type PublicMetric = { value: number; asOf: string };
 export type PublicMarketingContent = {

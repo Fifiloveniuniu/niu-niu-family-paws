@@ -3,6 +3,7 @@ import { trackPage, trackActivity } from './site-analytics';
 import MarketingErrorPage from './marketing-error-page';
 import { MarketingDetailIcon } from './marketing-page-artwork';
 import MarketingPageHeading from './marketing-page-heading';
+import { ownerPhotos } from './marketing-photos';
 import AnimatedDisclosure from './animated-disclosure';
 import marketingTokens from '../../../packages/brand/marketing-tokens.json';
 import business from './business-brand';
@@ -20,7 +21,7 @@ import {
   uiText,
 } from './i18n.ts';
 import { marketingPreview, previewMessages } from './marketing-preview';
-import { FamilyStories } from './marketing-galleries';
+import { PhotoGallery, FamilyStories } from './marketing-galleries';
 import MarketingHome from './marketing-home';
 import { CareStory, PetCareStories, VisitPreparation } from './marketing-sections';
 import useRoute from './use-route';
@@ -46,6 +47,7 @@ import './marketing-refinement.css';
 import './pricing-page.css';
 import './marketing-page-heading.css';
 import './marketing-navigation-icons.css';
+import './marketing-photos.css';
 import './marketing-error-page.css';
 import './material-theme.css';
 import './theme-presets.css';
@@ -254,6 +256,15 @@ export function App({ initialPath = '/' }: { initialPath?: string } = {}) {
               </section>
             )}
             {page === 'about' && <CareStory />}
+            {page === 'about' && (
+              <section className="editorial-page about-care-photo" data-scroll-scene>
+                <PhotoGallery
+                  photos={[ownerPhotos.owner_1]}
+                  heading={uiText('ui.marketingPhotos.careInAction')}
+                  galleryId="about-care"
+                />
+              </section>
+            )}
             {page === 'about' && <FamilyStories />}
             {page === 'faqs' && (
               <section data-scroll-scene id="faq" className="faq">

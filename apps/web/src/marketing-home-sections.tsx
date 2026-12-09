@@ -1,5 +1,5 @@
-import business from './business-brand';
-import { localeFor, uiText } from './i18n.ts';
+import { ownerPhotos } from './marketing-photos';
+import { localeFor, publicText, uiText } from './i18n.ts';
 import { easeOutExpo } from './marketing-easing';
 import { marketingPreview } from './marketing-preview';
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
@@ -102,26 +102,18 @@ export function HomeSpaces() {
         </a>
       </div>
       <div className="home-photo-pair">
-        <figure data-space-photo="left">
-          <img
-            src={business.graphics.grooming}
-            alt={uiText('ui.marketingHomeSections.petGroomingAndCoatCare')}
-            width="1049"
-            height="1400"
-            loading="lazy"
-          />
-          <figcaption>{uiText('ui.marketingHomeSections.atTheGroomingTable')}</figcaption>
-        </figure>
-        <figure data-space-photo="right">
-          <img
-            src={business.graphics.washing}
-            alt={uiText('ui.marketingHomeSections.aGentleWashAndCoatCare')}
-            width="1049"
-            height="1400"
-            loading="lazy"
-          />
-          <figcaption>{uiText('ui.marketingHomeSections.aLittleTimeForGentleCare')}</figcaption>
-        </figure>
+        {[ownerPhotos.grooming_store_1, ownerPhotos.grooming_equipment_1].map((photo, index) => (
+          <figure key={photo.src} data-space-photo={index === 0 ? 'left' : 'right'}>
+            <img
+              src={photo.src}
+              alt={publicText(photo.alt, i18n.language)}
+              width="960"
+              height="1280"
+              loading="lazy"
+            />
+            <figcaption>{publicText(photo.caption, i18n.language)}</figcaption>
+          </figure>
+        ))}
       </div>
     </section>
   );
