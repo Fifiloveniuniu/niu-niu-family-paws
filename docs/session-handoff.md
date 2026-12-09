@@ -1,3 +1,9 @@
+## Pricing artwork and holiday spacing follow-up — 2026-12-08
+
+Owner clarified that the requested visual redesign concerns pricing, not the language selector. Replaced the multicolor estimate scale and three care-note scenes with restrained evergreen/sand/cream line illustrations. Kept the configured holiday percentage in its calendar graphic. Generated downloadable SVG assets share the same renderers. Added20pxabove the actual secondary `View holidays` button (its class is `.language`, so the earlier `.button` spacing rule did not apply). No rates, terms, translations or calculator behavior changed.
+
+Validation: build,148unit tests, scoped formatting/diff checks, three headless Chrome layout/estimate/contrast regressions; actual English desktop/Chinese phone walkthrough measured20pxbutton gaps and opened/closed holiday dialogs. Logs `/tmp/pricing-visual-followup-{build,unit,browser-final}.log`. Previous layout PR264 merged asb21d3b3with verified signature; automatic release workflow48234717607published that layout. Follow-up signed PR and hosted release verification remain to be recorded after delivery. Preserve unrelated owner photos and running local servers.
+
 ## Cleaner public pricing page — 2026-12-08
 
 Refined `/pricing/` with a compact side-by-side illustrated introduction, warm neutral estimate panel, left-aligned service headings, visible translated table labels and quieter row dividers. Reduced repeated category/coat artwork and placed add-on labels beside their corresponding service content. Care notes use fine dividers and white backgrounds. Phones prioritize service text and rates; all six locales fit at1440/390/320px, including Vietnamese boarding ranges. Rates, translations, pricing logic, estimate/tax/holiday dialogs and cancellation terms are unchanged. Scoped styles live in `apps/web/src/pricing-page.css`.

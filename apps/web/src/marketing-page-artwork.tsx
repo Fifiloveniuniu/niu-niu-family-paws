@@ -240,10 +240,9 @@ export function MarketingDetailIcon({
   );
 }
 
-/** Original compact scale graphic for the live pricing component. */
+/** Quiet editorial scale, using the same geometry and paints as the care notes. */
 export function PricingCalculatorArtwork() {
   const c = tokens.colors;
-  const stroke = tokens.geometry.illustrationStrokeWidth;
   return (
     <svg
       className="pricing-calculator-artwork"
@@ -251,41 +250,19 @@ export function PricingCalculatorArtwork() {
       aria-hidden="true"
       focusable="false"
     >
-      <ellipse cx="80" cy="100" rx="60" ry="10" fill={c.sky} />
-      <rect
-        x="23"
-        y="35"
-        width="114"
-        height="67"
-        rx="16"
-        fill={c.cream}
+      <g
         stroke={c.primary}
-        strokeWidth={stroke}
-        vectorEffect="non-scaling-stroke"
-      />
-      <path
-        d="M46 64a34 34 0 0 1 68 0Z"
-        fill={c.butter}
-        stroke={c.primary}
-        strokeWidth={stroke}
-        vectorEffect="non-scaling-stroke"
-      />
-      <path
-        d="m80 60 15-16"
-        stroke={c.primary}
-        strokeWidth={stroke}
-        vectorEffect="non-scaling-stroke"
+        strokeWidth={tokens.geometry.illustrationStrokeWidth}
         strokeLinecap="round"
-      />
-      <circle cx="80" cy="60" r="4" fill={c.primary} />
-      <g fill={c.coral}>
-        <ellipse cx="62" cy="82" rx="4" ry="5" />
-        <ellipse cx="74" cy="78" rx="4" ry="5" />
-        <ellipse cx="86" cy="78" rx="4" ry="5" />
-        <ellipse cx="98" cy="82" rx="4" ry="5" />
-        <path d="M67 92q13-18 26 0 3 9-9 5l-4-1-4 1q-12 4-9-5Z" />
+        strokeLinejoin="round"
+        fill={c.cream}
+      >
+        <rect x="28" y="25" width="104" height="78" rx="18" />
+        <path d="M49 65a31 31 0 0 1 62 0Z" fill={c.sand} />
+        <path d="m80 61 15-17" />
+        <circle cx="80" cy="61" r="3" fill={c.primary} />
+        <path d="M67 84h26" />
       </g>
-      <path d="m125 16 3 8 8 3-8 3-3 8-3-8-8-3 8-3Z" fill={c.sunshine} />
     </svg>
   );
 }
@@ -329,7 +306,7 @@ export function CarePrincipleArtwork({ kind }: { kind: number }) {
   );
 }
 
-/** Small editorial scenes use the same paints and construction as the estimate scale. */
+/** Restrained care-note symbols share a two-paint palette and rounded geometry. */
 export function PricingNoteArtwork({
   kind,
   percent,
@@ -338,16 +315,6 @@ export function PricingNoteArtwork({
   percent?: number;
 }) {
   const c = tokens.colors;
-  const stroke = tokens.geometry.illustrationStrokeWidth;
-  const paw = (x: number, y: number, color: string, scale = 1) => (
-    <g transform={`translate(${x} ${y}) scale(${scale})`} fill={color}>
-      <ellipse cx="-13" cy="-7" rx="4" ry="5" />
-      <ellipse cx="-4" cy="-13" rx="4" ry="5" />
-      <ellipse cx="6" cy="-13" rx="4" ry="5" />
-      <ellipse cx="15" cy="-6" rx="4" ry="5" />
-      <path d="M-12 8Q1-12 14 8q4 10-8 6l-5-2-5 2q-12 4-8-6Z" />
-    </g>
-  );
   return (
     <svg
       className="pricing-note-artwork"
@@ -356,130 +323,50 @@ export function PricingNoteArtwork({
       aria-hidden="true"
       focusable="false"
     >
-      <ellipse cx="80" cy="106" rx="59" ry="8" fill={kind === 'booking' ? c.mint : c.sky} />
-      {kind === 'daily' ? (
-        <>
-          <rect
-            x="20"
-            y="88"
-            width="120"
-            height="15"
-            rx="7"
-            fill={c.cream}
-            stroke={c.primary}
-            strokeWidth={stroke}
-            vectorEffect="non-scaling-stroke"
-          />
-          {[
-            { x: 30, y: 60, color: c.mint },
-            { x: 68, y: 43, color: c.sky },
-            { x: 106, y: 26, color: c.roseMist },
-          ].map((item, index) => (
-            <g key={item.x}>
-              <rect
-                x={item.x}
-                y={item.y}
-                width="24"
-                height={89 - item.y}
-                rx="7"
-                fill={item.color}
-                stroke={c.primary}
-                strokeWidth={stroke}
-                vectorEffect="non-scaling-stroke"
-              />
-              {paw(item.x + 12, item.y - 10, index === 1 ? c.primary : c.coral, 0.55)}
-            </g>
-          ))}
-          <circle cx="31" cy="96" r="2" fill={c.primary} />
-          <circle cx="129" cy="96" r="2" fill={c.primary} />
-        </>
-      ) : kind === 'holiday' ? (
-        <>
-          <rect x="30" y="24" width="100" height="82" rx="12" fill={c.cream} />
-          <path d="M42 24h76q12 0 12 12v10H30V36q0-12 12-12Z" fill={c.roseMist} />
-          <rect x="52" y="14" width="6" height="22" rx="3" fill={c.primary} />
-          <rect x="102" y="14" width="6" height="22" rx="3" fill={c.primary} />
-          {[46, 74, 102].map((x) => (
-            <g key={x}>
-              <rect x={x} y="53" width="12" height="8" rx="3" fill={c.mint} />
-              <rect
-                x={x}
-                y="66"
-                width="12"
-                height="8"
-                rx="3"
-                fill={x === 74 ? c.coral : c.lavender}
-              />
-            </g>
-          ))}
-          <rect x="55" y="79" width="50" height="20" rx="10" fill={c.butter} />
-          {percent === undefined ? (
-            paw(80, 89, c.coral, 0.48)
-          ) : (
-            <text
-              x="80"
-              y="89"
-              dominantBaseline="central"
-              textAnchor="middle"
-              fill={c.cocoa}
-              fontFamily={tokens.fonts.heading}
-              fontSize="14"
-              fontWeight="700"
-            >
-              {percent}%
-            </text>
-          )}
-          <rect
-            data-calendar-frame
-            x="30"
-            y="24"
-            width="100"
-            height="82"
-            rx="12"
-            fill="none"
-            stroke={c.primary}
-            strokeWidth={stroke}
-            vectorEffect="non-scaling-stroke"
-          />
-        </>
-      ) : (
-        <>
-          <rect
-            x="38"
-            y="21"
-            width="86"
-            height="83"
-            rx="12"
-            fill={c.cream}
-            stroke={c.primary}
-            strokeWidth={stroke}
-            vectorEffect="non-scaling-stroke"
-          />
-          <rect
-            x="66"
-            y="12"
-            width="30"
-            height="18"
-            rx="6"
-            fill={c.mint}
-            stroke={c.primary}
-            strokeWidth={stroke}
-            vectorEffect="non-scaling-stroke"
-          />
-          <rect x="51" y="41" width="60" height="46" rx="10" fill={c.sky} />
-          <path
-            d="m64 62 11 10 24-25"
-            fill="none"
-            stroke={c.primary}
-            strokeWidth={stroke}
-            vectorEffect="non-scaling-stroke"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-          {paw(122, 85, c.coral, 0.75)}
-          <path d="m135 13 3 7 8 3-8 3-3 8-3-8-7-3 7-3Z" fill={c.sunshine} />
-        </>
-      )}
+      <g
+        stroke={c.primary}
+        strokeWidth={tokens.geometry.illustrationStrokeWidth}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        fill={c.cream}
+      >
+        {kind === 'daily' ? (
+          <>
+            <path d="M43 99h74M53 99V70h16v29M73 99V51h16v48M93 99V32h16v67" fill={c.sand} />
+            <path d="m47 46 23-19 19 5 23-18M100 14h12v12" fill="none" />
+          </>
+        ) : kind === 'holiday' ? (
+          <>
+            <rect data-calendar-frame x="36" y="23" width="88" height="80" rx="12" />
+            <path d="M36 47h88M58 15v16M102 15v16" />
+            <rect x="52" y="62" width="56" height="27" rx="8" fill={c.sand} stroke="none" />
+            {percent === undefined ? (
+              <path d="m69 75 8 7 15-16" fill="none" />
+            ) : (
+              <text
+                x="80"
+                y="77"
+                dominantBaseline="central"
+                textAnchor="middle"
+                fill={c.primary}
+                stroke="none"
+                fontFamily={tokens.fonts.heading}
+                fontSize="18"
+                fontWeight="600"
+              >
+                {percent}%
+              </text>
+            )}
+          </>
+        ) : (
+          <>
+            <rect x="43" y="23" width="74" height="80" rx="12" />
+            <rect x="62" y="15" width="36" height="16" rx="6" fill={c.sand} />
+            <circle cx="80" cy="64" r="19" fill={c.sand} stroke="none" />
+            <path d="m70 63 7 7 14-15M66 91h28" fill="none" />
+          </>
+        )}
+      </g>
     </svg>
   );
 }

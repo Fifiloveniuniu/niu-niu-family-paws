@@ -264,3 +264,7 @@
     width: 40px;
   }
 }
+
+.marketing-site.public-page .pricing-page .pricing-policy-grid article > button {
+  margin-top: 20px;
+}
