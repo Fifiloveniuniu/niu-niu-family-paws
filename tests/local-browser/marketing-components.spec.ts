@@ -1700,10 +1700,10 @@ test('owner photos appear with matching services and each viewer has its own URL
     await page.setViewportSize({ width, height: 950 });
     await page.goto('/services/?lang=en');
     for (const [id, count] of [
-      ['boarding', 2],
-      ['grooming', 5],
+      ['boarding', 6],
+      ['grooming', 7],
       ['drop-in', 1],
-      ['dog-walking', 4],
+      ['dog-walking', 7],
     ] as const)
       await expect(page.locator(`#${id} .service-photo-gallery`)).toHaveAttribute(
         'data-photo-count',
@@ -1713,17 +1713,20 @@ test('owner photos appear with matching services and each viewer has its own URL
       .locator('#dog-walking [data-photo-thumbnail] img')
       .evaluateAll((nodes) => nodes.map((n) => n.getAttribute('src')));
     expect(walking).toEqual([
-      '/images/marketing/photos/dog_2.webp',
-      '/images/marketing/photos/dog_walking_1.webp',
-      '/images/marketing/photos/dog_walking_2.webp',
-      '/images/marketing/photos/dog_5.webp',
+      '/images/marketing/photos/walking-01.webp',
+      '/images/marketing/photos/walking-02.webp',
+      '/images/marketing/photos/walking-03.webp',
+      '/images/marketing/photos/walking-04.webp',
+      '/images/marketing/photos/walking-05.webp',
+      '/images/marketing/photos/walking-06.webp',
+      '/images/marketing/photos/walking-07.webp',
     ]);
     const grooming = page.locator('#grooming .photo-open');
     await grooming.first().click();
     await expect(page.locator('.photo-dialog')).toHaveCount(1);
     await expect(page.locator('.photo-dialog img')).toHaveAttribute(
       'src',
-      '/images/marketing/photos/dog_grooming_1.webp',
+      '/images/marketing/photos/pet-grooming-01.webp',
     );
     expect(page.url()).toContain('photo-grooming');
     await page.reload();
@@ -1733,19 +1736,19 @@ test('owner photos appear with matching services and each viewer has its own URL
     await expect(page.locator('.photo-dialog')).toHaveCount(1);
     await expect(page.locator('.photo-dialog img')).toHaveAttribute(
       'src',
-      '/images/marketing/photos/dog_cat_1.webp',
+      '/images/marketing/photos/pet-boarding-01.webp',
     );
     await page.keyboard.press('Escape');
     await page.goto('/spaces/?lang=zh');
     await expect(page.locator('.photo-gallery .photo-open')).toHaveCount(2);
     await expect(page.locator('.photo-gallery img').first()).toHaveAttribute(
       'src',
-      '/images/marketing/photos/grooming_store_1.webp',
+      '/images/marketing/photos/premises-01.webp',
     );
     await page.goto('/about/?lang=zh');
     await expect(page.locator('.about-care-photo .photo-open img')).toHaveAttribute(
       'src',
-      '/images/marketing/photos/owner_1.webp',
+      '/images/marketing/photos/groomer-niu-niu-01.webp',
     );
     await page.goto('/academy/?lang=en');
     await expect(page.locator('.photo-open')).toHaveCount(0);
@@ -1777,7 +1780,7 @@ test('services use borderless single-photo fades and preserve reduced-motion sup
     await gallery.getByRole('button', { name: 'Next photos', exact: true }).click();
     await expect(current.locator('img')).toHaveAttribute(
       'src',
-      '/images/marketing/photos/cat_1.webp',
+      '/images/marketing/photos/pet-grooming-02.webp',
     );
     await expect(current).toHaveCSS('transition-duration', '0.28s, 0s');
     await expect(current).toHaveCSS('opacity', '1');
@@ -1799,23 +1802,23 @@ test('services use borderless single-photo fades and preserve reduced-motion sup
     await gallery.getByRole('button', { name: 'Previous photos', exact: true }).click();
     await expect(current.locator('img')).toHaveAttribute(
       'src',
-      '/images/marketing/photos/dog_grooming_1.webp',
+      '/images/marketing/photos/pet-grooming-01.webp',
     );
     await gallery.locator('[data-photo-thumbnail="4"]').click();
     await expect(current.locator('img')).toHaveAttribute(
       'src',
-      '/images/marketing/photos/cat_drying_1.webp',
+      '/images/marketing/photos/pet-grooming-05.webp',
     );
     await expect(current).toHaveCSS('opacity', '1');
     await current.click();
     await expect(page.locator('.photo-dialog img')).toHaveAttribute(
       'src',
-      '/images/marketing/photos/cat_drying_1.webp',
+      '/images/marketing/photos/pet-grooming-05.webp',
     );
     await page.reload();
     await expect(page.locator('.photo-dialog img')).toHaveAttribute(
       'src',
-      '/images/marketing/photos/cat_drying_1.webp',
+      '/images/marketing/photos/pet-grooming-05.webp',
     );
     await page.keyboard.press('Escape');
     await expect(gallery.locator('[data-photo-thumbnail="4"]')).toHaveAttribute(
@@ -1826,7 +1829,7 @@ test('services use borderless single-photo fades and preserve reduced-motion sup
     await gallery.getByRole('button', { name: 'Next photos', exact: true }).click();
     await expect(current.locator('img')).toHaveAttribute(
       'src',
-      '/images/marketing/photos/dog_grooming_1.webp',
+      '/images/marketing/photos/pet-grooming-01.webp',
     );
     await expect(current).toHaveCSS('transition-duration', '0s');
     await expect(indicator).toHaveCSS('transition-duration', '0s');

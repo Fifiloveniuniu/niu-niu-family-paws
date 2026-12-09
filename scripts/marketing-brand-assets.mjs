@@ -53,7 +53,7 @@ for (const photo of ownerPhotos) {
     .rotate()
     .resize({ width: 1280, height: 1600, fit: 'inside', withoutEnlargement: true })
     .webp({ quality: 84 })
-    .toFile('public/images/marketing/photos/' + photo.id + '.webp');
+    .toFile('public/images/marketing/photos/' + photo.file.replace(/\.[^.]+$/, '.webp'));
 }
 
 const tokens = JSON.parse(await readFile('packages/brand/marketing-tokens.json', 'utf8'));

@@ -87,11 +87,11 @@ test('standard mobile heights keep all story chapters readable with supplied pho
     }
     await expect(page.locator('.home-photo-pair img').first()).toHaveAttribute(
       'src',
-      /grooming.png$/,
+      /pet-grooming-06.png$/,
     );
     await expect(page.locator('.home-photo-pair img').last()).toHaveAttribute(
       'src',
-      /washing.png$/,
+      /pet-grooming-07.png$/,
     );
   }
 });
