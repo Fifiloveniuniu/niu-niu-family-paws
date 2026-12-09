@@ -1,5 +1,9 @@
 import type { Firestore } from 'firebase-admin/firestore';
-import type { HolidayCatalog, HolidayGroup } from '../../../packages/pricing/holiday-catalog.ts';
+import {
+  holidayGroupKey,
+  type HolidayCatalog,
+  type HolidayGroup,
+} from '../../../packages/pricing/holiday-catalog.ts';
 import reference from '../../../packages/pricing/reference-holidays.json' with { type: 'json' };
 export function holidayCatalogStore(db: Firestore) {
   return {
@@ -12,12 +16,13 @@ export function holidayCatalogStore(db: Firestore) {
         record.exists && Array.isArray(record.data()?.groups)
           ? (record.data()!.groups as HolidayGroup[])
           : [];
-      const bundled = reference.catalogs.find((catalog) => catalog.year === year)?.groups ?? [];
+      const bundled = (reference.catalogs.find((catalog) => catalog.year === year)?.groups ??
+        []) as HolidayGroup[];
       const groups = [
         ...saved,
-        ...(bundled.filter(
-          (group) => !saved.some((item) => item.country === group.country),
-        ) as HolidayGroup[]),
+        ...bundled.filter(
+          (group) => !saved.some((item) => holidayGroupKey(item) === holidayGroupKey(group)),
+        ),
       ];
       return {
         year,
