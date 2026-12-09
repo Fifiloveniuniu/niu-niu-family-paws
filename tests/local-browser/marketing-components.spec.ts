@@ -919,9 +919,7 @@ test('Services shows two items per desktop row and one on phones without overflo
   }
 });
 
-test('family quotes use a readable editorial serif with balanced responsive spacing', async ({
-  page,
-}) => {
+test('family quotes use playful handwriting with balanced responsive spacing', async ({ page }) => {
   // Isolated typography fixture; never publish sample testimonials to business content.
   const quote = {
     en: 'A test quote for checking readable lines, thoughtful spacing and a clear family attribution. '
@@ -953,9 +951,9 @@ test('family quotes use a readable editorial serif with balanced responsive spac
       await expect(stories.locator('blockquote')).toHaveCount(3);
       await page.evaluate(() => document.fonts.ready);
       const first = stories.locator('blockquote').first();
-      await expect(first).toHaveCSS('font-family', /Paws Lora/);
-      await expect(first).toHaveCSS('font-style', lang === 'zh' ? 'normal' : 'italic');
-      await expect(first).toHaveCSS('font-weight', '500');
+      await expect(first).toHaveCSS('font-family', /Paws Caveat/);
+      await expect(first).toHaveCSS('font-style', 'normal');
+      await expect(first).toHaveCSS('font-weight', '400');
       expect(
         await first.evaluate((node) => parseFloat(getComputedStyle(node).fontSize)),
       ).toBeGreaterThanOrEqual(22);

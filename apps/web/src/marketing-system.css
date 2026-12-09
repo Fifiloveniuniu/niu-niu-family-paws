@@ -1,3 +1,15 @@
+@font-face {
+  font-family: 'Paws ZCOOL KuaiLe';
+  src: url('/fonts/zcoolkuaile.ttf') format('truetype');
+  font-display: swap;
+  font-weight: 400;
+}
+@font-face {
+  font-family: 'Paws Jua';
+  src: url('/fonts/jua.ttf') format('truetype');
+  font-display: swap;
+  font-weight: 400;
+}
 /* Shared marketing design; authenticated workspaces retain their own typography. */
 @font-face {
   font-family: 'Paws Lora';
