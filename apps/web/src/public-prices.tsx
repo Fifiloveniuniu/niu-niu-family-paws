@@ -136,20 +136,20 @@ export default function PublicPrices() {
               <table>
                 <thead>
                   <tr>
-                    <th title={t('service')}>
+                    <th scope="col" title={t('service')}>
                       <PricingServiceIcon kind="table-service" />
-                      <span className="pricing-visually-hidden">{t('service')}</span>
+                      <span className="price-column-label">{t('service')}</span>
                     </th>
-                    <th title={t(key === 'boarding' ? 'daily' : 'price')}>
+                    <th scope="col" title={t(key === 'boarding' ? 'daily' : 'price')}>
                       <PricingServiceIcon kind="table-price" />
-                      <span className="pricing-visually-hidden">
+                      <span className="price-column-label">
                         {t(key === 'boarding' ? 'daily' : 'price')}
                       </span>
                     </th>
                     {key === 'package' && (
-                      <th title={t('savings')}>
+                      <th scope="col" title={t('savings')}>
                         <PricingServiceIcon kind="table-savings" />
-                        <span className="pricing-visually-hidden">{t('savings')}</span>
+                        <span className="price-column-label">{t('savings')}</span>
                       </th>
                     )}
                   </tr>
@@ -274,7 +274,9 @@ export default function PublicPrices() {
                               {uiText('ui.publicCalculator.match')}
                             </small>
                           )}
-                          {rate.kind === 'addon' && <small> · {t('addon')}</small>}
+                          {rate.kind === 'addon' && (
+                            <small className="price-addon-label">{t('addon')}</small>
+                          )}
                         </td>
                         <td>
                           {money(rate.minCents)}
