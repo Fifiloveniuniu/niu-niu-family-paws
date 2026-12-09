@@ -221,7 +221,8 @@
     "spacesHouse": "/images/branding/spaces-house-original.png",
     "walkingCompanion": "/images/branding/walking-companion-original.png",
     "pricingReceipt": "/images/branding/pricing-receipt-original.png",
-    "shihTzuGreeting": "/images/branding/shih-tzu-greeting-original.png"
+    "shihTzuGreeting": "/images/branding/shih-tzu-greeting-original.png",
+    "founderGroomer": "/images/branding/founder-groomer-original.png"
   },
   "cardPalette": {
     "white": "#ffffff",

@@ -141,6 +141,7 @@ export function PricingPage() {
       <section className="editorial-page pricing-page" data-scroll-scene>
         <MarketingPageHeading
           kind="pricing"
+          eyebrow={uiText('ui.marketingPages.aLittleClarityForTheirCare')}
           title={uiText('ui.marketingPages.goodPlansStartWithClarity')}
           description={uiText('ui.publicPrices.intro')}
         />

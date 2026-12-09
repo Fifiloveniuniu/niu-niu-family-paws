@@ -1387,12 +1387,6 @@ body:has(.marketing-site) :is(.custom-select-options, .custom-date-options) {
   margin-inline: auto;
   text-align: center;
 }
-.marketing-site.public-page #about .marketing-illustrated-heading .eyebrow {
-  margin-bottom: 8px;
-}
-.marketing-site.public-page #about .marketing-illustrated-heading h1 {
-  margin-top: 0;
-}
 .marketing-site.public-page > #about {
   padding-bottom: 24px;
 }
@@ -2179,4 +2173,16 @@ body:has(.marketing-site) :is(.custom-select-options, .custom-date-options) {
 
 .marketing-site .public-price-group th {
   position: relative;
+}
+
+/* Every page label shares one typographic and spacing treatment. */
+.marketing-site.public-page .public-page-heading-copy > .eyebrow {
+  margin: 0 0 12px;
+  font: 600 11px/1.5 var(--marketing-font-body);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--marketing-muted);
+}
+.marketing-site.public-page .public-page-heading-copy > h1 {
+  margin-top: 0;
 }

@@ -93,7 +93,7 @@ export default function MarketingPageArtwork({
             />
             <path d="M94 309q148-38 294 0" stroke={c.gold} fill="none" />
             <image
-              href="/images/marketing/illustrations/careHands.webp"
+              href="/images/marketing/illustrations/founderGroomer.webp"
               x="45"
               y="38"
               width="390"
