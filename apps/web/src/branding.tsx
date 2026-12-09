@@ -1,3 +1,5 @@
+import DiscoveryAdmin from './discovery-admin';
+import { trackActivity } from './site-analytics';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import business, { brandText, businessContacts, businessName } from './business-brand';
@@ -75,7 +77,7 @@ export default function Branding() {
   const section =
     requested === 'details'
       ? 'info'
-      : ['assets', 'info', 'guide'].includes(requested ?? '')
+      : ['assets', 'info', 'guide', 'discovery'].includes(requested ?? '')
         ? (requested ?? 'card')
         : 'card';
   const [sourceAssets, setSourceAssets] =
@@ -207,6 +209,7 @@ export default function Branding() {
         index: cardStyles.indexOf(id),
         name: designName,
       });
+      void trackActivity('card_download');
     } catch {
       setDownloadError(id);
     } finally {
@@ -249,6 +252,7 @@ export default function Branding() {
         format,
         [collectionText('front'), collectionText('back')],
       );
+      void trackActivity('card_download');
     } catch {
       setDownloadError('all');
     } finally {
@@ -261,7 +265,7 @@ export default function Branding() {
         label={text('tab')}
         value={section}
         onChange={(value) => updateQuery({ brand: value === 'card' ? null : value })}
-        items={['info', 'card', 'assets', 'guide'].map((value) => ({
+        items={['info', 'card', 'assets', 'guide', 'discovery'].map((value) => ({
           value,
           label: text(value),
           id: 'brand-tab-' + value,
@@ -511,6 +515,7 @@ export default function Branding() {
             </section>
           </div>
         )}
+        {section === 'discovery' && <DiscoveryAdmin />}
         {section === 'guide' && <BrandGuide collection={collection} />}
       </div>
       {selected && (

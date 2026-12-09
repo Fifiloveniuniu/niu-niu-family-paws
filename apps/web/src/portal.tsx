@@ -1,3 +1,4 @@
+import { trackActivity } from './site-analytics';
 import Button from './button';
 import IconButton from './icon-button';
 import { englishCatalog, localeFor, type Language, uiText, uiValue } from './i18n.ts';
@@ -132,6 +133,7 @@ export default function Portal({
     }
   }
   async function login() {
+    void trackActivity('sign_in_start');
     auth.languageCode = i18n.language;
     await setPersistence(auth, browserSessionPersistence);
     await signInWithPopup(auth, provider);

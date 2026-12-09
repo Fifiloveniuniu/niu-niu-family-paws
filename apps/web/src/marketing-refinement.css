@@ -1869,3 +1869,15 @@ body:has(.marketing-site) :is(.custom-select-options, .custom-date-options) {
   display: block;
   transform: translateY(1px);
 }
+
+.marketing-site .public-answer-summary:empty {
+  display: none;
+}
+.marketing-site .public-answer-summary:not(:empty) {
+  max-width: 68ch;
+  margin: 0 auto;
+  padding: 32px var(--marketing-gutter);
+  color: var(--marketing-muted);
+  line-height: 1.8;
+  text-align: center;
+}

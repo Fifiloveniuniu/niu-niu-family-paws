@@ -1,3 +1,4 @@
+import { trackActivity } from './site-analytics';
 import { useDialogState } from './dialog-routing';
 import Button from './button';
 import { uiText } from './i18n.ts';
@@ -12,6 +13,7 @@ export default function SiteAccountLink({ app = false }: { app?: boolean }) {
   const [error, setError] = React.useState('');
 
   async function signIn() {
+    void trackActivity('sign_in_start');
     setBusy(true);
     setError('');
     try {

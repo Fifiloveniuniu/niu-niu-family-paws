@@ -1,3 +1,5 @@
+import PublicDiscovery from './public-discovery';
+import { trackPage, trackActivity } from './site-analytics';
 import MarketingErrorPage from './marketing-error-page';
 import MarketingPageArtwork, { MarketingDetailIcon } from './marketing-page-artwork';
 import AnimatedDisclosure from './animated-disclosure';
@@ -61,7 +63,10 @@ void i18n.use(initReactI18next).init({
       },
     ]),
   ),
-  lng: 'en',
+  lng:
+    typeof window === 'undefined'
+      ? 'en'
+      : resolveLanguage(new URLSearchParams(window.location.search).get('lang')),
   keySeparator: false,
   fallbackLng: 'en',
   interpolation: { escapeValue: false },
@@ -73,9 +78,38 @@ export function App({ initialPath = '/' }: { initialPath?: string } = {}) {
   const route = useRoute(i18n.language, initialPath);
   useLanguageUrl(route);
   const page = route.kind;
+  React.useEffect(() => {
+    if (page === 'not-found' && route.path !== '/errors/404/') return;
+    trackPage(route.path, i18n.language);
+  }, [route.path, i18n.language]);
+  React.useEffect(() => {
+    const click = (event: MouseEvent) => {
+      const element = (event.target as Element)?.closest?.('a[href]');
+      if (!element) return;
+      const href = element.getAttribute('href') ?? '';
+      if (/^(tel:|sms:)/.test(href) || href.startsWith('/contact/'))
+        void trackActivity('contact_click');
+    };
+    document.addEventListener('click', click);
+    return () => document.removeEventListener('click', click);
+  }, []);
   const marketingRoot = React.useRef<HTMLElement>(null);
   const appVisible = route.path.startsWith('/app/') && page !== 'not-found';
   React.useLayoutEffect(() => setAppearanceScope(appVisible), [appVisible]);
+  React.useEffect(() => {
+    if (!appVisible) return;
+    const existing = document.querySelector<HTMLMetaElement>('meta[name="robots"]');
+    const previous = existing?.content;
+    const robots = existing ?? document.createElement('meta');
+    robots.name = 'robots';
+    robots.content = 'noindex, nofollow';
+    if (!existing) document.head.append(robots);
+    return () => {
+      if (existing) robots.content = previous!;
+      else robots.remove();
+    };
+  }, [appVisible]);
+
   useMarketingHeader(!appVisible);
   useMarketingMotion(marketingRoot, route.path, i18n.language);
   const previousDestination = React.useRef(route.path + (route.hash ?? ''));
@@ -252,6 +286,7 @@ export function App({ initialPath = '/' }: { initialPath?: string } = {}) {
             {page === 'academy' && <AcademyPage />}
             {page === 'not-found' && <MarketingErrorPage code={404} />}
             {page === 'server-error' && <MarketingErrorPage code={500} />}
+            <PublicDiscovery path={route.path} language={i18n.language} />
           </main>
           <MarketingFooter />
         </>

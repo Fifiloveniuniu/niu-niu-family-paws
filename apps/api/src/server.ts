@@ -46,6 +46,7 @@ const app = buildApp({
   localTesting: emulated,
   discovery: discoveryStore(getFirestore()),
   analytics: analyticsStore(getFirestore()),
+  ...(emulated ? {} : { publicHtmlRoot: new URL('../public-html/', import.meta.url).pathname }),
   brandCards: brandCardStore(getFirestore()),
   holidayCatalog: holidayCatalogStore(getFirestore()),
   businessMetrics: businessMetricsStore(getFirestore()),

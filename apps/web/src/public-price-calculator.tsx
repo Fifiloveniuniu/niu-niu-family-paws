@@ -1,3 +1,4 @@
+import { trackActivity } from './site-analytics';
 import './public-price-calculator.css';
 import Icon from './icons';
 import Button from './button';
@@ -164,7 +165,13 @@ export default function PublicPriceCalculator({
               {t('combinedTotal')}: <output>{money(visit.totalCents)}</output>
             </p>
           )}
-          <Button type="button" onClick={() => setOpen(true)}>
+          <Button
+            type="button"
+            onClick={() => {
+              void trackActivity('estimate_open');
+              setOpen(true);
+            }}
+          >
             {t('build')}
           </Button>
         </div>

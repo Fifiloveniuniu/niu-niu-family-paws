@@ -1,3 +1,4 @@
+import SiteAnalyticsPanel from './site-analytics-panel';
 import SegmentedTabs from './segmented-tabs';
 import Button from './button';
 import MetricChart from './metric-chart';
@@ -39,9 +40,18 @@ export default function BusinessMetrics({
     data: null,
     error: false,
   });
-  const key = from + ':' + through + ':' + zone + ':' + revision;
+  const key =
+    from +
+    ':' +
+    through +
+    ':' +
+    zone +
+    ':' +
+    revision +
+    ':' +
+    (search.get('metricsTab') ?? 'business');
   React.useEffect(() => {
-    if (!valid || !start || !end) return;
+    if (!valid || !start || !end || search.get('metricsTab') === 'analytics') return;
     const abort = new AbortController();
     setState({ key, data: null, error: false });
     void apiJson<Metrics>(
@@ -64,6 +74,24 @@ export default function BusinessMetrics({
     () => [...new Set([zone, 'UTC', ...Intl.supportedValuesOf('timeZone')])],
     [zone],
   );
+  const metricsTabs = (
+    <SegmentedTabs
+      label={text('title')}
+      value={search.get('metricsTab') === 'analytics' ? 'analytics' : 'business'}
+      onChange={(value) => updateQuery({ metricsTab: value === 'analytics' ? value : null })}
+      items={[
+        { value: 'business', label: uiText('ui.analytics.business') },
+        { value: 'analytics', label: uiText('ui.analytics.title') },
+      ]}
+    />
+  );
+  if (search.get('metricsTab') === 'analytics')
+    return (
+      <section className="business-metrics tab-workspace">
+        {metricsTabs}
+        <SiteAnalyticsPanel />
+      </section>
+    );
   function cards(items: { key: keyof Metrics; hint: string }[]) {
     return (
       <dl className="business-metric-grid">
@@ -95,6 +123,7 @@ export default function BusinessMetrics({
     }));
   return (
     <section className="business-metrics tab-workspace" aria-label={text('title')}>
+      {metricsTabs}
       <div className="business-period">
         <div className="business-period-lookback">
           <span id="business-lookback-label">{text('lookback')}</span>

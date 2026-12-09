@@ -51,4 +51,19 @@ test('real Firestore discovery is versioned, actor-bound, retry safe and rendere
   assert.equal(rows.length, 1);
   assert.equal(rows[0].count, 1);
   assert.ok(!('eventId' in rows[0]));
+  const app = buildApp({
+    store: {},
+    verify: async () => ({ uid: 'test', admin: true, email_verified: true }),
+    discovery: store,
+    analytics,
+    publicHtmlRoot: process.cwd() + '/dist/_pages',
+  });
+  t.after(() => app.close());
+  const response = await app.inject({ url: '/home/?lang=zh' });
+  assert.equal(response.statusCode, 200);
+  assert.ok(response.body.includes('<title>测试搜索标题</title>'));
+  assert.ok(response.body.includes('<p>经确认的测试摘要。</p>'));
+  assert.ok(response.body.includes('lang="zh-Hans"'));
+  assert.ok(!response.body.includes('私密客户'));
+  assert.ok(response.body.includes('site-discovery'));
 });

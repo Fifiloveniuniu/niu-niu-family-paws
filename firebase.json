@@ -167,6 +167,15 @@
             "value": "no-store"
           }
         ]
+      },
+      {
+        "source": "/_pages/**",
+        "headers": [
+          {
+            "key": "X-Robots-Tag",
+            "value": "noindex, nofollow"
+          }
+        ]
       }
     ],
     "rewrites": [
@@ -185,6 +194,94 @@
       {
         "source": "/app/**",
         "destination": "/app/index.html"
+      },
+      {
+        "source": "/home{,/}",
+        "run": {
+          "serviceId": "family-paws-api",
+          "region": "us-west1",
+          "pinTag": true
+        }
+      },
+      {
+        "source": "/services{,/}",
+        "run": {
+          "serviceId": "family-paws-api",
+          "region": "us-west1",
+          "pinTag": true
+        }
+      },
+      {
+        "source": "/about{,/}",
+        "run": {
+          "serviceId": "family-paws-api",
+          "region": "us-west1",
+          "pinTag": true
+        }
+      },
+      {
+        "source": "/pricing{,/}",
+        "run": {
+          "serviceId": "family-paws-api",
+          "region": "us-west1",
+          "pinTag": true
+        }
+      },
+      {
+        "source": "/spaces{,/}",
+        "run": {
+          "serviceId": "family-paws-api",
+          "region": "us-west1",
+          "pinTag": true
+        }
+      },
+      {
+        "source": "/academy{,/}",
+        "run": {
+          "serviceId": "family-paws-api",
+          "region": "us-west1",
+          "pinTag": true
+        }
+      },
+      {
+        "source": "/faqs{,/}",
+        "run": {
+          "serviceId": "family-paws-api",
+          "region": "us-west1",
+          "pinTag": true
+        }
+      },
+      {
+        "source": "/contact{,/}",
+        "run": {
+          "serviceId": "family-paws-api",
+          "region": "us-west1",
+          "pinTag": true
+        }
+      },
+      {
+        "source": "/robots.txt",
+        "run": {
+          "serviceId": "family-paws-api",
+          "region": "us-west1",
+          "pinTag": true
+        }
+      },
+      {
+        "source": "/sitemap.xml",
+        "run": {
+          "serviceId": "family-paws-api",
+          "region": "us-west1",
+          "pinTag": true
+        }
+      },
+      {
+        "source": "/llms.txt",
+        "run": {
+          "serviceId": "family-paws-api",
+          "region": "us-west1",
+          "pinTag": true
+        }
       }
     ],
     "redirects": [

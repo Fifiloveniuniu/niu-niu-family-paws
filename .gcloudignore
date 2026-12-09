@@ -1,4 +1,4 @@
-# The API build needs source code only, never frontend assets, credentials or records.
+# The API build includes source and immutable public HTML templates, never credentials or private records.
 **
 !.dockerignore
 !.gcloudignore
@@ -19,3 +19,8 @@
 **/*.key
 **/*.log
 **/__pycache__/**
+
+# Pre-rendered public templates are bundled with the matching API revision.
+!dist/
+!dist/_pages/
+!dist/_pages/**
