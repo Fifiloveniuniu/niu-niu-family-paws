@@ -70,6 +70,11 @@
   line-height: 1.6;
   text-align: center;
 }
+.marketing-site.public-page .marketing-error-page .error-help .text-link {
+  min-height: 0;
+  line-height: 1.4;
+  padding-block: 4px;
+}
 @media (max-width: 600px) {
   .marketing-site.public-page > .marketing-error-page {
     padding-block: 28px 40px;
