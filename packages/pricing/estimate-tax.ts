@@ -52,3 +52,31 @@ export function estimateVisitTax(
     configured: true,
   };
 }
+
+/** An illustrative location estimate until the owner saves a service-specific tax policy. */
+export function estimateLocationTaxPreview(
+  config: PricingConfig | null,
+  pets: EstimatePet[],
+  locationPercent?: number | null,
+) {
+  const illustrative =
+    !!config &&
+    !config.estimateTax &&
+    typeof locationPercent === 'number' &&
+    Number.isFinite(locationPercent) &&
+    locationPercent >= 0 &&
+    locationPercent <= 100;
+  const previewConfig = illustrative
+    ? {
+        ...config,
+        estimateTax: {
+          percent: 0,
+          included: false,
+          useLocationRate: true,
+          rounding: 'nearest' as const,
+          taxableRateIds: config.rates.filter((rate) => rate.active).map((rate) => rate.id),
+        },
+      }
+    : config;
+  return { ...estimateVisitTax(previewConfig, pets, locationPercent), illustrative };
+}

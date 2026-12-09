@@ -1948,6 +1948,7 @@
   "ui.publicCalculator.includesCurrent": "Bao gồm dịch vụ hiện tại",
   "ui.publicCalculator.taxPending": "Thuế đang chờ xác nhận",
   "ui.publicCalculator.taxRulesPending": "Đã tìm thấy thuế suất địa phương; các dịch vụ chịu thuế vẫn cần xác nhận.",
+  "ui.publicCalculator.illustrativeTax": "Thuế minh họa áp dụng cho mọi mục, cộng vào giá và làm tròn đến xu gần nhất. Thuế cuối cùng có thể khác.",
   "ui.publicCalculator.subtotalBeforeTax": "Tạm tính trước thuế",
   "ui.publicCalculator.tax": "Thuế",
   "ui.publicCalculator.includedTax": "Giá niêm yết đã bao gồm thuế.",

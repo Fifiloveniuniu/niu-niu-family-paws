@@ -10,7 +10,7 @@ In the app, open Pricing → Holidays & tax. Select the configured holidays and 
 
 在应用中打开“价格 → 节假日与税费”。请先确认哪些服务需要收税、标价是否含税，以及金额的取整方式，再启用税费设置并选择对应项目。可以使用已确认的固定税率，或按地点查询。尚未确认时，网站会显示税前小计及税费待确认，不会编造税额。
 
-A location rate alone does not establish service taxability. Production tax policy has not been inferred or activated by this implementation. With no confirmed policy, visitors see a subtotal before tax and tax pending confirmation. A final total appears only when the relevant policy and rate are available. These are informational estimates; payment, booking and ledger calculations are unchanged.
+A location rate alone does not establish service taxability. Production tax policy has not been inferred or activated by this implementation. At the owner’s later request, the public calculator now displays an illustrative tax amount when a California location rate is found and no confirmed policy exists. This preview treats all listed items as taxable, adds tax on top of their prices, and rounds to the nearest cent. The assumption is visible alongside the result; a confirmed administrator policy replaces it. When no rate is available, visitors see a subtotal and pending state. These are informational estimates; payment, booking and ledger calculations are unchanged.
 
 ## Location lookup
 
