@@ -261,8 +261,10 @@ export default function PublicPrices() {
                                   </span>
                                 ))}
                               </span>
-                              <span className="price-row-label">
-                                {priceName(rate, i18n.language)}
+                              <span
+                                className={`price-row-label${rate.kind === 'addon' ? ' price-row-label-addon' : ''}`}
+                              >
+                                <span>{priceName(rate, i18n.language)}</span>
                                 {rate.kind === 'addon' && (
                                   <small className="price-addon-label">
                                     <AddOnArtwork />

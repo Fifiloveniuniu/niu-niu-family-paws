@@ -107,7 +107,12 @@
   text-align: left;
   overflow-wrap: anywhere;
 }
-.marketing-site.public-page .pricing-page .price-row-label small {
+.marketing-site.public-page .pricing-page .price-row-label-addon {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.marketing-site.public-page .pricing-page .price-row-label small:not(.price-addon-label) {
   display: block;
 }
 .marketing-site.public-page .pricing-page .price-weight-visual {
@@ -141,9 +146,11 @@
   gap: 5px;
   margin: 4px 0 0;
   font-size: 12px;
+  line-height: 1;
   color: var(--marketing-muted);
 }
 .marketing-site.public-page .pricing-page .price-addon-artwork {
+  display: block;
   width: 22px;
   height: 22px;
   flex: none;
