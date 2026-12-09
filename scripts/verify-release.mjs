@@ -33,16 +33,18 @@ export async function verifyRelease(commit, read = fetch) {
     throw Error('Hosted API revision is missing public pricing');
   for (const path of ['/home/', '/app/metrics/']) {
     const page = await read(origin + path);
-    if (!page.ok || !page.headers.get('content-type')?.includes('text/html'))
-      throw Error('Hosted page failed: ' + path);
+    const html = page.ok && page.headers.get('content-type')?.includes('text/html');
+    await page.body?.cancel();
+    if (!html) throw Error('Hosted page failed: ' + path);
   }
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  const read = (url, options) => fetch(url, { ...options, signal: AbortSignal.timeout(15_000) });
   let last;
   for (let attempt = 0; attempt < 20; attempt++) {
     try {
-      if (process.argv[2] === '--api-only') await verifyApi();
-      else await verifyRelease(process.argv[2]);
+      if (process.argv[2] === '--api-only') await verifyApi(read);
+      else await verifyRelease(process.argv[2], read);
       console.log('Verified merged commit, public pages, API health and protected access.');
       last = null;
       break;

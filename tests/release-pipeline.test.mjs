@@ -139,6 +139,7 @@ test('release manifests require an exact commit and live verification rejects st
   let stale = false,
     publicIdentity = false,
     unhealthy = false;
+  let releasedBodies = 0;
   const read = async (url) => {
     if (url.includes('release.json'))
       return Response.json({ commit: stale ? 'b'.repeat(40) : sha });
@@ -148,12 +149,24 @@ test('release manifests require an exact commit and live verification rejects st
     if (url.endsWith('/api/public/pricing')) return Response.json({ rates: [] });
     if (url.endsWith('/api/public/discovery'))
       return Response.json({ canonicalOrigin: 'https://niu-niu-family-paws.web.app' });
+    if (url.endsWith('/home/') || url.endsWith('/app/metrics/'))
+      return new Response(
+        new ReadableStream({
+          cancel() {
+            releasedBodies++;
+          },
+        }),
+        {
+          headers: { 'content-type': 'text/html' },
+        },
+      );
     return new Response(
       '<!doctype html><script id="site-discovery" type="application/json">{}</script>',
       { headers: { 'content-type': 'text/html' } },
     );
   };
   await verifyRelease(sha, read);
+  assert.equal(releasedBodies, 2);
   stale = true;
   await assert.rejects(() => verifyRelease(sha, read), /does not match/);
   stale = false;
