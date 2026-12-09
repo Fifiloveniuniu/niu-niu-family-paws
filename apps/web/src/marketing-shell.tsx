@@ -243,7 +243,7 @@ export function MarketingHeader({
             ])}
             {submenu('about', '/about/', t('approach'), [
               ['/about/#care-approach', uiText('ui.marketingShell.ourApproach')],
-              ['/about/#care-in-action', uiText('ui.marketingPhotos.careInAction')],
+              ['/about/#care-in-action', uiText('ui.marketingPhotos.meetNiuNiu')],
               ['/about/#family-stories', uiText('ui.marketingGalleries.kindWordsFromOurFamilies')],
             ])}
             {link('/faqs/', t('questions'), 'faqs')}
