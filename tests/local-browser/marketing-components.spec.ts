@@ -713,8 +713,9 @@ test('pricing tables are centered and estimate headings stay outside the scrolli
     const entry = page.locator('.estimate-entry');
     const art = await entry.locator('.pricing-calculator-artwork').boundingBox();
     const heading = await entry.locator('h2').boundingBox();
-    expect(art!.y + art!.height).toBeLessThanOrEqual(heading!.y - 15);
-    expect(Math.abs(art!.x + art!.width / 2 - heading!.x - heading!.width / 2)).toBeLessThan(2);
+    expect(art!.x + art!.width).toBeLessThanOrEqual(heading!.x - 10);
+    await expect(group.getByRole('columnheader', { name: 'Service / category' })).toBeVisible();
+    await expect(group.getByRole('columnheader', { name: 'USD per day' })).toBeVisible();
     await entry.screenshot({ path: `docs/review/marketing-system/estimate-entry-${width}.png` });
     await page.getByRole('button', { name: 'Build estimate', exact: true }).click();
     const dialog = page.locator('.public-estimate-dialog');

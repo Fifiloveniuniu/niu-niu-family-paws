@@ -42,6 +42,7 @@ import './marketing-system.css';
 import './marketing-tokens.css';
 import './marketing-consistency.css';
 import './marketing-refinement.css';
+import './pricing-page.css';
 import './marketing-error-page.css';
 import './material-theme.css';
 import './theme-presets.css';
