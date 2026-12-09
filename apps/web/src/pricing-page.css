@@ -90,36 +90,54 @@
   white-space: nowrap;
 }
 .marketing-site.public-page .pricing-page .price-category-cell {
-  gap: 12px;
+  gap: 14px;
+  min-width: 0;
+  text-align: left;
+}
+.marketing-site.public-page .pricing-page .price-row-icons {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  width: 170px;
+  gap: 5px;
+}
+.marketing-site.public-page .pricing-page .price-row-label {
+  display: block;
+  min-width: 0;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.marketing-site.public-page .pricing-page .price-row-label small {
+  display: block;
+}
+.marketing-site.public-page .pricing-page .price-weight-visual {
+  flex-wrap: nowrap;
+  gap: 16px;
+  text-align: left;
+}
+.marketing-site.public-page .pricing-page .price-weight-visual svg {
+  width: 150px;
+  height: 40px;
 }
 .marketing-site.public-page .pricing-page .price-category-artwork {
+  width: 70px;
+  height: 54px;
+}
+.marketing-site.public-page .pricing-page .price-category-primary-cue {
+  width: 70px;
+  min-width: 70px;
+}
+.marketing-site.public-page .pricing-page .price-category-primary-cue .coat-cue-artwork {
   width: 44px;
   height: 36px;
 }
-.marketing-site.public-page .pricing-page .price-category-primary-cue {
-  width: 44px;
-  min-width: 44px;
-}
-.marketing-site.public-page .pricing-page .price-category-primary-cue .coat-cue-artwork {
-  width: 30px;
+.marketing-site.public-page .pricing-page .price-row-cue .coat-cue-artwork {
+  width: 34px;
   height: 28px;
-}
-.marketing-site.public-page .pricing-page .price-coat-cues {
-  display: inline-flex;
-  vertical-align: middle;
-  margin: 0 0 0 8px;
-  gap: 4px;
-}
-.marketing-site.public-page .pricing-page .price-coat-cues:empty {
-  display: none;
-}
-.marketing-site.public-page .pricing-page .price-coat-cues .coat-cue-artwork {
-  width: 22px;
-  height: 20px;
 }
 .marketing-site.public-page .pricing-page .price-addon-label {
   display: block;
-  margin: 2px 0 0 56px;
+  margin: 4px 0 0;
   font-size: 12px;
   color: var(--marketing-muted);
 }
@@ -194,11 +212,31 @@
     gap: 8px;
   }
   .marketing-site.public-page .pricing-page .price-weight-visual svg {
-    width: 56px;
+    width: 96px;
+    height: 32px;
   }
-  .marketing-site.public-page .pricing-page .price-category-artwork,
+  .marketing-site.public-page .pricing-page .price-category-cell {
+    gap: 8px;
+  }
+  .marketing-site.public-page .pricing-page .price-row-icons {
+    width: 114px;
+    gap: 4px;
+  }
+  .marketing-site.public-page .pricing-page .price-category-artwork {
+    width: 52px;
+    height: 42px;
+  }
   .marketing-site.public-page .pricing-page .price-category-primary-cue {
-    display: none;
+    width: 52px;
+    min-width: 52px;
+  }
+  .marketing-site.public-page .pricing-page .price-category-primary-cue .coat-cue-artwork {
+    width: 36px;
+    height: 30px;
+  }
+  .marketing-site.public-page .pricing-page .price-row-cue .coat-cue-artwork {
+    width: 26px;
+    height: 22px;
   }
   .marketing-site.public-page .pricing-page .price-addon-label {
     margin-left: 0;
@@ -206,7 +244,7 @@
 }
 @media (max-width: 360px) {
   .marketing-site.public-page .pricing-page .price-weight-visual svg {
-    width: 40px;
+    width: 80px;
   }
 }
 

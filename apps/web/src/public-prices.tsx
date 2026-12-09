@@ -216,53 +216,63 @@ export default function PublicPrices() {
                                   1,
                                 )}
                               />
-                              <span>
+                              <span className="price-row-label">
                                 {rate.minWeightLb}–{rate.maxWeightLb}{' '}
                                 <abbr title={uiText('ui.publicCalculator.pounds')}>lb</abbr>
+                                {(rate.name !== supplied.find((row) => row.id === rate.id)?.name ||
+                                  rate.nameZh !==
+                                    supplied.find((row) => row.id === rate.id)?.nameZh ||
+                                  rate.nameEs !==
+                                    supplied.find((row) => row.id === rate.id)?.nameEs) && (
+                                  <small>{priceName(rate, i18n.language)}</small>
+                                )}
                               </span>
-                              {(rate.name !== supplied.find((row) => row.id === rate.id)?.name ||
-                                rate.nameZh !==
-                                  supplied.find((row) => row.id === rate.id)?.nameZh ||
-                                rate.nameEs !==
-                                  supplied.find((row) => row.id === rate.id)?.nameEs) && (
-                                <small>{priceName(rate, i18n.language)}</small>
-                              )}
                             </div>
                           ) : ['price2.jpg', 'price3.jpg', 'price4.jpg'].includes(key) &&
                             ['dog', 'cat'].includes(rate.species) ? (
                             <div className="price-category-cell">
-                              {rate.kind === 'addon' && cues.length ? (
-                                <span
-                                  className="price-category-primary-cue"
-                                  title={uiText('ui.coatCue.' + cues[0])}
-                                >
-                                  <CoatCueArtwork kind={cues[0]} />
-                                </span>
-                              ) : (
-                                <PriceCategoryArtwork
-                                  species={rate.species === 'cat' ? 'cat' : 'dog'}
-                                  size={size}
-                                  coat={coat}
-                                  deep={/deep/.test(sourceLabel)}
-                                />
-                              )}
-                              <span>
+                              <span className="price-row-icons">
+                                {rate.kind === 'addon' && cues.length ? (
+                                  <span
+                                    className="price-category-primary-cue"
+                                    title={uiText('ui.coatCue.' + cues[0])}
+                                  >
+                                    <CoatCueArtwork kind={cues[0]} />
+                                  </span>
+                                ) : (
+                                  <PriceCategoryArtwork
+                                    species={rate.species === 'cat' ? 'cat' : 'dog'}
+                                    size={size}
+                                    coat={coat}
+                                    deep={/deep/.test(sourceLabel)}
+                                    prominent
+                                  />
+                                )}
+                                {cues.slice(rate.kind === 'addon' ? 1 : 0).map((cue) => (
+                                  <span
+                                    className="price-row-cue"
+                                    key={cue}
+                                    title={uiText('ui.coatCue.' + cue)}
+                                  >
+                                    <CoatCueArtwork kind={cue} />
+                                  </span>
+                                ))}
+                              </span>
+                              <span className="price-row-label">
                                 {priceName(rate, i18n.language)}
-                                <span className="price-coat-cues">
-                                  {cues.slice(rate.kind === 'addon' ? 1 : 0).map((cue) => (
-                                    <span key={cue} title={uiText('ui.coatCue.' + cue)}>
-                                      <CoatCueArtwork kind={cue} />
-                                    </span>
-                                  ))}
-                                </span>
+                                {rate.kind === 'addon' && (
+                                  <small className="price-addon-label">{t('addon')}</small>
+                                )}
                               </span>
                             </div>
                           ) : (
                             priceName(rate, i18n.language)
                           )}
-                          {rate.kind === 'addon' && (
-                            <small className="price-addon-label">{t('addon')}</small>
-                          )}
+                          {rate.kind === 'addon' &&
+                            !(
+                              ['price2.jpg', 'price3.jpg', 'price4.jpg'].includes(key) &&
+                              ['dog', 'cat'].includes(rate.species)
+                            ) && <small className="price-addon-label">{t('addon')}</small>}
                         </td>
                         <td>
                           {money(rate.minCents)}
