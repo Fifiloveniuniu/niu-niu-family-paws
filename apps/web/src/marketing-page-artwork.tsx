@@ -286,6 +286,60 @@ export function MarketingDetailIcon({
   );
 }
 
+/** Recognizable leashed dog for compact service labels and estimate choices. */
+export function DogWalkingMark({ color = 'currentColor' }: { color?: string }) {
+  return (
+    <g fill="none" stroke={color} strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M5 13h8l2-5h3l1 4h3v3h-5l-1 6h-2l-1-5H8l-2 5H4l2-8-3-2-1-3M15 8v4" />
+      <path d="M15 8C12 8 12 3 8 3H6" />
+      <ellipse cx="4" cy="3" rx="2" ry="1.5" />
+      <circle cx="18" cy="11" r=".4" fill={color} stroke="none" />
+    </g>
+  );
+}
+
+/** Simple walking scene, distinct from the page-title and other care illustrations. */
+export function DogWalkingArtwork() {
+  const c = tokens.colors;
+  return (
+    <svg
+      className="service-illustration dog-walking-artwork"
+      viewBox="0 0 240 180"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <ellipse cx="125" cy="153" rx="77" ry="7" fill={c.mint} />
+      <g
+        stroke={c.primary}
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        fill={c.cream}
+      >
+        <path d="M80 105Q48 98 54 81" fill="none" strokeWidth="4" />
+        <path d="m85 119-10 31h18l10-28M134 119l18 25 12-8-17-23" />
+        <rect x="76" y="90" width="84" height="39" rx="19" />
+        <path d="m144 108 10-44 29 2 6 20 17 7-4 15h-29l-11 17" />
+        <path d="M157 68q-16-13-20 2l6 28q13 8 16-7V68Z" fill={c.peach} />
+        <circle cx="182" cy="81" r="2.5" fill={c.primary} stroke="none" />
+        <ellipse cx="204" cy="95" rx="4" ry="3" fill={c.primary} stroke="none" />
+        <path d="m151 111 19 5" fill="none" strokeWidth="5" />
+        <path d="M155 110C117 100 109 61 71 54" fill="none" stroke={c.gold} strokeWidth="4" />
+        <ellipse
+          cx="54"
+          cy="44"
+          rx="21"
+          ry="12"
+          transform="rotate(25 54 44)"
+          fill="none"
+          stroke={c.gold}
+          strokeWidth="4"
+        />
+      </g>
+    </svg>
+  );
+}
+
 /** Quiet editorial scale, using the same geometry and paints as the care notes. */
 export function PricingCalculatorArtwork() {
   const c = tokens.colors;
@@ -864,11 +918,7 @@ export function PricingServiceIcon({ kind }: { kind: string }) {
           <path d="M8 15h8v3H8Zm3-3h3v9h-3Z" fill={c.white} />
         </>
       ) : kind === 'walk' ? (
-        <>
-          <circle cx="16" cy="4" r="3" />
-          <path d="m12 7 5 2 3 6-3 1-3-5-2 5 5 5-3 2-6-6 2-7-4 3-2-3Z" />
-          <path d="m8 17 3 2-4 4-3-2Z" />
-        </>
+        <DogWalkingMark color={c.primary} />
       ) : kind === 'training' ? (
         <>
           <path d="m1 8 11-6 11 6-11 6Zm4 5 7 4 7-4v6q-7 5-14 0Z" />

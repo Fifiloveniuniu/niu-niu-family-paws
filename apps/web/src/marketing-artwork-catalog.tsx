@@ -12,6 +12,7 @@ import './i18n';
 import MarketingPageArtwork, {
   MarketingDetailIcon,
   PricingCalculatorArtwork,
+  DogWalkingArtwork,
   PricingServiceIcon,
   PricingNoteArtwork,
   PriceCategoryArtwork,
@@ -85,6 +86,7 @@ export const marketingArtwork: { id: string; node: ReactNode }[] = [
     id: kind,
     node: <PricingServiceIcon kind={kind} />,
   })),
+  { id: 'dog-walking-scene', node: <DogWalkingArtwork /> },
   { id: 'calculator-scale', node: <PricingCalculatorArtwork /> },
   ...(['heart', 'sms', 'wechat', 'chat', 'tag', 'question'] as const).map((kind) => ({
     id: 'detail-' + kind,
