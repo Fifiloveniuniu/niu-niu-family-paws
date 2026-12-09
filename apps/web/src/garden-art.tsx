@@ -55,28 +55,6 @@ export function GardenBlossom({ color = tokens.colors.coral }: { color?: string 
   );
 }
 
-export function GardenFlower() {
-  return (
-    <svg
-      className="question-whole-flower"
-      viewBox="0 -15 240 320"
-      aria-hidden="true"
-      focusable="false"
-    >
-      <svg
-        className="question-flower-dock"
-        x="40"
-        y="60"
-        width="160"
-        height="160"
-        viewBox="0 0 160 160"
-      >
-        <GardenBlossom />
-      </svg>
-    </svg>
-  );
-}
-
 export function GardenArch() {
   return (
     <svg className="garden-arch" viewBox="0 0 600 650" aria-hidden="true" focusable="false">

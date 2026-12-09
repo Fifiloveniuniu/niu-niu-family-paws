@@ -1,5 +1,4 @@
 import { useId } from 'react';
-import { GardenBlossom } from './garden-art';
 
 /** A single landscape carries through every chapter rather than restarting per scene. */
 export default function StoryLandscape() {
@@ -18,9 +17,6 @@ export default function StoryLandscape() {
         <path data-journey-hill="front" fill="#f2c8ad" opacity=".16" />
         <path data-journey-thread fill="none" stroke="#b6814f" strokeWidth="1.5" opacity=".3" />
       </svg>
-      <div className="shared-flower" aria-hidden="true">
-        <GardenBlossom />
-      </div>
       <svg className="story-sun" viewBox="0 0 180 180" aria-hidden="true" focusable="false">
         <defs>
           <mask id={mask} maskUnits="userSpaceOnUse" x="-90" y="-90" width="180" height="180">

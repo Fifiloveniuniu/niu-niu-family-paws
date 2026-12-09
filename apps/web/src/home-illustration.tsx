@@ -3,11 +3,16 @@ import { useTranslation } from 'react-i18next';
 const dogFrames = [
   '/images/marketing/illustrations/shihTzuGroomerOpening.webp',
   '/images/marketing/illustrations/shihTzuGreeting.webp',
+  '/images/marketing/illustrations/shihTzuGroomerCombing.webp',
+  '/images/marketing/illustrations/shihTzuGroomerReach.webp',
   '/images/marketing/illustrations/shihTzuGroomerFinish.webp',
 ];
 const guestFrames = [
   '/images/marketing/illustrations/heroGroomingPuppyOpening.webp',
-  '/images/marketing/illustrations/heroGroomingPuppyMiddle.webp',
+  '/images/marketing/illustrations/heroGroomingPuppyWalkA.webp',
+  '/images/marketing/illustrations/heroGroomingPuppyWalkB.webp',
+  '/images/marketing/illustrations/heroGroomingPuppyWalkA.webp',
+  '/images/marketing/illustrations/heroGroomingPuppyWalkB.webp',
   '/images/marketing/illustrations/heroGroomingPuppyFinish.webp',
 ];
 
@@ -31,17 +36,37 @@ export function GroomerDogGraphic() {
   );
 }
 
+/** The supporting paw rests over the table edge while the groomer stays behind it. */
+function GroomerSupportPawGraphic() {
+  return (
+    <g className="hero-support-paw" clipPath="url(#hero-support-paw-clip)">
+      {dogFrames.map((frame, index) => (
+        <image
+          key={frame}
+          className={`hero-support-frame hero-dog-frame-${index}`}
+          href={frame}
+          x="98"
+          y="22"
+          width="365"
+          height="485"
+          preserveAspectRatio="xMidYMid meet"
+        />
+      ))}
+    </g>
+  );
+}
+
 /** Complete puppy poses keep its face and paws intact as it greets the groomer. */
 export function GroomingGuestGraphic() {
   return (
     <g className="hero-grooming-guest">
       {guestFrames.map((frame, index) => (
         <image
-          key={frame}
+          key={`${frame}-${index}`}
           className={`hero-guest-frame hero-guest-frame-${index}`}
           href={frame}
           x="394"
-          y="215"
+          y="207"
           width="145"
           height="132"
         />
@@ -114,9 +139,15 @@ export default function HomeIllustration() {
   const { t } = useTranslation();
   return (
     <svg viewBox="0 0 600 540" role="img" aria-label={t('illustration')}>
+      <defs>
+        <clipPath id="hero-support-paw-clip">
+          <path d="M330 272H438V333H330Z" />
+        </clipPath>
+      </defs>
       <GroomerDogGraphic />
-      <GroomingGuestGraphic />
       <GroomingTableGraphic />
+      <GroomerSupportPawGraphic />
+      <GroomingGuestGraphic />
     </svg>
   );
 }

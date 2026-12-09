@@ -66,18 +66,29 @@ export default function MarketingHome() {
               </div>
             </div>
             <div className="hero-world" aria-hidden="true">
-              <div className="garden-leaf leaf-left" data-scroll-object="leaf-left">
-                <GardenBlossom color="#df6b9c" />
-              </div>
-              <div className="garden-leaf leaf-right" data-scroll-object="leaf-right">
-                <GardenBlossom color="#5aaecd" />
-              </div>
-              <div className="garden-leaf leaf-top-right" data-scroll-object="leaf-right">
-                <GardenBlossom color="#9a83c9" />
-              </div>
-              <div className="garden-flower hero-flower" data-scroll-object="bloom">
-                <GardenBlossom color="var(--marketing-sunshine)" />
-              </div>
+              <svg
+                className="hero-paw-orbit"
+                viewBox="0 0 100 100"
+                preserveAspectRatio="none"
+                aria-hidden="true"
+              >
+                <ellipse cx="50" cy="50" rx="62" ry="48" pathLength="100" />
+              </svg>
+              {[
+                { color: '#e87954', left: '50%', top: '2%' },
+                { color: '#9a83c9', left: '112%', top: '50%' },
+                { color: '#5aaecd', left: '50%', top: '98%' },
+                { color: '#df6b9c', left: '-12%', top: '50%' },
+              ].map((paw, index) => (
+                <div
+                  key={paw.color}
+                  className="hero-orbit-paw"
+                  data-orbit-paw={index}
+                  style={{ left: paw.left, top: paw.top }}
+                >
+                  <GardenBlossom color={paw.color} />
+                </div>
+              ))}
               <div className="world-dog" data-scroll-object="hero-pet">
                 <HomeIllustration />
               </div>

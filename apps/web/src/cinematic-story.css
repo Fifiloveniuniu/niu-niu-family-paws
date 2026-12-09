@@ -481,7 +481,7 @@
 
 /* Hold the completed grooming scene in place while it fades into the next chapter. */
 .home-story.cinematic-story[data-cinema-enabled] .hero-world {
-  transform: translateY(var(--hero-hold-offset, 0px));
+  transform: translateY(calc(var(--hero-hold-offset, 0px) - var(--hero-lift, 0px)));
 }
 .home-story.cinematic-story[data-cinema-enabled] .garden-arch {
   transform-origin: center bottom;

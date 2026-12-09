@@ -2,7 +2,7 @@ import { ErrorArtwork } from './marketing-error-page';
 /** Original site artwork. Exported from the components used by the public pages. */
 import { createElement, type ReactNode } from 'react';
 import HomeIllustration from './home-illustration';
-import { GardenArch, GardenBranch, GardenBlossom, GardenFlower, GardenTrail } from './garden-art';
+import { GardenArch, GardenBranch, GardenBlossom, GardenTrail } from './garden-art';
 import StoryLandscape, { CareSymbol } from './story-landscape';
 import { PetPortrait } from './marketing-sections';
 import { ServiceSymbol, CareHomeArtwork } from './marketing-pages';
@@ -108,7 +108,6 @@ export const marketingArtwork: { id: string; node: ReactNode }[] = [
   { id: 'arch', node: <GardenArch /> },
   { id: 'branch', node: <GardenBranch /> },
   { id: 'blossom', node: <GardenBlossom /> },
-  { id: 'flower', node: <GardenFlower /> },
   { id: 'landscape', node: <StoryLandscape /> },
   { id: 'care-home', node: <CareHomeArtwork /> },
   ...(['dog', 'cat', 'rabbit'] as const).map((species) => ({

@@ -141,48 +141,53 @@ test('hero frames join groomer, puppy and level table throughout the gesture', a
     const hero = document.querySelector<HTMLElement>('.scroll-hero')!;
     const groomer = [...document.querySelectorAll('.hero-dog-frame')];
     const puppy = [...document.querySelectorAll('.hero-guest-frame')];
-    const table = document.querySelector('.hero-grooming-table')!;
+    const table = document.querySelector('.hero-table-frame')!;
     const handle = document.querySelector('.hero-table-handle')!;
-    return Array.from({ length: 20 }, (_, frame) => {
+    const loop = document.querySelector('.hero-grooming-loop')!;
+    const guest = document.querySelector('.hero-grooming-guest')!;
+    return Array.from({ length: 60 }, (_, frame) => {
       hero.style.setProperty('--hero-frame', String(frame));
-      hero.style.setProperty('--hero-table-lift', String(Math.sin((frame / 19) * Math.PI) * 3));
-      hero.style.setProperty('--hero-handle-depth', String(Math.sin((frame / 19) * Math.PI)));
+      hero.style.setProperty('--hero-table-lift', String(Math.sin((frame / 59) * Math.PI) * 3));
+      hero.style.setProperty('--hero-handle-depth', String(Math.sin((frame / 59) * Math.PI)));
+      hero.style.setProperty('--hero-loop-swing', String(Math.sin((frame / 59) * Math.PI * 2) * 8));
       return {
         groomer: groomer.map((part) => Number(getComputedStyle(part).opacity)),
         puppy: puppy.map((part) => Number(getComputedStyle(part).opacity)),
         table: getComputedStyle(table).transform,
         handle: getComputedStyle(handle).transform,
+        loop: getComputedStyle(loop).transform,
+        guest: getComputedStyle(guest).transform,
       };
     });
   });
-  expect(poseState).toHaveLength(20);
-  expect(poseState[0].groomer).toEqual([1, 0, 0]);
-  expect(poseState[9].groomer).toEqual([0, 1, 0]);
-  expect(poseState[19].groomer).toEqual([0, 0, 1]);
-  expect(poseState[0].puppy).toEqual([1, 0, 0]);
-  expect(poseState[9].puppy).toEqual([0, 1, 0]);
-  expect(poseState[19].puppy).toEqual([0, 0, 1]);
+  expect(poseState).toHaveLength(60);
+  expect(poseState[0].groomer).toEqual([1, 0, 0, 0, 0]);
+  expect(poseState[16].groomer).toEqual([0, 1, 0, 0, 0]);
+  expect(poseState[28].groomer).toEqual([0, 0, 1, 0, 0]);
+  expect(poseState[40].groomer).toEqual([0, 0, 0, 1, 0]);
+  expect(poseState[59].groomer).toEqual([0, 0, 0, 0, 1]);
+  expect(poseState[0].puppy).toEqual([1, 0, 0, 0, 0, 0]);
+  expect(poseState[15].puppy).toEqual([0, 1, 0, 0, 0, 0]);
+  expect(poseState[25].puppy).toEqual([0, 0, 1, 0, 0, 0]);
+  expect(poseState[35].puppy).toEqual([0, 0, 0, 1, 0, 0]);
+  expect(poseState[45].puppy).toEqual([0, 0, 0, 0, 1, 0]);
+  expect(poseState[59].puppy).toEqual([0, 0, 0, 0, 0, 1]);
   for (const pose of poseState) {
     expect(pose.groomer.reduce((sum, opacity) => sum + opacity, 0)).toBe(1);
     expect(pose.puppy.reduce((sum, opacity) => sum + opacity, 0)).toBe(1);
-    expect(pose.table).toMatch(/^matrix\(1, 0, 0, 1, 0, /);
+    expect(pose.table).toMatch(/^matrix\(1, 0, 0, [^,]+, 0, 0\)$/);
     expect(pose.handle).toMatch(/^matrix\([^,]+, 0, 0, [^,]+, /);
   }
-  expect(poseState[9].table).not.toBe(poseState[0].table);
-  expect(poseState[9].handle).not.toBe(poseState[0].handle);
-  for (const part of [
-    '.hero-table-frame',
-    '.hero-table-top',
-    '.hero-table-arm',
-    '.hero-grooming-loop',
-  ])
-    await expect(page.locator(part)).toHaveCSS('transform', 'none');
+  expect(poseState[20].table).not.toBe(poseState[0].table);
+  expect(poseState[20].handle).not.toBe(poseState[0].handle);
+  expect(poseState[20].loop).not.toBe(poseState[0].loop);
+  expect(poseState[59].guest).not.toBe(poseState[0].guest);
   await expect(page.locator('.hero-grooming-guest image').last()).toHaveAttribute(
     'href',
     '/images/marketing/illustrations/heroGroomingPuppyFinish.webp',
   );
   const pawColors = await page
-    .locator('.hero-world .garden-leaf svg, .hero-world .hero-flower svg')
+    .locator('.hero-orbit-paw svg')
     .evaluateAll((nodes) =>
       nodes.map((node) => [
         ...new Set([...node.querySelectorAll('[fill]')].map((part) => part.getAttribute('fill'))),
@@ -191,8 +196,10 @@ test('hero frames join groomer, puppy and level table throughout the gesture', a
   expect(pawColors).toHaveLength(4);
   expect(pawColors.every((colors) => colors.length === 1)).toBe(true);
   expect(new Set(pawColors.map(([color]) => color)).size).toBe(4);
-  for (const paw of await page.locator('.hero-world .garden-leaf').all())
-    await expect(paw).toHaveCSS('opacity', '0.48');
+  for (const paw of await page.locator('.hero-orbit-paw').all())
+    await expect(paw).toHaveCSS('opacity', '1');
+  await expect(page.locator('.hero-paw-orbit ellipse')).toHaveCSS('stroke-dasharray', '3px, 3px');
+  await expect(page.locator('.shared-flower, .hero-flower')).toHaveCount(0);
   await expect(page.locator('.hero-equipment-photo, .care-trail, .world-note')).toHaveCount(0);
 });
 
@@ -200,14 +207,14 @@ test('the grooming gesture finishes in view before its chapter departs', async (
   for (const width of [1440, 390]) {
     await page.setViewportSize({ width, height: 900 });
     await page.goto('/home/?lang=en');
-    await page.evaluate(() => scrollTo(0, 275));
+    await page.evaluate(() => scrollTo(0, 280));
     await expect
       .poll(() =>
         page
           .locator('.scroll-hero')
           .evaluate((hero) => hero.style.getPropertyValue('--hero-frame')),
       )
-      .toBe('19');
+      .toBe('59');
     const completed = await page.locator('.world-dog').boundingBox();
     expect(completed).not.toBeNull();
     expect(completed!.y).toBeGreaterThan(65);
@@ -222,7 +229,8 @@ test('the grooming gesture finishes in view before its chapter departs', async (
       .toBe(0);
     await expect(page.locator('.home-story')).toHaveAttribute('data-active-chapter', '0');
     const fading = await page.locator('.hero-world').boundingBox();
-    expect(Math.abs(fading!.y - held!.y)).toBeLessThan(2);
+    expect(fading!.y - held!.y).toBeGreaterThan(-26);
+    expect(fading!.y - held!.y).toBeLessThan(-22);
     await page.evaluate(() => scrollTo(0, 660));
     await expect
       .poll(() =>
