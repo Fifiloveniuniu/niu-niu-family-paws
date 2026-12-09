@@ -1,5 +1,5 @@
 export type HolidayGroup = {
-  country: 'US' | 'CN' | 'IN';
+  country: 'US' | 'CN' | 'IN' | 'KR' | 'VN' | 'MX';
   complete: boolean;
   entries: { key: string; date: string; tentative?: boolean }[];
   sources: string[];
