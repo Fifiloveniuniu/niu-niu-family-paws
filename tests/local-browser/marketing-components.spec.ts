@@ -843,6 +843,19 @@ test('pricing row artwork stays visible before its labels on desktop and phones'
     expect(await addOns.count()).toBeGreaterThan(0);
     await expect(addOns.locator('.price-addon-artwork')).toHaveCount(await addOns.count());
     await expect(addOns.first().locator('.price-addon-artwork')).toBeVisible();
+    const addOnAlignment = await addOns.first().evaluate((node) => {
+      const icon = node.querySelector('svg')!.getBoundingClientRect();
+      const text = document.createRange();
+      text.selectNodeContents(node.lastChild!);
+      const label = text.getBoundingClientRect();
+      const category = node.parentElement!.querySelector('span')!.getBoundingClientRect();
+      return {
+        centerDifference: Math.abs(icon.y + icon.height / 2 - (label.y + label.height / 2)),
+        beneathCategory: icon.y >= category.bottom,
+      };
+    });
+    expect(addOnAlignment.centerDifference).toBeLessThan(2);
+    expect(addOnAlignment.beneathCategory).toBe(true);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
       width,
     );
