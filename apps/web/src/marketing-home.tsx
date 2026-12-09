@@ -8,7 +8,7 @@ import './cinematic-story.css';
 import HomeIllustration from './home-illustration';
 import StoryLandscape, { CareSymbol } from './story-landscape';
 import { PetPortrait } from './marketing-sections';
-import { GardenArch, GardenBranch, GardenBlossom, GardenFlower, GardenTrail } from './garden-art';
+import { GardenArch, GardenBlossom, GardenFlower, GardenTrail } from './garden-art';
 
 export default function MarketingHome() {
   const { t, i18n } = useTranslation();
@@ -68,10 +68,10 @@ export default function MarketingHome() {
             <div className="hero-world" aria-hidden="true">
               <GardenArch />
               <div className="garden-leaf leaf-left" data-scroll-object="leaf-left">
-                <GardenBranch />
+                <GardenBlossom />
               </div>
               <div className="garden-leaf leaf-right" data-scroll-object="leaf-right">
-                <GardenBranch mirrored />
+                <GardenBlossom />
               </div>
               <div className="garden-flower hero-flower" data-scroll-object="bloom">
                 <GardenBlossom />
@@ -87,7 +87,7 @@ export default function MarketingHome() {
                 ✦
               </span>
               <span className="world-spark spark-two" data-scroll-object="spark-reverse">
-                ✿
+                •
               </span>
             </div>
             <div className="scene-caption">
@@ -145,14 +145,14 @@ export default function MarketingHome() {
               data-scroll-object="leaf-left"
               aria-hidden="true"
             >
-              <GardenBranch />
+              <GardenBlossom />
             </div>
             <div
               className="experience-vine vine-right"
               data-scroll-object="leaf-right"
               aria-hidden="true"
             >
-              <GardenBranch mirrored />
+              <GardenBlossom />
             </div>
             <ol className="experience-steps experience-portraits">
               {(['dog', 'cat', 'rabbit'] as const).map((species, index) => (

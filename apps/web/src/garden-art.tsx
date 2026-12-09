@@ -1,5 +1,4 @@
 import tokens from '../../../packages/brand/marketing-tokens.json';
-import { useId } from 'react';
 
 /** Original decorative vector artwork, shared by the public garden scenes. */
 export function GardenBranch({ mirrored = false }: { mirrored?: boolean }) {
@@ -38,55 +37,32 @@ export function GardenBranch({ mirrored = false }: { mirrored?: boolean }) {
   );
 }
 
+/** A paw print carries the scroll journey through the public story. */
 export function GardenBlossom() {
-  const mask = useId();
   return (
     <svg viewBox="0 0 160 160" aria-hidden="true" focusable="false">
-      <defs>
-        <mask id={mask}>
-          <rect width="160" height="160" fill="white" />
-          <circle
-            cx="80"
-            cy="80"
-            r="24"
-            fill="black"
-            style={{ opacity: 'var(--flower-green, 0)' }}
-          />
-        </mask>
-      </defs>
-      <g
-        fill={tokens.colors.rose}
-        stroke={tokens.colors.rose}
-        strokeWidth="1"
-        mask={`url(#${mask})`}
-      >
-        {[0, 60, 120, 180, 240, 300].map((angle) => (
-          <g key={angle} transform={`rotate(${angle} 80 80)`}>
-            <ellipse className="garden-petal" cx="80" cy="42" rx="23" ry="36" />
-          </g>
-        ))}
+      <g fill={tokens.colors.terracotta}>
+        <ellipse cx="35" cy="53" rx="14" ry="21" transform="rotate(-24 35 53)" />
+        <ellipse cx="66" cy="34" rx="14" ry="22" transform="rotate(-7 66 34)" />
+        <ellipse cx="98" cy="36" rx="14" ry="22" transform="rotate(10 98 36)" />
+        <ellipse cx="126" cy="59" rx="13" ry="20" transform="rotate(25 126 59)" />
       </g>
-      <circle
-        className="garden-core"
-        cx="80"
-        cy="80"
-        r="24"
-        fill={tokens.colors.white}
-        style={{ opacity: 'calc(1 - var(--flower-green, 0))' }}
-      />
-      <circle
-        className="garden-center"
-        cx="80"
-        cy="80"
-        r="13"
+      <path
+        d="M80 71c-16-1-24 17-37 27-10 8-13 22-5 31 8 9 21 6 31 2 7-3 14-4 21-1 11 4 24 6 31-4 7-10 2-22-8-29-13-9-19-25-33-26Z"
         fill={tokens.colors.primary}
-        opacity=".65"
+      />
+      <path
+        d="M57 111q21-17 46 0"
+        fill="none"
+        stroke={tokens.colors.white}
+        strokeWidth="4"
+        strokeLinecap="round"
+        opacity=".45"
       />
     </svg>
   );
 }
 
-/** A single coordinate system keeps the blossom attached to its stem. */
 export function GardenFlower() {
   return (
     <svg
@@ -95,30 +71,10 @@ export function GardenFlower() {
       aria-hidden="true"
       focusable="false"
     >
-      <g className="question-stem-and-leaves">
-        <path
-          className="question-flower-stem"
-          d="M120 90V360"
-          fill="none"
-          stroke={tokens.colors.primary}
-          strokeWidth="4"
-          strokeLinecap="round"
-        />
-        <path
-          d="M120 218Q49 219 51 161q67 3 69 57ZM120 253q70-4 69-62-65 5-69 62Z"
-          fill={tokens.colors.leaf}
-        />
-        <path
-          d="m120 218-46-35m46 70 46-39"
-          fill="none"
-          stroke={tokens.colors.primary}
-          strokeWidth="2"
-        />
-      </g>
       <svg
         className="question-flower-dock"
         x="40"
-        y="0"
+        y="60"
         width="160"
         height="160"
         viewBox="0 0 160 160"

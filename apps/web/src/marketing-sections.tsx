@@ -75,7 +75,7 @@ export function CareStory() {
       aria-labelledby="care-story-title"
     >
       <span className="story-flower" aria-hidden="true" data-scroll-object="portrait">
-        ✿
+        🐾
       </span>
       <div data-scroll-object="rise">
         <p className="eyebrow">{t('storyLabel')}</p>
