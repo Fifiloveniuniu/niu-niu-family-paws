@@ -1583,8 +1583,8 @@ body:has(.marketing-site) :is(.custom-select-options, .custom-date-options) {
   text-align: center;
 }
 .marketing-site.public-page .contact-page .contact-details {
-  grid-template-columns: minmax(0, 1fr);
-  max-width: 640px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  max-width: 800px;
   margin: 32px auto;
   gap: 16px;
   text-align: center;
@@ -1880,4 +1880,304 @@ body:has(.marketing-site) :is(.custom-select-options, .custom-date-options) {
   color: var(--marketing-muted);
   line-height: 1.8;
   text-align: center;
+}
+
+@media (max-width: 560px) {
+  .marketing-site.public-page .contact-page .contact-details {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.marketing-site #faq > .marketing-follow-up {
+  display: flex;
+  justify-content: center;
+  width: fit-content;
+  margin-inline: auto;
+}
+
+/* Shared table foundation: warm-white header, quiet dividers and aligned amounts. */
+.marketing-site .pricing-page .public-source-prices .public-price-group .public-price-scroll {
+  border: 0;
+  border-radius: 0;
+  overflow: auto;
+  background: var(--marketing-white);
+}
+.marketing-site .pricing-page .public-source-prices .public-price-group table {
+  border-collapse: collapse;
+  border-spacing: 0;
+  margin: 0 auto;
+  width: 100%;
+}
+.marketing-site .pricing-page .public-source-prices .public-price-group th {
+  background: var(--marketing-surface);
+  color: var(--marketing-cocoa);
+  padding: 16px 12px;
+  border: 0;
+  border-bottom: 1px solid var(--marketing-border);
+}
+.marketing-site .pricing-page .public-source-prices .public-price-group td {
+  padding: 16px 12px;
+  border: 0;
+  border-bottom: 0;
+}
+.marketing-site .pricing-page .public-source-prices .public-price-group tr:last-child td {
+  border-bottom: 0;
+}
+.marketing-site .pricing-page .public-source-prices .public-price-group td:not(:first-child) {
+  color: var(--marketing-ink);
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+.marketing-site
+  .pricing-page
+  .public-source-prices
+  .public-price-group
+  tr[data-estimate-match='true']
+  td {
+  background: var(--marketing-cream);
+}
+.marketing-site .pricing-policy-notes {
+  margin: 32px auto 0;
+  width: min(100%, 960px);
+}
+.marketing-site .pricing-policy-notes > h3 {
+  text-align: center;
+  margin-bottom: 24px;
+}
+.marketing-site .pricing-policy-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--marketing-gap);
+}
+.marketing-site .pricing-policy-grid article {
+  border-radius: var(--marketing-cardRadius);
+  background: var(--marketing-surface);
+  padding: 24px;
+  text-align: center;
+}
+.marketing-site .pricing-policy-grid article:nth-child(2) {
+  background: var(--marketing-surface);
+}
+.marketing-site .pricing-policy-grid article:nth-child(3) {
+  background: var(--marketing-surface);
+}
+.marketing-site .pricing-policy-grid h4 {
+  margin: 12px 0;
+  color: var(--marketing-cocoa);
+}
+.marketing-site .pricing-policy-grid p {
+  margin: 0;
+  line-height: 1.7;
+  text-align: center;
+}
+.marketing-site .pricing-policy-grid .pricing-service-icon {
+  width: 32px;
+  height: 32px;
+}
+.marketing-site .policy-milestones article {
+  border-radius: 24px;
+  padding: 32px 24px;
+  background: var(--marketing-butterLight);
+}
+.marketing-site .policy-milestones article:nth-child(2) {
+  background: var(--marketing-roseMist);
+}
+@media (max-width: 760px) {
+  .marketing-site .pricing-policy-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .marketing-site .pricing-page .public-source-prices .public-price-group :is(th, td) {
+    padding: 16px;
+  }
+}
+.marketing-site .pricing-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+.marketing-site .pricing-page .public-source-prices .public-price-group th .pricing-service-icon {
+  width: 26px;
+  height: 26px;
+  display: block;
+  margin-inline: auto;
+}
+.marketing-site .price-weight-visual {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.marketing-site .price-weight-visual svg {
+  width: 120px;
+  height: 32px;
+  flex: none;
+}
+.marketing-site .price-weight-visual span {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.marketing-site .price-weight-visual abbr {
+  text-decoration: none;
+  font-size: 13px;
+  color: var(--marketing-muted);
+}
+@media (max-width: 560px) {
+  .marketing-site .price-weight-visual svg {
+    width: 80px;
+    height: 24px;
+  }
+}
+.marketing-site .pricing-page .public-source-prices .public-price-group :is(th, td):first-child {
+  text-align: left;
+}
+.marketing-site
+  .pricing-page
+  .public-source-prices
+  .public-price-group
+  :is(th, td):not(:first-child) {
+  text-align: right;
+}
+.marketing-site
+  .pricing-page
+  .public-source-prices
+  .public-price-group
+  th:first-child
+  .pricing-service-icon {
+  margin-inline: 0;
+}
+.marketing-site
+  .pricing-page
+  .public-source-prices
+  .public-price-group
+  th:not(:first-child)
+  .pricing-service-icon {
+  margin-left: auto;
+  margin-right: 0;
+}
+.marketing-site .pricing-policy-grid article {
+  color: var(--marketing-ink);
+}
+.marketing-site .pricing-policy-grid article p {
+  color: var(--marketing-muted);
+  font-size: 16px;
+}
+.marketing-site .pricing-policy-grid article .button {
+  margin-top: 20px;
+}
+.public-holiday-dialog.app-dialog {
+  width: min(640px, calc(100vw - 32px));
+}
+.public-holiday-body {
+  min-height: 0;
+  overflow: auto;
+  padding: 24px;
+}
+.public-holiday-body .holiday-list-intro {
+  display: flex;
+  align-items: start;
+  gap: 16px;
+}
+.public-holiday-body .pricing-service-icon {
+  width: 28px;
+  height: 28px;
+  flex: none;
+}
+.public-holiday-body .public-holiday-dates {
+  list-style: none;
+  padding: 0;
+  margin: 24px 0;
+  display: grid;
+  gap: 12px;
+}
+.public-holiday-body .public-holiday-dates li {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px;
+  border-radius: 16px;
+  background: var(--marketing-cream);
+  color: var(--marketing-ink);
+}
+.public-holiday-body time {
+  display: block;
+  margin-top: 4px;
+  color: var(--marketing-muted);
+}
+.marketing-site .pricing-policy-grid .pricing-note-artwork {
+  display: block;
+  width: 112px;
+  height: 84px;
+  margin: 0 auto 16px;
+}
+.marketing-site .pricing-page .public-source-prices .public-price-group tbody td {
+  padding: 16px 12px;
+}
+.marketing-site .pricing-page .public-source-prices .price-included-care,
+.marketing-site .pricing-page .public-source-prices .price-package-note {
+  text-align: center;
+  margin-inline: auto;
+}
+.marketing-site .price-category-cell {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.marketing-site .price-category-artwork {
+  width: 76px;
+  height: 58px;
+  flex: none;
+}
+@media (max-width: 560px) {
+  .marketing-site .price-category-cell {
+    gap: 12px;
+  }
+  .marketing-site .price-category-artwork {
+    width: 60px;
+    height: 46px;
+  }
+}
+.marketing-site .price-coat-cues {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+.marketing-site .coat-cue-artwork {
+  display: block;
+  width: 34px;
+  height: 28px;
+}
+.marketing-site .price-category-primary-cue {
+  display: grid;
+  place-items: center;
+  width: 76px;
+  min-width: 76px;
+}
+.marketing-site .price-category-primary-cue .coat-cue-artwork {
+  width: 48px;
+  height: 40px;
+}
+@media (max-width: 560px) {
+  .marketing-site .price-category-primary-cue {
+    width: 60px;
+    min-width: 60px;
+  }
+}
+
+.marketing-site .public-source-prices,
+.marketing-site .public-price-group,
+.marketing-site .public-price-scroll {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.marketing-site .public-price-group th {
+  position: relative;
 }

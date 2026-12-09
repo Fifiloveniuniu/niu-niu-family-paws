@@ -338,3 +338,28 @@ test('Paw Party keeps text, artwork and QR fully inside both faces in all six la
     });
   }
 });
+
+test('administrator can configure estimate tax without writing business data during review', async ({
+  page,
+}) => {
+  await sign(page);
+  let saved: Record<string, any> | undefined;
+  await page.route('**/api/pricing', async (route) => {
+    if (route.request().method() !== 'POST' && route.request().method() !== 'PUT')
+      return route.continue();
+    saved = route.request().postDataJSON();
+    await route.fulfill({
+      json: { ...saved, version: Number(saved!.version) + 1, updatedAt: new Date().toISOString() },
+    });
+  });
+  await page.goto('/app/pricing/?lang=en');
+  await page.getByRole('button', { name: 'Holidays & tax', exact: true }).click();
+  const dialog = page.locator('dialog');
+  await dialog.getByRole('checkbox', { name: 'The tax policy is confirmed', exact: true }).check();
+  await dialog.getByLabel('Tax rate (%)', { exact: true }).fill('9.375');
+  await dialog.locator('.estimate-tax-settings fieldset input[type=checkbox]').first().check();
+  await dialog.getByRole('button', { name: 'Save changes', exact: true }).click();
+  await expect(dialog).toHaveCount(0);
+  expect(saved!.estimateTax).toMatchObject({ percent: 9.375, included: false, rounding: 'floor' });
+  expect(saved!.estimateTax.taxableRateIds).toHaveLength(1);
+});

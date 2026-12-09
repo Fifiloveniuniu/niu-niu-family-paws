@@ -73,6 +73,7 @@ body:has(.marketing-site) .custom-date-options {
   --marketing-feedbackRadius: 12px;
   --marketing-serviceIconStroke: 1.5px;
   --marketing-borderless: 0px;
+  --marketing-illustrationStrokeWidth: 2px;
   --marketing-space-detail: 4px;
   --marketing-space-inline: 8px;
   --marketing-space-label: 12px;

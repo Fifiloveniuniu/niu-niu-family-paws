@@ -184,7 +184,9 @@ export function ContactPage() {
         {businessContacts(i18n.language).map(({ kind, label, value, href }) => (
           <div key={kind}>
             <dt>
-              <MarketingDetailIcon kind={kind === 'phone' ? 'phone' : 'chat'} />
+              <MarketingDetailIcon
+                kind={kind === 'phone' ? 'sms' : kind === 'wechat' ? 'wechat' : 'chat'}
+              />
               {label}
             </dt>
             <dd>{href ? <a href={href}>{value}</a> : value}</dd>

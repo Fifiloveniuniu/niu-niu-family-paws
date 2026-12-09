@@ -1,0 +1,21 @@
+# Public estimates, holidays and tax
+
+The pricing page validates each draft as it changes and shows its current price alongside the running estimate. Add to estimate confirms the saved item; retrying a failed rate request preserves the draft. A missing published rate explains the affected details and never creates an approximate business rate. Saved published weight gaps remain intentional until the owner edits the price list.
+
+Boarding stays show ordinary date ranges separated by each exact configured holiday. Holiday names come from the existing catalog; custom dates remain exact dates. Base and surcharge allocations reconcile to the existing rounded item price. View holidays opens the configured dates by year without closing or losing the estimate.
+
+## Owner configuration
+
+In the app, open Pricing → Holidays & tax. Select the configured holidays and existing surcharge policy. Confirm the tax policy only after deciding which listed services are taxable, whether displayed prices include tax, and whether amounts round down or to the nearest cent. Select the specific taxable prices. Use either a confirmed fixed percentage or a location lookup. Saving is administrator-only, versioned, audited and retry-safe.
+
+在应用中打开“价格 → 节假日与税费”。请先确认哪些服务需要收税、标价是否含税，以及金额的取整方式，再启用税费设置并选择对应项目。可以使用已确认的固定税率，或按地点查询。尚未确认时，网站会显示税前小计及税费待确认，不会编造税额。
+
+A location rate alone does not establish service taxability. Production tax policy has not been inferred or activated by this implementation. With no confirmed policy, visitors see a subtotal before tax and tax pending confirmation. A final total appears only when the relevant policy and rate are available. These are informational estimates; payment, booking and ledger calculations are unchanged.
+
+## Location lookup
+
+The public lookup supports California. Visitors can enter a ZIP code (ZIP+4 accepted) or explicitly request the browser's location permission. ZIP centroids are approximate and clearly labeled. Unsupported, ambiguous or unavailable results never silently become zero tax or a final total.
+
+The API resolves ZIP centroids through [Zippopotamus](https://www.zippopotam.us/) and looks up the official regional rate through [CDTFA](https://services.maps.cdtfa.ca.gov/). No paid account or API key is introduced. Requests use fixed upstream hosts, strict input validation, bounded timeouts and a per-client limit. ZIP results have a bounded 30-minute in-memory cache; precise coordinates are not cached, persisted or included in analytics. Users can continue with manual ZIP entry if location access fails.
+
+The optional `estimateTax` pricing configuration records percentage (up to three decimal places), included/excluded treatment, floor/nearest rounding, explicit taxable rate IDs and optional location mode. Legacy clients preserve the policy when omitting the field; explicit null clears it. Integer arithmetic computes tax without changing authoritative rate data. Shared contracts and isolated persistence tests cover version conflicts, actor-bound idempotency and legacy writes.

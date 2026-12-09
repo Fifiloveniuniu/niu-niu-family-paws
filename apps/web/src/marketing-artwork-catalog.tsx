@@ -13,6 +13,11 @@ import MarketingPageArtwork, {
   MarketingDetailIcon,
   PricingCalculatorArtwork,
   PricingServiceIcon,
+  PricingNoteArtwork,
+  PriceCategoryArtwork,
+  WeightBandArtwork,
+  CoatCueArtwork,
+  type CoatCueKind,
   PreparationArtwork,
   CarePrincipleArtwork,
 } from './marketing-page-artwork';
@@ -43,8 +48,45 @@ export const marketingArtwork: { id: string; node: ReactNode }[] = [
       node: <PricingServiceIcon kind={kind} />,
     }),
   ),
+  ...(
+    [
+      'short',
+      'long',
+      'double',
+      'straight',
+      'wavy',
+      'curly',
+      'body',
+      'back',
+      'belly',
+      'paws',
+      'ears',
+      'tooth',
+      'flea',
+    ] as CoatCueKind[]
+  ).map((kind) => ({ id: 'coat-cue-' + kind, node: <CoatCueArtwork kind={kind} /> })),
+  { id: 'pricing-weight-range', node: <WeightBandArtwork minimum={16} maximum={35} limit={85} /> },
+  { id: 'price-category-bath', node: <PriceCategoryArtwork species="dog" size={1} coat="short" /> },
+  {
+    id: 'price-category-grooming',
+    node: <PriceCategoryArtwork species="dog" size={2} coat="curly" />,
+  },
+  { id: 'price-category-cat', node: <PriceCategoryArtwork species="cat" coat="long" deep /> },
+  { id: 'price-category-rabbit', node: <PriceCategoryArtwork species="rabbit" /> },
+  ...['visit', 'walk', 'training'].map((kind) => ({
+    id: 'estimate-service-' + kind,
+    node: <PricingServiceIcon kind={kind} />,
+  })),
+  ...(['daily', 'holiday', 'booking'] as const).map((kind) => ({
+    id: 'pricing-note-' + kind,
+    node: <PricingNoteArtwork kind={kind} />,
+  })),
+  ...['table-service', 'table-price', 'table-savings'].map((kind) => ({
+    id: kind,
+    node: <PricingServiceIcon kind={kind} />,
+  })),
   { id: 'calculator-scale', node: <PricingCalculatorArtwork /> },
-  ...(['heart', 'phone', 'chat', 'tag', 'question'] as const).map((kind) => ({
+  ...(['heart', 'sms', 'wechat', 'chat', 'tag', 'question'] as const).map((kind) => ({
     id: 'detail-' + kind,
     node: <MarketingDetailIcon kind={kind} />,
   })),
@@ -73,7 +115,6 @@ export const marketingArtwork: { id: string; node: ReactNode }[] = [
     id: 'service-' + kind,
     node: <ServiceSymbol kind={kind} />,
   })),
-  { id: 'calculator-scale', node: <PricingCalculatorArtwork /> },
   ...(['heart', 'orbit', 'check'] as const).map((kind) => ({
     id: 'care-' + kind,
     node: <CareSymbol kind={kind} />,

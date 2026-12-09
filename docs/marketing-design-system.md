@@ -1,3 +1,7 @@
+## Pricing visual language — 2026-12-08
+
+Pricing uses white table rows, warm neutral headers, shared spacing and right-aligned tabular amounts. Pet silhouettes, literal coat strands/layers and highlighted body areas distinguish categories without replacing their readable translated text. Small inline cues are borderless; framed illustration strokes share the 2px geometry token and non-scaling outlines. Daily-care, holiday-calendar and booking scenes share the calculator artwork palette. Estimate choices reuse these same components, with visual and text in selected fields and custom menus. SMS and recognizable WeChat symbols share the contact asset catalog. Native SVG compositions are generated into Assets and the shared manifest during build.
+
 # Unified brand design system and website refresh
 
 The website now extends the existing business-card identity: the original logo, Cocoa, Cream, Peach, Sand, Gold and Tangerine, licensed font library, original pet illustrations and service icons remain the foundation. Web-specific colors and component rules belong to this same Design system, rather than a second guide.

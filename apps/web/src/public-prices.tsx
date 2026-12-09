@@ -1,6 +1,14 @@
+import PublicHolidayList from './public-holiday-list';
 import PublicPriceCalculator from './public-price-calculator';
-import { PricingServiceIcon } from './marketing-page-artwork';
-import { priceName } from './price-label';
+import {
+  PricingServiceIcon,
+  PricingNoteArtwork,
+  PriceCategoryArtwork,
+  WeightBandArtwork,
+  CoatCueArtwork,
+  type CoatCueKind,
+} from './marketing-page-artwork';
+import { displayPriceName as priceName } from './price-label';
 import Button from './button';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
@@ -23,11 +31,13 @@ export default function PublicPrices() {
     setStatus('loading');
     setConfig(null);
     const abort = new AbortController();
+    let active = true;
+    const timeout = setTimeout(() => abort.abort(), 8000);
     void fetch('/api/public/pricing', { signal: abort.signal })
       .then(async (response) => {
         if (!response.ok) throw Error();
         const config: PricingConfig = await response.json();
-        if (!abort.signal.aborted) {
+        if (active) {
           setConfig(config);
           setRates(config.rates);
           setFee(config.holidayPercent);
@@ -35,12 +45,17 @@ export default function PublicPrices() {
         }
       })
       .catch(() => {
-        if (!abort.signal.aborted) {
+        if (active) {
           setRates([]);
           setStatus('error');
         }
-      });
-    return () => abort.abort();
+      })
+      .finally(() => clearTimeout(timeout));
+    return () => {
+      active = false;
+      clearTimeout(timeout);
+      abort.abort();
+    };
   }, [revision]);
   const t = (key: string, values: Record<string, unknown> = {}) =>
     uiText('ui.publicPrices.' + key, values);
@@ -71,6 +86,7 @@ export default function PublicPrices() {
         config={config}
         loading={status === 'loading'}
         onRateChange={setMatchedRateIds}
+        onRetryRates={retry}
       />
       {status === 'loading' && <p role="status">{t('checking')}</p>}
       {status === 'error' && (
@@ -90,12 +106,14 @@ export default function PublicPrices() {
                 <PricingServiceIcon kind={key} />
                 {t(label)}
               </h2>
-              <p>{t('packagesPending')}</p>
+              <p className="price-package-note">{t('packagesPending')}</p>
             </section>
           ) : null;
         return (
           <section
             key={key}
+            className="public-price-group"
+            data-price-group={key}
             id={
               key === 'boarding'
                 ? 'service-prices'
@@ -118,21 +136,139 @@ export default function PublicPrices() {
               <table>
                 <thead>
                   <tr>
-                    <th>{t('service')}</th>
-                    <th>{t(key === 'boarding' ? 'daily' : 'price')}</th>
-                    {key === 'package' && <th>{t('savings')}</th>}
+                    <th title={t('service')}>
+                      <PricingServiceIcon kind="table-service" />
+                      <span className="pricing-visually-hidden">{t('service')}</span>
+                    </th>
+                    <th title={t(key === 'boarding' ? 'daily' : 'price')}>
+                      <PricingServiceIcon kind="table-price" />
+                      <span className="pricing-visually-hidden">
+                        {t(key === 'boarding' ? 'daily' : 'price')}
+                      </span>
+                    </th>
+                    {key === 'package' && (
+                      <th title={t('savings')}>
+                        <PricingServiceIcon kind="table-savings" />
+                        <span className="pricing-visually-hidden">{t('savings')}</span>
+                      </th>
+                    )}
                   </tr>
                 </thead>
                 <tbody>
                   {rows.map((rate) => {
                     const savings = packageSavings(rate, rates);
+                    const original = supplied.find((row) => row.id === rate.id);
+                    const sourceLabel =
+                      rate.name === original?.name && rate.source === original?.source
+                        ? rate.name.toLowerCase()
+                        : '';
+                    const cues: CoatCueKind[] = [
+                      /short hair/.test(sourceLabel) ? 'short' : null,
+                      /long hair/.test(sourceLabel) ? 'long' : null,
+                      /double coat/.test(sourceLabel) ? 'double' : null,
+                      /straight/.test(sourceLabel) ? 'straight' : null,
+                      /wavy/.test(sourceLabel) ? 'wavy' : null,
+                      /curly/.test(sourceLabel) ? 'curly' : null,
+                      /full body/.test(sourceLabel)
+                        ? 'body'
+                        : /back fur/.test(sourceLabel)
+                          ? 'back'
+                          : /belly/.test(sourceLabel)
+                            ? 'belly'
+                            : /pad trim/.test(sourceLabel)
+                              ? 'paws'
+                              : /ear care/.test(sourceLabel)
+                                ? 'ears'
+                                : /teeth/.test(sourceLabel)
+                                  ? 'tooth'
+                                  : /flea/.test(sourceLabel)
+                                    ? 'flea'
+                                    : null,
+                    ].filter((cue): cue is CoatCueKind => cue !== null);
+                    const size = /^x.?small/.test(sourceLabel)
+                      ? 0
+                      : /^small/.test(sourceLabel)
+                        ? 1
+                        : /^medium/.test(sourceLabel)
+                          ? 2
+                          : /^x.?large/.test(sourceLabel)
+                            ? 4
+                            : /^large/.test(sourceLabel)
+                              ? 3
+                              : 2;
+                    const coat = /curly|doodle/.test(sourceLabel)
+                      ? 'curly'
+                      : /long|double/.test(sourceLabel)
+                        ? 'long'
+                        : /straight|wavy/.test(sourceLabel)
+                          ? 'straight'
+                          : /short/.test(sourceLabel)
+                            ? 'short'
+                            : undefined;
                     return (
                       <tr
                         key={rate.id}
                         data-estimate-match={matchedRateIds.includes(rate.id) || undefined}
                       >
                         <td>
-                          {priceName(rate, i18n.language)}
+                          {rate.kind === 'boarding' &&
+                          rate.minWeightLb !== null &&
+                          rate.maxWeightLb !== null ? (
+                            <div className="price-weight-visual">
+                              <WeightBandArtwork
+                                minimum={rate.minWeightLb}
+                                maximum={rate.maxWeightLb}
+                                limit={Math.max(
+                                  ...rates
+                                    .filter((row) => row.kind === 'boarding')
+                                    .map((row) => row.maxWeightLb ?? 0),
+                                  1,
+                                )}
+                              />
+                              <span>
+                                {rate.minWeightLb}–{rate.maxWeightLb}{' '}
+                                <abbr title={uiText('ui.publicCalculator.pounds')}>lb</abbr>
+                              </span>
+                              {(rate.name !== supplied.find((row) => row.id === rate.id)?.name ||
+                                rate.nameZh !==
+                                  supplied.find((row) => row.id === rate.id)?.nameZh ||
+                                rate.nameEs !==
+                                  supplied.find((row) => row.id === rate.id)?.nameEs) && (
+                                <small>{priceName(rate, i18n.language)}</small>
+                              )}
+                            </div>
+                          ) : ['price2.jpg', 'price3.jpg', 'price4.jpg'].includes(key) &&
+                            ['dog', 'cat'].includes(rate.species) ? (
+                            <div className="price-category-cell">
+                              {rate.kind === 'addon' && cues.length ? (
+                                <span
+                                  className="price-category-primary-cue"
+                                  title={uiText('ui.coatCue.' + cues[0])}
+                                >
+                                  <CoatCueArtwork kind={cues[0]} />
+                                </span>
+                              ) : (
+                                <PriceCategoryArtwork
+                                  species={rate.species === 'cat' ? 'cat' : 'dog'}
+                                  size={size}
+                                  coat={coat}
+                                  deep={/deep/.test(sourceLabel)}
+                                />
+                              )}
+                              <span>
+                                {priceName(rate, i18n.language)}
+                                <span className="price-coat-cues">
+                                  {cues.slice(rate.kind === 'addon' ? 1 : 0).map((cue) => (
+                                    <span key={cue} title={uiText('ui.coatCue.' + cue)}>
+                                      <CoatCueArtwork kind={cue} />
+                                    </span>
+                                  ))}
+                                </span>
+                              </span>
+                            </div>
+                          ) : (
+                            priceName(rate, i18n.language)
+                          )}
                           {matchedRateIds.includes(rate.id) && (
                             <small className="price-estimate-match">
                               {uiText('ui.publicCalculator.match')}
@@ -158,7 +294,7 @@ export default function PublicPrices() {
               </table>
             </div>
             {['price2.jpg', 'price3.jpg', 'price4.jpg'].includes(key) && (
-              <p>
+              <p className="price-included-care">
                 {(
                   uiValue(
                     ('ui.publicPrices.includes.' + key) as keyof typeof englishCatalog,
@@ -168,11 +304,27 @@ export default function PublicPrices() {
               </p>
             )}
             {key === 'boarding' && (
-              <>
-                <p>{t('interpolation')}</p>
-                <p>{t('holiday', { percent: fee })}</p>
-                <p>{t('eligibility')}</p>
-              </>
+              <aside className="pricing-policy-notes" aria-labelledby="pricing-care-notes">
+                <h3 id="pricing-care-notes">{t('careNotes')}</h3>
+                <div className="pricing-policy-grid">
+                  <article>
+                    <PricingNoteArtwork kind="daily" />
+                    <h4>{t('dailyCare')}</h4>
+                    <p>{t('interpolation')}</p>
+                  </article>
+                  <article>
+                    <PricingNoteArtwork kind="holiday" percent={fee} />
+                    <h4>{t('holidayStays')}</h4>
+                    <p>{t('holiday', { percent: fee })}</p>
+                    <PublicHolidayList config={config} />
+                  </article>
+                  <article>
+                    <PricingNoteArtwork kind="booking" />
+                    <h4>{t('beforeBooking')}</h4>
+                    <p>{t('eligibility')}</p>
+                  </article>
+                </div>
+              </aside>
             )}
           </section>
         );
