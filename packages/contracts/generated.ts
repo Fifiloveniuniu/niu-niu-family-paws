@@ -1602,6 +1602,63 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/public/tax-location": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Estimate a California regional tax rate from a ZIP or consented location without storing coordinates */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        zip: string;
+                    } | {
+                        latitude: number;
+                        longitude: number;
+                    };
+                };
+            };
+            responses: {
+                /** @description Matched rate, ambiguous, unsupported or temporarily unavailable */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description Invalid location input */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description Rate limited */
+                429: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/public/pricing": {
         parameters: {
             query?: never;
@@ -2526,6 +2583,14 @@ export interface components {
         PricingConfig: {
             rates: components["schemas"]["PriceRate"][];
             holidays: string[];
+            estimateTax?: {
+                percent: number;
+                included: boolean;
+                useLocationRate?: boolean;
+                /** @enum {string} */
+                rounding: "floor" | "nearest";
+                taxableRateIds: string[];
+            } | null;
             holidayPercent: number;
             version: number;
             /** Format: date-time */
@@ -2534,6 +2599,14 @@ export interface components {
         PricingWrite: {
             rates: components["schemas"]["PriceRate"][];
             holidays: string[];
+            estimateTax?: {
+                percent: number;
+                included: boolean;
+                useLocationRate?: boolean;
+                /** @enum {string} */
+                rounding: "floor" | "nearest";
+                taxableRateIds: string[];
+            } | null;
             holidayPercent: number;
             version: number;
             /** Format: uuid */

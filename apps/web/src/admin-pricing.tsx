@@ -1,3 +1,4 @@
+import EstimateTaxSettings, { newTaxDraft, taxPolicy } from './estimate-tax-settings';
 import { currentRoute, updateQuery } from './routing';
 import type { HolidayCatalog } from '../../../packages/pricing/holiday-catalog';
 import { useDialogState, DIALOG_PENDING } from './dialog-routing';
@@ -107,19 +108,22 @@ function Editor({
       .map((item) => holidayText(item.key))
       .join(' / ') || holidayText('custom');
   const [percent, setPercent] = React.useState(config.holidayPercent);
+  const [taxDraft, setTaxDraft] = React.useState(() => newTaxDraft(config));
+  const tax = taxPolicy(taxDraft);
   const [saving, setSaving] = React.useState(false),
     [uncertain, setUncertain] = React.useState(false),
     [error, setError] = React.useState('');
   const operation = React.useRef(crypto.randomUUID()),
     form = React.useRef<HTMLFormElement>(null);
-  const baseline = React.useRef(JSON.stringify([rate, minimum, maximum, dates, percent]));
+  const baseline = React.useRef(JSON.stringify([rate, minimum, maximum, dates, percent, taxDraft]));
   const dirty =
-    pendingName || JSON.stringify([rate, minimum, maximum, dates, percent]) !== baseline.current;
+    pendingName ||
+    JSON.stringify([rate, minimum, maximum, dates, percent, taxDraft]) !== baseline.current;
   const blocked = saving || uncertain;
   const min = moneyCents(minimum),
     max = moneyCents(maximum);
   const valid = holidays
-    ? Number.isInteger(percent) && percent >= 0 && percent <= 100
+    ? Number.isInteger(percent) && percent >= 0 && percent <= 100 && tax.valid
     : !pendingName &&
       !!rate.name.trim() &&
       !!rate.nameZh.trim() &&
@@ -156,6 +160,7 @@ function Editor({
               : [...config.rates, saved],
           holidays: dates,
           holidayPercent: percent,
+          estimateTax: holidays ? tax.value : (config.estimateTax ?? null),
           version: config.version,
           operationId: operation.current,
         },
@@ -297,6 +302,7 @@ function Editor({
                     </Button>
                   </div>
                 </details>
+                <EstimateTaxSettings value={taxDraft} rates={config.rates} onChange={setTaxDraft} />
                 <h3>{holidayText('selected')}</h3>
                 <ul className="holiday-selected-list">
                   {dates.map((day) => (

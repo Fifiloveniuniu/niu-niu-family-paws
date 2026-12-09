@@ -193,7 +193,7 @@
   "ui.pricingAdmin.categories": "Categorías de precios",
   "ui.pricingAdmin.add": "Añadir precio",
   "ui.pricingAdmin.edit": "Editar precio",
-  "ui.pricingAdmin.holidays": "Festivos y recargo",
+  "ui.pricingAdmin.holidays": "Festivos e impuestos",
   "ui.pricingAdmin.name": "Nombre (inglés)",
   "ui.pricingAdmin.nameZh": "Nombre (chino simplificado)",
   "ui.pricingAdmin.species": "Tipo de mascota",
@@ -1941,5 +1941,16 @@
   "ui.analytics.signIns": "Inicios de sesión",
   "ui.analytics.downloads": "Descargas de tarjetas",
   "ui.analytics.direct": "Directo / interno",
-  "ui.analytics.other": "Otras referencias"
+  "ui.analytics.other": "Otras referencias",
+  "ui.estimateTax.settings": "Impuestos del presupuesto",
+  "ui.estimateTax.scope": "Solo para presupuestos orientativos. Confirma la política fiscal antes de activarla.",
+  "ui.estimateTax.confirmed": "La política fiscal está confirmada",
+  "ui.estimateTax.percent": "Tipo impositivo (%)",
+  "ui.estimateTax.included": "Los precios incluyen impuestos",
+  "ui.estimateTax.rounding": "Redondeo fiscal",
+  "ui.estimateTax.floor": "Redondear hacia abajo al céntimo",
+  "ui.estimateTax.nearest": "Redondear al céntimo más cercano",
+  "ui.estimateTax.taxable": "Precios sujetos a impuestos",
+  "ui.estimateTax.selectRates": "Selecciona solo los precios incluidos en la política fiscal confirmada.",
+  "ui.estimateTax.locationRate": "Usar tipo verificado por ZIP o ubicación (solo California)"
 }

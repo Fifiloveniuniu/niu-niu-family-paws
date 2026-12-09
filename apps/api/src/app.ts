@@ -1,3 +1,4 @@
+import { taxLocationRoutes, taxLookupService, type TaxLookup } from './tax-location.ts';
 import { discoveryAdminRoutes, type DiscoveryStore } from './discovery.ts';
 import {
   analyticsPublicRoutes,
@@ -57,6 +58,7 @@ export interface CustomerStore {
 export class Conflict extends Error {}
 export function buildApp(deps: {
   localTesting?: boolean;
+  taxLookup?: TaxLookup;
   discovery?: DiscoveryStore;
   analytics?: AnalyticsStore;
   publicHtmlRoot?: string;
@@ -112,6 +114,7 @@ export function buildApp(deps: {
       },
       (req) => deps.holidayCatalog!.read(Number(req.query.year)),
     );
+  if (deps.pricing) taxLocationRoutes(app, deps.taxLookup ?? taxLookupService());
   if (deps.pricing)
     app.get('/api/public/pricing', { schema: { querystring: emptyObjectSchema } }, async () => {
       const config = await deps.pricing!.get();

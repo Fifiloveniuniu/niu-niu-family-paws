@@ -765,6 +765,45 @@
               "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
             }
           },
+          "estimateTax": {
+            "type": "object",
+            "nullable": true,
+            "additionalProperties": false,
+            "required": [
+              "percent",
+              "included",
+              "rounding",
+              "taxableRateIds"
+            ],
+            "properties": {
+              "percent": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 100,
+                "multipleOf": 0.001
+              },
+              "included": {
+                "type": "boolean"
+              },
+              "useLocationRate": { "type": "boolean" },
+              "rounding": {
+                "type": "string",
+                "enum": [
+                  "floor",
+                  "nearest"
+                ]
+              },
+              "taxableRateIds": {
+                "type": "array",
+                "maxItems": 200,
+                "uniqueItems": true,
+                "items": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              }
+            }
+          },
           "holidayPercent": {
             "type": "integer",
             "minimum": 0,
@@ -807,6 +846,45 @@
             "items": {
               "type": "string",
               "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+            }
+          },
+          "estimateTax": {
+            "type": "object",
+            "nullable": true,
+            "additionalProperties": false,
+            "required": [
+              "percent",
+              "included",
+              "rounding",
+              "taxableRateIds"
+            ],
+            "properties": {
+              "percent": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 100,
+                "multipleOf": 0.001
+              },
+              "included": {
+                "type": "boolean"
+              },
+              "useLocationRate": { "type": "boolean" },
+              "rounding": {
+                "type": "string",
+                "enum": [
+                  "floor",
+                  "nearest"
+                ]
+              },
+              "taxableRateIds": {
+                "type": "array",
+                "maxItems": 200,
+                "uniqueItems": true,
+                "items": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              }
             }
           },
           "holidayPercent": {
@@ -2334,6 +2412,7 @@
         }
       }
     },
+    "/api/public/tax-location": {"post":{"summary":"Estimate a California regional tax rate from a ZIP or consented location without storing coordinates","requestBody":{"required":true,"content":{"application/json":{"schema":{"oneOf":[{"type":"object","additionalProperties":false,"required":["zip"],"properties":{"zip":{"type":"string","pattern":"^[0-9]{5}(-[0-9]{4})?$"}}},{"type":"object","additionalProperties":false,"required":["latitude","longitude"],"properties":{"latitude":{"type":"number","minimum":-90,"maximum":90},"longitude":{"type":"number","minimum":-180,"maximum":180}}}]}}}},"responses":{"200":{"description":"Matched rate, ambiguous, unsupported or temporarily unavailable"},"400":{"description":"Invalid location input"},"429":{"description":"Rate limited"}}}},
     "/api/public/pricing": {
       "get": {
         "operationId": "getPublicPricing",

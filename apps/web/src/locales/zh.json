@@ -167,7 +167,13 @@
     "剪指甲及打磨",
     "拔耳毛及清洁耳朵"
   ],
-  "ui.publicPrices.includes.price4.jpg": ["洗浴", "吹干", "去浮毛", "修剪指甲", "耳部及眼部清洁"],
+  "ui.publicPrices.includes.price4.jpg": [
+    "洗浴",
+    "吹干",
+    "去浮毛",
+    "修剪指甲",
+    "耳部及眼部清洁"
+  ],
   "ui.pagination.pageSize": "每页条数",
   "ui.pagination.range": "第 {{page}} 页 · 显示 {{first}}–{{last}} 条",
   "ui.pagination.previous": "上一页",
@@ -187,7 +193,7 @@
   "ui.pricingAdmin.categories": "价格分类",
   "ui.pricingAdmin.add": "添加价格",
   "ui.pricingAdmin.edit": "编辑价格",
-  "ui.pricingAdmin.holidays": "节假日日期与附加费",
+  "ui.pricingAdmin.holidays": "节假日与税费",
   "ui.pricingAdmin.name": "英文名称",
   "ui.pricingAdmin.nameZh": "简体中文名称",
   "ui.pricingAdmin.species": "宠物类型",
@@ -1935,5 +1941,16 @@
   "ui.analytics.signIns": "登录发起次数",
   "ui.analytics.downloads": "名片下载次数",
   "ui.analytics.direct": "直接访问／站内",
-  "ui.analytics.other": "其他来源"
+  "ui.analytics.other": "其他来源",
+  "ui.estimateTax.settings": "预估税费",
+  "ui.estimateTax.scope": "仅用于展示预估。启用前请确认适用的税务规则。",
+  "ui.estimateTax.confirmed": "税务规则已确认",
+  "ui.estimateTax.percent": "税率（%）",
+  "ui.estimateTax.included": "所列价格已含税",
+  "ui.estimateTax.rounding": "税额取整方式",
+  "ui.estimateTax.floor": "向下取整至美分",
+  "ui.estimateTax.nearest": "四舍五入至美分",
+  "ui.estimateTax.taxable": "需计税的价格",
+  "ui.estimateTax.selectRates": "仅选择已确认适用该税务规则的价格。",
+  "ui.estimateTax.locationRate": "使用已核实的邮编或位置税率（仅加利福尼亚州）"
 }

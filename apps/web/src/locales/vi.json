@@ -193,7 +193,7 @@
   "ui.pricingAdmin.categories": "Danh mục giá",
   "ui.pricingAdmin.add": "Thêm giá",
   "ui.pricingAdmin.edit": "Chỉnh sửa giá",
-  "ui.pricingAdmin.holidays": "Ngày lễ & phụ phí",
+  "ui.pricingAdmin.holidays": "Ngày lễ và thuế",
   "ui.pricingAdmin.name": "Tên (tiếng Anh)",
   "ui.pricingAdmin.nameZh": "Tên (tiếng Trung giản thể)",
   "ui.pricingAdmin.species": "Loại thú cưng",
@@ -1941,5 +1941,16 @@
   "ui.analytics.signIns": "Lượt bắt đầu đăng nhập",
   "ui.analytics.downloads": "Lượt tải danh thiếp",
   "ui.analytics.direct": "Trực tiếp / nội bộ",
-  "ui.analytics.other": "Nguồn khác"
+  "ui.analytics.other": "Nguồn khác",
+  "ui.estimateTax.settings": "Thuế trong dự toán",
+  "ui.estimateTax.scope": "Chỉ dùng để dự toán. Xác nhận chính sách thuế áp dụng trước khi bật.",
+  "ui.estimateTax.confirmed": "Chính sách thuế đã được xác nhận",
+  "ui.estimateTax.percent": "Thuế suất (%)",
+  "ui.estimateTax.included": "Giá niêm yết đã gồm thuế",
+  "ui.estimateTax.rounding": "Làm tròn thuế",
+  "ui.estimateTax.floor": "Làm tròn xuống đến cent",
+  "ui.estimateTax.nearest": "Làm tròn đến cent gần nhất",
+  "ui.estimateTax.taxable": "Giá chịu thuế",
+  "ui.estimateTax.selectRates": "Chỉ chọn các mức giá thuộc chính sách thuế đã xác nhận.",
+  "ui.estimateTax.locationRate": "Dùng thuế suất ZIP/vị trí đã xác minh (chỉ California)"
 }

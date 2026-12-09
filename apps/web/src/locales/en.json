@@ -193,7 +193,7 @@
   "ui.pricingAdmin.categories": "Pricing categories",
   "ui.pricingAdmin.add": "Add price",
   "ui.pricingAdmin.edit": "Edit price",
-  "ui.pricingAdmin.holidays": "Holiday dates & surcharge",
+  "ui.pricingAdmin.holidays": "Holidays & tax",
   "ui.pricingAdmin.name": "Name (English)",
   "ui.pricingAdmin.nameZh": "Name (Simplified Chinese)",
   "ui.pricingAdmin.species": "Pet type",
@@ -1941,5 +1941,16 @@
   "ui.analytics.signIns": "Sign-in starts",
   "ui.analytics.downloads": "Card downloads",
   "ui.analytics.direct": "Direct / internal",
-  "ui.analytics.other": "Other referrals"
+  "ui.analytics.other": "Other referrals",
+  "ui.estimateTax.settings": "Estimate tax",
+  "ui.estimateTax.scope": "For display estimates only. Confirm the applicable tax policy before enabling.",
+  "ui.estimateTax.confirmed": "The tax policy is confirmed",
+  "ui.estimateTax.percent": "Tax rate (%)",
+  "ui.estimateTax.included": "Listed prices include tax",
+  "ui.estimateTax.rounding": "Tax rounding",
+  "ui.estimateTax.floor": "Round down to the cent",
+  "ui.estimateTax.nearest": "Round to the nearest cent",
+  "ui.estimateTax.taxable": "Taxable prices",
+  "ui.estimateTax.selectRates": "Select only prices covered by the confirmed tax policy.",
+  "ui.estimateTax.locationRate": "Use verified ZIP/location rate (California only)"
 }
