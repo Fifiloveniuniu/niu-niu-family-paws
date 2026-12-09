@@ -318,8 +318,11 @@
   transform: translateY(calc(var(--scroll) * -18px));
 }
 .home-story.cinematic-story[data-cinema-enabled] [data-scroll-object='hero-pet'] {
-  transform: translate(calc(var(--scroll) * 34px), calc(var(--scroll) * -85px))
-    scale(calc(1 + var(--scroll) * 0.08));
+  transform: translate(
+      calc(var(--hero-departure, 0) * 34px),
+      calc(var(--hero-hold-offset, 0px) - var(--hero-departure, 0) * 85px)
+    )
+    scale(calc(1 + var(--hero-departure, 0) * 0.08));
 }
 .home-story.cinematic-story[data-cinema-enabled] [data-scroll-object='bloom'] {
   transform: rotate(calc(var(--scroll) * 25deg)) scale(calc(0.94 + var(--scroll) * 0.08));
@@ -344,7 +347,8 @@
     margin-top: 16px;
   }
   .home-story.cinematic-story[data-cinema-enabled] [data-scroll-object='hero-pet'] {
-    transform: translateY(calc(var(--scroll) * -50px)) scale(calc(1 + var(--scroll) * 0.05));
+    transform: translateY(calc(var(--hero-hold-offset, 0px) - var(--hero-departure, 0) * 50px))
+      scale(calc(1 + var(--hero-departure, 0) * 0.05));
   }
   .home-story.cinematic-story[data-cinema-enabled] .experience-portraits {
     margin: 12px auto;
