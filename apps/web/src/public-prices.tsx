@@ -7,6 +7,7 @@ import {
   WeightBandArtwork,
   CoatCueArtwork,
   CareInclusionArtwork,
+  AddOnArtwork,
   type CoatCueKind,
 } from './marketing-page-artwork';
 import { displayPriceName as priceName } from './price-label';
@@ -262,7 +263,10 @@ export default function PublicPrices() {
                               <span className="price-row-label">
                                 {priceName(rate, i18n.language)}
                                 {rate.kind === 'addon' && (
-                                  <small className="price-addon-label">{t('addon')}</small>
+                                  <small className="price-addon-label">
+                                    <AddOnArtwork />
+                                    {t('addon')}
+                                  </small>
                                 )}
                               </span>
                             </div>
@@ -273,7 +277,12 @@ export default function PublicPrices() {
                             !(
                               ['price2.jpg', 'price3.jpg', 'price4.jpg'].includes(key) &&
                               ['dog', 'cat'].includes(rate.species)
-                            ) && <small className="price-addon-label">{t('addon')}</small>}
+                            ) && (
+                              <small className="price-addon-label">
+                                <AddOnArtwork />
+                                {t('addon')}
+                              </small>
+                            )}
                         </td>
                         <td>
                           {money(rate.minCents)}

@@ -837,6 +837,29 @@ export function CareInclusionArtwork({
   );
 }
 
+export function AddOnArtwork() {
+  const c = tokens.colors;
+  return (
+    <svg className="price-addon-artwork" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+      <rect x="2" y="2" width="28" height="28" rx="10" fill={c.mint} />
+      <g fill={c.primary}>
+        <ellipse cx="9" cy="15" rx="2" ry="2.5" />
+        <ellipse cx="15" cy="12" rx="2" ry="2.5" />
+        <ellipse cx="21" cy="15" rx="2" ry="2.5" />
+        <path d="M9 24q6-11 12 0 2 4-3 3l-3-1-3 1q-5 1-3-3Z" />
+      </g>
+      <circle cx="25" cy="7" r="6" fill={c.coral} />
+      <path
+        d="M25 4v6m-3-3h6"
+        fill="none"
+        stroke={c.white}
+        strokeWidth="1.5"
+        strokeLinecap="round"
+      />
+    </svg>
+  );
+}
+
 export type CoatCueKind =
   | 'short'
   | 'long'

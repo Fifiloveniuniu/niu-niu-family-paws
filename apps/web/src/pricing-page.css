@@ -136,10 +136,17 @@
   height: 28px;
 }
 .marketing-site.public-page .pricing-page .price-addon-label {
-  display: block;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
   margin: 4px 0 0;
   font-size: 12px;
   color: var(--marketing-muted);
+}
+.marketing-site.public-page .pricing-page .price-addon-artwork {
+  width: 22px;
+  height: 22px;
+  flex: none;
 }
 .marketing-site.public-page .pricing-page .pricing-policy-notes {
   margin-top: 32px;

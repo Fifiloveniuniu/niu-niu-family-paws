@@ -836,6 +836,10 @@ test('pricing row artwork stays visible before its labels on desktop and phones'
       expect(Math.max(...starts) - Math.min(...starts)).toBeLessThan(1);
     }
     await expect(page.locator('#dog-bath .price-row-cue').first()).toBeVisible();
+    const addOns = page.locator('.price-addon-label');
+    expect(await addOns.count()).toBeGreaterThan(0);
+    await expect(addOns.locator('.price-addon-artwork')).toHaveCount(await addOns.count());
+    await expect(addOns.first().locator('.price-addon-artwork')).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
       width,
     );
