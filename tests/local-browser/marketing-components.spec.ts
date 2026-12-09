@@ -1406,6 +1406,46 @@ test('estimate validates live, recovers rates without losing details and confirm
   }
 });
 
+test('location rate illustrates tax and total when the owner tax policy is unset', async ({
+  page,
+}) => {
+  await page.route('**/api/public/tax-location', (route) =>
+    route.fulfill({
+      json: {
+        status: 'matched',
+        percent: 8.75,
+        jurisdiction: 'SACRAMENTO',
+        zip: '95814',
+        approximate: false,
+        source: 'https://services.maps.cdtfa.ca.gov/',
+      },
+    }),
+  );
+  await page.addInitScript(() => {
+    navigator.geolocation.getCurrentPosition = (success) =>
+      success({
+        coords: { latitude: 38.57765, longitude: -121.50252, accuracy: 10 },
+        timestamp: Date.now(),
+      } as GeolocationPosition);
+  });
+  for (const width of [1440, 390]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/pricing/?lang=en');
+    await page.getByRole('button', { name: 'Build estimate', exact: true }).click();
+    const dialog = page.locator('.public-estimate-dialog');
+    await dialog.getByLabel('Weight', { exact: true }).fill('8');
+    await dialog.getByLabel('Arrival date', { exact: true }).fill('2030-01-01');
+    await dialog.getByLabel('Pickup date', { exact: true }).fill('2030-01-03');
+    await expect(dialog.getByLabel('ZIP code', { exact: true })).toHaveValue('95814');
+    await expect(dialog.locator('.estimate-grand-total output')).toHaveText('$169.65');
+    await expect(dialog.locator('.estimate-grand-total')).not.toContainText(
+      'Tax pending confirmation',
+    );
+    await expect(dialog.locator('.estimate-tax-breakdown')).toContainText('$13.65');
+    await expect(dialog.locator('.estimate-tax-breakdown')).toContainText('Illustrative tax');
+  }
+});
+
 test('estimate previews exact holiday dates, surcharge and configured tax before adding', async ({
   page,
 }) => {

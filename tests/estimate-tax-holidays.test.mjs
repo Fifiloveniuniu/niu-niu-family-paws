@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { initialPricing, validatePricing } from '../apps/api/src/pricing.ts';
 import { newEstimatePet, estimatePublicVisit } from '../packages/pricing/public-estimate.ts';
-import { estimateVisitTax } from '../packages/pricing/estimate-tax.ts';
+import { estimateVisitTax, estimateLocationTaxPreview } from '../packages/pricing/estimate-tax.ts';
 import { itemizeEstimateHolidays } from '../packages/pricing/estimate-holidays.ts';
 const pet = () => {
   const p = newEstimatePet('tax-example');
@@ -26,6 +26,18 @@ test('an unconfirmed tax policy never becomes an invented zero tax or final tota
   assert.equal(q.taxCents, null);
   assert.equal(q.totalCents, null);
   assert.equal(estimateVisitTax(c, []).subtotalCents, null);
+});
+test('location preview illustrates tax on all listed items without changing the saved policy', () => {
+  const c = initialPricing();
+  const q = estimateLocationTaxPreview(c, [pet()], 8.75);
+  assert.equal(q.illustrative, true);
+  assert.equal(q.subtotalCents, 15600);
+  assert.equal(q.taxCents, 1365);
+  assert.equal(q.totalCents, 16965);
+  assert.equal(c.estimateTax, undefined);
+  assert.equal(estimateLocationTaxPreview(c, [pet()], null).taxCents, null);
+  c.estimateTax = setup().estimateTax;
+  assert.equal(estimateLocationTaxPreview(c, [pet()], 8.75).illustrative, false);
 });
 test('tax applies to selected prices including their holiday uplift with explicit cent rounding', () => {
   const c = setup();

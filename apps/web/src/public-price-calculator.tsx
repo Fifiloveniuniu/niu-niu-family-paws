@@ -1,7 +1,7 @@
 import PublicHolidayList from './public-holiday-list';
 import EstimateTaxLocation from './estimate-tax-location';
 import type { TaxLocationResult } from '../../../packages/pricing/tax-location';
-import { estimateVisitTax } from '../../../packages/pricing/estimate-tax';
+import { estimateLocationTaxPreview } from '../../../packages/pricing/estimate-tax';
 import { itemizeEstimateStay } from '../../../packages/pricing/estimate-holidays';
 import type { HolidayCatalog } from '../../../packages/pricing/holiday-catalog';
 import { trackActivity } from './site-analytics';
@@ -203,7 +203,7 @@ export default function PublicPriceCalculator({
         service.endTime,
     )
   );
-  const tax = estimateVisitTax(config, previewPets, taxLocation?.percent);
+  const tax = estimateLocationTaxPreview(config, previewPets, taxLocation?.percent);
   const displayedTotal = tax.configured ? tax.totalCents : running.totalCents;
   const pending = !config
     ? loading
@@ -316,6 +316,7 @@ export default function PublicPriceCalculator({
         <strong className="estimate-pending-total">{pending}</strong>
       )}
       {draftLine.totalCents !== null && <p>{t('includesCurrent')}</p>}
+      {tax.illustrative && <p>{t('illustrativeTax')}</p>}
       {!tax.configured && (
         <p>
           {taxLocation?.status === 'matched' && !config?.estimateTax
@@ -822,7 +823,7 @@ export default function PublicPriceCalculator({
                       {t('tax')}
                       {tax.configured
                         ? ' (' +
-                          (config!.estimateTax!.useLocationRate
+                          (tax.illustrative || config!.estimateTax!.useLocationRate
                             ? taxLocation!.percent
                             : config!.estimateTax!.percent) +
                           '%)'
@@ -836,6 +837,11 @@ export default function PublicPriceCalculator({
                       <dd>
                         {tax.totalCents === null ? t('quoteRequired') : money(tax.totalCents)}
                       </dd>
+                    </div>
+                  )}
+                  {tax.illustrative && (
+                    <div className="estimate-tax-assumption">
+                      <dt>{t('illustrativeTax')}</dt>
                     </div>
                   )}
                   {config?.estimateTax?.included && (
