@@ -342,7 +342,7 @@ export default function PublicPriceCalculator({
               setOpen(true);
             }}
           >
-            <PricingServiceIcon kind="table-price" />
+            <PricingServiceIcon kind="build" />
             {t('build')}
           </Button>
         </div>
