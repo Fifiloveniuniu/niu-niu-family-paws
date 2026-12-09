@@ -36,13 +36,13 @@ export default function MarketingPageArtwork({
             <image
               href={
                 '/images/marketing/illustrations/' +
-                (kind === 'spaces' ? 'cozyReading' : 'academyPup') +
+                (kind === 'spaces' ? 'catWindow' : 'groomingTools') +
                 '.webp'
               }
-              x="42"
-              y="36"
-              width="396"
-              height="288"
+              x={kind === 'spaces' ? 100 : 42}
+              y={kind === 'spaces' ? 12 : 48}
+              width={kind === 'spaces' ? 280 : 396}
+              height={kind === 'spaces' ? 336 : 276}
             />
           </>
         )}
@@ -56,7 +56,7 @@ export default function MarketingPageArtwork({
               stroke="none"
             />
             <image
-              href="/images/marketing/illustrations/playfulFriends.webp"
+              href="/images/marketing/illustrations/carePets.webp"
               x="40"
               y="45"
               width="400"

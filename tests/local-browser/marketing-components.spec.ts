@@ -168,6 +168,26 @@ test('all editorial pages have matched artwork and details keep deliberate spaci
       const hero = page.locator('.marketing-illustrated-heading');
       await expect(hero).toBeVisible();
       await expect(hero.locator('.marketing-page-artwork-' + kind)).toBeVisible();
+      const repeatedTitleArt = await page.locator('main').evaluate((main) => {
+        const assetKey = (source: string) =>
+          new URL(source, location.href).pathname
+            .split('/')
+            .pop()!
+            .replace(/-original\.png|\.webp$/g, '')
+            .replace(/-/g, '')
+            .toLowerCase();
+        const title = new Set(
+          [...main.querySelectorAll('.public-page-heading image')].map((n) =>
+            assetKey(n.getAttribute('href')!),
+          ),
+        );
+        return [...main.querySelectorAll('image, img')]
+          .filter((n) => !n.closest('.public-page-heading'))
+          .map((n) => n.getAttribute('href') ?? n.getAttribute('src'))
+          .filter((source): source is string => !!source)
+          .filter((source) => title.has(assetKey(source)));
+      });
+      expect(repeatedTitleArt).toEqual([]);
       if (kind === 'services')
         await expect(hero.locator('.services-art-backdrop')).toHaveAttribute('fill', '#d4ecfa');
       if (kind === 'services') {
