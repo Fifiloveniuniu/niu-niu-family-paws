@@ -221,7 +221,10 @@
     "spacesHouse": "/images/branding/spaces-house-original.png",
     "walkingCompanion": "/images/branding/walking-companion-original.png",
     "pricingReceipt": "/images/branding/pricing-receipt-original.png",
-    "shihTzuGreeting": "/images/branding/shih-tzu-greeting-original.png",
+    "shihTzuGreeting": "/images/branding/shih-tzu-logo-groomer-original.png",
+    "shihTzuGroomerOpening": "/images/branding/shih-tzu-groomer-opening-original.png",
+    "shihTzuGroomerFinish": "/images/branding/shih-tzu-groomer-finish-original.png",
+    "heroGroomingKitten": "/images/branding/hero-grooming-kitten-original.png",
     "founderGroomer": "/images/branding/founder-groomer-original.png"
   },
   "cardPalette": {

@@ -8,7 +8,7 @@ import './cinematic-story.css';
 import HomeIllustration from './home-illustration';
 import StoryLandscape, { CareSymbol } from './story-landscape';
 import { PetPortrait } from './marketing-sections';
-import { GardenArch, GardenBlossom, GardenTrail } from './garden-art';
+import { GardenBlossom } from './garden-art';
 
 export default function MarketingHome() {
   const { t, i18n } = useTranslation();
@@ -66,29 +66,18 @@ export default function MarketingHome() {
               </div>
             </div>
             <div className="hero-world" aria-hidden="true">
-              <GardenArch />
               <div className="garden-leaf leaf-left" data-scroll-object="leaf-left">
-                <GardenBlossom />
+                <GardenBlossom color="#df6b9c" />
               </div>
               <div className="garden-leaf leaf-right" data-scroll-object="leaf-right">
-                <GardenBlossom />
+                <GardenBlossom color="#5aaecd" />
               </div>
               <div className="garden-flower hero-flower" data-scroll-object="bloom">
-                <GardenBlossom />
+                <GardenBlossom color="var(--marketing-sunshine)" />
               </div>
-              <GardenTrail />
               <div className="world-dog" data-scroll-object="hero-pet">
                 <HomeIllustration />
               </div>
-              <span className="world-note" data-scroll-object="note">
-                {t('homeArtNote')}
-              </span>
-              <span className="world-spark spark-one" data-scroll-object="spark">
-                ✦
-              </span>
-              <span className="world-spark spark-two" data-scroll-object="spark-reverse">
-                •
-              </span>
             </div>
             <div className="scene-caption">
               <span>01 / NIU NIU FAMILY PAWS</span>

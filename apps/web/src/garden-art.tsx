@@ -38,26 +38,18 @@ export function GardenBranch({ mirrored = false }: { mirrored?: boolean }) {
 }
 
 /** A paw print carries the scroll journey through the public story. */
-export function GardenBlossom() {
+export function GardenBlossom({ color = tokens.colors.coral }: { color?: string }) {
   return (
     <svg viewBox="0 0 160 160" aria-hidden="true" focusable="false">
-      <g fill={tokens.colors.terracotta}>
-        <ellipse cx="35" cy="53" rx="14" ry="21" transform="rotate(-24 35 53)" />
-        <ellipse cx="66" cy="34" rx="14" ry="22" transform="rotate(-7 66 34)" />
-        <ellipse cx="98" cy="36" rx="14" ry="22" transform="rotate(10 98 36)" />
-        <ellipse cx="126" cy="59" rx="13" ry="20" transform="rotate(25 126 59)" />
+      <g>
+        <ellipse cx="35" cy="53" rx="14" ry="21" transform="rotate(-24 35 53)" fill={color} />
+        <ellipse cx="66" cy="34" rx="14" ry="22" transform="rotate(-7 66 34)" fill={color} />
+        <ellipse cx="98" cy="36" rx="14" ry="22" transform="rotate(10 98 36)" fill={color} />
+        <ellipse cx="126" cy="59" rx="13" ry="20" transform="rotate(25 126 59)" fill={color} />
       </g>
       <path
         d="M80 71c-16-1-24 17-37 27-10 8-13 22-5 31 8 9 21 6 31 2 7-3 14-4 21-1 11 4 24 6 31-4 7-10 2-22-8-29-13-9-19-25-33-26Z"
-        fill={tokens.colors.primary}
-      />
-      <path
-        d="M57 111q21-17 46 0"
-        fill="none"
-        stroke={tokens.colors.white}
-        strokeWidth="4"
-        strokeLinecap="round"
-        opacity=".45"
+        fill={color}
       />
     </svg>
   );
