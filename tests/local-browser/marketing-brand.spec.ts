@@ -273,7 +273,46 @@ test('Paw Party keeps text, artwork and QR fully inside both faces in all six la
     await page.goto('/app/branding/cards/pawparty/?lang=' + lang);
     const card = page.locator('[data-card-design="pawparty"]');
     await expect(card.locator('svg').first()).toBeVisible();
+    await expect(card.locator('[data-card-element="frontBackground"]')).toHaveAttribute(
+      'fill',
+      '#ffffff',
+    );
+    await expect(card.locator('[data-card-element="backBackground"]')).toHaveAttribute(
+      'fill',
+      '#ffffff',
+    );
+    await expect(card.locator('[data-card-element="frontName"] text').first()).toHaveAttribute(
+      'fill',
+      '#ad426d',
+    );
+    await expect(card.locator('[data-card-service]')).toHaveCount(0);
+    await expect(card.locator('[data-card-service="academy"]')).toHaveCount(0);
+    await expect(card.locator('[data-card-illustration="academyPup"]')).toHaveCount(0);
+    await expect(card.locator('[data-card-illustration="walkTime"]')).toHaveCount(1);
     await page.evaluate(() => document.fonts.ready);
+    const header = await card
+      .locator('svg')
+      .first()
+      .evaluate((svg) => {
+        const logo = (
+          svg.querySelector('[data-card-element="logo"]') as SVGGraphicsElement
+        ).getBBox();
+        const titles = [
+          ...svg.querySelectorAll(
+            '[data-card-element="frontName"], [data-card-element="frontSuffix"]',
+          ),
+        ].map((node) => (node as SVGGraphicsElement).getBBox());
+        const left = Math.min(...titles.map((r) => r.x));
+        const top = Math.min(...titles.map((r) => r.y));
+        const bottom = Math.max(...titles.map((r) => r.y + r.height));
+        return {
+          gap: left - logo.x - logo.width,
+          centers: Math.abs((top + bottom) / 2 - logo.y - logo.height / 2),
+        };
+      });
+    expect(header.gap, lang + ': compact header gap').toBeGreaterThan(20);
+    expect(header.gap, lang + ': compact header gap').toBeLessThan(160);
+    expect(header.centers, lang + ': aligned header centers').toBeLessThan(8);
     const bounds = await card.locator('svg').evaluateAll((nodes) =>
       nodes.flatMap((svg) =>
         [...svg.querySelectorAll('text,image')].map((node) => {

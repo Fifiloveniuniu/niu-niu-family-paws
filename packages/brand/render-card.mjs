@@ -395,7 +395,12 @@ export function renderBusinessCard(
   const illustration = drawIllustration(design.illustration, 'front') + (design.illustrations ?? []).map(art => drawIllustration(art, 'front')).join('');
   const reverseIllustration = drawIllustration(design.backIllustration, 'back');
   const servicePositions = design.positions;
-  const serviceIcons = `<g data-card-element="services" fill="none" stroke="${elements.services.fill}" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><title>${xml(localized(business.card.services))}</title>${business.card.serviceIcons.map((service, index) => `<g data-card-service="${service.id}" transform="translate(${servicePositions[index][0]} ${servicePositions[index][1]}) scale(2.5)" aria-label="${xml(localized(service.label))}"><title>${xml(localized(service.label))}</title>${cardIcons[service.icon]}</g>`).join('')}</g>`;
+  const services = business.card.serviceIcons.filter(
+    (service) => !design.serviceIds || design.serviceIds.includes(service.id),
+  );
+  const serviceIcons = services.length
+    ? `<g data-card-element="services" fill="none" stroke="${elements.services.fill}" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><title>${xml(localized(business.card.services))}</title>${services.map((service, index) => `<g data-card-service="${service.id}" transform="translate(${servicePositions[index][0]} ${servicePositions[index][1]}) scale(2.5)" aria-label="${xml(localized(service.label))}"><title>${xml(localized(service.label))}</title>${cardIcons[service.icon]}</g>`).join('')}</g>`
+    : '';
   const front =
     rect('frontBackground') +
     artwork('front') +
