@@ -1995,7 +1995,7 @@
   "ui.estimateTax.nearest": "Redondear al céntimo más cercano",
   "ui.estimateTax.taxable": "Precios sujetos a impuestos",
   "ui.estimateTax.selectRates": "Selecciona solo los precios incluidos en la política fiscal confirmada.",
-  "ui.publicPrices.careNotes": "Notas de cuidado",
+  "ui.publicPrices.careNotes": "Notas de cuidado para el hospedaje",
   "ui.publicPrices.dailyCare": "Cuidado diario",
   "ui.publicPrices.holidayStays": "Estancias en festivos",
   "ui.publicPrices.beforeBooking": "Antes de reservar",

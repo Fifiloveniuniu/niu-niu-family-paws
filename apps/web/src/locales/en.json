@@ -1995,7 +1995,7 @@
   "ui.estimateTax.nearest": "Round to the nearest cent",
   "ui.estimateTax.taxable": "Taxable prices",
   "ui.estimateTax.selectRates": "Select only prices covered by the confirmed tax policy.",
-  "ui.publicPrices.careNotes": "A few care notes",
+  "ui.publicPrices.careNotes": "Boarding care notes",
   "ui.publicPrices.dailyCare": "Daily care",
   "ui.publicPrices.holidayStays": "Holiday stays",
   "ui.publicPrices.beforeBooking": "Before booking",
