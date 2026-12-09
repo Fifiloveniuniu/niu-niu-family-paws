@@ -998,11 +998,16 @@ export function CoatCueArtwork({ kind }: { kind: CoatCueKind }) {
         </g>
       ) : kind === 'doodle' ? (
         <>
-          <path d="M6 18q-5-13 6-14 5-3 8 1 3-4 8-1 11 1 6 14l-4 8H10Z" fill={c.furLight} />
-          <circle cx="13" cy="7" r="5" fill={c.cream} />
-          <circle cx="21" cy="5" r="5" fill={c.cream} />
-          <circle cx="29" cy="7" r="5" fill={c.cream} />
-          <path d="M11 18q9-6 18 0v6q-9 9-18 0Z" fill={c.cream} />
+          <path d="M6 18q-5-13 6-14 5-3 8 1 3-4 8-1 11 1 6 14l-4 8H10Z" fill={c.furShade} />
+          <circle cx="13" cy="7" r="5" fill={c.fur} />
+          <circle cx="21" cy="5" r="5" fill={c.fur} />
+          <circle cx="29" cy="7" r="5" fill={c.fur} />
+          <path
+            d="M11 18q9-6 18 0v6q-9 9-18 0Z"
+            fill={c.cream}
+            stroke={c.furShade}
+            strokeWidth="1.5"
+          />
           <circle cx="16" cy="16" r="1.5" fill={c.cocoa} />
           <circle cx="25" cy="16" r="1.5" fill={c.cocoa} />
           <circle cx="20" cy="21" r="2.5" fill={c.cocoa} />
