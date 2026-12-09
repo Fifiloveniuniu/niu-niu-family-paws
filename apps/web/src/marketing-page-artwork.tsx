@@ -866,6 +866,7 @@ export type CoatCueKind =
   | 'double'
   | 'straight'
   | 'wavy'
+  | 'doodle'
   | 'curly'
   | 'body'
   | 'back'
@@ -914,24 +915,33 @@ export function CoatCueArtwork({ kind }: { kind: CoatCueKind }) {
             />
           ))}
         </g>
+      ) : kind === 'doodle' ? (
+        <>
+          <path d="M6 18q-5-13 6-14 5-3 8 1 3-4 8-1 11 1 6 14l-4 8H10Z" fill={c.furLight} />
+          <circle cx="13" cy="7" r="5" fill={c.cream} />
+          <circle cx="21" cy="5" r="5" fill={c.cream} />
+          <circle cx="29" cy="7" r="5" fill={c.cream} />
+          <path d="M11 18q9-6 18 0v6q-9 9-18 0Z" fill={c.cream} />
+          <circle cx="16" cy="16" r="1.5" fill={c.cocoa} />
+          <circle cx="25" cy="16" r="1.5" fill={c.cocoa} />
+          <circle cx="20" cy="21" r="2.5" fill={c.cocoa} />
+        </>
       ) : kind === 'curly' ? (
-        <g>
-          {[9, 21, 32].map((x, index) => (
-            <g key={x} transform={`translate(${x} ${index === 1 ? 10 : 19})`}>
-              <circle r="6" fill={c.cocoa} />
-              <circle cx="1" cy="-1" r="3" fill={c.white} />
-              <path d="M-5 1q-3 7 3 9l2-3q-4-1-2-5Z" fill={c.cocoa} />
-            </g>
+        <g fill="none" stroke={c.cocoa} strokeWidth="3" strokeLinecap="round">
+          {[6, 17, 28].map((x) => (
+            <path
+              key={x}
+              transform={`translate(${x} 0)`}
+              d="M7 5C-3 2-4 14 4 14c9 0 9 12 1 12-4 0-6-3-5-6"
+            />
           ))}
         </g>
       ) : kind === 'double' ? (
         <>
-          <rect x="3" y="3" width="34" height="11" rx="5" fill={c.furLight} />
-          <rect x="3" y="18" width="34" height="11" rx="5" fill={c.mint} />
-          <path
-            d="m8 5 2 7h3l-1-7Zm10 0 1 7h3l1-7Zm10 0-1 7h3l2-7ZM7 22q4-6 8 0t8 0 10 0v4H7Z"
-            fill={c.cocoa}
-          />
+          <path d="M2 13Q5 1 9 9q3-11 7-1 4-10 8 0 4-10 8 1 4-8 6 4v5H2Z" fill={c.furLight} />
+          <path d="M2 19q4-7 8 0t8 0 8 0 8 0 4 0v9H2Z" fill={c.mint} />
+          <path d="M3 18h34" stroke={c.cocoa} strokeWidth="2" strokeDasharray="3 2" />
+          <path d="M9 24h22" stroke={c.cocoa} strokeWidth="2" strokeLinecap="round" />
         </>
       ) : scope ? (
         <>
