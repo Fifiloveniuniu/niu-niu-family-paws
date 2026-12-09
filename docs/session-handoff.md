@@ -1,3 +1,7 @@
+## Clearer dog-walking artwork — local, 2026-12-08
+
+Replaced the detailed corgi service illustration with an original simple cream/peach walking dog, collar, curved leash and quiet mint ground. The small service-heading symbol and estimate choice now share an explicit leashed-dog mark rather than footprints/a walking person. Assets includes the new editable dog-walking-scene SVG and updated service/estimate icon exports. All service labels/rules/prices and the distinct Services title illustration stay intact. Build/format/diff pass; actual localhost desktop service card inspected in `docs/review/dog-walking-art/desktop.png`. Final browser checks will run at the combined stack submission boundary. Owner also requested filled navbar icons on hover/active; implement next focused layer. Preserve unrelated owner photos/local servers and continue the stack without waiting for individual merges.
+
 ## Our Spaces house illustration — local, 2026-12-08
 
 Replaced the window-cat title composition with a simple house-and-paw icon. Owner found the first house/dogs/plant composition too detailed; final version has only a peach roof, cream house and mint arched doorway with an evergreen paw. Fully editable original vectors; conceptual symbol, not a depiction of actual premises. Distinct from the body’s cozyReading/grooming artwork. Shared centered column sizing/title/spacing remain unchanged. Generated page-spaces SVG matches the website.

@@ -1,5 +1,5 @@
 import { serviceContent } from './marketing-services';
-import { MarketingDetailIcon } from './marketing-page-artwork';
+import { MarketingDetailIcon, DogWalkingMark, DogWalkingArtwork } from './marketing-page-artwork';
 import MarketingPageHeading from './marketing-page-heading';
 import { cardIcons, cardIconLicense } from '../../../packages/brand/card-icons.mjs';
 import business, { businessContacts } from './business-brand';
@@ -35,7 +35,9 @@ export function ServiceSymbol({
         strokeLinecap="round"
         strokeLinejoin="round"
       >
-        {kind === 'grooming' ? (
+        {kind === 'walk' ? (
+          <DogWalkingMark />
+        ) : kind === 'grooming' ? (
           <>
             <g className="service-scissor-upper">
               <circle cx="6" cy="6" r="3" />
@@ -58,6 +60,7 @@ export function ServiceArtwork({
 }: {
   kind: 'day' | 'night' | 'grooming' | 'academy' | 'visit' | 'walk';
 }) {
+  if (kind === 'walk') return <DogWalkingArtwork />;
   const image = {
     day: 'playfulFriends',
     night: 'sleepySpaniel',
