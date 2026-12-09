@@ -339,7 +339,7 @@
 }
 .marketing-site[data-scroll-enabled] [data-scroll-object='hero-pet'] {
   transform: translate(calc(var(--scroll) * 18px), calc(var(--scroll) * -100px))
-    rotate(calc(var(--scroll) * 8deg)) scale(calc(1 - var(--scroll) * 0.12));
+    scale(calc(1 - var(--scroll) * 0.12));
 }
 .marketing-site[data-scroll-enabled] [data-scroll-object='orbit'] {
   transform: rotate(calc(var(--scroll) * 120deg)) scale(calc(1 + var(--scroll) * 0.12));

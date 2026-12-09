@@ -11,7 +11,7 @@ const ease = (value: number) => value * value * (3 - 2 * value);
 const interpolate = (a: number[], b: number[], mix: number) =>
   a.map((value, index) => value + (b[index] - value) * mix);
 const scenePoses: Record<string, { color: number[]; flower: number[] }> = {
-  main: { color: brandRgb(tokens.colors.white), flower: [0.52, 0.28, 84, -15] },
+  main: { color: brandRgb(tokens.colors.white), flower: [0.64, 0.24, 84, -15] },
   experience: { color: brandRgb(tokens.colors.surface), flower: [1.16, 0.3, 100, 35] },
   services: { color: brandRgb(tokens.colors.white), flower: [1.18, 0.03, 90, 95] },
   about: { color: brandRgb(tokens.colors.white), flower: [1.2, 0.5, 120, 155] },
@@ -74,8 +74,8 @@ export function installCinematicStory(story: HTMLElement) {
         const frame = stage.getBoundingClientRect();
         const size = 38.5;
         return [
-          (dog.left - frame.left - size * 0.8) / Math.max(1, stage.clientWidth - size),
-          (dog.top - frame.top - size * 0.8) / Math.max(1, stage.clientHeight - size),
+          (dog.left - frame.left + size * 0.2) / Math.max(1, stage.clientWidth - size),
+          (dog.top - frame.top - size * 0.3) / Math.max(1, stage.clientHeight - size),
           pose[2],
           pose[3],
         ];
@@ -294,6 +294,18 @@ export function installCinematicStory(story: HTMLElement) {
       );
       panel.style.setProperty('--side-entry', String(clamp(-distance / 0.65)));
       panel.style.setProperty('--side-exit', String(clamp(distance / 0.65)));
+      if (index === 0) {
+        const heroFrame = Math.round(clamp(distance / 0.65) * 19);
+        panel.style.setProperty('--hero-frame', String(heroFrame));
+        panel.style.setProperty(
+          '--hero-table-lift',
+          String(Math.sin((heroFrame / 19) * Math.PI) * 3),
+        );
+        panel.style.setProperty(
+          '--hero-handle-depth',
+          String(Math.sin((heroFrame / 19) * Math.PI)),
+        );
+      }
       panel.style.setProperty(
         '--blink',
         String(1 - 0.85 * Math.exp(-(((distance - 0.3) / 0.045) ** 2))),
@@ -659,6 +671,9 @@ export function installCinematicStory(story: HTMLElement) {
         '--side-entry',
         '--enter-progress',
         '--side-exit',
+        '--hero-frame',
+        '--hero-table-lift',
+        '--hero-handle-depth',
       ])
         panel.style.removeProperty(key);
     });

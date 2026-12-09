@@ -134,22 +134,42 @@ test('the homepage uses the brand artwork and keeps all chapters readable with r
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
 
-test('hero uses complete groomer poses while the table stays steady', async ({ page }) => {
+test('hero frames join groomer, puppy and level table throughout the gesture', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/home/?lang=en');
   const poseState = await page.evaluate(() => {
     const hero = document.querySelector<HTMLElement>('.scroll-hero')!;
-    const frames = [...document.querySelectorAll('.hero-dog-frame')];
-    return [0, 0.5, 1].map((progress) => {
-      hero.style.setProperty('--side-exit', String(progress));
-      return frames.map((frame) => getComputedStyle(frame).opacity);
+    const groomer = [...document.querySelectorAll('.hero-dog-frame')];
+    const puppy = [...document.querySelectorAll('.hero-guest-frame')];
+    const table = document.querySelector('.hero-grooming-table')!;
+    const handle = document.querySelector('.hero-table-handle')!;
+    return Array.from({ length: 20 }, (_, frame) => {
+      hero.style.setProperty('--hero-frame', String(frame));
+      hero.style.setProperty('--hero-table-lift', String(Math.sin((frame / 19) * Math.PI) * 3));
+      hero.style.setProperty('--hero-handle-depth', String(Math.sin((frame / 19) * Math.PI)));
+      return {
+        groomer: groomer.map((part) => Number(getComputedStyle(part).opacity)),
+        puppy: puppy.map((part) => Number(getComputedStyle(part).opacity)),
+        table: getComputedStyle(table).transform,
+        handle: getComputedStyle(handle).transform,
+      };
     });
   });
-  expect(poseState).toEqual([
-    ['1', '0', '0'],
-    ['0', '1', '0'],
-    ['0', '0', '1'],
-  ]);
+  expect(poseState).toHaveLength(20);
+  expect(poseState[0].groomer).toEqual([1, 0, 0]);
+  expect(poseState[9].groomer).toEqual([0, 1, 0]);
+  expect(poseState[19].groomer).toEqual([0, 0, 1]);
+  expect(poseState[0].puppy).toEqual([1, 0, 0]);
+  expect(poseState[9].puppy).toEqual([0, 1, 0]);
+  expect(poseState[19].puppy).toEqual([0, 0, 1]);
+  for (const pose of poseState) {
+    expect(pose.groomer.reduce((sum, opacity) => sum + opacity, 0)).toBe(1);
+    expect(pose.puppy.reduce((sum, opacity) => sum + opacity, 0)).toBe(1);
+    expect(pose.table).toMatch(/^matrix\(1, 0, 0, 1, 0, /);
+    expect(pose.handle).toMatch(/^matrix\([^,]+, 0, 0, [^,]+, /);
+  }
+  expect(poseState[9].table).not.toBe(poseState[0].table);
+  expect(poseState[9].handle).not.toBe(poseState[0].handle);
   for (const part of [
     '.hero-table-frame',
     '.hero-table-top',
@@ -157,13 +177,9 @@ test('hero uses complete groomer poses while the table stays steady', async ({ p
     '.hero-grooming-loop',
   ])
     await expect(page.locator(part)).toHaveCSS('transform', 'none');
-  await expect(page.locator('.hero-grooming-guest')).toHaveCSS(
-    'transform',
-    'matrix(1, 0, 0, 1, 0, -2)',
-  );
-  await expect(page.locator('.hero-grooming-guest image')).toHaveAttribute(
+  await expect(page.locator('.hero-grooming-guest image').last()).toHaveAttribute(
     'href',
-    '/images/marketing/illustrations/heroGroomingKitten.webp',
+    '/images/marketing/illustrations/heroGroomingPuppyFinish.webp',
   );
   const pawColors = await page
     .locator('.hero-world .garden-leaf svg, .hero-world .hero-flower svg')
@@ -172,9 +188,11 @@ test('hero uses complete groomer poses while the table stays steady', async ({ p
         ...new Set([...node.querySelectorAll('[fill]')].map((part) => part.getAttribute('fill'))),
       ]),
     );
-  expect(pawColors).toHaveLength(3);
+  expect(pawColors).toHaveLength(4);
   expect(pawColors.every((colors) => colors.length === 1)).toBe(true);
-  expect(new Set(pawColors.map(([color]) => color)).size).toBe(3);
+  expect(new Set(pawColors.map(([color]) => color)).size).toBe(4);
+  for (const paw of await page.locator('.hero-world .garden-leaf').all())
+    await expect(paw).toHaveCSS('opacity', '0.48');
   await expect(page.locator('.hero-equipment-photo, .care-trail, .world-note')).toHaveCount(0);
 });
 

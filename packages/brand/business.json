@@ -224,7 +224,9 @@
     "shihTzuGreeting": "/images/branding/shih-tzu-logo-groomer-original.png",
     "shihTzuGroomerOpening": "/images/branding/shih-tzu-groomer-opening-original.png",
     "shihTzuGroomerFinish": "/images/branding/shih-tzu-groomer-finish-original.png",
-    "heroGroomingKitten": "/images/branding/hero-grooming-kitten-original.png",
+    "heroGroomingPuppyOpening": "/images/branding/hero-grooming-puppy-opening-original.png",
+    "heroGroomingPuppyMiddle": "/images/branding/hero-grooming-puppy-middle-original.png",
+    "heroGroomingPuppyFinish": "/images/branding/hero-grooming-puppy-finish-original.png",
     "founderGroomer": "/images/branding/founder-groomer-original.png"
   },
   "cardPalette": {
