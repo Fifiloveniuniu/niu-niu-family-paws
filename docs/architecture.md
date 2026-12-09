@@ -1,3 +1,7 @@
+## Six-country holiday reference — 2026-12-09
+
+The bundled 2025–2028 holiday catalog extends the existing Firestore reference with South Korea, Vietnam and Mexico. Reads preserve stored country groups and append only missing bundled groups, so production gains new choices without a database migration or any change to selected holiday fee dates. Fixed festival dates and Hong Kong Observatory lunar conversions remain reference suggestions; partial lists are labeled in the administrator picker. The existing administrator pricing write remains the only path that applies a holiday fee date.
+
 ## Informational public estimates and location tax — 2026-12-08
 
 See [estimate-tax-and-locations.md](estimate-tax-and-locations.md). Optional versioned pricing tax policy preserves legacy writes; pure shared helpers compute explicit taxable-item tax and chronological holiday allocations. Public POST /api/public/tax-location validates ZIP or coordinates and queries fixed public upstreams with timeouts, request limits and bounded coarse ZIP caching. Coordinate lookup also requests a Census ZCTA suggestion for the existing ZIP field. No precise location persistence or payment behavior changes. Client requests ignore stale responses, preserve estimate drafts and expose recoverable errors. Nested dialogs consume their own cancel/key events so the holiday viewer cannot close its estimate parent. CustomSelect keeps the visible custom input first in implicit labels and routes caption clicks to it; native select exists only for form/change semantics.

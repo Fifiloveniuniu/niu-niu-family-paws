@@ -2,11 +2,12 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import data from '../packages/pricing/reference-holidays.json' with { type: 'json' };
 import { buildApp } from '../apps/api/src/app.ts';
+import { holidayCatalogStore } from '../apps/api/src/holiday-catalog.ts';
 test('reference catalogs group verified festival dates by country without substituting weekdays', () => {
   for (const catalog of data.catalogs) {
     assert.deepEqual(
       catalog.groups.map((g) => g.country),
-      ['US', 'CN', 'IN'],
+      ['US', 'CN', 'IN', 'KR', 'VN', 'MX'],
     );
     for (const group of catalog.groups) {
       assert.ok(group.sources.every((url) => url.startsWith('https://')));
@@ -28,9 +29,40 @@ test('reference catalogs group verified festival dates by country without substi
   assert.equal(dates(2027, 'IN').dussehra, '2027-10-09');
   assert.equal(dates(2027, 'IN').diwali, '2027-10-29');
   assert.equal(dates(2026, 'US').independence, '2026-07-04');
+  assert.equal(dates(2026, 'KR').seollal, '2026-02-18');
+  assert.equal(dates(2026, 'VN').tet, '2026-02-17');
+  assert.equal(dates(2026, 'VN').hungKings, '2026-04-26');
+  assert.equal(dates(2026, 'MX').mexicoConstitution, '2026-02-05');
+  assert.equal(dates(2026, 'MX').juarez, '2026-03-21');
+  assert.equal(dates(2026, 'MX').mexicoRevolution, '2026-11-20');
   assert.equal(
     data.catalogs.find((c) => c.year === 2028).groups.find((g) => g.country === 'IN').complete,
     false,
+  );
+});
+test('stored holiday groups stay intact while bundled countries appear without selecting dates', async () => {
+  const store = holidayCatalogStore({
+    doc: (path) => ({
+      get: async () =>
+        path.endsWith('/2026')
+          ? {
+              exists: true,
+              data: () => ({
+                groups: [{ country: 'US', complete: true, entries: [], sources: [] }],
+              }),
+            }
+          : { exists: true, data: () => ({ years: [2026] }) },
+    }),
+  });
+  const catalog = await store.read(2026);
+  assert.deepEqual(
+    catalog.groups.map((group) => group.country),
+    ['US', 'CN', 'IN', 'KR', 'VN', 'MX'],
+  );
+  assert.deepEqual(catalog.groups[0].entries, []);
+  assert.equal(
+    catalog.groups.find((group) => group.country === 'VN').entries[0].date,
+    '2026-01-01',
   );
 });
 test('public holiday reference reads require a bounded explicit year and never write pricing settings', async (t) => {

@@ -39,6 +39,12 @@ const india = {
   ],
 };
 const month = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const shift = (date, days) =>
+  new Date(Date.parse(date + 'T00:00:00Z') + days * 86400000).toISOString().slice(0, 10);
+const dated = (year, entries) =>
+  entries
+    .map(([key, date]) => ({ key, date: date.length === 5 ? `${year}-${date}` : date }))
+    .sort((a, b) => a.date.localeCompare(b.date));
 const years = [2025, 2026, 2027, 2028];
 const catalogs = await Promise.all(
   years.map(async (year) => {
@@ -78,6 +84,39 @@ const catalogs = await Promise.all(
       ['christmas', '12-25'],
       ...(india[year] ?? []),
     ].map(([key, date]) => ({ key, date: year + '-' + date }));
+    const seollal = lunar('正月', '初一');
+    const chuseok = lunar('八月', '十五');
+    const korea = dated(year, [
+      ['newYear', '01-01'],
+      ...[-1, 0, 1].map((days) => ['seollal', shift(seollal, days)]),
+      ['koreaIndependence', '03-01'],
+      ['chinaLabor', '05-01'],
+      ['koreaChildren', '05-05'],
+      ['koreaBuddha', lunar('四月', '初八')],
+      ['koreaMemorial', '06-06'],
+      ['koreaLiberation', '08-15'],
+      ...[-1, 0, 1].map((days) => ['chuseok', shift(chuseok, days)]),
+      ['koreaFoundation', '10-03'],
+      ['hangul', '10-09'],
+      ['christmas', '12-25'],
+    ]);
+    const vietnam = dated(year, [
+      ['newYear', '01-01'],
+      ['tet', lunar('正月', '初一')],
+      ['hungKings', lunar('三月', '初十')],
+      ['reunification', '04-30'],
+      ['chinaLabor', '05-01'],
+      ['vietnamNational', '09-02'],
+    ]);
+    const mexico = dated(year, [
+      ['newYear', '01-01'],
+      ['mexicoConstitution', '02-05'],
+      ['juarez', '03-21'],
+      ['chinaLabor', '05-01'],
+      ['mexicoIndependence', '09-16'],
+      ['mexicoRevolution', '11-20'],
+      ['christmas', '12-25'],
+    ]);
     return {
       year,
       groups: [
@@ -102,6 +141,24 @@ const catalogs = await Promise.all(
               ? 'https://srfmtti.dacnet.nic.in/assets/pdfs/circular/holiday%20list%202025.pdf'
               : 'https://www.iirs.gov.in/holidaycalender',
           ],
+        },
+        {
+          country: 'KR',
+          complete: false,
+          entries: korea,
+          sources: [source, `https://date.nager.at/api/v3/PublicHolidays/${year}/KR`],
+        },
+        {
+          country: 'VN',
+          complete: false,
+          entries: vietnam,
+          sources: [source, `https://date.nager.at/api/v3/PublicHolidays/${year}/VN`],
+        },
+        {
+          country: 'MX',
+          complete: false,
+          entries: mexico,
+          sources: ['https://www.profedet.gob.mx/micrositio/index.php/dias-de-descanso'],
         },
       ],
     };
@@ -131,7 +188,7 @@ console.log(
   JSON.stringify({
     mode: apply ? 'applied local catalog' : 'prepared reference',
     years,
-    countries: ['US', 'CN', 'IN'],
+    countries: ['US', 'CN', 'IN', 'KR', 'VN', 'MX'],
     selectedFeeDatesChanged: false,
   }),
 );

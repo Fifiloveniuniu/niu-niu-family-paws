@@ -144,6 +144,151 @@
           "sources": [
             "https://srfmtti.dacnet.nic.in/assets/pdfs/circular/holiday%20list%202025.pdf"
           ]
+        },
+        {
+          "country": "KR",
+          "complete": false,
+          "entries": [
+            {
+              "key": "newYear",
+              "date": "2025-01-01"
+            },
+            {
+              "key": "seollal",
+              "date": "2025-01-28"
+            },
+            {
+              "key": "seollal",
+              "date": "2025-01-29"
+            },
+            {
+              "key": "seollal",
+              "date": "2025-01-30"
+            },
+            {
+              "key": "koreaIndependence",
+              "date": "2025-03-01"
+            },
+            {
+              "key": "chinaLabor",
+              "date": "2025-05-01"
+            },
+            {
+              "key": "koreaChildren",
+              "date": "2025-05-05"
+            },
+            {
+              "key": "koreaBuddha",
+              "date": "2025-05-05"
+            },
+            {
+              "key": "koreaMemorial",
+              "date": "2025-06-06"
+            },
+            {
+              "key": "koreaLiberation",
+              "date": "2025-08-15"
+            },
+            {
+              "key": "koreaFoundation",
+              "date": "2025-10-03"
+            },
+            {
+              "key": "chuseok",
+              "date": "2025-10-05"
+            },
+            {
+              "key": "chuseok",
+              "date": "2025-10-06"
+            },
+            {
+              "key": "chuseok",
+              "date": "2025-10-07"
+            },
+            {
+              "key": "hangul",
+              "date": "2025-10-09"
+            },
+            {
+              "key": "christmas",
+              "date": "2025-12-25"
+            }
+          ],
+          "sources": [
+            "https://data.weather.gov.hk/weatherAPI/hko_data/calendar/nongli_calendar_2025.csv",
+            "https://date.nager.at/api/v3/PublicHolidays/2025/KR"
+          ]
+        },
+        {
+          "country": "VN",
+          "complete": false,
+          "entries": [
+            {
+              "key": "newYear",
+              "date": "2025-01-01"
+            },
+            {
+              "key": "tet",
+              "date": "2025-01-29"
+            },
+            {
+              "key": "hungKings",
+              "date": "2025-04-07"
+            },
+            {
+              "key": "reunification",
+              "date": "2025-04-30"
+            },
+            {
+              "key": "chinaLabor",
+              "date": "2025-05-01"
+            },
+            {
+              "key": "vietnamNational",
+              "date": "2025-09-02"
+            }
+          ],
+          "sources": [
+            "https://data.weather.gov.hk/weatherAPI/hko_data/calendar/nongli_calendar_2025.csv",
+            "https://date.nager.at/api/v3/PublicHolidays/2025/VN"
+          ]
+        },
+        {
+          "country": "MX",
+          "complete": false,
+          "entries": [
+            {
+              "key": "newYear",
+              "date": "2025-01-01"
+            },
+            {
+              "key": "mexicoConstitution",
+              "date": "2025-02-05"
+            },
+            {
+              "key": "juarez",
+              "date": "2025-03-21"
+            },
+            {
+              "key": "chinaLabor",
+              "date": "2025-05-01"
+            },
+            {
+              "key": "mexicoIndependence",
+              "date": "2025-09-16"
+            },
+            {
+              "key": "mexicoRevolution",
+              "date": "2025-11-20"
+            },
+            {
+              "key": "christmas",
+              "date": "2025-12-25"
+            }
+          ],
+          "sources": [
+            "https://www.profedet.gob.mx/micrositio/index.php/dias-de-descanso"
+          ]
         }
       ]
     },
@@ -308,6 +453,151 @@
           ],
           "sources": [
             "https://www.iirs.gov.in/holidaycalender"
+          ]
+        },
+        {
+          "country": "KR",
+          "complete": false,
+          "entries": [
+            {
+              "key": "newYear",
+              "date": "2026-01-01"
+            },
+            {
+              "key": "seollal",
+              "date": "2026-02-16"
+            },
+            {
+              "key": "seollal",
+              "date": "2026-02-17"
+            },
+            {
+              "key": "seollal",
+              "date": "2026-02-18"
+            },
+            {
+              "key": "koreaIndependence",
+              "date": "2026-03-01"
+            },
+            {
+              "key": "chinaLabor",
+              "date": "2026-05-01"
+            },
+            {
+              "key": "koreaChildren",
+              "date": "2026-05-05"
+            },
+            {
+              "key": "koreaBuddha",
+              "date": "2026-05-24"
+            },
+            {
+              "key": "koreaMemorial",
+              "date": "2026-06-06"
+            },
+            {
+              "key": "koreaLiberation",
+              "date": "2026-08-15"
+            },
+            {
+              "key": "chuseok",
+              "date": "2026-09-24"
+            },
+            {
+              "key": "chuseok",
+              "date": "2026-09-25"
+            },
+            {
+              "key": "chuseok",
+              "date": "2026-09-26"
+            },
+            {
+              "key": "koreaFoundation",
+              "date": "2026-10-03"
+            },
+            {
+              "key": "hangul",
+              "date": "2026-10-09"
+            },
+            {
+              "key": "christmas",
+              "date": "2026-12-25"
+            }
+          ],
+          "sources": [
+            "https://data.weather.gov.hk/weatherAPI/hko_data/calendar/nongli_calendar_2026.csv",
+            "https://date.nager.at/api/v3/PublicHolidays/2026/KR"
+          ]
+        },
+        {
+          "country": "VN",
+          "complete": false,
+          "entries": [
+            {
+              "key": "newYear",
+              "date": "2026-01-01"
+            },
+            {
+              "key": "tet",
+              "date": "2026-02-17"
+            },
+            {
+              "key": "hungKings",
+              "date": "2026-04-26"
+            },
+            {
+              "key": "reunification",
+              "date": "2026-04-30"
+            },
+            {
+              "key": "chinaLabor",
+              "date": "2026-05-01"
+            },
+            {
+              "key": "vietnamNational",
+              "date": "2026-09-02"
+            }
+          ],
+          "sources": [
+            "https://data.weather.gov.hk/weatherAPI/hko_data/calendar/nongli_calendar_2026.csv",
+            "https://date.nager.at/api/v3/PublicHolidays/2026/VN"
+          ]
+        },
+        {
+          "country": "MX",
+          "complete": false,
+          "entries": [
+            {
+              "key": "newYear",
+              "date": "2026-01-01"
+            },
+            {
+              "key": "mexicoConstitution",
+              "date": "2026-02-05"
+            },
+            {
+              "key": "juarez",
+              "date": "2026-03-21"
+            },
+            {
+              "key": "chinaLabor",
+              "date": "2026-05-01"
+            },
+            {
+              "key": "mexicoIndependence",
+              "date": "2026-09-16"
+            },
+            {
+              "key": "mexicoRevolution",
+              "date": "2026-11-20"
+            },
+            {
+              "key": "christmas",
+              "date": "2026-12-25"
+            }
+          ],
+          "sources": [
+            "https://www.profedet.gob.mx/micrositio/index.php/dias-de-descanso"
           ]
         }
       ]
@@ -474,6 +764,151 @@
           "sources": [
             "https://www.iirs.gov.in/holidaycalender"
           ]
+        },
+        {
+          "country": "KR",
+          "complete": false,
+          "entries": [
+            {
+              "key": "newYear",
+              "date": "2027-01-01"
+            },
+            {
+              "key": "seollal",
+              "date": "2027-02-05"
+            },
+            {
+              "key": "seollal",
+              "date": "2027-02-06"
+            },
+            {
+              "key": "seollal",
+              "date": "2027-02-07"
+            },
+            {
+              "key": "koreaIndependence",
+              "date": "2027-03-01"
+            },
+            {
+              "key": "chinaLabor",
+              "date": "2027-05-01"
+            },
+            {
+              "key": "koreaChildren",
+              "date": "2027-05-05"
+            },
+            {
+              "key": "koreaBuddha",
+              "date": "2027-05-13"
+            },
+            {
+              "key": "koreaMemorial",
+              "date": "2027-06-06"
+            },
+            {
+              "key": "koreaLiberation",
+              "date": "2027-08-15"
+            },
+            {
+              "key": "chuseok",
+              "date": "2027-09-14"
+            },
+            {
+              "key": "chuseok",
+              "date": "2027-09-15"
+            },
+            {
+              "key": "chuseok",
+              "date": "2027-09-16"
+            },
+            {
+              "key": "koreaFoundation",
+              "date": "2027-10-03"
+            },
+            {
+              "key": "hangul",
+              "date": "2027-10-09"
+            },
+            {
+              "key": "christmas",
+              "date": "2027-12-25"
+            }
+          ],
+          "sources": [
+            "https://data.weather.gov.hk/weatherAPI/hko_data/calendar/nongli_calendar_2027.csv",
+            "https://date.nager.at/api/v3/PublicHolidays/2027/KR"
+          ]
+        },
+        {
+          "country": "VN",
+          "complete": false,
+          "entries": [
+            {
+              "key": "newYear",
+              "date": "2027-01-01"
+            },
+            {
+              "key": "tet",
+              "date": "2027-02-06"
+            },
+            {
+              "key": "hungKings",
+              "date": "2027-04-16"
+            },
+            {
+              "key": "reunification",
+              "date": "2027-04-30"
+            },
+            {
+              "key": "chinaLabor",
+              "date": "2027-05-01"
+            },
+            {
+              "key": "vietnamNational",
+              "date": "2027-09-02"
+            }
+          ],
+          "sources": [
+            "https://data.weather.gov.hk/weatherAPI/hko_data/calendar/nongli_calendar_2027.csv",
+            "https://date.nager.at/api/v3/PublicHolidays/2027/VN"
+          ]
+        },
+        {
+          "country": "MX",
+          "complete": false,
+          "entries": [
+            {
+              "key": "newYear",
+              "date": "2027-01-01"
+            },
+            {
+              "key": "mexicoConstitution",
+              "date": "2027-02-05"
+            },
+            {
+              "key": "juarez",
+              "date": "2027-03-21"
+            },
+            {
+              "key": "chinaLabor",
+              "date": "2027-05-01"
+            },
+            {
+              "key": "mexicoIndependence",
+              "date": "2027-09-16"
+            },
+            {
+              "key": "mexicoRevolution",
+              "date": "2027-11-20"
+            },
+            {
+              "key": "christmas",
+              "date": "2027-12-25"
+            }
+          ],
+          "sources": [
+            "https://www.profedet.gob.mx/micrositio/index.php/dias-de-descanso"
+          ]
         }
       ]
     },
@@ -602,6 +1037,151 @@
           ],
           "sources": [
             "https://www.iirs.gov.in/holidaycalender"
+          ]
+        },
+        {
+          "country": "KR",
+          "complete": false,
+          "entries": [
+            {
+              "key": "newYear",
+              "date": "2028-01-01"
+            },
+            {
+              "key": "seollal",
+              "date": "2028-01-25"
+            },
+            {
+              "key": "seollal",
+              "date": "2028-01-26"
+            },
+            {
+              "key": "seollal",
+              "date": "2028-01-27"
+            },
+            {
+              "key": "koreaIndependence",
+              "date": "2028-03-01"
+            },
+            {
+              "key": "chinaLabor",
+              "date": "2028-05-01"
+            },
+            {
+              "key": "koreaBuddha",
+              "date": "2028-05-02"
+            },
+            {
+              "key": "koreaChildren",
+              "date": "2028-05-05"
+            },
+            {
+              "key": "koreaMemorial",
+              "date": "2028-06-06"
+            },
+            {
+              "key": "koreaLiberation",
+              "date": "2028-08-15"
+            },
+            {
+              "key": "chuseok",
+              "date": "2028-10-02"
+            },
+            {
+              "key": "chuseok",
+              "date": "2028-10-03"
+            },
+            {
+              "key": "koreaFoundation",
+              "date": "2028-10-03"
+            },
+            {
+              "key": "chuseok",
+              "date": "2028-10-04"
+            },
+            {
+              "key": "hangul",
+              "date": "2028-10-09"
+            },
+            {
+              "key": "christmas",
+              "date": "2028-12-25"
+            }
+          ],
+          "sources": [
+            "https://data.weather.gov.hk/weatherAPI/hko_data/calendar/nongli_calendar_2028.csv",
+            "https://date.nager.at/api/v3/PublicHolidays/2028/KR"
+          ]
+        },
+        {
+          "country": "VN",
+          "complete": false,
+          "entries": [
+            {
+              "key": "newYear",
+              "date": "2028-01-01"
+            },
+            {
+              "key": "tet",
+              "date": "2028-01-26"
+            },
+            {
+              "key": "hungKings",
+              "date": "2028-04-04"
+            },
+            {
+              "key": "reunification",
+              "date": "2028-04-30"
+            },
+            {
+              "key": "chinaLabor",
+              "date": "2028-05-01"
+            },
+            {
+              "key": "vietnamNational",
+              "date": "2028-09-02"
+            }
+          ],
+          "sources": [
+            "https://data.weather.gov.hk/weatherAPI/hko_data/calendar/nongli_calendar_2028.csv",
+            "https://date.nager.at/api/v3/PublicHolidays/2028/VN"
+          ]
+        },
+        {
+          "country": "MX",
+          "complete": false,
+          "entries": [
+            {
+              "key": "newYear",
+              "date": "2028-01-01"
+            },
+            {
+              "key": "mexicoConstitution",
+              "date": "2028-02-05"
+            },
+            {
+              "key": "juarez",
+              "date": "2028-03-21"
+            },
+            {
+              "key": "chinaLabor",
+              "date": "2028-05-01"
+            },
+            {
+              "key": "mexicoIndependence",
+              "date": "2028-09-16"
+            },
+            {
+              "key": "mexicoRevolution",
+              "date": "2028-11-20"
+            },
+            {
+              "key": "christmas",
+              "date": "2028-12-25"
+            }
+          ],
+          "sources": [
+            "https://www.profedet.gob.mx/micrositio/index.php/dias-de-descanso"
           ]
         }
       ]
