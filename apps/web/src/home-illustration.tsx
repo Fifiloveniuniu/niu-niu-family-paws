@@ -6,7 +6,7 @@ export default function HomeIllustration() {
     <svg viewBox="0 0 600 540" role="img" aria-label={t('illustration')}>
       <ellipse cx="300" cy="450" rx="224" ry="23" fill="#ead8bc" opacity=".55" />
       <image
-        href="/images/marketing/illustrations/goldenGreeting.webp"
+        href="/images/marketing/illustrations/shihTzuGreeting.webp"
         x="30"
         y="68"
         width="540"

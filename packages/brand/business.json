@@ -215,7 +215,8 @@
     "errorTangle": "/images/branding/error-tangle-original.png",
     "spacesHouse": "/images/branding/spaces-house-original.png",
     "walkingCompanion": "/images/branding/walking-companion-original.png",
-    "pricingReceipt": "/images/branding/pricing-receipt-original.png"
+    "pricingReceipt": "/images/branding/pricing-receipt-original.png",
+    "shihTzuGreeting": "/images/branding/shih-tzu-greeting-original.png"
   },
   "cardPalette": {
     "white": "#ffffff",
