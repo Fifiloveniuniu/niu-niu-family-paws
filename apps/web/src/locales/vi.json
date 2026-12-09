@@ -173,6 +173,8 @@
   "ui.operations.conflict": "Bản ghi đã thay đổi hoặc những lần này xung đột với lần lưu trú khác. Đóng và tải lại trước khi thử lại.",
   "ui.publicPrices.intro": "Giá bằng USD. Tính chi phí hoặc xem bảng giá bên dưới.",
   "ui.publicPrices.packageDays": "{{count}} ngày lưu trú",
+  "ui.publicPrices.packageChoices": "30, 60, 90 ngày · Nửa năm",
+  "ui.publicPrices.discountPending": "Mức giảm giá đang chờ xác nhận",
   "ui.publicPrices.packageSavings": "Tiết kiệm {{amount}} ({{percent}}%)",
   "ui.publicPrices.purchasePending": "Chưa thể mua trực tuyến.",
   "ui.publicPrices.packagesPending": "Liên hệ để biết giá và hạn dùng gói.",

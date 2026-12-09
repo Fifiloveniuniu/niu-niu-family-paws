@@ -173,6 +173,8 @@
   "ui.operations.conflict": "El registro cambió o estos horarios coinciden con otra estancia. Cierra y actualiza antes de intentarlo de nuevo.",
   "ui.publicPrices.intro": "Precios en USD. Calcula tu visita o consulta las tarifas.",
   "ui.publicPrices.packageDays": "{{count}} días de hospedaje",
+  "ui.publicPrices.packageChoices": "30, 60, 90 días · Medio año",
+  "ui.publicPrices.discountPending": "Descuento pendiente de confirmación",
   "ui.publicPrices.packageSavings": "Ahorra {{amount}} ({{percent}}%)",
   "ui.publicPrices.purchasePending": "La compra en línea aún no está disponible.",
   "ui.publicPrices.packagesPending": "Consulta precios y caducidad de los paquetes.",

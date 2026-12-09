@@ -173,6 +173,8 @@
   "ui.operations.conflict": "The record changed or these times conflict with another stay. Close and reload before trying again.",
   "ui.publicPrices.intro": "Prices in USD. Try the calculator or browse rates below.",
   "ui.publicPrices.packageDays": "{{count}} boarding days",
+  "ui.publicPrices.packageChoices": "30, 60, 90 days · Half year",
+  "ui.publicPrices.discountPending": "Discount pending confirmation",
   "ui.publicPrices.packageSavings": "Save {{amount}} ({{percent}}%)",
   "ui.publicPrices.purchasePending": "Online purchase is not available yet.",
   "ui.publicPrices.packagesPending": "Contact us for package prices and expiry terms.",
