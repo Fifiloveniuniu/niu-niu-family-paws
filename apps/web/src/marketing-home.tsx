@@ -236,8 +236,30 @@ export default function MarketingHome() {
           data-scroll-scene
           aria-labelledby="home-contact-title"
         >
-          <div className="contact-bloom" data-scroll-object="bloom" aria-hidden="true">
-            <GardenBlossom />
+          <div className="contact-graphic" data-scroll-object="rise" aria-hidden="true">
+            <svg viewBox="0 0 144 112" focusable="false">
+              <path
+                d="M18 31q0-12 12-12h62q12 0 12 12v34q0 12-12 12H49L30 91l5-14h-5q-12 0-12-12Z"
+                fill="#eaf4ef"
+                stroke="#276956"
+                strokeWidth="3"
+                strokeLinejoin="round"
+              />
+              <circle cx="48" cy="49" r="4" fill="#5caa93" />
+              <circle cx="62" cy="49" r="4" fill="#5caa93" />
+              <circle cx="76" cy="49" r="4" fill="#5caa93" />
+              <path
+                d="M63 50q0-10 10-10h48q10 0 10 10v32q0 10-10 10h-8l5 13-19-13H73q-10 0-10-10Z"
+                fill="#fff0e7"
+                stroke="#ad5a42"
+                strokeWidth="3"
+                strokeLinejoin="round"
+              />
+              <path
+                d="M96 78c-16-10-19-18-13-23 5-4 10-1 13 3 3-4 8-7 13-3 6 5 3 13-13 23Z"
+                fill="#e37972"
+              />
+            </svg>
           </div>
           <p className="eyebrow" data-scroll-object="rise">
             {t('homeContactLabel')}
