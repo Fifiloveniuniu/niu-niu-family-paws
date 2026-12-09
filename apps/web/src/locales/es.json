@@ -2029,5 +2029,8 @@
   "ui.marketingPhotos.next": "Fotos siguientes",
   "ui.marketingPhotos.count": "{{count}} fotos",
   "ui.marketingPhotos.show": "Mostrar foto: ",
-  "ui.marketingPhotos.position": "{{current}} de {{count}}"
+  "ui.marketingPhotos.position": "{{current}} de {{count}}",
+  "ui.branding.spacesHouse": "Ilustración de espacios",
+  "ui.branding.walkingCompanion": "Ilustración de paseo",
+  "ui.branding.pricingReceipt": "Ilustración de precios"
 }

@@ -2023,5 +2023,8 @@
   "ui.marketingPhotos.next": "下一组照片",
   "ui.marketingPhotos.count": "{{count}} 张照片",
   "ui.marketingPhotos.show": "显示照片：",
-  "ui.marketingPhotos.position": "第 {{current}} / {{count}} 张"
+  "ui.marketingPhotos.position": "第 {{current}} / {{count}} 张",
+  "ui.branding.spacesHouse": "空间插画",
+  "ui.branding.walkingCompanion": "遛狗插画",
+  "ui.branding.pricingReceipt": "价格插画"
 }
