@@ -90,10 +90,12 @@ export const marketingArtwork: { id: string; node: ReactNode }[] = [
     id: 'detail-' + kind,
     node: <MarketingDetailIcon kind={kind} />,
   })),
-  ...(['about', 'services', 'pricing', 'faq', 'contact'] as const).map((kind) => ({
-    id: 'page-' + kind,
-    node: <MarketingPageArtwork kind={kind} />,
-  })),
+  ...(['about', 'services', 'pricing', 'faq', 'contact', 'spaces', 'academy'] as const).map(
+    (kind) => ({
+      id: 'page-' + kind,
+      node: <MarketingPageArtwork kind={kind} />,
+    }),
+  ),
   { id: 'trail', node: <GardenTrail /> },
   { id: 'account', node: <AccountArtwork /> },
   ...(['menu', 'close', 'globe', 'chevron-down'] as const).map((name) => ({

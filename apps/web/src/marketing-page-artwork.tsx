@@ -6,6 +6,8 @@ export const marketingPageBackdrops = {
   pricing: tokens.colors.sand,
   faq: tokens.colors.lavender,
   contact: tokens.colors.mint,
+  spaces: tokens.colors.butterLight,
+  academy: tokens.colors.peach,
 } as const;
 /** Original web compositions assembled from approved brand illustrations and editable vectors. */
 export default function MarketingPageArtwork({
@@ -23,6 +25,28 @@ export default function MarketingPageArtwork({
       focusable="false"
     >
       <g stroke={c.cocoa} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        {(kind === 'spaces' || kind === 'academy') && (
+          <>
+            <path
+              className="page-artwork-backdrop"
+              d="M57 185C36 91 121 38 214 46C321 18 429 74 430 180C452 277 354 330 245 315C134 339 43 290 57 185Z"
+              fill={marketingPageBackdrops[kind]}
+              stroke="none"
+            />
+            <image
+              href={
+                '/images/marketing/illustrations/' +
+                (kind === 'spaces' ? 'cozyReading' : 'academyPup') +
+                '.webp'
+              }
+              x="42"
+              y="36"
+              width="396"
+              height="288"
+            />
+          </>
+        )}
+
         {kind === 'services' && (
           <>
             <path

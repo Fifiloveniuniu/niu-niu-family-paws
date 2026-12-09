@@ -1,0 +1,57 @@
+/* One illustration/title composition for every public content page. Home is separate. */
+.marketing-site.public-page .public-page-heading.marketing-illustrated-heading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: min(100%, 880px);
+  margin: 0 auto 40px;
+  text-align: center;
+}
+.marketing-site.public-page .public-page-heading > .public-page-heading-copy {
+  min-width: 0;
+  width: 100%;
+  margin: 0;
+  text-align: center;
+}
+.marketing-site.public-page .public-page-heading > .marketing-page-artwork {
+  flex: none;
+  width: 180px;
+  max-width: none;
+  height: 150px;
+  margin: 0;
+}
+.marketing-site.public-page .public-page-heading .public-page-heading-copy > h1 {
+  font-size: clamp(36px, 4.5vw, 64px);
+  line-height: 1.1;
+  margin: 0 0 16px;
+  text-align: center;
+}
+.marketing-site.public-page .public-page-heading .public-page-heading-copy > .eyebrow {
+  margin: 0 0 8px;
+  text-align: center;
+}
+.marketing-site.public-page .public-page-heading .public-page-heading-copy > .page-lead {
+  max-width: 62ch;
+  margin: 0 auto;
+  color: var(--marketing-muted);
+  font-size: 18px;
+  line-height: 1.65;
+  text-align: center;
+}
+@media (max-width: 560px) {
+  .marketing-site.public-page .public-page-heading.marketing-illustrated-heading {
+    gap: 16px;
+  }
+  .marketing-site.public-page .public-page-heading > .marketing-page-artwork {
+    width: 140px;
+    height: 116px;
+  }
+  .marketing-site.public-page .public-page-heading .public-page-heading-copy > h1 {
+    font-size: 36px;
+  }
+  .marketing-site.public-page .public-page-heading .public-page-heading-copy > .page-lead {
+    font-size: 16px;
+  }
+}

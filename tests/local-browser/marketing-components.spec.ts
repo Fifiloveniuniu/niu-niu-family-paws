@@ -155,6 +155,8 @@ test('all editorial pages have matched artwork and details keep deliberate spaci
       ['faqs', 'faq'],
       ['contact', 'contact'],
       ['services', 'services'],
+      ['spaces', 'spaces'],
+      ['academy', 'academy'],
     ]) {
       await page.goto('/' + route + '/?lang=en');
       await expect(page.locator('html')).toHaveCSS('background-color', 'rgb(255, 255, 255)');
@@ -186,10 +188,16 @@ test('all editorial pages have matched artwork and details keep deliberate spaci
             (geometry.art.left + geometry.art.right) / 2,
         ),
       ).toBeLessThan(2);
+      await expect(hero.locator('h1')).toHaveCSS('text-align', 'center');
+      await expect(hero.locator('.marketing-page-artwork')).toHaveCSS(
+        'width',
+        width > 560 ? '180px' : '140px',
+      );
       const parent = await hero.locator('..').boundingBox();
-      expect(
-        Math.abs((geometry.copy.left + geometry.copy.right) / 2 - parent!.x - parent!.width / 2),
-      ).toBeLessThan(2);
+      const bounds = await hero.boundingBox();
+      expect(Math.abs(bounds!.x + bounds!.width / 2 - parent!.x - parent!.width / 2)).toBeLessThan(
+        2,
+      );
     }
     await page.goto('/services/?lang=en');
     await expect(page.locator('.stay-planning')).toHaveCount(0);
