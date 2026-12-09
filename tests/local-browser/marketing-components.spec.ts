@@ -1855,7 +1855,11 @@ test('package section presents empty and published offers clearly', async ({ pag
     await page.goto('/pricing/?lang=en');
     const packages = page.locator('#boarding-packages');
     await expect(packages.locator('.package-empty-state')).toBeVisible();
-    await expect(packages.locator('.package-artwork')).toBeVisible();
+    await expect(packages.locator('.package-artwork')).toHaveCount(3);
+    await expect(packages.locator('.package-species-grid h3')).toHaveText(['Dog', 'Cat', 'Rabbit']);
+    await expect(packages.locator('.package-species-grid article').first()).toContainText(
+      '30, 60, 90 days · Half year',
+    );
     const boarding = config.rates.find((rate: { kind: string }) => rate.kind === 'boarding');
     shown = {
       ...config,
@@ -1872,8 +1876,8 @@ test('package section presents empty and published offers clearly', async ({ pag
           minCents: 60000,
           maxCents: 60000,
           days: 30,
-          comparisonRateId: null,
-          comparisonWeightLb: null,
+          comparisonRateId: boarding.id,
+          comparisonWeightLb: boarding.minWeightLb,
           active: true,
           source: 'browser-test',
         },
@@ -1883,6 +1887,7 @@ test('package section presents empty and published offers clearly', async ({ pag
     await expect(packages.locator('.package-offer-card')).toHaveCount(1);
     await expect(packages.locator('.package-day-count')).toHaveText('30 boarding days');
     await expect(packages.locator('.package-offer-price')).toHaveText('$600.00');
+    await expect(packages.locator('.package-offer-savings')).toContainText('Save $900.00 (60.00%)');
     const sectionBox = (await packages.boundingBox())!;
     const cardBox = (await packages.locator('.package-offer-card').boundingBox())!;
     expect(

@@ -579,11 +579,14 @@ export function RefundArtwork({ percent }: { percent: 100 | 50 | 0 }) {
   );
 }
 
-export function PackageArtwork() {
+export function PackageArtwork({ species }: { species?: 'dog' | 'cat' | 'rabbit' }) {
+  const illustration = species
+    ? { dog: 'sleepySpaniel', cat: 'threeCats', rabbit: 'rabbitCare' }[species]
+    : 'carePets';
   return (
     <img
       className="package-artwork"
-      src="/images/marketing/illustrations/carePets.webp"
+      src={`/images/marketing/illustrations/${illustration}.webp`}
       alt=""
       aria-hidden="true"
     />

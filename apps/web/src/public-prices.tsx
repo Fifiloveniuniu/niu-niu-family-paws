@@ -114,7 +114,10 @@ export default function PublicPrices() {
                     const savings = packageSavings(rate, rates);
                     return (
                       <article key={rate.id} className="package-offer-card">
-                        <PackageArtwork />
+                        <PackageArtwork species={rate.species as 'dog' | 'cat' | 'rabbit'} />
+                        <span className="package-species">
+                          {uiText(`common.species.${rate.species}`)}
+                        </span>
                         <span className="package-day-count">
                           {t('packageDays', { count: rate.days })}
                         </span>
@@ -128,6 +131,9 @@ export default function PublicPrices() {
                             })}
                           </p>
                         )}
+                        {(!savings || savings.savingsCents <= 0) && (
+                          <p className="package-discount-pending">{t('discountPending')}</p>
+                        )}
                         <p className="package-purchase-status">{t('purchasePending')}</p>
                       </article>
                     );
@@ -135,7 +141,15 @@ export default function PublicPrices() {
                 </div>
               ) : (
                 <div className="package-empty-state">
-                  <PackageArtwork />
+                  <div className="package-species-grid">
+                    {(['dog', 'cat', 'rabbit'] as const).map((species) => (
+                      <article key={species}>
+                        <PackageArtwork species={species} />
+                        <h3>{uiText(`common.species.${species}`)}</h3>
+                        <p>{t('packageChoices')}</p>
+                      </article>
+                    ))}
+                  </div>
                   <p>{t('packagesPending')}</p>
                 </div>
               )}

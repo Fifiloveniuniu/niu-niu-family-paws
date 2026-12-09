@@ -173,6 +173,8 @@
   "ui.operations.conflict": "Nagbago ang rekord o sa mga panahong ito ay sumasalungat sa isa pang pananatili. Isara at i-reload bago subukang muli.",
   "ui.publicPrices.intro": "Presyo sa USD. Gamitin ang calculator o tingnan ang mga presyo sa ibaba.",
   "ui.publicPrices.packageDays": "{{count}} araw ng boarding",
+  "ui.publicPrices.packageChoices": "30, 60, 90 araw · Kalahating taon",
+  "ui.publicPrices.discountPending": "Naghihintay ng kumpirmasyon sa diskuwento",
   "ui.publicPrices.packageSavings": "Makatipid ng {{amount}} ({{percent}}%)",
   "ui.publicPrices.purchasePending": "Hindi pa available ang online na pagbili.",
   "ui.publicPrices.packagesPending": "Makipag-ugnayan para sa presyo at bisa ng mga package.",

@@ -88,6 +88,11 @@
   font-weight: 700;
   letter-spacing: 0.04em;
 }
+.marketing-site.public-page .pricing-page .package-species {
+  color: var(--marketing-cocoa);
+  font-size: 15px;
+  font-weight: 700;
+}
 .marketing-site.public-page .pricing-page .package-offer-card h3 {
   margin: 10px 0 14px;
   color: var(--marketing-cocoa);
@@ -102,6 +107,11 @@
   color: var(--marketing-primary);
   font-size: 14px;
 }
+.marketing-site.public-page .pricing-page .package-discount-pending {
+  margin: 8px 0 0;
+  color: var(--marketing-muted);
+  font-size: 14px;
+}
 .marketing-site.public-page .pricing-page .package-purchase-status {
   margin: 22px 0 0;
   padding-top: 16px;
@@ -111,17 +121,37 @@
   font-size: 13px;
 }
 .marketing-site.public-page .pricing-page .package-empty-state {
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  display: grid;
   text-align: center;
-  gap: 28px;
+  gap: 24px;
+  width: 100%;
+}
+.marketing-site.public-page .pricing-page .package-species-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+.marketing-site.public-page .pricing-page .package-species-grid article {
+  min-width: 0;
+}
+.marketing-site.public-page .pricing-page .package-species-grid .package-artwork {
+  width: min(100%, 180px);
+}
+.marketing-site.public-page .pricing-page .package-species-grid h3 {
+  margin: 8px 0 4px;
+  font-size: 19px;
 }
 .marketing-site.public-page .pricing-page .package-empty-state p {
   margin: 0;
   color: var(--marketing-cocoa);
   font-size: 17px;
   line-height: 1.5;
+}
+@media (max-width: 600px) {
+  .marketing-site.public-page .pricing-page .package-species-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
 }
 .marketing-site.public-page .pricing-page .public-source-prices .public-price-group th {
   background: var(--marketing-surface);
