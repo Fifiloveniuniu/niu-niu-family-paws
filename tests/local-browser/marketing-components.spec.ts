@@ -124,7 +124,7 @@ test('the homepage uses the brand artwork and keeps all chapters readable with r
     .evaluateAll((nodes) =>
       nodes.map((node) => node.getAttribute('href') ?? node.getAttribute('src')),
     );
-  expect(illustrations).toContain('/images/marketing/illustrations/goldenGreeting.webp');
+  expect(illustrations).toContain('/images/marketing/illustrations/shihTzuGreeting.webp');
   await expect(page.locator('.live-number')).toHaveCount(0);
   await expect(page.locator('.home-stories blockquote')).toHaveCount(0);
   for (const section of await page.locator('[data-cinematic-panel]').all()) {
