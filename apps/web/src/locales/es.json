@@ -2024,5 +2024,10 @@
   "ui.branding.groomingStore": "Dentro del salón",
   "ui.marketingPhotos.owner_1": "Cuidado en la mesa de peluquería",
   "ui.branding.careAtWork": "Cuidado en la mesa de peluquería",
-  "ui.marketingPhotos.careInAction": "El cuidado en acción"
+  "ui.marketingPhotos.careInAction": "El cuidado en acción",
+  "ui.marketingPhotos.previous": "Fotos anteriores",
+  "ui.marketingPhotos.next": "Fotos siguientes",
+  "ui.marketingPhotos.count": "{{count}} fotos",
+  "ui.marketingPhotos.show": "Mostrar foto: ",
+  "ui.marketingPhotos.position": "{{current}} de {{count}}"
 }

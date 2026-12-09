@@ -2024,5 +2024,10 @@
   "ui.branding.groomingStore": "Inside the grooming shop",
   "ui.marketingPhotos.owner_1": "Care at the grooming table",
   "ui.branding.careAtWork": "Care at the grooming table",
-  "ui.marketingPhotos.careInAction": "Care in action"
+  "ui.marketingPhotos.careInAction": "Care in action",
+  "ui.marketingPhotos.previous": "Previous photos",
+  "ui.marketingPhotos.next": "Next photos",
+  "ui.marketingPhotos.count": "{{count}} photos",
+  "ui.marketingPhotos.show": "Show photo: ",
+  "ui.marketingPhotos.position": "{{current}} of {{count}}"
 }

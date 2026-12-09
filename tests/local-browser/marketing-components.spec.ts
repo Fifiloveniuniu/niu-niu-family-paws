@@ -475,7 +475,9 @@ test('preparation stays on Services and Pricing avoids repeated package sections
         await expect(page.locator('.price-list')).toHaveCount(0);
         await expect(page.locator('#boarding-packages')).toHaveCount(1);
         await expect(page.locator('.public-source-prices table').first()).toBeVisible();
-        for (const category of await page.locator('.public-source-prices > section').all())
+        for (const category of await page
+          .locator('.public-source-prices > section:not(.public-price-calculator)')
+          .all())
           await expect(category).toHaveCSS('border-top-width', '0px');
         await expect(page.locator('.public-source-prices tbody td').first()).toHaveCSS(
           'border-bottom-width',
@@ -1089,7 +1091,7 @@ test('every navigation dropdown label matches its destination section in all lan
   for (const lang of ['en', 'zh', 'es', 'tl', 'vi', 'ko']) {
     await page.goto(`/services/?lang=${lang}`);
     const links = page.locator('.marketing-header .nav-submenu a');
-    await expect(links).toHaveCount(19);
+    await expect(links).toHaveCount(20);
     const items = await links.evaluateAll((nodes) =>
       nodes.map((node) => ({
         href: (node as HTMLAnchorElement).href,
@@ -1699,15 +1701,19 @@ test('owner photos appear with matching services and each viewer has its own URL
     await page.goto('/services/?lang=en');
     for (const [id, count] of [
       ['boarding', 2],
-      ['grooming', 6],
+      ['grooming', 5],
       ['drop-in', 1],
-      ['dog-walking', 3],
+      ['dog-walking', 4],
     ] as const)
-      await expect(page.locator(`#${id} .photo-open`)).toHaveCount(count);
+      await expect(page.locator(`#${id} .service-photo-gallery`)).toHaveAttribute(
+        'data-photo-count',
+        String(count),
+      );
     const walking = await page
-      .locator('#dog-walking .photo-open img')
+      .locator('#dog-walking [data-photo-thumbnail] img')
       .evaluateAll((nodes) => nodes.map((n) => n.getAttribute('src')));
     expect(walking).toEqual([
+      '/images/marketing/photos/dog_2.webp',
       '/images/marketing/photos/dog_walking_1.webp',
       '/images/marketing/photos/dog_walking_2.webp',
       '/images/marketing/photos/dog_5.webp',
@@ -1743,5 +1749,92 @@ test('owner photos appear with matching services and each viewer has its own URL
     );
     await page.goto('/academy/?lang=en');
     await expect(page.locator('.photo-open')).toHaveCount(0);
+  }
+});
+
+test('services use borderless single-photo fades and preserve reduced-motion support', async ({
+  page,
+}) => {
+  for (const width of [1440, 390]) {
+    await page.setViewportSize({ width, height: 950 });
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    await page.goto('/services/?lang=en');
+    const dividers = await page.locator('.service-guide-grid > article').evaluateAll((nodes) =>
+      nodes.map((node) => ({
+        before: getComputedStyle(node, '::before').content,
+        after: getComputedStyle(node, '::after').content,
+        border: getComputedStyle(node).borderTopWidth,
+      })),
+    );
+    expect(
+      dividers.every(
+        (value) => value.before === 'none' && value.after === 'none' && value.border === '0px',
+      ),
+    ).toBe(true);
+    const gallery = page.locator('#grooming .service-photo-gallery');
+    const current = gallery.locator('.service-photo-current');
+    await expect(gallery.locator('[data-photo-thumbnail]')).toHaveCount(5);
+    await gallery.getByRole('button', { name: 'Next photos', exact: true }).click();
+    await expect(current.locator('img')).toHaveAttribute(
+      'src',
+      '/images/marketing/photos/cat_1.webp',
+    );
+    await expect(current).toHaveCSS('transition-duration', '0.28s, 0s');
+    await expect(current).toHaveCSS('opacity', '1');
+    await expect(gallery.locator('[data-photo-thumbnail="1"]')).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    );
+    const indicator = gallery.locator('.photo-preview-indicator');
+    await expect(indicator).toHaveCSS('border-top-width', '2px');
+    await expect(indicator).toHaveCSS('transition-duration', '0.22s, 0.22s, 0.22s');
+    await expect
+      .poll(async () => {
+        const frame = await indicator.boundingBox();
+        const thumbnail = await gallery.locator('[data-photo-thumbnail="1"]').boundingBox();
+        return Math.abs(frame!.x + frame!.width / 2 - thumbnail!.x - thumbnail!.width / 2);
+      })
+      .toBeLessThan(1);
+    await expect(current).toHaveCSS('transform', 'none');
+    await gallery.getByRole('button', { name: 'Previous photos', exact: true }).click();
+    await expect(current.locator('img')).toHaveAttribute(
+      'src',
+      '/images/marketing/photos/dog_grooming_1.webp',
+    );
+    await gallery.locator('[data-photo-thumbnail="4"]').click();
+    await expect(current.locator('img')).toHaveAttribute(
+      'src',
+      '/images/marketing/photos/cat_drying_1.webp',
+    );
+    await expect(current).toHaveCSS('opacity', '1');
+    await current.click();
+    await expect(page.locator('.photo-dialog img')).toHaveAttribute(
+      'src',
+      '/images/marketing/photos/cat_drying_1.webp',
+    );
+    await page.reload();
+    await expect(page.locator('.photo-dialog img')).toHaveAttribute(
+      'src',
+      '/images/marketing/photos/cat_drying_1.webp',
+    );
+    await page.keyboard.press('Escape');
+    await expect(gallery.locator('[data-photo-thumbnail="4"]')).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    );
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await gallery.getByRole('button', { name: 'Next photos', exact: true }).click();
+    await expect(current.locator('img')).toHaveAttribute(
+      'src',
+      '/images/marketing/photos/dog_grooming_1.webp',
+    );
+    await expect(current).toHaveCSS('transition-duration', '0s');
+    await expect(indicator).toHaveCSS('transition-duration', '0s');
+    const image = page.locator('#boarding .service-photo-current img[data-inset]');
+    await expect(image).toHaveCSS('object-fit', 'cover');
+    await expect(image.locator('..')).toHaveCSS('border-top-width', '0px');
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(
+      true,
+    );
   }
 });

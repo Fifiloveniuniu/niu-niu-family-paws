@@ -2024,5 +2024,10 @@
   "ui.branding.groomingStore": "Sa loob ng grooming shop",
   "ui.marketingPhotos.owner_1": "Pag-aalaga sa mesa ng grooming",
   "ui.branding.careAtWork": "Pag-aalaga sa mesa ng grooming",
-  "ui.marketingPhotos.careInAction": "Pag-aalaga sa aktuwal"
+  "ui.marketingPhotos.careInAction": "Pag-aalaga sa aktuwal",
+  "ui.marketingPhotos.previous": "Mga nakaraang larawan",
+  "ui.marketingPhotos.next": "Mga susunod na larawan",
+  "ui.marketingPhotos.count": "{{count}} larawan",
+  "ui.marketingPhotos.show": "Ipakita ang larawan: ",
+  "ui.marketingPhotos.position": "{{current}} sa {{count}}"
 }

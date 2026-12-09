@@ -2,7 +2,9 @@ import { servicePhotos } from './marketing-photos';
 import { useDialogState } from './dialog-routing';
 import { localeFor, localizedText, publicText, uiText } from './i18n.ts';
 import { marketingPreview } from './marketing-preview';
-import { useId, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
+import IconButton from './icon-button';
+import Icon from './icons';
 import Modal from './modal';
 import { useTranslation } from 'react-i18next';
 import {
@@ -49,6 +51,43 @@ export function PhotoGallery({
     },
     [entries.length],
   );
+  const [activePhoto, setActivePhoto] = useState(0);
+  const current = Math.min(activePhoto, entries.length - 1);
+  const previews = useRef<HTMLDivElement>(null);
+  const [previewFrame, setPreviewFrame] = useState<{
+    x: number;
+    y: number;
+    width: number;
+    height: number;
+  } | null>(null);
+  useEffect(() => {
+    if (compact && selected !== null) setActivePhoto(selected);
+  }, [compact, selected]);
+  useEffect(() => {
+    const element = previews.current;
+    if (!compact || !element) {
+      setPreviewFrame(null);
+      return;
+    }
+    const update = () => {
+      const active = element.querySelector<HTMLButtonElement>('button[aria-pressed="true"]');
+      if (active)
+        setPreviewFrame({
+          x: active.offsetLeft - 3,
+          y: active.offsetTop - 3,
+          width: active.offsetWidth + 6,
+          height: active.offsetHeight + 6,
+        });
+    };
+    update();
+    const observer = new ResizeObserver(update);
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, [compact, current, entries.length]);
+
+  const changePhoto = (index: number) => setActivePhoto(index);
+  const movePhotos = (direction: number) =>
+    changePhoto((current + direction + entries.length) % entries.length);
   const title = useId();
   const close = () => {
     setSelected(null);
@@ -78,40 +117,128 @@ export function PhotoGallery({
       {student && !actual.length && (
         <p className="sample-explanation">{uiText('ui.marketingGalleries.studentPhotosPending')}</p>
       )}
-      <div className="photo-grid" tabIndex={compact && entries.length > 2 ? 0 : undefined}>
-        {entries.map((photo, index) => (
-          <figure key={photo.src}>
-            <button
-              className="photo-open"
-              aria-label={
-                uiText('ui.marketingGalleries.enlargePhoto') + publicText(photo.caption, lang)
-              }
-              onClick={() => setSelected(index)}
-            >
-              <img
-                src={photo.src}
-                alt={publicText(photo.alt, lang)}
-                width="600"
-                height="700"
-                loading="lazy"
-                data-inset={photo.inset || undefined}
-              />
-              <span aria-hidden="true">↗</span>
-            </button>
-            <figcaption>
-              <span className="cute-note">{publicText(photo.caption, lang)}</span>
-              {photo.sample && (
-                <small>{uiText('ui.marketingGalleries.stockPhotoNotOurBusiness')}</small>
-              )}
-              {photo.credit && (
-                <a href={photo.url} target="_blank" rel="noreferrer">
-                  {photo.credit} / Pexels ↗
-                </a>
-              )}
-            </figcaption>
-          </figure>
-        ))}
-      </div>
+      {compact && entries.length ? (
+        <>
+          <div className="service-photo-scene">
+            {entries.map((photo, index) => (
+              <button
+                key={photo.src}
+                className={
+                  'photo-open service-photo-slide' +
+                  (index === current ? ' service-photo-current' : '')
+                }
+                data-photo-index={index}
+                data-active={index === current || undefined}
+                aria-hidden={index !== current || undefined}
+                tabIndex={index === current ? 0 : -1}
+                aria-label={
+                  uiText('ui.marketingGalleries.enlargePhoto') + publicText(photo.caption, lang)
+                }
+                onClick={() => setSelected(index)}
+              >
+                <img
+                  src={photo.src}
+                  alt={publicText(photo.alt, lang)}
+                  width="600"
+                  height="750"
+                  loading="lazy"
+                  data-inset={photo.inset || undefined}
+                />
+                {index === current && <span aria-hidden="true">↗</span>}
+              </button>
+            ))}
+          </div>
+          <p className="service-photo-caption">{publicText(entries[current].caption, lang)}</p>
+          {entries.length > 1 && (
+            <>
+              <div
+                ref={previews}
+                className="service-photo-thumbnails"
+                data-has-indicator={previewFrame !== null || undefined}
+              >
+                {previewFrame && (
+                  <span
+                    className="photo-preview-indicator"
+                    aria-hidden="true"
+                    style={{
+                      width: previewFrame.width,
+                      height: previewFrame.height,
+                      transform: `translate3d(${previewFrame.x}px, ${previewFrame.y}px, 0)`,
+                    }}
+                  />
+                )}
+                {entries.map((photo, index) => (
+                  <button
+                    key={photo.src}
+                    type="button"
+                    data-photo-thumbnail={index}
+                    aria-label={uiText('ui.marketingPhotos.show') + publicText(photo.caption, lang)}
+                    title={publicText(photo.caption, lang)}
+                    aria-pressed={index === current}
+                    onClick={() => changePhoto(index)}
+                  >
+                    <img
+                      src={photo.src}
+                      alt=""
+                      width="48"
+                      height="60"
+                      loading="lazy"
+                      data-inset={photo.inset || undefined}
+                    />
+                  </button>
+                ))}
+              </div>
+              <div className="photo-strip-controls">
+                <IconButton
+                  aria-label={uiText('ui.marketingPhotos.previous')}
+                  onClick={() => movePhotos(-1)}
+                >
+                  <Icon name="chevron-left" />
+                </IconButton>
+                <span aria-live="polite" aria-atomic="true">
+                  {uiText('ui.marketingPhotos.position', {
+                    current: current + 1,
+                    count: entries.length,
+                  })}
+                </span>
+                <IconButton
+                  aria-label={uiText('ui.marketingPhotos.next')}
+                  onClick={() => movePhotos(1)}
+                >
+                  <Icon name="chevron-right" />
+                </IconButton>
+              </div>
+            </>
+          )}
+        </>
+      ) : (
+        <div className="photo-grid">
+          {entries.map((photo, index) => (
+            <figure key={photo.src}>
+              <button
+                className="photo-open"
+                aria-label={
+                  uiText('ui.marketingGalleries.enlargePhoto') + publicText(photo.caption, lang)
+                }
+                onClick={() => setSelected(index)}
+              >
+                <img
+                  src={photo.src}
+                  alt={publicText(photo.alt, lang)}
+                  width="600"
+                  height="700"
+                  loading="lazy"
+                  data-inset={photo.inset || undefined}
+                />
+                <span aria-hidden="true">↗</span>
+              </button>
+              <figcaption>
+                <span className="cute-note">{publicText(photo.caption, lang)}</span>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      )}
       {selected !== null && entries[selected] && (
         <Modal
           title={uiText('ui.marketingGalleries.photoViewer')}

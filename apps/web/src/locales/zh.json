@@ -2018,5 +2018,10 @@
   "ui.branding.groomingStore": "美容店内",
   "ui.marketingPhotos.owner_1": "美容台上的细心照护",
   "ui.branding.careAtWork": "美容台上的细心照护",
-  "ui.marketingPhotos.careInAction": "照护进行时"
+  "ui.marketingPhotos.careInAction": "照护进行时",
+  "ui.marketingPhotos.previous": "上一组照片",
+  "ui.marketingPhotos.next": "下一组照片",
+  "ui.marketingPhotos.count": "{{count}} 张照片",
+  "ui.marketingPhotos.show": "显示照片：",
+  "ui.marketingPhotos.position": "第 {{current}} / {{count}} 张"
 }

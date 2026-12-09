@@ -257,7 +257,11 @@ export function App({ initialPath = '/' }: { initialPath?: string } = {}) {
             )}
             {page === 'about' && <CareStory />}
             {page === 'about' && (
-              <section className="editorial-page about-care-photo" data-scroll-scene>
+              <section
+                id="care-in-action"
+                className="editorial-page about-care-photo"
+                data-scroll-scene
+              >
                 <PhotoGallery
                   photos={[ownerPhotos.owner_1]}
                   heading={uiText('ui.marketingPhotos.careInAction')}

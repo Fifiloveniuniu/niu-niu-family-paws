@@ -2024,5 +2024,10 @@
   "ui.branding.groomingStore": "Bên trong tiệm chăm sóc lông",
   "ui.marketingPhotos.owner_1": "Chăm sóc trên bàn làm đẹp",
   "ui.branding.careAtWork": "Chăm sóc trên bàn làm đẹp",
-  "ui.marketingPhotos.careInAction": "Chăm sóc trong từng khoảnh khắc"
+  "ui.marketingPhotos.careInAction": "Chăm sóc trong từng khoảnh khắc",
+  "ui.marketingPhotos.previous": "Ảnh trước",
+  "ui.marketingPhotos.next": "Ảnh tiếp theo",
+  "ui.marketingPhotos.count": "{{count}} ảnh",
+  "ui.marketingPhotos.show": "Xem ảnh: ",
+  "ui.marketingPhotos.position": "{{current}} / {{count}}"
 }
