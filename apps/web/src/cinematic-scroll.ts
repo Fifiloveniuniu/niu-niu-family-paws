@@ -11,7 +11,7 @@ const ease = (value: number) => value * value * (3 - 2 * value);
 const interpolate = (a: number[], b: number[], mix: number) =>
   a.map((value, index) => value + (b[index] - value) * mix);
 const scenePoses: Record<string, { color: number[]; flower: number[] }> = {
-  main: { color: brandRgb(tokens.colors.white), flower: [0.58, 0.12, 110, -15] },
+  main: { color: brandRgb(tokens.colors.white), flower: [0.52, 0.28, 84, -15] },
   experience: { color: brandRgb(tokens.colors.surface), flower: [1.16, 0.3, 100, 35] },
   services: { color: brandRgb(tokens.colors.white), flower: [1.18, 0.03, 90, 95] },
   about: { color: brandRgb(tokens.colors.white), flower: [1.2, 0.5, 120, 155] },
@@ -67,13 +67,20 @@ export function installCinematicStory(story: HTMLElement) {
   const flowerFor = (index: number) => {
     const pose = poses[index].flower;
     if (innerWidth > 760) return pose;
-    if (anchors[index] === 'main')
-      return [
-        24 / Math.max(1, stage.clientWidth - 38.5),
-        8 / Math.max(1, stage.clientHeight - 38.5),
-        pose[2],
-        pose[3],
-      ];
+    if (anchors[index] === 'main') {
+      const pet = panels[index].querySelector<HTMLElement>('.world-dog');
+      if (pet) {
+        const dog = pet.getBoundingClientRect();
+        const frame = stage.getBoundingClientRect();
+        const size = 38.5;
+        return [
+          (dog.left - frame.left - size * 0.8) / Math.max(1, stage.clientWidth - size),
+          (dog.top - frame.top - size * 0.8) / Math.max(1, stage.clientHeight - size),
+          pose[2],
+          pose[3],
+        ];
+      }
+    }
     if (anchors[index] === 'contact') {
       const slot = panels[index].querySelector<HTMLElement>('.contact-bloom');
       const size = 46;

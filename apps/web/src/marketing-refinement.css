@@ -1340,16 +1340,38 @@ body:has(.marketing-site) :is(.custom-select-options, .custom-date-options) {
 .marketing-site .home-story .hero-world .garden-leaves {
   opacity: 0.78;
 }
+.marketing-site .home-story .scroll-hero {
+  background: #fff;
+}
+.marketing-site .home-story .hero-dog-frame-0 {
+  opacity: clamp(0, calc((0.341 - var(--side-exit, 0)) * 1000), 1);
+}
+.marketing-site .home-story .hero-dog-frame-1 {
+  opacity: min(
+    clamp(0, calc((var(--side-exit, 0) - 0.34) * 1000), 1),
+    clamp(0, calc((0.681 - var(--side-exit, 0)) * 1000), 1)
+  );
+}
+.marketing-site .home-story .hero-dog-frame-2 {
+  opacity: clamp(0, calc((var(--side-exit, 0) - 0.68) * 1000), 1);
+}
+.marketing-site .home-story .hero-grooming-guest {
+  transform: translateY(calc(var(--side-exit, 0) * -2px));
+}
+.marketing-site .home-story[data-active-chapter='0'] .story-sun {
+  opacity: 0;
+}
 .marketing-site .home-story .hero-world .garden-leaf {
-  width: 86px;
-  bottom: 6%;
-  opacity: 0.55;
+  width: 64px;
+  bottom: 1%;
+  z-index: 0;
+  opacity: 0.8;
 }
 .marketing-site .home-story .hero-world .leaf-left {
-  left: 2%;
+  left: -10%;
 }
 .marketing-site .home-story .hero-world .leaf-right {
-  right: 1%;
+  right: -10%;
 }
 .marketing-site .home-story .hero-world .hero-flower {
   width: 66px;
@@ -1368,6 +1390,22 @@ body:has(.marketing-site) :is(.custom-select-options, .custom-date-options) {
 }
 .marketing-site .home-story .hero-world .world-spark {
   color: var(--marketing-primary);
+}
+@media (max-width: 760px) {
+  .marketing-site .home-story.cinematic-story[data-cinema-enabled] .hero-world {
+    width: min(78%, 280px);
+    margin-top: 0;
+  }
+  .marketing-site .home-story .hero-world .garden-leaf {
+    width: 42px;
+    bottom: 0;
+  }
+  .marketing-site .home-story .hero-world .leaf-left {
+    left: -17%;
+  }
+  .marketing-site .home-story .hero-world .leaf-right {
+    right: -17%;
+  }
 }
 .marketing-site .service-guide .section-heading,
 .marketing-site .service-guide-grid > article:nth-child(n) {

@@ -134,6 +134,50 @@ test('the homepage uses the brand artwork and keeps all chapters readable with r
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
 
+test('hero uses complete groomer poses while the table stays steady', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/home/?lang=en');
+  const poseState = await page.evaluate(() => {
+    const hero = document.querySelector<HTMLElement>('.scroll-hero')!;
+    const frames = [...document.querySelectorAll('.hero-dog-frame')];
+    return [0, 0.5, 1].map((progress) => {
+      hero.style.setProperty('--side-exit', String(progress));
+      return frames.map((frame) => getComputedStyle(frame).opacity);
+    });
+  });
+  expect(poseState).toEqual([
+    ['1', '0', '0'],
+    ['0', '1', '0'],
+    ['0', '0', '1'],
+  ]);
+  for (const part of [
+    '.hero-table-frame',
+    '.hero-table-top',
+    '.hero-table-arm',
+    '.hero-grooming-loop',
+  ])
+    await expect(page.locator(part)).toHaveCSS('transform', 'none');
+  await expect(page.locator('.hero-grooming-guest')).toHaveCSS(
+    'transform',
+    'matrix(1, 0, 0, 1, 0, -2)',
+  );
+  await expect(page.locator('.hero-grooming-guest image')).toHaveAttribute(
+    'href',
+    '/images/marketing/illustrations/heroGroomingKitten.webp',
+  );
+  const pawColors = await page
+    .locator('.hero-world .garden-leaf svg, .hero-world .hero-flower svg')
+    .evaluateAll((nodes) =>
+      nodes.map((node) => [
+        ...new Set([...node.querySelectorAll('[fill]')].map((part) => part.getAttribute('fill'))),
+      ]),
+    );
+  expect(pawColors).toHaveLength(3);
+  expect(pawColors.every((colors) => colors.length === 1)).toBe(true);
+  expect(new Set(pawColors.map(([color]) => color)).size).toBe(3);
+  await expect(page.locator('.hero-equipment-photo, .care-trail, .world-note')).toHaveCount(0);
+});
+
 test('public sign-in remains a focused dialog with a working close action', async ({ page }) => {
   await page.goto('/services/?lang=en');
   await page.locator('.sign-in-link').click();
