@@ -90,7 +90,6 @@ export default function PublicHolidayList({ config }: { config: PricingConfig | 
                   .filter((day) => day.startsWith(selected + '-'))
                   .map((day) => (
                     <li key={day}>
-                      <PricingServiceIcon kind="package" />
                       <div>
                         <strong>{name(day)}</strong>
                         <time dateTime={day}>{date(day)}</time>

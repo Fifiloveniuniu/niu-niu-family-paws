@@ -1,3 +1,7 @@
+## View holidays modal spacing and alignment — local, 2026-12-09
+
+The public Pricing page’s View holidays modal now lists holiday names and dates flush left within each card, removes the repeated calendar icon from rows, and leaves more space between cards. The single icon in the modal introduction remains. Verify desktop/phone localhost Chrome, production build and focused holiday dialog regression, then deliver in its own signed PR after the table highlight fix. Preserve the unrelated three deleted legacy WebPs.
+
 ## Estimate modal without table selection — local, 2026-12-09
 
 Owner requested that working in the public estimate modal no longer selects or highlights a pricing table item. Removed the rate-match callback, highlight styling and “Matches your estimate” label from the public table; modal calculations and itemized receipt remain unchanged. The existing requirement about matching table rows is superseded. Validate the production build and focused headless Chrome pricing regression, then deliver as a focused signed PR above the Jewish reference calendar. Preserve unrelated legacy WebP deletions.
