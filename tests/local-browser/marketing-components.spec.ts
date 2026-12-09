@@ -1537,7 +1537,7 @@ test('ZIP tax and holiday dialogs retain chronological boarding ranges and form 
         status: 'matched',
         percent: 9.375,
         jurisdiction: 'TEST REGION',
-        zip: body.zip,
+        zip: body.zip ?? '95112',
         approximate: !!body.zip,
         source: 'https://services.maps.cdtfa.ca.gov/',
       },
@@ -1558,6 +1558,12 @@ test('ZIP tax and holiday dialogs retain chronological boarding ranges and form 
     await dialog.getByLabel('Weight', { exact: true }).fill('8');
     await dialog.getByLabel('Arrival date', { exact: true }).fill('2029-12-30');
     await dialog.getByLabel('Pickup date', { exact: true }).fill('2030-01-03');
+    await expect(dialog.getByLabel('ZIP code', { exact: true })).toHaveValue('95112');
+    await expect(dialog.locator('.estimate-grand-total output')).toHaveText('$295.75');
+    await expect(dialog.locator('.estimate-grand-total')).not.toContainText(
+      'Tax pending confirmation',
+    );
+    await dialog.getByLabel('ZIP code', { exact: true }).fill('');
     await expect(dialog.locator('.estimate-grand-total')).toContainText('Tax pending confirmation');
     await dialog.getByLabel('ZIP code', { exact: true }).fill('95112');
     await expect(dialog.locator('.estimate-grand-total output')).toHaveText('$295.75');
