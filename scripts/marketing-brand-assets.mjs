@@ -29,6 +29,7 @@ const imageIds = [
   'threeCats',
   'goldenGreeting',
   'shihTzuGreeting',
+  'founderGroomer',
   'sleepySpaniel',
   'kittenYarn',
   'rabbitCare',

@@ -249,7 +249,7 @@ export function App({ initialPath = '/' }: { initialPath?: string } = {}) {
               <section data-scroll-scene id="about" className="about">
                 <MarketingPageHeading
                   kind="about"
-                  eyebrow={uiText('ui.marketingPhotos.founderLabel')}
+                  eyebrow={uiText('ui.marketingPages.thePersonBehindTheCare')}
                   title={t('approach')}
                   description={t('aboutBody')}
                 />
