@@ -1460,7 +1460,7 @@ body:has(.marketing-site) :is(.custom-select-options, .custom-date-options) {
   }
 }
 
-/* Family voices use a quiet editorial serif from the licensed brand font library. */
+/* Family voices use playful handwriting from the licensed brand font library. */
 .marketing-site.public-page .story-quotes {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 40px 64px;
@@ -1484,11 +1484,11 @@ body:has(.marketing-site) :is(.custom-select-options, .custom-date-options) {
 }
 .marketing-site.public-page .story-quotes blockquote {
   font-family: var(--marketing-font-quote);
-  font-size: clamp(22px, 2.1vw, 28px);
-  font-weight: 500;
-  font-style: italic;
-  line-height: 1.65;
-  letter-spacing: -0.015em;
+  font-size: clamp(26px, 2.3vw, 32px);
+  font-weight: 400;
+  font-style: normal;
+  line-height: 1.5;
+  letter-spacing: 0;
   color: var(--marketing-ink);
   max-width: 34ch;
   padding: 0;
