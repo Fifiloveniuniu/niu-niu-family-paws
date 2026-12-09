@@ -1887,5 +1887,7 @@
   "ui.errors.tangleTitle": "Có chút rắc rối ở phía chúng tôi.",
   "ui.errors.tangleBody": "Đã xảy ra lỗi khi tải trang này. Vui lòng thử lại hoặc về trang chủ.",
   "ui.errors.tryAgain": "Thử lại",
-  "ui.errors.contact": "Cần hỗ trợ? Liên hệ với chúng tôi"
+  "ui.errors.contact": "Cần hỗ trợ? Liên hệ với chúng tôi",
+  "ui.branding.stylepawparty": "Bữa tiệc dấu chân",
+  "ui.branding.pawPartyRule": "Bữa tiệc dấu chân kết hợp logo gốc, bốn minh họa cân đối và màu dịu dùng chung. Giữ hình và chữ trong vùng in an toàn, chừa khoảng trống quanh QR. Hai mặt luôn xuất cùng nhau."
 }

@@ -107,8 +107,9 @@ export default function BrandGuide({
         </section>
         <section hidden={topic !== 'card-layout'} className="brand-visual-panel brand-guide-wide">
           <h2>{text('composition')}</h2>
+          <p>{text('pawPartyRule')}</p>
           <div className="brand-layout-samples">
-            {['classic', 'artist', 'minimal'].map((id) => (
+            {['classic', 'artist', 'minimal', 'pawparty'].map((id) => (
               <figure key={id}>
                 {collection && (
                   <div

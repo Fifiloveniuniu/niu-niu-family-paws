@@ -142,3 +142,7 @@ Care principles and Numbers use three equal desktop columns, with a divider only
 ## Error pages — 2026-12-08
 
 404 and500 use the same public shell and typography, generous centered white space, oversized decorative Sand status numerals and dedicated transparent storybook artwork. The404 puppy follows a trail beside a map; the500 kitten untangles yarn. Status/copy remain real translated HTML. Home is the404 primary action;500 prioritizes Retry, with Home and Contact recovery paths. No guaranteed repair time, booking outcome or saved-data claim is made. Unknown public destinations retain HTTP404 through Firebase’s custom404.html. Static500 pages are previews and the React boundary is a client render-error fallback, not an override for Cloud Run API JSON errors or Firebase service outages.
+
+## Paw Party — 2026-12-08
+
+The 51st card extends the existing logo, licensed typography and shared palette with four original pet illustrations, familiar service symbols and soft accent colors. Card layout includes its live example and localized safe-area/QR guidance; Assets includes its original decorative vectors. Print cards may frame their picture strip while public marketing art remains unboxed. Existing card IDs, order and owner approvals stay intact.

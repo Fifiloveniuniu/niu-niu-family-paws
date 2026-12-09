@@ -167,7 +167,13 @@
     "손톱 잘리고 정리됨",
     "귀를 뽑아서 청소함"
   ],
-  "ui.publicPrices.includes.price4.jpg": ["욕조", "드라이", "탈피", "네일 트림", "귀 및 눈 청소"],
+  "ui.publicPrices.includes.price4.jpg": [
+    "욕조",
+    "드라이",
+    "탈피",
+    "네일 트림",
+    "귀 및 눈 청소"
+  ],
   "ui.pagination.pageSize": "페이지당 행 수",
   "ui.pagination.range": "페이지 {{page}} · {{first}}–{{last}} 표시됨",
   "ui.pagination.previous": "이전 페이지",
@@ -1881,5 +1887,7 @@
   "ui.errors.tangleTitle": "저희 쪽에서 조금 꼬였어요.",
   "ui.errors.tangleBody": "페이지를 불러오는 중 문제가 발생했어요. 다시 시도하거나 홈으로 돌아가 주세요.",
   "ui.errors.tryAgain": "다시 시도",
-  "ui.errors.contact": "도움이 필요하신가요? 문의해 주세요"
+  "ui.errors.contact": "도움이 필요하신가요? 문의해 주세요",
+  "ui.branding.stylepawparty": "발바닥 파티",
+  "ui.branding.pawPartyRule": "발바닥 파티는 기존 로고, 균형 잡힌 네 그림과 부드러운 공통 색상을 사용합니다. 그림과 글자를 안전한 인쇄 영역 안에 두고 QR 주변 여백을 유지하세요. 양면은 함께 내보냅니다."
 }

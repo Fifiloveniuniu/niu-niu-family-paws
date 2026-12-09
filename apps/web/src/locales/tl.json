@@ -1887,5 +1887,7 @@
   "ui.errors.tangleTitle": "May kaunting gusot sa amin.",
   "ui.errors.tangleBody": "Nagkaproblema sa pag-load ng pahinang ito. Subukan muli o bumalik sa home page.",
   "ui.errors.tryAgain": "Subukan muli",
-  "ui.errors.contact": "Kailangan ng tulong? Makipag-ugnayan"
+  "ui.errors.contact": "Kailangan ng tulong? Makipag-ugnayan",
+  "ui.branding.stylepawparty": "Paw Party",
+  "ui.branding.pawPartyRule": "Pinagsasama ng Paw Party ang orihinal na logo, apat na balanseng larawan at banayad na kulay. Panatilihin ang art at teksto sa ligtas na lugar at may puwang sa paligid ng QR. Magkasamang ine-export ang dalawang panig."
 }

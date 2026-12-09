@@ -1887,5 +1887,7 @@
   "ui.errors.tangleTitle": "Un pequeño enredo de nuestro lado.",
   "ui.errors.tangleBody": "Algo salió mal al cargar esta página. Inténtalo de nuevo o vuelve al inicio.",
   "ui.errors.tryAgain": "Intentar de nuevo",
-  "ui.errors.contact": "¿Necesitas ayuda? Contáctanos"
+  "ui.errors.contact": "¿Necesitas ayuda? Contáctanos",
+  "ui.branding.stylepawparty": "Fiesta de patitas",
+  "ui.branding.pawPartyRule": "Fiesta de patitas combina el logo original, cuatro ilustraciones equilibradas y colores suaves compartidos. Mantén las imágenes y el texto en el área segura y deja espacio alrededor del QR. Ambas caras se exportan juntas."
 }

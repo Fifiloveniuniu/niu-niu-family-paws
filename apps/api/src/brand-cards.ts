@@ -128,7 +128,7 @@ const approvalIds = spec.components.schemas.BrandCardApprovalsWrite.properties.a
 export function validateCardApprovals(input: ApprovalWrite) {
   if (
     !Array.isArray(input.approved) ||
-    input.approved.length > 50 ||
+    input.approved.length > approvalIds.length ||
     new Set(input.approved).size !== input.approved.length ||
     input.approved.some((id) => !approvalIds.includes(id))
   )

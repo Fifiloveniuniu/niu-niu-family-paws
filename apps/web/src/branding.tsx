@@ -6,7 +6,7 @@ import { currentRoute, updateQuery } from './routing';
 import {
   renderBusinessCard,
   cardStyles,
-  cardArtworkAsset,
+  cardArtworkAssets,
 } from '../../../packages/brand/render-card.mjs';
 import SegmentedTabs from './segmented-tabs';
 import CustomSelect from './custom-select';
@@ -191,12 +191,17 @@ export default function Branding() {
     setDownloadError(undefined);
     try {
       const { downloadCardPair } = await import('./card-downloads');
-      const assetName = cardArtworkAsset(id);
-      const illustrationPath =
-        assetName && (business.marketingArtwork as Record<string, string>)[assetName];
-      const illustrations = illustrationPath
-        ? { [assetName!]: await dataUrl(illustrationPath, new AbortController().signal) }
-        : {};
+      const illustrations = Object.fromEntries(
+        await Promise.all(
+          cardArtworkAssets(id).map(async (name) => [
+            name,
+            await dataUrl(
+              (business.marketingArtwork as Record<string, string>)[name],
+              new AbortController().signal,
+            ),
+          ]),
+        ),
+      );
       const files = renderBusinessCard(business, { ...sourceAssets, illustrations }, language, id);
       await downloadCardPair(files, language, businessName(language) + '-' + designName, format, {
         index: cardStyles.indexOf(id),
@@ -219,12 +224,12 @@ export default function Branding() {
       const images: Record<string, string> = {};
       async function* entries() {
         for (const id of cardStyles) {
-          const asset = cardArtworkAsset(id);
-          if (asset && !images[asset])
-            images[asset] = await dataUrl(
-              (business.marketingArtwork as Record<string, string>)[asset],
-              new AbortController().signal,
-            );
+          for (const asset of cardArtworkAssets(id))
+            if (!images[asset])
+              images[asset] = await dataUrl(
+                (business.marketingArtwork as Record<string, string>)[asset],
+                new AbortController().signal,
+              );
           yield {
             name: collectionText('style' + id),
             files: renderBusinessCard(
