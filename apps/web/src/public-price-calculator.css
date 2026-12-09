@@ -21,16 +21,19 @@
   width: 160px;
   height: 120px;
 }
+.marketing-site .estimate-entry .shared-button .pricing-service-icon {
+  fill: var(--marketing-white);
+}
 .marketing-site .estimate-entry-total output {
   color: var(--marketing-primary);
   font-weight: 600;
 }
 .public-estimate-dialog.app-dialog {
   box-sizing: border-box;
-  width: min(1040px, calc(100vw - 32px));
-  max-width: 1040px;
-  max-height: calc(100dvh - 32px);
-  height: min(820px, calc(100dvh - 32px));
+  width: calc(100vw - 48px);
+  max-width: none;
+  max-height: calc(100dvh - 48px);
+  height: calc(100dvh - 48px);
   overflow: hidden;
   padding: 0;
   border: 1px solid var(--marketing-border);
@@ -428,10 +431,6 @@
   .public-estimate-dialog .estimate-live-receipt {
     padding: 20px 16px;
   }
-}
-.public-estimate-dialog.app-dialog {
-  width: min(1080px, calc(100vw - 48px));
-  max-width: 1080px;
 }
 .public-estimate-dialog .price-calculator-fields {
   grid-template-columns: minmax(0, 1fr);

@@ -893,6 +893,8 @@ export function PricingServiceIcon({ kind }: { kind: string }) {
           <path d="m1 8 11-6 11 6-11 6Zm4 5 7 4 7-4v6q-7 5-14 0Z" />
           <rect x="21" y="9" width="2" height="10" rx="1" />
         </>
+      ) : kind === 'build' ? (
+        <path d="M21.2 18.4 13.4 10.6a6 6 0 0 0-7.8-7.8l3.8 3.8-2.8 2.8-3.8-3.8a6 6 0 0 0 7.8 7.8l7.8 7.8a2 2 0 0 0 2.8-2.8Z" />
       ) : kind === 'table-service' ? (
         <path d={paw} />
       ) : kind === 'table-price' ? (
