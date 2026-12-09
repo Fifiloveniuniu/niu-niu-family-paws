@@ -111,7 +111,7 @@ export default function SiteAccountLink({ app = false }: { app?: boolean }) {
             className="marketing-sign-in"
           >
             <span className="sign-in-flower" aria-hidden="true">
-              ✿
+              🐾
             </span>
             <p>{uiText('ui.siteAccountLink.yourLittleWorldOfCareAllInOnePlace')}</p>
             <Button
