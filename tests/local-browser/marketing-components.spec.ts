@@ -839,6 +839,12 @@ test('pricing row artwork stays visible before its labels on desktop and phones'
     await expect(page.locator('#dog-bath [data-coat-cue="double"]').first()).toBeVisible();
     await expect(page.locator('#dog-grooming [data-coat-cue="doodle"]').first()).toBeVisible();
     await expect(page.locator('#dog-grooming [data-coat-cue="curly"]').first()).toBeVisible();
+    const dogShapes = await page
+      .locator('#dog-bath .price-category-artwork, #dog-grooming .price-category-artwork')
+      .evaluateAll((nodes) =>
+        nodes.map((node) => node.innerHTML.replace(/scale\([^)]*\)/g, 'scale(SIZE)')),
+      );
+    expect(new Set(dogShapes).size).toBe(1);
     const addOns = page.locator('.price-addon-label');
     expect(await addOns.count()).toBeGreaterThan(0);
     await expect(addOns.locator('.price-addon-artwork')).toHaveCount(await addOns.count());

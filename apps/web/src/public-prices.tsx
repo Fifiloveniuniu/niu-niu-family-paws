@@ -271,23 +271,14 @@ export default function PublicPrices() {
                             ['dog', 'cat'].includes(rate.species) ? (
                             <div className="price-category-cell">
                               <span className="price-row-icons">
-                                {rate.kind === 'addon' && cues.length ? (
-                                  <span
-                                    className="price-category-primary-cue"
-                                    title={uiText('ui.coatCue.' + cues[0])}
-                                  >
-                                    <CoatCueArtwork kind={cues[0]} />
-                                  </span>
-                                ) : (
-                                  <PriceCategoryArtwork
-                                    species={rate.species === 'cat' ? 'cat' : 'dog'}
-                                    size={size}
-                                    coat={coat}
-                                    deep={/deep/.test(sourceLabel)}
-                                    prominent
-                                  />
-                                )}
-                                {cues.slice(rate.kind === 'addon' ? 1 : 0).map((cue) => (
+                                <PriceCategoryArtwork
+                                  species={rate.species === 'cat' ? 'cat' : 'dog'}
+                                  size={size}
+                                  coat={rate.species === 'cat' ? coat : undefined}
+                                  deep={rate.species === 'cat' && /deep/.test(sourceLabel)}
+                                  prominent
+                                />
+                                {cues.map((cue) => (
                                   <span
                                     className="price-row-cue"
                                     key={cue}

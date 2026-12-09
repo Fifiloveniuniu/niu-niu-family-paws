@@ -195,14 +195,6 @@
   width: 70px;
   height: 54px;
 }
-.marketing-site.public-page .pricing-page .price-category-primary-cue {
-  width: 70px;
-  min-width: 70px;
-}
-.marketing-site.public-page .pricing-page .price-category-primary-cue .coat-cue-artwork {
-  width: 44px;
-  height: 36px;
-}
 .marketing-site.public-page .pricing-page .price-row-cue .coat-cue-artwork {
   width: 34px;
   height: 28px;
@@ -310,14 +302,6 @@
   .marketing-site.public-page .pricing-page .price-category-artwork {
     width: 52px;
     height: 42px;
-  }
-  .marketing-site.public-page .pricing-page .price-category-primary-cue {
-    width: 52px;
-    min-width: 52px;
-  }
-  .marketing-site.public-page .pricing-page .price-category-primary-cue .coat-cue-artwork {
-    width: 36px;
-    height: 30px;
   }
   .marketing-site.public-page .pricing-page .price-row-cue .coat-cue-artwork {
     width: 26px;
