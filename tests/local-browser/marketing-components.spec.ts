@@ -256,8 +256,8 @@ test('live estimate preserves exact band boundaries, units, holiday totals and r
   await calculator.getByLabel('Pickup date', { exact: true }).fill('2026-12-26');
   await expect(calculator.locator('.estimate-line-total')).toHaveText('$166.40');
   const initialReads = reads; // React development StrictMode can replay the initial read.
-  await expect(page.locator('tr[data-estimate-match]')).toHaveCount(1);
-  await expect(page.locator('tr[data-estimate-match]')).toContainText('Matches your estimate');
+  await expect(page.locator('.public-source-prices')).not.toContainText('Matches your estimate');
+  await expect(page.locator('tr[data-estimate-match]')).toHaveCount(0);
   await expect(calculator.locator('.estimate-holiday-items')).toContainText('20%');
   await expect(
     calculator.locator('.estimate-holiday-items [data-stay-kind=holiday]'),

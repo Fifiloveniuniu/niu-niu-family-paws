@@ -116,7 +116,6 @@ Owner request: replace the house address icon with + for Add room, make Balances
 
 Use named presets matching familiar apps' colors and component styling: Google (default), Apple, Microsoft Light and Microsoft Dark. Curate away extra editor/terminal options and replace the invented palette collection and separate Soft/Clean switch. Apply each theme consistently to every app component family, including typography, surfaces, borders, geometry, focus, hover/selected/disabled/validation states, calendars, forms, dropdowns, tables, dialogs and feedback. Text and content must remain very readable; verify contrast and wrapping on mobile/desktop and both languages. Keep the shared house/room hierarchy, modal scrolling and existing business workflows. Marketing keeps its original colors and has no theme control. This clarification supersedes earlier palette/style suggestions below.
 
-
 ## Crafted theme direction — implemented locally
 
 Refine every app palette and style as a complete visual composition, drawing on strong product design and editor/terminal theme references (VS Code, Sublime Text, JetBrains and terminal themes). Coordinate neutral surfaces, contrast, interaction accents, parent/child hierarchy, borders and depth. Provide palette previews that demonstrate actual component relationships. Soft/Clean must differ in elevation and borders as well as corners. Keep the existing warm default, white work areas, bilingual usability and independent status colors. Marketing retains its previous colors and no theme control.
@@ -126,7 +125,6 @@ Refine every app palette and style as a complete visual composition, drawing on 
 Appearance controls and preferences apply only to `/app/` routes. Public marketing navigation has no theme button and retains the original forest/porcelain colors and shapes. Route changes remove app appearance attributes on public pages and restore the saved choice when returning to the app; storage events never recolor public pages.
 
 Provide bilingual browser-local Appearance controls for changing colors and component styles. Warm/Soft remains the default; offer Warm, Blue, Forest and Iris colors with Soft/Clean corners, immediate preview, persistence across pages/reloads, tab synchronization and reset. Explain when unavailable browser storage makes changes session-only. Preserve accessible status colors and visually distinct house/room identities in every preset. This is a personal browser preference, not an account or organization branding setting.
-
 
 ## Latest owner design direction — clean, clear Material Design
 
@@ -142,20 +140,17 @@ Use **Material Design** as the shared UI standard across the app and marketing s
 
 Documentation only; implementation and visual/browser validation remain future work. No code, commits, pushes or deployment.
 
-
 ## Latest owner requirement — roles on My profile
 
 My profile must show the signed-in user’s assigned role or roles (Admin, Employee, Customer), using clear localized labels in English and Simplified Chinese. Show all applicable roles for a multi-role identity, based on trusted backend authorization data rather than a user-editable profile field. Viewing a role must not allow self-promotion. During impersonation, distinguish the actual signed-in user’s roles from the customer context so the profile does not misrepresent identity or authority.
 
 Documentation only; no application/test implementation, commits, pushes or deployment.
 
-
 ## Latest owner navigation clarification — remove Settings button
 
 Remove the **Settings button from the app navigation bar**. Admin primary tabs are Calendar / Balances / Customers / Pricing; customer-context tabs remain Calendar / Balances / Pets. This supersedes earlier instructions to show Settings in navigation. Keep existing required management workflows reachable through their relevant feature pages; removing this button does not remove those requirements. My profile remains a secondary account action.
 
 Documentation only; no application code, commits, pushes or deployment.
-
 
 ## Latest owner requirements — balance pagination and admin Pricing tab
 
@@ -165,7 +160,6 @@ Documentation only; no application code, commits, pushes or deployment.
 - Price changes must not silently rewrite purchased packages, confirmed bookings, payment allocations or historical statements. Recheck current quotes before new booking/purchase confirmation. Effective-date and treatment of existing unconfirmed quotes remain to be specified.
 
 Documentation only; no application/test code, commits, pushes or deployment.
-
 
 ## Latest owner requirement — pagination
 
@@ -177,7 +171,6 @@ Documentation only; no application/test code, commits, pushes or deployment.
 
 Documentation only; no code, commits, pushes or deployment.
 
-
 ## Latest owner confirmation — balance plus card payment
 
 - A customer can pay for a boarding booking using their available **boarding-day balance**, then pay the uncovered portion by **card** when that balance is insufficient. This is supported mixed payment, not a requirement to buy another package. Direct all-card booking remains supported.
@@ -187,7 +180,6 @@ Documentation only; no code, commits, pushes or deployment.
 - Exact allocation of available days across differently priced dates, fractional-day shortfalls, mixed-payment cancellation/refund allocation and provider/payment timing still need approved rules. Do not assume which dates a day balance covers or silently convert one day to a fixed dollar value.
 
 Documentation only; no code, commits, pushes or deployment.
-
 
 ## Latest owner clarification — fixed-price boarding-day packages
 
@@ -199,7 +191,6 @@ Documentation only; no code, commits, pushes or deployment.
 
 Documentation only; no code, commits, pushes or deployment.
 
-
 ## Latest owner confirmation — direct charges and discounted boarding days
 
 - Grooming charges the customer directly in USD; do not spend boarding-day balances on grooming.
@@ -209,7 +200,6 @@ Documentation only; no code, commits, pushes or deployment.
 - Payment provider/timing and failure/refund rules for direct payments, day purchases and holiday card fees still require decisions. Mixed day-plus-card payment for insufficient days is confirmed; direct-paid cancellation refund destination and mixed-payment refund allocation remain unspecified.
 
 Documentation only; no application/test implementation, commits, pushes or deployment.
-
 
 ## Latest owner confirmations — holiday card fees and employee permissions
 
@@ -221,7 +211,6 @@ Documentation only; no application/test implementation, commits, pushes or deplo
 
 These are documentation requirements, not implemented or tested functionality. No code, commits, pushes or deployment.
 
-
 ## Latest owner decisions — 2026-11-18 (takes precedence)
 
 - Employees are assigned to houses. Scope employee calendar/operational access and actual drop-off/pickup to assigned houses, with backend enforcement. House assignments do not grant administrator financial permissions. Assignment management and correction/weight-verification permissions remain unspecified.
@@ -231,7 +220,6 @@ These are documentation requirements, not implemented or tested functionality. N
 - Boarding-day expiry is still unconfirmed. Balance is boarding days, while prices/payments/payouts are USD.
 
 Documentation only; no application/test implementation, commits, pushes or deployment. See [consolidated requirements](booking-and-billing-requirements.md).
-
 
 Canonical requirements, consolidated from owner instructions through 2026-11-16. Later explicit owner decisions supersede earlier proposals in historical handoff entries. “Confirmed” describes requested behavior, not implementation status. Do not invent unresolved business rules or treat example numbers as real rates/capacities.
 
@@ -299,7 +287,6 @@ Owner explicitly confirmed **boarding days** after rejecting USD and generic cre
 ## Latest financial decisions — 2026-11-18 (override earlier unresolved notes)
 
 Full consolidated specification and all supplied poster tables: [booking-and-billing-requirements.md](booking-and-billing-requirements.md). Latest owner instruction is documentation only; do not code.
-
 
 - **Updated:** pricing is USD; customer/pet balance is boarding days. Earlier USD-wallet wording is superseded. Preserve day records and represent monetary quotes/payouts separately.
 - Deduct the calculated boarding-day charge atomically **when the booking is confirmed**, alongside its itemized USD quote. Explicit administrator overrides take precedence over ordinary configured rules and must be audited.
@@ -384,6 +371,7 @@ Proposed cutoff interpretation, awaiting confirmation: at least 14 days before s
 ## 12. UX requirements
 
 Latest approved clean design (2026-11-16; supersedes earlier navigation proposals):
+
 - Four destinations: Calendar, Customers, Balances, Settings. Compact sidebar on desktop, bottom navigation on phones; account menu and language selector in the header.
 - Calendar is the visual standard for the entire app. Keep the marketing design distinct, while sharing branding, sign-in and language preference.
 - Calendar has a compact filter section and one primary scheduling action. Remove its global Boarding balances button; preserve pet-specific shortcuts. Stay details use a side panel on desktop, with accessible mobile/keyboard behavior.
@@ -392,7 +380,6 @@ Latest approved clean design (2026-11-16; supersedes earlier navigation proposal
 - Settings groups locations, timezones, policy and account preferences. My profile belongs to the account menu; My pets belongs to Customers. Saved house-local timezones remain authoritative; preview timezone preferences must not alter financial or booking rules.
 - Contextual links preserve canonical customer/pet selection. Current fictional planning records may link only through the explicit isolated-demo fixture mapping; never infer identity from editable names or claim real financial integration.
 - Public cancellation policy belongs on the marketing site with contextual app links. Publish known approved terms with unresolved details explicit; never publish an administrator's temporary policy draft as approved policy.
-
 
 - Keep common tasks intuitive, with plain English/Chinese, clear primary actions, sensible non-business defaults and contextual details.
 - Use focused dialogs for edits and linking; recognizable secondary icons need tooltips and accessible names.
@@ -412,23 +399,22 @@ Latest approved clean design (2026-11-16; supersedes earlier navigation proposal
 
 ## Decisions still required before dependent workflows
 
-| Area | Open decisions |
-| --- | --- |
-| Calendar/day usage | Services and units; how daytime, overnight and partial stays consume days; business timezone facts and date/time boundaries; transport versus on-site handoff |
-| Booking lifecycle | Approval versus automatic confirmation; request holds/expiry; when days and room capacity are reserved, consumed or released; waitlisting/alternatives if desired |
-| Payment | Online provider versus externally collected/admin-confirmed payment; currency, provider access/billing and payment/refund confirmation |
-| Packages | Sharing across pets/services/houses; allocation between packages; fractional days; exact three-calendar-month expiry; future-booking activation when first visit changes/cancels; actual versus planned date differences |
-| Weight/pricing | Actual weight bands/prices and units; who enters/measures weight; employee verification authority; use of unverified weight; changes in weight band and price adjustments |
-| Capacity groups | Category definitions, group values and weight boundaries; precedence/overlap/gaps between groups; group selection versus automatic matching; override effective dates; which weight verification state applies |
-| Room scheduling | Back-to-back boundary handling, cleaning/turnover buffers, permitted room moves, closures and changes affecting existing confirmed stays; how early arrival/late pickup affects conflicts |
-| Holidays | Actual dates/rates, house/service scope, money versus extra-day charging, overlaps and multi-rate stays |
-| Refunds | Confirm 14-/7-day boundary interpretation; exact hours versus calendar days; refund money versus days; under-seven-day/no-show policy; rounding; returned-day expiry; holiday/extension refunds |
-| Actual handoffs | Correction permissions; early/late fees or extra-day use; review of unexpected occupancy |
-| Rule changes | Effective dates, purchased/confirmed terms, retroactive application and conflict resolution |
-| Missing photos | Labelled species samples versus actual owner photos for real pets; whether photo becomes mandatory for new real pets |
+| Area               | Open decisions                                                                                                                                                                                                           |
+| ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Calendar/day usage | Services and units; how daytime, overnight and partial stays consume days; business timezone facts and date/time boundaries; transport versus on-site handoff                                                            |
+| Booking lifecycle  | Approval versus automatic confirmation; request holds/expiry; when days and room capacity are reserved, consumed or released; waitlisting/alternatives if desired                                                        |
+| Payment            | Online provider versus externally collected/admin-confirmed payment; currency, provider access/billing and payment/refund confirmation                                                                                   |
+| Packages           | Sharing across pets/services/houses; allocation between packages; fractional days; exact three-calendar-month expiry; future-booking activation when first visit changes/cancels; actual versus planned date differences |
+| Weight/pricing     | Actual weight bands/prices and units; who enters/measures weight; employee verification authority; use of unverified weight; changes in weight band and price adjustments                                                |
+| Capacity groups    | Category definitions, group values and weight boundaries; precedence/overlap/gaps between groups; group selection versus automatic matching; override effective dates; which weight verification state applies           |
+| Room scheduling    | Back-to-back boundary handling, cleaning/turnover buffers, permitted room moves, closures and changes affecting existing confirmed stays; how early arrival/late pickup affects conflicts                                |
+| Holidays           | Actual dates/rates, house/service scope, money versus extra-day charging, overlaps and multi-rate stays                                                                                                                  |
+| Refunds            | Confirm 14-/7-day boundary interpretation; exact hours versus calendar days; refund money versus days; under-seven-day/no-show policy; rounding; returned-day expiry; holiday/extension refunds                          |
+| Actual handoffs    | Correction permissions; early/late fees or extra-day use; review of unexpected occupancy                                                                                                                                 |
+| Rule changes       | Effective dates, purchased/confirmed terms, retroactive application and conflict resolution                                                                                                                              |
+| Missing photos     | Labelled species samples versus actual owner photos for real pets; whether photo becomes mandatory for new real pets                                                                                                     |
 
 Unknown values must stay unconfigured or explicitly pending, not be silently replaced by illustrative numbers. Calendar/balance development can proceed on independent UI and record foundations, but financially consequential booking, deduction and refund behavior must wait for the relevant approved rules.
-
 
 ## Public marketing direction — 2026-11-16
 
@@ -436,36 +422,29 @@ Latest owner direction supersedes earlier entrance-only animation: use scroll-li
 
 Home introduces the brand/experience and links to distinct detailed Services, About and FAQ content; do not repeat their sections/paragraphs on Home. Keep home navigation anchors working. Customer testimonials and real customer experiences require approved source wording and attribution; never invent them. None have been supplied in this session, so testimonial publication remains pending.
 
-
 ## Cinematic story clarification — 2026-11-16
 
 Owner cited Make Your Money Matter and the earlier Apple Mac Pro product site, then explicitly selected **Long cinematic scroll story** when distinguishing it from an endless looping page. Home should progress through connected full-screen chapters with reversible scroll-driven artwork and restrained copy. Do not repeat the page indefinitely or clone its content. Preserve distinct detailed pages, direct section URLs, native scrolling, bilingual layouts and reduced-motion/static access.
-
 
 ## Persistent public navigation — 2026-11-16
 
 Keep the compact marketing navbar visible throughout the public site. Cinematic scenes fill the available screen below it, with short-screen/static access preserved. Explicit navigation jumps immediately without replaying intervening chapters; Home restores document top. Allow fuller scroll-linked artwork motion while keeping copy readable, reversible animation and the current palette (owner reverted the proposed color change).
 
-
 ## Animated marketing navigation clarification — 2026-11-16
 
 Latest direction replaces instant-only clicks: navbar and right-side chapter/next controls animate briefly to their destination, without a long replay of intervening chapters. Navbar indicates the actually visible section during manual scroll too. Keep the header visible; avoid red backgrounds (services now uses neutral cream). Reduced motion uses direct jumps. Retain accelerating reversible scroll-linked artwork.
-
 
 ## Integrated continuous artwork — 2026-11-16
 
 Treat the marketing chapters as one continuous illustrated piece. Allow shapes inside SVGs/icons to change with scroll, with shared artwork that carries through scene boundaries. Retain readability, full-screen composition below the visible navbar, brief animated navigation, active-section indication, neutral service background, exact reversible motion and static/reduced-motion access.
 
-
 ## Natural movement and shape resizing — 2026-11-16
 
 Latest owner direction supersedes opacity-based scene changes: use movement into/out of the viewport, including offscreen side exits where appropriate. Calm the shared sun/flower so they do not bounce between sides. Include scroll-linked shape resizing, keeping everything smooth, natural and reversible. Preserve animated navbar/chapter navigation, active-section indication, sticky header, neutral backgrounds, readable text and reduced-motion/static access.
 
-
 ## Purposeful scale and sun movement — 2026-11-16
 
 Owner clarification: shapes resize when needed by the composition; the sun should move. Use one continuous, gentle sun journey rather than repeated chapter zigzags. Avoid automatic ornament growth for its own sake; adapt their size for screen fit while retaining useful perspective/exit resizing and movement-only scene changes.
-
 
 ## Marketing page navigation clarification — 2026-11-17
 
@@ -491,6 +470,6 @@ Owner now authorizes implementation and local signed commits on a feature branch
 
 Owner requests a coherent redesign across the entire marketing site: colors, white-first backgrounds, spacing, messaging, content order, navigation and interactions. Preserve the existing illustration/icon character and the homepage's cinematic scroll sequence, decorative scenery and chapter controls. Apple.com and Google Store connected-home inform clarity and approachable composition. All actual website styles belong to the unified Design system; Assets contains the corresponding original compositions. Open new visual previews in macOS Preview automatically.
 
-The public pet-info calculator must highlight its matching published pricing-table row. A valid estimate should lead into Google sign-in and continue into booking with the customer's selections retained. Verify availability and reserve capacity before permitting submission. **Latest confirmed lifecycle:** signed-in customer submission confirms automatically; do not require owner approval. This must cover boarding and grooming/other services, accounting for limited physical resources and staff.
+The public estimate modal must not select or highlight rows in the published pricing table. A valid estimate should lead into Google sign-in and continue into booking with the customer's selections retained. Verify availability and reserve capacity before permitting submission. **Latest confirmed lifecycle:** signed-in customer submission confirms automatically; do not require owner approval. This must cover boarding and grooming/other services, accounting for limited physical resources and staff.
 
 Demand indicators must count real, distinct active booking attempts for overlapping periods; do not fabricate popularity or reset countdowns for urgency. A countdown must correspond to an actual server-issued expiring reservation, with a server-side availability recheck and atomic confirmation. Staff-service duration, schedules and capacity must be configured rather than inferred from price labels. Remaining decisions asked in chat: temporary-hold duration (5/10/15 minutes) and whether the earlier prepaid boarding-day requirement still applies or customers may book before payment. Do not implement dependent confirmation/payment behavior by guessing these answers.

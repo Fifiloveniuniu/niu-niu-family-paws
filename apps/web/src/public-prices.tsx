@@ -23,7 +23,6 @@ export default function PublicPrices() {
   const { i18n } = useTranslation();
   const [rates, setRates] = React.useState<PriceRate[]>(supplied as PriceRate[]);
   const [config, setConfig] = React.useState<PricingConfig | null>(null);
-  const [matchedRateIds, setMatchedRateIds] = React.useState<string[]>([]);
   const [fee, setFee] = React.useState(20);
   const [status, setStatus] = React.useState<'loading' | 'ready' | 'error'>('loading');
   const [revision, retry] = React.useReducer((value) => value + 1, 0);
@@ -82,12 +81,7 @@ export default function PublicPrices() {
           : rate.source === key && rate.kind !== 'boarding' && rate.kind !== 'package';
   return (
     <div className="public-source-prices">
-      <PublicPriceCalculator
-        config={config}
-        loading={status === 'loading'}
-        onRateChange={setMatchedRateIds}
-        onRetryRates={retry}
-      />
+      <PublicPriceCalculator config={config} loading={status === 'loading'} onRetryRates={retry} />
       {status === 'loading' && <p role="status">{t('checking')}</p>}
       {status === 'error' && (
         <p role="alert">
@@ -206,10 +200,7 @@ export default function PublicPrices() {
                             ? 'short'
                             : undefined;
                     return (
-                      <tr
-                        key={rate.id}
-                        data-estimate-match={matchedRateIds.includes(rate.id) || undefined}
-                      >
+                      <tr key={rate.id}>
                         <td>
                           {rate.kind === 'boarding' &&
                           rate.minWeightLb !== null &&
@@ -268,11 +259,6 @@ export default function PublicPrices() {
                             </div>
                           ) : (
                             priceName(rate, i18n.language)
-                          )}
-                          {matchedRateIds.includes(rate.id) && (
-                            <small className="price-estimate-match">
-                              {uiText('ui.publicCalculator.match')}
-                            </small>
                           )}
                           {rate.kind === 'addon' && (
                             <small className="price-addon-label">{t('addon')}</small>

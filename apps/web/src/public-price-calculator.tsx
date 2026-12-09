@@ -37,12 +37,10 @@ import {
 export default function PublicPriceCalculator({
   config,
   loading,
-  onRateChange,
   onRetryRates,
 }: {
   config: PricingConfig | null;
   loading: boolean;
-  onRateChange: (ids: string[]) => void;
   onRetryRates: () => void;
 }) {
   const { i18n } = useTranslation();
@@ -65,11 +63,6 @@ export default function PublicPriceCalculator({
     { ...draft, services: [...(existing?.services ?? []), ...draft.services] },
   ]);
   const draftLine = draftVisit.lines.find((line) => line.serviceId === draft.services[0].id)!;
-  const rateIds = [...new Set([...visit.rateIds, ...draftLine.rateIds])];
-  const rateKey = rateIds.join('|');
-  useEffect(() => {
-    onRateChange(rateIds);
-  }, [rateKey, onRateChange]);
   const money = (cents: number) =>
     new Intl.NumberFormat(localeFor(i18n.language), {
       style: 'currency',
