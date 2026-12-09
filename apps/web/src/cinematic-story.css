@@ -68,6 +68,7 @@
 }
 .home-story.cinematic-story[data-cinema-enabled] .hero-world {
   max-width: 520px;
+  opacity: calc(1 - var(--hero-departure, 0));
 }
 .home-story.cinematic-story[data-cinema-enabled] .scene-caption {
   display: none;
@@ -318,11 +319,7 @@
   transform: translateY(calc(var(--scroll) * -18px));
 }
 .home-story.cinematic-story[data-cinema-enabled] [data-scroll-object='hero-pet'] {
-  transform: translate(
-      calc(var(--hero-departure, 0) * 34px),
-      calc(var(--hero-hold-offset, 0px) - var(--hero-departure, 0) * 85px)
-    )
-    scale(calc(1 + var(--hero-departure, 0) * 0.08));
+  transform: none;
 }
 .home-story.cinematic-story[data-cinema-enabled] [data-scroll-object='bloom'] {
   transform: rotate(calc(var(--scroll) * 25deg)) scale(calc(0.94 + var(--scroll) * 0.08));
@@ -347,8 +344,7 @@
     margin-top: 16px;
   }
   .home-story.cinematic-story[data-cinema-enabled] [data-scroll-object='hero-pet'] {
-    transform: translateY(calc(var(--hero-hold-offset, 0px) - var(--hero-departure, 0) * 50px))
-      scale(calc(1 + var(--hero-departure, 0) * 0.05));
+    transform: none;
   }
   .home-story.cinematic-story[data-cinema-enabled] .experience-portraits {
     margin: 12px auto;
@@ -483,10 +479,9 @@
   border-radius: calc(50% - var(--scroll) * 12%) calc(50% - var(--scroll) * 4%) 42% 42%;
 }
 
-/* Perspective and shape changes accompany the travel, without pulsing or fades. */
+/* Hold the completed grooming scene in place while it fades into the next chapter. */
 .home-story.cinematic-story[data-cinema-enabled] .hero-world {
-  transform-origin: center bottom;
-  transform: scale(calc(1 - var(--scroll) * 0.12));
+  transform: translateY(var(--hero-hold-offset, 0px));
 }
 .home-story.cinematic-story[data-cinema-enabled] .garden-arch {
   transform-origin: center bottom;
