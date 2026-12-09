@@ -98,7 +98,8 @@
     "inlineRadius": 4,
     "feedbackRadius": 12,
     "serviceIconStroke": 1.5,
-    "borderless": 0
+    "borderless": 0,
+    "illustrationStrokeWidth": 2
   },
   "spacing": {
     "detail": 4,

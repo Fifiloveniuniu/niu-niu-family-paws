@@ -15,7 +15,7 @@ export function businessContacts(language: string) {
         language,
       ),
       value,
-      href: kind === 'email' ? `mailto:${value}` : kind === 'phone' ? `tel:${value}` : undefined,
+      href: kind === 'email' ? `mailto:${value}` : kind === 'phone' ? `sms:${value}` : undefined,
     }))
     .filter(({ value }) => value.trim());
 }

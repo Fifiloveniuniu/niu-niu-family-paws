@@ -509,3 +509,127 @@
   font-variant-numeric: tabular-nums;
   color: var(--marketing-primary);
 }
+
+.public-estimate-dialog .estimate-add-confirmation {
+  color: var(--marketing-primary);
+  font-weight: 600;
+}
+.public-estimate-dialog .estimate-rate-recovery {
+  display: grid;
+  justify-items: start;
+  gap: 12px;
+}
+
+.public-estimate-dialog .estimate-field-message {
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--marketing-terracotta);
+}
+.public-estimate-dialog [aria-invalid='true'] {
+  border-color: var(--marketing-terracotta);
+}
+.public-estimate-dialog .estimate-pending-total {
+  font-size: 18px;
+  line-height: 1.4;
+}
+.public-estimate-dialog .estimate-tax-breakdown > div,
+.public-estimate-dialog .estimate-holiday-items dl > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  padding-block: 6px;
+}
+.public-estimate-dialog .estimate-tax-breakdown dd,
+.public-estimate-dialog .estimate-holiday-items dd {
+  margin: 0;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.public-estimate-dialog .estimate-holiday-items {
+  list-style: none;
+  padding: 0;
+  margin: 16px 0;
+  display: grid;
+  gap: 12px;
+}
+.public-estimate-dialog .estimate-holiday-items > li {
+  border-left: 3px solid var(--marketing-mint);
+  padding-left: 12px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.public-estimate-dialog .estimate-holiday-items time {
+  display: block;
+  color: var(--marketing-muted);
+}
+.estimate-tax-settings {
+  margin-block: 24px;
+}
+.estimate-tax-settings .checkbox-field {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.estimate-tax-settings .checkbox-field input {
+  width: 20px;
+  min-height: 20px;
+  flex: none;
+}
+.public-estimate-dialog .estimate-tax-location {
+  border: 0;
+  border-top: 1px solid var(--marketing-border);
+  margin: 24px 0;
+  padding: 24px 0 0;
+  min-width: 0;
+}
+.public-estimate-dialog .estimate-tax-location legend {
+  font-weight: 650;
+  padding-right: 12px;
+}
+.public-estimate-dialog .estimate-location-controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 16px;
+  align-items: end;
+}
+.public-estimate-dialog .estimate-tax-location p {
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--marketing-muted);
+}
+@media (max-width: 560px) {
+  .public-estimate-dialog .estimate-location-controls {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.estimate-choice {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.estimate-choice > svg {
+  flex: none;
+  width: 30px;
+  height: 30px;
+}
+.estimate-choice > .price-category-artwork {
+  width: 40px;
+}
+.estimate-choice > span {
+  white-space: normal;
+}
+.estimate-pet .custom-select-trigger {
+  min-height: 48px;
+}
+
+.public-estimate-dialog .estimate-choice > svg {
+  width: 30px;
+  height: 30px;
+}
+.public-estimate-dialog .estimate-choice > svg.price-category-artwork {
+  width: 40px;
+}

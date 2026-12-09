@@ -1,3 +1,9 @@
+import PublicHolidayList from './public-holiday-list';
+import EstimateTaxLocation from './estimate-tax-location';
+import type { TaxLocationResult } from '../../../packages/pricing/tax-location';
+import { estimateVisitTax } from '../../../packages/pricing/estimate-tax';
+import { itemizeEstimateStay } from '../../../packages/pricing/estimate-holidays';
+import type { HolidayCatalog } from '../../../packages/pricing/holiday-catalog';
 import { trackActivity } from './site-analytics';
 import './public-price-calculator.css';
 import Icon from './icons';
@@ -20,17 +26,24 @@ import {
   type EstimateService,
 } from '../../../packages/pricing/public-estimate';
 import { localeFor, speciesText, uiText } from './i18n';
-import { priceName } from './price-label';
-import { PricingCalculatorArtwork } from './marketing-page-artwork';
+import { displayPriceName as priceName } from './price-label';
+import {
+  CoatCueArtwork,
+  PriceCategoryArtwork,
+  PricingServiceIcon,
+  PricingCalculatorArtwork,
+} from './marketing-page-artwork';
 
 export default function PublicPriceCalculator({
   config,
   loading,
   onRateChange,
+  onRetryRates,
 }: {
   config: PricingConfig | null;
   loading: boolean;
   onRateChange: (ids: string[]) => void;
+  onRetryRates: () => void;
 }) {
   const { i18n } = useTranslation();
   const t = (key: string, values: Record<string, unknown> = {}) =>
@@ -39,9 +52,11 @@ export default function PublicPriceCalculator({
   const [pets, setPets] = useState<EstimatePet[]>([]);
   const [draft, setDraft] = useState<EstimatePet>(() => newEstimatePet('pet-1'));
   const [selectedPetId, setSelectedPetId] = useState('');
-  const [addAttempted, setAddAttempted] = useState(false);
+  const [added, setAdded] = useState('');
+  const [taxLocation, setTaxLocation] = useState<TaxLocationResult | null>(null);
   const sequence = useRef(2);
   const visit = estimatePublicVisit(config, pets);
+  const [holidayCatalogs, setHolidayCatalogs] = useState<Record<string, HolidayCatalog | null>>({});
   const existing = pets.find((pet) => pet.id === selectedPetId);
   const draftVisit = estimatePublicVisit(config, [
     { ...draft, services: [...(existing?.services ?? []), ...draft.services] },
@@ -57,6 +72,27 @@ export default function PublicPriceCalculator({
       style: 'currency',
       currency: 'USD',
     }).format(cents / 100);
+  const serviceName = (kind: EstimateService['kind']) =>
+    kind === 'visit'
+      ? uiText('ui.marketingPages.dropInVisits')
+      : kind === 'walk'
+        ? uiText('ui.marketingPages.dogWalking')
+        : kind === 'other'
+          ? uiText('ui.publicPrices.other')
+          : t(kind);
+  const issueMessage = (pet: EstimatePet, service: EstimateService, issue: string) =>
+    issue === 'noRate'
+      ? t('noRateDetails', {
+          details: [
+            serviceName(service.kind),
+            speciesText(pet.species),
+            pet.weight ? pet.weight + ' ' + pet.unit : '',
+            service.coat ? t(service.coat) : '',
+          ]
+            .filter(Boolean)
+            .join(' · '),
+        })
+      : t(issue === 'fill' && selectedPetId && pet.weight ? 'fillDates' : issue);
   const date = (day: string) =>
     new Intl.DateTimeFormat(localeFor(i18n.language), {
       month: 'short',
@@ -64,23 +100,35 @@ export default function PublicPriceCalculator({
       year: 'numeric',
       timeZone: 'UTC',
     }).format(new Date(day + 'T00:00:00Z'));
-  const updatePet = (_id: string, update: (pet: EstimatePet) => EstimatePet) => setDraft(update);
-  const updateService = (_petId: string, id: string, patch: Partial<EstimateService>) =>
+  const updatePet = (_id: string, update: (pet: EstimatePet) => EstimatePet) => {
+    setAdded('');
+    setDraft(update);
+  };
+  const updateService = (_petId: string, id: string, patch: Partial<EstimateService>) => {
+    setAdded('');
     setDraft((pet) => ({
       ...pet,
       services: pet.services.map((service) =>
         service.id === id ? { ...service, ...patch } : service,
       ),
     }));
+  };
   const addPet = () => {
-    if (draftLine.totalCents === null) {
-      setAddAttempted(true);
-      requestAnimationFrame(() => {
-        document.querySelector<HTMLElement>('#estimate-add-error')?.focus();
-      });
-      return;
-    }
-    setAddAttempted(false);
+    setAdded('');
+    if (draftLine.totalCents === null) return;
+    setAdded(
+      t('added', {
+        name:
+          draft.name.trim() ||
+          t('petNumber', { number: existing ? pets.indexOf(existing) + 1 : pets.length + 1 }),
+        service:
+          draft.services[0].kind === 'boarding'
+            ? t('boarding')
+            : draftLine.selected
+              ? priceName(draftLine.selected, i18n.language)
+              : t('service'),
+      }),
+    );
     setPets((current) =>
       existing
         ? current.map((pet) =>
@@ -106,7 +154,7 @@ export default function PublicPriceCalculator({
       } else {
         const form = document.querySelector<HTMLElement>('.estimate-form-scroll');
         if (form) form.scrollTop = 0;
-        if (receipt) receipt.scrollTop = receipt.scrollHeight;
+        if (receipt) receipt.scrollTop = pets.length ? receipt.scrollHeight : 0;
         document
           .querySelector<HTMLElement>('.estimate-pet-choice [role=combobox]')
           ?.focus({ preventScroll: true });
@@ -131,22 +179,144 @@ export default function PublicPriceCalculator({
       document.querySelector<HTMLElement>('.estimate-pet-choice [role=combobox]')?.focus(),
     );
   };
-  const status = !config
+  const previewPets =
+    draftLine.totalCents === null
+      ? pets
+      : existing
+        ? pets.map((pet) =>
+            pet.id === selectedPetId
+              ? { ...draft, services: [...pet.services, ...draft.services] }
+              : pet,
+          )
+        : [...pets, draft];
+  const running = estimatePublicVisit(config, previewPets);
+  const hasDraftDetails = !!(
+    draft.name ||
+    draft.weight ||
+    draft.species !== 'dog' ||
+    draft.services.some(
+      (service) =>
+        service.kind !== 'boarding' ||
+        service.arrival ||
+        service.pickup ||
+        service.startTime ||
+        service.endTime,
+    )
+  );
+  const tax = estimateVisitTax(config, previewPets, taxLocation?.percent);
+  const displayedTotal = tax.configured ? tax.totalCents : running.totalCents;
+  const pending = !config
     ? loading
       ? uiText('ui.publicPrices.checking')
       : t('unavailable')
-    : visit.totalCents === null
-      ? t('completeAll')
-      : null;
+    : draftLine.issue === 'noRate'
+      ? t('quoteRequired')
+      : t('completeDetails');
+  const holidayYears = [
+    ...new Set(
+      [...visit.lines, draftLine]
+        .flatMap((line) => line.holidayDates)
+        .map((day) => day.slice(0, 4)),
+    ),
+  ]
+    .sort()
+    .join(',');
+  useEffect(() => {
+    const missing = holidayYears.split(',').filter((year) => year && !(year in holidayCatalogs));
+    if (!missing.length) return;
+    let active = true;
+    const abort = new AbortController();
+    const timeout = setTimeout(() => abort.abort(), 8000);
+    void Promise.all(
+      missing.map(async (year) => {
+        try {
+          const response = await fetch('/api/public/holiday-presets?year=' + year, {
+            signal: abort.signal,
+          });
+          if (!response.ok) throw Error();
+          return [year, await response.json()] as const;
+        } catch {
+          return [year, null] as const;
+        }
+      }),
+    )
+      .then((entries) => {
+        if (active) setHolidayCatalogs((old) => ({ ...old, ...Object.fromEntries(entries) }));
+      })
+      .finally(() => clearTimeout(timeout));
+    return () => {
+      active = false;
+      clearTimeout(timeout);
+      abort.abort();
+    };
+  }, [holidayYears]);
+  const holidayName = (day: string) =>
+    [
+      ...new Set(
+        holidayCatalogs[day.slice(0, 4)]?.groups.flatMap((group) =>
+          group.entries
+            .filter((entry) => entry.date === day)
+            .map((entry) => uiText('ui.holidayPresets.' + entry.key)),
+        ) ?? [],
+      ),
+    ].join(' / ') || t('configuredHoliday');
+  const holidayItems = (line: typeof draftLine, firstDay: string) => {
+    const items = itemizeEstimateStay(line, firstDay);
+    return items.length ? (
+      <ul className="estimate-holiday-items" aria-label={t('boarding')}>
+        {items.map((item) => (
+          <li key={item.firstDay} data-stay-kind={item.kind}>
+            <div>
+              <strong>{item.kind === 'holiday' ? holidayName(item.firstDay) : t('normal')}</strong>
+              <time dateTime={item.firstDay}>
+                {date(item.firstDay)}
+                {item.lastDay !== item.firstDay ? ' – ' + date(item.lastDay) : ''}
+              </time>
+              {item.days > 1 && (
+                <small>
+                  {t('daily')}:{' '}
+                  {item.baseCents !== item.days * line.boarding!.dailyCents! ? '≈ ' : ''}
+                  {money(line.boarding!.dailyCents!)}
+                </small>
+              )}
+            </div>
+            <dl>
+              <div>
+                <dt>
+                  {item.kind === 'normal' && item.days > 1
+                    ? t('normal') + ' · ' + item.days + ' ' + t('days')
+                    : t('daily')}
+                </dt>
+                <dd>{money(item.baseCents)}</dd>
+              </div>
+              {item.kind === 'holiday' && (
+                <div>
+                  <dt>
+                    {t('surcharge')} ({config!.holidayPercent}%)
+                  </dt>
+                  <dd>{money(item.surchargeCents)}</dd>
+                </div>
+              )}
+              <div>
+                <dt>{t('serviceTotal')}</dt>
+                <dd>{money(item.totalCents)}</dd>
+              </div>
+            </dl>
+          </li>
+        ))}
+      </ul>
+    ) : null;
+  };
   const summary = (
     <div className="estimate-grand-total" aria-live="polite" aria-atomic="true">
-      <span>{t('combinedTotal')}</span>
-      {visit.totalCents !== null ? (
-        <output className="price-calculator-total">{money(visit.totalCents)}</output>
+      <span>{tax.configured ? t('combinedTotal') : t('subtotalBeforeTax')}</span>
+      {displayedTotal !== null ? (
+        <output className="price-calculator-total">{money(displayedTotal)}</output>
       ) : (
-        <strong>—</strong>
+        <strong className="estimate-pending-total">{pending}</strong>
       )}
-      {status && <p>{status}</p>}
+      {draftLine.totalCents !== null && <p>{t('includesCurrent')}</p>}
+      {!tax.configured && <p>{t('taxPending')}</p>}
     </div>
   );
   return (
@@ -172,6 +342,7 @@ export default function PublicPriceCalculator({
               setOpen(true);
             }}
           >
+            <PricingServiceIcon kind="table-price" />
             {t('build')}
           </Button>
         </div>
@@ -199,6 +370,7 @@ export default function PublicPriceCalculator({
                           value={selectedPetId}
                           onChange={(event) => {
                             const id = event.target.value;
+                            setAdded('');
                             setSelectedPetId(id);
                             const pet = pets.find((item) => item.id === id);
                             setDraft(
@@ -239,6 +411,14 @@ export default function PublicPriceCalculator({
                             {t('pet')}
                             <CustomSelect
                               aria-label={t('pet')}
+                              renderChoice={(value, label) => (
+                                <span className="estimate-choice">
+                                  <PriceCategoryArtwork
+                                    species={value as 'dog' | 'cat' | 'rabbit'}
+                                  />
+                                  <span>{label}</span>
+                                </span>
+                              )}
                               value={pet.species}
                               onChange={(event) =>
                                 updatePet(pet.id, (current) => ({
@@ -265,6 +445,46 @@ export default function PublicPriceCalculator({
                       <div className="estimate-services">
                         {pet.services.map((service, serviceIndex) => {
                           const quote = petLines.find((line) => line.serviceId === service.id)!;
+                          const errorField = !quote.issue
+                            ? ''
+                            : quote.issue === 'fill'
+                              ? !pet.weight
+                                ? 'weight'
+                                : !service.arrival
+                                  ? 'arrival'
+                                  : 'pickup'
+                              : ['weightInvalid', 'weightRequired'].includes(quote.issue)
+                                ? 'weight'
+                                : quote.issue === 'coatHelp'
+                                  ? 'coat'
+                                  : quote.issue === 'categoryHelp'
+                                    ? 'category'
+                                    : quote.issue === 'timeInvalid'
+                                      ? !service.startTime
+                                        ? 'startTime'
+                                        : 'endTime'
+                                      : ['dateInvalid', 'overlap'].includes(quote.issue)
+                                        ? 'arrival'
+                                        : 'service';
+                          const message = quote.issue
+                            ? issueMessage(pet, service, quote.issue)
+                            : '';
+                          const validationId = 'estimate-validation-' + service.id;
+                          const validation = (field: string) => ({
+                            'aria-invalid': errorField === field || undefined,
+                            'aria-describedby': errorField === field ? validationId : undefined,
+                          });
+                          const feedback = (field: string) =>
+                            errorField === field && config ? (
+                              <small
+                                id={validationId}
+                                className="estimate-field-message"
+                                role="status"
+                              >
+                                {message}
+                              </small>
+                            ) : null;
+
                           return (
                             <section
                               key={service.id}
@@ -280,6 +500,13 @@ export default function PublicPriceCalculator({
                                   <CustomSelect
                                     id={'estimate-service-' + service.id}
                                     aria-label={t('service')}
+                                    renderChoice={(value, label) => (
+                                      <span className="estimate-choice">
+                                        <PricingServiceIcon kind={value} />
+                                        <span>{label}</span>
+                                      </span>
+                                    )}
+                                    {...validation('service')}
                                     value={service.kind}
                                     onChange={(event) =>
                                       updateService(pet.id, service.id, {
@@ -311,6 +538,7 @@ export default function PublicPriceCalculator({
                                       </option>
                                     )}
                                   </CustomSelect>
+                                  {feedback('service')}
                                 </label>
                                 {(service.kind === 'boarding' ||
                                   (service.kind === 'grooming' && pet.species === 'dog')) &&
@@ -321,6 +549,8 @@ export default function PublicPriceCalculator({
                                         {t('weight')}
                                         <input
                                           type="number"
+                                          aria-label={t('weight')}
+                                          {...validation('weight')}
                                           inputMode="decimal"
                                           min="0"
                                           step="any"
@@ -333,6 +563,7 @@ export default function PublicPriceCalculator({
                                             }))
                                           }
                                         />
+                                        {feedback('weight')}
                                       </label>
                                       <label>
                                         {t('unit')}
@@ -359,6 +590,16 @@ export default function PublicPriceCalculator({
                                     {t('coat')}
                                     <CustomSelect
                                       aria-label={t('coat')}
+                                      renderChoice={(value, label) => (
+                                        <span className="estimate-choice">
+                                          <CoatCueArtwork
+                                            kind={value === 'curly' ? 'curly' : 'straight'}
+                                          />
+                                          {value === 'straight' && <CoatCueArtwork kind="wavy" />}
+                                          <span>{label}</span>
+                                        </span>
+                                      )}
+                                      {...validation('coat')}
                                       value={service.coat ?? ''}
                                       onChange={(event) =>
                                         updateService(pet.id, service.id, {
@@ -370,6 +611,7 @@ export default function PublicPriceCalculator({
                                       <option value="straight">{t('straight')}</option>
                                       <option value="curly">{t('curly')}</option>
                                     </CustomSelect>
+                                    {feedback('coat')}
                                   </label>
                                 )}
                                 {!['boarding', 'grooming'].includes(service.kind) &&
@@ -378,6 +620,7 @@ export default function PublicPriceCalculator({
                                       {t('category')}
                                       <CustomSelect
                                         aria-label={t('category')}
+                                        {...validation('category')}
                                         value={service.category}
                                         disabled={!choices.length}
                                         onChange={(event) =>
@@ -393,6 +636,7 @@ export default function PublicPriceCalculator({
                                           </option>
                                         ))}
                                       </CustomSelect>
+                                      {feedback('category')}
                                     </label>
                                   )}
                                 {estimateServiceAddons(config, pet, service).length > 0 && (
@@ -430,6 +674,7 @@ export default function PublicPriceCalculator({
                                       service.kind === 'boarding' ? 'arrival' : 'startDate',
                                     )}
                                     placeholder="YYYY-MM-DD"
+                                    {...validation('arrival')}
                                     value={service.arrival}
                                     onChange={(value) =>
                                       updateService(pet.id, service.id, {
@@ -438,6 +683,7 @@ export default function PublicPriceCalculator({
                                       })
                                     }
                                   />
+                                  {feedback('arrival')}
                                 </label>
                                 {service.kind === 'boarding' && (
                                   <label>
@@ -448,17 +694,21 @@ export default function PublicPriceCalculator({
                                       )}
                                       placeholder="YYYY-MM-DD"
                                       min={service.arrival || undefined}
+                                      {...validation('pickup')}
                                       value={service.pickup}
                                       onChange={(value) =>
                                         updateService(pet.id, service.id, { pickup: value })
                                       }
                                     />
+                                    {feedback('pickup')}
                                   </label>
                                 )}
                                 <label>
                                   {t('startTime')}
                                   <input
                                     type="time"
+                                    aria-label={t('startTime')}
+                                    {...validation('startTime')}
                                     value={service.startTime}
                                     onChange={(event) =>
                                       updateService(pet.id, service.id, {
@@ -466,11 +716,14 @@ export default function PublicPriceCalculator({
                                       })
                                     }
                                   />
+                                  {feedback('startTime')}
                                 </label>
                                 <label>
                                   {t('endTime')}
                                   <input
                                     type="time"
+                                    aria-label={t('endTime')}
+                                    {...validation('endTime')}
                                     value={service.endTime}
                                     onChange={(event) =>
                                       updateService(pet.id, service.id, {
@@ -478,17 +731,9 @@ export default function PublicPriceCalculator({
                                       })
                                     }
                                   />
+                                  {feedback('endTime')}
                                 </label>
                               </div>
-                              {config && quote.issue && (
-                                <p className="price-calculator-message">
-                                  {t(
-                                    quote.issue === 'fill' && selectedPetId && pet.weight
-                                      ? 'fillDates'
-                                      : quote.issue,
-                                  )}
-                                </p>
-                              )}
                               {quote.issue === 'noRate' && (
                                 <a className="text-link" href="/contact/">
                                   {uiText('contact')} ↗
@@ -502,30 +747,47 @@ export default function PublicPriceCalculator({
                   );
                 })}
               </div>
+              <PublicHolidayList config={config} />
+              <div hidden={!!config?.estimateTax && !config.estimateTax.useLocationRate}>
+                <EstimateTaxLocation onChange={setTaxLocation} />
+              </div>
               <div className="estimate-dialog-actions">
                 <Button
                   id="estimate-add-pet"
                   type="button"
                   icon="plus"
                   onClick={addPet}
+                  disabled={loading || draftLine.totalCents === null}
                   aria-describedby={
-                    addAttempted && draftLine.issue ? 'estimate-add-error' : undefined
+                    !config
+                      ? 'estimate-rates-message'
+                      : draftLine.issue
+                        ? 'estimate-add-error'
+                        : undefined
                   }
                 >
                   {t('addBundle')}
                 </Button>
-                {addAttempted && draftLine.issue && (
-                  <p
-                    id="estimate-add-error"
-                    className="price-calculator-message"
-                    role="alert"
-                    tabIndex={-1}
-                  >
-                    {t(
-                      draftLine.issue === 'fill' && selectedPetId && draft.weight
-                        ? 'fillDates'
-                        : draftLine.issue,
+                {added && (
+                  <p className="estimate-add-confirmation" role="status">
+                    {added}
+                  </p>
+                )}
+                {!config && (
+                  <div className="estimate-rate-recovery">
+                    <p id="estimate-rates-message" role="status">
+                      {loading ? uiText('ui.publicPrices.checking') : t('unavailable')}
+                    </p>
+                    {!loading && (
+                      <Button type="button" variant="secondary" onClick={onRetryRates}>
+                        {uiText('ui.workspace.retry')}
+                      </Button>
                     )}
+                  </div>
+                )}
+                {draftLine.issue && config && (
+                  <p id="estimate-add-error" className="price-calculator-message" role="status">
+                    {issueMessage(draft, draft.services[0], draftLine.issue)}
                   </p>
                 )}
               </div>
@@ -538,73 +800,74 @@ export default function PublicPriceCalculator({
               tabIndex={-1}
             >
               <h3>{t('itemized')}</h3>
-              {draftLine.totalCents !== null && (
+              {running.totalCents !== null && (
+                <dl className="estimate-tax-breakdown">
+                  <div>
+                    <dt>{t('subtotalBeforeTax')}</dt>
+                    <dd>{money(tax.subtotalCents ?? running.totalCents)}</dd>
+                  </div>
+                  <div>
+                    <dt>
+                      {t('tax')}
+                      {tax.configured
+                        ? ' (' +
+                          (config!.estimateTax!.useLocationRate
+                            ? taxLocation!.percent
+                            : config!.estimateTax!.percent) +
+                          '%)'
+                        : ''}
+                    </dt>
+                    <dd>{tax.taxCents === null ? t('taxPending') : money(tax.taxCents)}</dd>
+                  </div>
+                  {tax.configured && (
+                    <div>
+                      <dt>{t('combinedTotal')}</dt>
+                      <dd>
+                        {tax.totalCents === null ? t('quoteRequired') : money(tax.totalCents)}
+                      </dd>
+                    </div>
+                  )}
+                  {config?.estimateTax?.included && (
+                    <div>
+                      <dt>{t('includedTax')}</dt>
+                    </div>
+                  )}
+                </dl>
+              )}
+
+              {(!pets.length || hasDraftDetails) && (
                 <div className="estimate-current-cost">
                   <h4>{t('currentService')}</h4>
                   <p>{draft.name.trim() || t('petNumber', { number: pets.length + 1 })}</p>
-                  <dl>
-                    <div>
-                      <dt>
-                        {draftLine.selected
-                          ? priceName(draftLine.selected, i18n.language)
-                          : t('boarding')}
-                      </dt>
-                      <dd>{money(draftLine.selected?.minCents ?? draftLine.totalCents!)}</dd>
-                    </div>
-                    {draftLine.addons.map((addon) => (
-                      <div key={addon.id}>
-                        <dt>{priceName(addon, i18n.language)}</dt>
-                        <dd>{money(addon.minCents)}</dd>
-                      </div>
-                    ))}
-                    <div>
-                      <dt>{t('serviceTotal')}</dt>
-                      <dd>
-                        <output className="estimate-line-total">
-                          {money(draftLine.totalCents)}
-                        </output>
-                      </dd>
-                    </div>
-                  </dl>
-                  {!draftLine.issue && draftLine.boarding && (
-                    <dl className="estimate-breakdown">
+                  {draftLine.totalCents === null ? (
+                    <p className="estimate-pending-item">{pending}</p>
+                  ) : (
+                    <dl>
                       <div>
-                        <dt>{t('daily')}</dt>
-                        <dd>{money(draftLine.boarding.dailyCents!)}</dd>
+                        <dt>
+                          {draftLine.selected
+                            ? priceName(draftLine.selected, i18n.language)
+                            : t('boarding')}
+                        </dt>
+                        <dd>{money(draftLine.selected?.minCents ?? draftLine.totalCents!)}</dd>
                       </div>
+                      {draftLine.addons.map((addon) => (
+                        <div key={addon.id}>
+                          <dt>{priceName(addon, i18n.language)}</dt>
+                          <dd>{money(addon.minCents)}</dd>
+                        </div>
+                      ))}
                       <div>
-                        <dt>{t('normal')}</dt>
+                        <dt>{t('serviceTotal')}</dt>
                         <dd>
-                          {draftLine.boarding.normalDays} {t('days')} ·{' '}
-                          {money(draftLine.boarding.normalCents!)}
+                          <output className="estimate-line-total">
+                            {money(draftLine.totalCents)}
+                          </output>
                         </dd>
                       </div>
-                      {draftLine.boarding.holidayDays > 0 && (
-                        <>
-                          <div>
-                            <dt>{t('holiday')}</dt>
-                            <dd>
-                              {draftLine.boarding.holidayDays} {t('days')} ·{' '}
-                              {money(draftLine.boarding.holidayCents!)}
-                            </dd>
-                          </div>
-                          <div>
-                            <dt>{t('surcharge')}</dt>
-                            <dd>
-                              {config!.holidayPercent}% ·{' '}
-                              {money(draftLine.boarding.surchargeCents!)}
-                            </dd>
-                          </div>
-                        </>
-                      )}
                     </dl>
                   )}
-                  {!draftLine.issue && draftLine.holidayDates.length > 0 && (
-                    <p className="price-calculator-holidays">
-                      <Icon name="calendar" />
-                      {t('holiday')}: {draftLine.holidayDates.map(date).join(' · ')}
-                    </p>
-                  )}
+                  {holidayItems(draftLine, draft.services[0].arrival)}
                 </div>
               )}
               {!pets.length && draftLine.totalCents === null && (
@@ -645,18 +908,7 @@ export default function PublicPriceCalculator({
                                 {date(service.arrival)} – {date(service.pickup)}
                               </small>
                             )}
-                            {line.boarding && !line.issue && (
-                              <small>
-                                {line.boarding.days} {t('days')} ×{' '}
-                                {money(line.boarding.dailyCents!)}
-                                {line.boarding.surchargeCents! > 0 && (
-                                  <>
-                                    {' '}
-                                    + {money(line.boarding.surchargeCents!)} {t('surcharge')}
-                                  </>
-                                )}
-                              </small>
-                            )}
+                            {holidayItems(line, service.arrival)}
                           </dt>
                           <dd>
                             <span>{line.totalCents === null ? '—' : money(line.totalCents)}</span>

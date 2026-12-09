@@ -74,6 +74,18 @@ export default function CustomSelect(props: Props) {
     const copy = parent.cloneNode(true) as HTMLElement;
     copy.querySelectorAll('.custom-select').forEach((element) => element.remove());
     setLabel(copy.textContent?.trim() ?? '');
+    // Implicit labels otherwise activate the first labelable descendant: the
+    // native form bridge, even though it is visually hidden and untabbable.
+    const activate = (event: Event) => {
+      const target = event.target;
+      if (!(target instanceof Node) || root.current?.contains(target)) return;
+      if (target instanceof Element && target.closest('a, button, input, select, textarea')) return;
+      event.preventDefault();
+      trigger.current?.focus({ preventScroll: true });
+      trigger.current?.click();
+    };
+    parent.addEventListener('click', activate);
+    return () => parent.removeEventListener('click', activate);
   }, [children, id]);
 
   const reveal = () => {
@@ -199,27 +211,6 @@ export default function CustomSelect(props: Props) {
 
   return (
     <span className="custom-select" ref={root}>
-      <select
-        {...rest}
-        ref={native}
-        className="custom-select-native"
-        aria-hidden="true"
-        tabIndex={-1}
-        disabled={disabled}
-        value={value}
-        defaultValue={defaultValue}
-        onChange={(event) => {
-          setLocalValue(event.target.value);
-          onChange?.(event);
-        }}
-        onInvalid={(event) => {
-          event.preventDefault();
-          trigger.current?.focus();
-          reveal();
-        }}
-      >
-        {children}
-      </select>
       <span className="custom-select-field">
         <input
           ref={trigger}
@@ -274,6 +265,27 @@ export default function CustomSelect(props: Props) {
           <Icon name="chevron-down" />
         </span>
       </span>
+      <select
+        {...rest}
+        ref={native}
+        className="custom-select-native"
+        aria-hidden="true"
+        tabIndex={-1}
+        disabled={disabled}
+        value={value}
+        defaultValue={defaultValue}
+        onChange={(event) => {
+          setLocalValue(event.target.value);
+          onChange?.(event);
+        }}
+        onInvalid={(event) => {
+          event.preventDefault();
+          trigger.current?.focus();
+          reveal();
+        }}
+      >
+        {children}
+      </select>
       {open && (
         <div
           ref={popup}

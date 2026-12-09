@@ -166,3 +166,15 @@
   white-space: nowrap;
   text-overflow: ellipsis;
 }
+
+.custom-select-field input[data-rich] {
+  caret-color: transparent;
+}
+.custom-select-field input[data-rich]::selection {
+  color: transparent;
+  background: transparent;
+}
+.custom-select-options [role='option'][aria-selected='true']:has(.estimate-choice) {
+  color: var(--md-on-surface);
+  background: var(--md-primary-soft);
+}

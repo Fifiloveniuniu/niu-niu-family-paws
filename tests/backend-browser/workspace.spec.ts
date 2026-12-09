@@ -230,7 +230,7 @@ test('real saved workspace scopes all three tabs and persists manual credits', a
   await expect(page.getByText('[TEST] Practice room updated', { exact: true })).toBeVisible();
   await page.goto(`/app/customers/?lang=en&asCustomer=${fixture.cid}`);
   await page.getByRole('button', { name: 'Edit customer', exact: true }).click();
-  await dialog.getByLabel('Phone (optional)').fill('555-0100');
+  await dialog.getByLabel('SMS number (optional)').fill('555-0100');
   await dialog.getByRole('button', { name: 'Save changes', exact: true }).click();
   await expect(dialog).toHaveCount(0);
   await page.reload();

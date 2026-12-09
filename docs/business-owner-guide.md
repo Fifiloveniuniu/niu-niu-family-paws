@@ -1,3 +1,9 @@
+## Website estimates and holidays — 2026-12-08
+
+Visitors can see prices while entering an estimate, add multiple items, review each configured holiday and use their ZIP code for a California regional tax lookup. Missing published prices stay quote-only. To configure tax, open **Pricing → Holidays & tax** and confirm the taxable services, included/excluded pricing and rounding first. Until confirmed, the website shows a subtotal and tax pending confirmation. [Details](estimate-tax-and-locations.md).
+
+访客填写估价时即可看到价格，可添加多个项目、查看每个已设置的节假日，并输入邮编查询加州地区税率。未公布价格的项目需要联系询价。税费请在“价格 → 节假日与税费”中设置，先确认应税服务、是否含税及取整规则；确认前网站仅显示小计和税费待确认。
+
 ## Shareable app tabs — 2026-12-08
 
 App tabs now have direct paths. For example, Pricing → Services uses `/app/pricing/service/`, Balances → Activity uses `/app/balances/activity/`, and Branding → Style guide uses `/app/branding/guide/`. Refreshing or sharing a link preserves its tab. Older links still work. Language and search filters may remain after `?`. Signed-out visitors must sign in before seeing the workspace, then return to the requested page.

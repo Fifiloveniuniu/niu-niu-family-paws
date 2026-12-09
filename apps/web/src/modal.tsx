@@ -66,6 +66,11 @@ function NativeModal({
         if (dismissOnBackdrop && !disabled && event.target === event.currentTarget) onClose();
       }}
       onKeyDown={(event) => {
+        if (
+          event.target instanceof Element &&
+          event.target.closest('dialog') !== event.currentTarget
+        )
+          return;
         if (event.key !== 'Tab') return;
         const nodes = [
           ...event.currentTarget.querySelectorAll<HTMLElement>(
@@ -93,6 +98,7 @@ function NativeModal({
       }}
       onCancel={(event) => {
         event.preventDefault();
+        event.stopPropagation();
         if (!disabled) onClose();
       }}
     >

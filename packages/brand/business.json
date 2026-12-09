@@ -128,12 +128,12 @@
       "ko": "위챗"
     },
     "phone": {
-      "en": "Phone",
-      "zh": "电话",
-      "es": "Teléfono",
-      "tl": "Telepono",
-      "vi": "Điện thoại",
-      "ko": "전화"
+      "en": "SMS",
+      "zh": "短信",
+      "es": "SMS",
+      "tl": "SMS",
+      "vi": "SMS",
+      "ko": "문자 메시지"
     },
     "email": {
       "en": "Email",

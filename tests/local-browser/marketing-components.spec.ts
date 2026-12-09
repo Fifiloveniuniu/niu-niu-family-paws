@@ -230,8 +230,10 @@ test('live estimate preserves exact band boundaries, units, holiday totals and r
   const initialReads = reads; // React development StrictMode can replay the initial read.
   await expect(page.locator('tr[data-estimate-match]')).toHaveCount(1);
   await expect(page.locator('tr[data-estimate-match]')).toContainText('Matches your estimate');
-  await expect(calculator.locator('.estimate-breakdown')).toContainText('20%');
-  await expect(calculator.locator('.price-calculator-holidays')).toContainText('Dec 25, 2026');
+  await expect(calculator.locator('.estimate-holiday-items')).toContainText('20%');
+  await expect(
+    calculator.locator('.estimate-holiday-items [data-stay-kind=holiday]'),
+  ).toContainText('Dec 25, 2026');
   await chooseCalculator(page, 'Weight unit', 'kg');
   await expect(calculator.locator('.estimate-line-total')).toHaveText('$166.40');
   await chooseCalculator(page, 'Weight unit', 'lb');
@@ -239,7 +241,7 @@ test('live estimate preserves exact band boundaries, units, holiday totals and r
   await calculator.getByLabel('Weight', { exact: true }).fill('11.5');
   await expect(calculator.locator('.estimate-line-total')).toHaveText('$176.00');
   await calculator.getByLabel('Weight', { exact: true }).fill('15.5');
-  await expect(calculator).toContainText('No published rate matches these details');
+  await expect(calculator).toContainText('No published price matches');
   await expect(page.locator('tr[data-estimate-match]')).toHaveCount(0);
   await expect(calculator.locator('.estimate-line-total')).toHaveCount(0);
   await calculator.getByLabel('Weight', { exact: true }).fill('0');
@@ -286,7 +288,7 @@ test('listed service prices require an explicit matching category and unavailabl
   await chooseCalculator(page, 'Service category', catBath.id);
   await expect(calculator.locator('.estimate-line-total')).toHaveText('$95.00');
   await chooseCalculator(page, 'Pet type', 'rabbit');
-  await expect(calculator).toContainText('No published rate matches');
+  await expect(calculator).toContainText('No published price matches');
   await expect(calculator.locator('.estimate-line-total')).toHaveCount(0);
   unavailable = true;
   await page.reload();
@@ -670,7 +672,7 @@ test('one service bundle moves to the receipt, clears the draft and supports per
   await editor.getByLabel('Arrival date', { exact: true }).fill('2030-01-01');
   await editor.getByLabel('Pickup date', { exact: true }).fill('2030-01-03');
   const cost = await receipt.locator('.estimate-line-total').textContent();
-  await expect(receipt.locator('.estimate-receipt-pet dl > div')).toHaveCount(0);
+  await expect(receipt.locator('.estimate-receipt-pet > dl > div')).toHaveCount(0);
   await editor.getByRole('button', { name: 'Add to estimate', exact: true }).click();
   await expect(receipt).toContainText('Milo');
   await expect(dialog.locator('.estimate-grand-total output')).toHaveText(cost!);
@@ -688,12 +690,12 @@ test('one service bundle moves to the receipt, clears the draft and supports per
   await page.getByRole('option').nth(1).click();
   await editor.getByRole('button', { name: 'Add to estimate', exact: true }).click();
   await expect(receipt.locator('.estimate-receipt-pet')).toHaveCount(1);
-  await expect(receipt.locator('.estimate-receipt-pet dl > div')).toHaveCount(2);
+  await expect(receipt.locator('.estimate-receipt-pet > dl > div')).toHaveCount(2);
   await receipt.getByRole('button').last().click();
-  await expect(receipt.locator('.estimate-receipt-pet dl > div')).toHaveCount(1);
+  await expect(receipt.locator('.estimate-receipt-pet > dl > div')).toHaveCount(1);
   await expect(dialog.locator('.estimate-grand-total output')).toHaveText(cost!);
   await receipt.getByRole('button').first().click();
-  await expect(receipt.locator('.estimate-receipt-pet dl > div')).toHaveCount(0);
+  await expect(receipt.locator('.estimate-receipt-pet > dl > div')).toHaveCount(0);
   await expect(dialog.locator('.estimate-grand-total output')).toHaveCount(0);
   await expect(dialog.getByRole('button', { name: 'Done', exact: true })).toHaveCount(0);
 });
@@ -728,9 +730,10 @@ test('pricing tables are centered and estimate headings stay outside the scrolli
       expect(receipt!.y).toBeGreaterThanOrEqual(form!.y + form!.height - 1);
       expect(Math.abs(receipt!.x - form!.x)).toBeLessThan(2);
     }
-    await dialog.getByRole('button', { name: 'Add to estimate', exact: true }).click();
+    await expect(
+      dialog.getByRole('button', { name: 'Add to estimate', exact: true }),
+    ).toBeDisabled();
     await expect(dialog.locator('#estimate-add-error')).toBeVisible();
-    await expect(dialog.locator('#estimate-add-error')).toBeFocused();
     await dialog.getByLabel('Weight', { exact: true }).fill('8');
     await dialog.getByLabel('Arrival date', { exact: true }).fill('2030-01-01');
     await dialog.getByLabel('Pickup date', { exact: true }).fill('2030-01-03');
@@ -803,7 +806,7 @@ test('grooming uses weight and coat while all draft costs stay in the receipt', 
   const category = editor.getByRole('combobox', { name: 'Service category', exact: true });
   await category.click();
   await page.getByRole('option').nth(1).click();
-  await editor.getByRole('checkbox', { name: 'Double Coat', exact: true }).check();
+  await editor.getByRole('checkbox', { name: 'Double coat', exact: true }).check();
   await expect(receipt.locator('.estimate-line-total')).toHaveText('$85.00');
   await expect(editor.locator('output, .estimate-breakdown')).toHaveCount(0);
 });
@@ -1333,4 +1336,294 @@ test('backend and auth outages show a centered branded recovery view without exp
   await page.route('http://127.0.0.1:9099/**', (route) => route.abort('connectionrefused'));
   await page.reload();
   await expect(page.locator('[data-error-code="500"]')).toBeVisible();
+});
+
+test('estimate validates live, recovers rates without losing details and confirms added items', async ({
+  page,
+}) => {
+  let fail = true;
+  await page.route('**/api/public/pricing', (route) =>
+    fail ? route.fulfill({ status: 503, json: { code: 'unavailable' } }) : route.continue(),
+  );
+  for (const width of [1440, 390]) {
+    fail = true;
+    await page.setViewportSize({ width, height: 950 });
+    await page.goto('/pricing/?lang=en');
+    await page.getByRole('button', { name: 'Build estimate', exact: true }).click();
+    const dialog = page.locator('.public-estimate-dialog');
+    const add = dialog.getByRole('button', { name: 'Add to estimate', exact: true });
+    await dialog.getByLabel('Pet name (optional)', { exact: true }).fill('Milo');
+    await dialog.getByLabel('Weight', { exact: true }).fill('8');
+    await dialog.getByLabel('Arrival date', { exact: true }).fill('2030-01-01');
+    await dialog.getByLabel('Pickup date', { exact: true }).fill('2030-01-03');
+    await expect(add).toBeDisabled();
+    fail = false;
+    await dialog.getByRole('button', { name: 'Try again', exact: true }).click();
+    await expect(add).toBeEnabled();
+    await expect(dialog.getByLabel('Weight', { exact: true })).toHaveValue('8');
+    await expect(dialog.locator('.estimate-grand-total output')).toHaveText('$156.00');
+    await expect(dialog.locator('.estimate-grand-total')).toContainText('Subtotal before tax');
+    await expect(dialog.locator('.estimate-grand-total')).not.toContainText('—');
+    await dialog.getByLabel('Weight', { exact: true }).fill('15.5');
+    await expect(add).toBeDisabled();
+    await expect(dialog.locator('#estimate-add-error')).toContainText('15.5 lb');
+    await dialog.getByLabel('Weight', { exact: true }).fill('8');
+    await expect(add).toBeEnabled();
+    await expect(dialog.locator('#estimate-add-error')).toHaveCount(0);
+    await add.click();
+    await expect(dialog.locator('.estimate-add-confirmation')).toContainText('Milo');
+    await expect(dialog.locator('.estimate-receipt-pet')).toHaveCount(1);
+    await page.screenshot({ path: `docs/review/marketing-system/estimate-live-${width}.png` });
+  }
+});
+
+test('estimate previews exact holiday dates, surcharge and configured tax before adding', async ({
+  page,
+}) => {
+  const response = await page.request.get('/api/public/pricing');
+  const config = await response.json();
+  config.holidays = ['2030-01-01'];
+  config.estimateTax = {
+    percent: 9.375,
+    included: false,
+    rounding: 'floor',
+    taxableRateIds: config.rates
+      .filter((rate: { kind: string }) => rate.kind === 'boarding')
+      .map((rate: { id: string }) => rate.id),
+  };
+  await page.route('**/api/public/pricing', (route) => route.fulfill({ json: config }));
+  await page.route('**/api/public/holiday-presets?year=2030', (route) =>
+    route.fulfill({
+      json: {
+        year: 2030,
+        years: [2030],
+        available: true,
+        groups: [
+          {
+            country: 'US',
+            complete: true,
+            sources: [],
+            entries: [{ key: 'newYear', date: '2030-01-01' }],
+          },
+        ],
+      },
+    }),
+  );
+  await page.goto('/pricing/?lang=en');
+  await page.getByRole('button', { name: 'Build estimate', exact: true }).click();
+  const dialog = page.locator('.public-estimate-dialog');
+  await dialog.getByLabel('Weight', { exact: true }).fill('8');
+  await dialog.getByLabel('Arrival date', { exact: true }).fill('2030-01-01');
+  await dialog.getByLabel('Pickup date', { exact: true }).fill('2030-01-01');
+  await expect(dialog.locator('.estimate-grand-total output')).toHaveText('$68.25');
+  const holidays = dialog.locator('.estimate-holiday-items');
+  await expect(holidays).toContainText('New Year’s Day');
+  await expect(holidays.locator('time')).toHaveAttribute('datetime', '2030-01-01');
+  await expect(holidays).toContainText('$52.00');
+  await expect(holidays).toContainText('20%');
+  await expect(holidays).toContainText('$10.40');
+  await expect(dialog.locator('.estimate-tax-breakdown')).toContainText('$5.85');
+  await dialog.getByRole('button', { name: 'Add to estimate', exact: true }).click();
+  await expect(dialog.locator('.estimate-receipt-pet .estimate-holiday-items')).toContainText(
+    'New Year’s Day',
+  );
+  await expect(dialog.locator('.estimate-grand-total output')).toHaveText('$68.25');
+  await page.screenshot({ path: 'docs/review/marketing-system/estimate-holiday-tax-1440.png' });
+});
+
+test('Contact uses SMS only with distinct WeChat artwork and FAQ follow-up is centered', async ({
+  page,
+}) => {
+  for (const width of [1440, 390])
+    for (const lang of ['en', 'zh']) {
+      await page.setViewportSize({ width, height: 950 });
+      await page.goto('/contact/?lang=' + lang);
+      const cards = page.locator('.contact-details > div');
+      await expect(cards).toHaveCount(2);
+      await expect(page.locator('.contact-details a[href^="sms:"]')).toHaveCount(1);
+      await expect(page.locator('.contact-details a[href^="tel:"]')).toHaveCount(0);
+      await expect(page.locator('.contact-details')).not.toContainText('Phone');
+      const bounds = await cards.evaluateAll((nodes) =>
+        nodes.map((node) => ({
+          x: node.getBoundingClientRect().x,
+          y: node.getBoundingClientRect().y,
+        })),
+      );
+      if (width > 560) expect(Math.abs(bounds[0].y - bounds[1].y)).toBeLessThan(2);
+      const art = await cards
+        .locator('svg path')
+        .evaluateAll((nodes) => nodes.map((node) => node.getAttribute('d')));
+      expect(new Set(art).size).toBe(2);
+      await page.screenshot({
+        path: `docs/review/marketing-system/contact-sms-${lang}-${width}.png`,
+      });
+      await page.goto('/faqs/?lang=' + lang);
+      const faq = await page.locator('#faq').boundingBox();
+      const link = await page.locator('#faq > .marketing-follow-up').boundingBox();
+      expect(Math.abs(link!.x + link!.width / 2 - faq!.x - faq!.width / 2)).toBeLessThan(2);
+    }
+});
+
+test('ZIP tax and holiday dialogs retain chronological boarding ranges and form drafts', async ({
+  page,
+}) => {
+  const config = await (await page.request.get('/api/public/pricing')).json();
+  config.holidays = ['2030-01-01', '2030-07-04'];
+  config.estimateTax = {
+    percent: 0,
+    useLocationRate: true,
+    included: false,
+    rounding: 'floor',
+    taxableRateIds: config.rates
+      .filter((r: { kind: string }) => r.kind === 'boarding')
+      .map((r: { id: string }) => r.id),
+  };
+  await page.route('**/api/public/pricing', (route) => route.fulfill({ json: config }));
+  await page.route('**/api/public/holiday-presets?year=2030', (route) =>
+    route.fulfill({
+      json: {
+        year: 2030,
+        available: true,
+        years: [2030],
+        groups: [
+          {
+            country: 'US',
+            complete: true,
+            sources: [],
+            entries: [
+              { key: 'newYear', date: '2030-01-01' },
+              { key: 'independence', date: '2030-07-04' },
+            ],
+          },
+        ],
+      },
+    }),
+  );
+  const requests: Record<string, unknown>[] = [];
+  await page.route('**/api/public/tax-location', (route) => {
+    const body = route.request().postDataJSON();
+    requests.push(body);
+    return route.fulfill({
+      json: {
+        status: 'matched',
+        percent: 9.375,
+        jurisdiction: 'TEST REGION',
+        zip: body.zip,
+        approximate: !!body.zip,
+        source: 'https://services.maps.cdtfa.ca.gov/',
+      },
+    });
+  });
+  await page.addInitScript(() => {
+    navigator.geolocation.getCurrentPosition = (success) =>
+      success({
+        coords: { latitude: 37.3, longitude: -121.9, accuracy: 10 },
+        timestamp: Date.now(),
+      } as GeolocationPosition);
+  });
+  for (const width of [1440, 390]) {
+    await page.setViewportSize({ width, height: 950 });
+    await page.goto('/pricing/?lang=en');
+    await page.getByRole('button', { name: 'Build estimate', exact: true }).click();
+    const dialog = page.locator('.public-estimate-dialog');
+    await dialog.getByLabel('Weight', { exact: true }).fill('8');
+    await dialog.getByLabel('Arrival date', { exact: true }).fill('2029-12-30');
+    await dialog.getByLabel('Pickup date', { exact: true }).fill('2030-01-03');
+    await expect(dialog.locator('.estimate-grand-total')).toContainText('Tax pending confirmation');
+    await dialog.getByLabel('ZIP code', { exact: true }).fill('95112');
+    await expect(dialog.locator('.estimate-grand-total output')).toHaveText('$295.75');
+    const rows = dialog.locator('.estimate-holiday-items > li');
+    expect(
+      await rows.evaluateAll((nodes) => nodes.map((n) => n.getAttribute('data-stay-kind'))),
+    ).toEqual(['normal', 'holiday', 'normal']);
+    await expect(rows.nth(0)).toContainText('Dec 30, 2029');
+    await expect(rows.nth(0)).toContainText('Dec 31, 2029');
+    await expect(rows.nth(1)).toContainText('New Year’s Day');
+    await expect(rows.nth(2)).toContainText('Jan 2, 2030');
+    await dialog.getByRole('button', { name: 'View holidays', exact: true }).click();
+    const list = page.locator('.public-holiday-dialog');
+    await expect(list.locator('.public-holiday-dates li')).toHaveCount(2);
+    await expect(list).toContainText('Independence Day');
+    await page.keyboard.press('Escape');
+    await expect(list).toHaveCount(0);
+    await expect(dialog.getByLabel('Weight', { exact: true })).toHaveValue('8');
+    await dialog.getByRole('button', { name: 'Use my location', exact: true }).click();
+    await expect(dialog.locator('#estimate-location-status')).toContainText('Location rate');
+    await page.screenshot({ path: `docs/review/marketing-system/zip-tax-stay-${width}.png` });
+  }
+  expect(requests.some((r) => r.zip === '95112')).toBe(true);
+  expect(requests.some((r) => r.latitude === 37.3)).toBe(true);
+});
+
+test('solid pricing visuals align content and care-note text has readable contrast', async ({
+  page,
+}) => {
+  for (const width of [1440, 390]) {
+    await page.setViewportSize({ width, height: 950 });
+    await page.goto('/pricing/?lang=en');
+    const cards = page.locator('.pricing-policy-grid article');
+    await expect(cards).toHaveCount(3);
+    const contrast = await cards.evaluateAll((nodes) => {
+      const lum = (color: string) => {
+        const c = (color.match(/[\d.]+/g) ?? [])
+          .slice(0, 3)
+          .map((v) => Number(v) / 255)
+          .map((v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
+        return c[0] * 0.2126 + c[1] * 0.7152 + c[2] * 0.0722;
+      };
+      return nodes.map((node) => {
+        const bg = lum(getComputedStyle(node).backgroundColor),
+          fg = lum(getComputedStyle(node.querySelector('p')!).color);
+        return (Math.max(bg, fg) + 0.05) / (Math.min(bg, fg) + 0.05);
+      });
+    });
+    for (const value of contrast) expect(value).toBeGreaterThanOrEqual(4.5);
+    await expect(
+      page.locator('.public-price-group th .pricing-service-icon:not([data-icon-style=solid])'),
+    ).toHaveCount(0);
+    const geometry = await page.locator('.pricing-service-icon').evaluateAll((nodes) =>
+      nodes.map((node) => {
+        const r = (node as SVGGraphicsElement).getBBox();
+        return { x: r.x, y: r.y, right: r.x + r.width, bottom: r.y + r.height };
+      }),
+    );
+    for (const box of geometry) {
+      expect(box.x).toBeGreaterThanOrEqual(0);
+      expect(box.y).toBeGreaterThanOrEqual(0);
+      expect(box.right).toBeLessThanOrEqual(24);
+      expect(box.bottom).toBeLessThanOrEqual(24);
+    }
+    await expect(page.locator('.price-weight-visual').first()).toContainText('0–8');
+    await page
+      .locator('#service-prices')
+      .screenshot({ path: `docs/review/marketing-system/pricing-visual-sheet-${width}.png` });
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(
+      true,
+    );
+  }
+});
+
+test('estimate labels activate custom dropdowns with visual text choices', async ({ page }) => {
+  for (const width of [1440, 390]) {
+    await page.setViewportSize({ width, height: 950 });
+    await page.goto('/pricing/?lang=en');
+    await page.getByRole('button', { name: /build.*estimate/i }).click();
+    for (const name of ['Pet type', 'Service', 'Weight unit']) {
+      const field = page.getByRole('combobox', { name, exact: true });
+      await field.locator('xpath=ancestor::label').click({ position: { x: 8, y: 8 } });
+      await expect(field).toBeFocused();
+      await expect(field).toHaveAttribute('aria-expanded', 'true');
+      await expect(page.getByRole('listbox')).toBeVisible();
+      if (name !== 'Weight unit') {
+        const options = page.getByRole('listbox').getByRole('option');
+        for (const option of await options.all()) {
+          await expect(option.locator('svg')).toHaveCount(1);
+          await expect(option).not.toHaveText('');
+        }
+      }
+      await page.keyboard.press('Escape');
+      await expect(field).toHaveAttribute('aria-expanded', 'false');
+    }
+    await page.keyboard.press('Escape');
+  }
 });

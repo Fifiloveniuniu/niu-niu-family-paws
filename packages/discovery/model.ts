@@ -69,7 +69,12 @@ export function structuredFacts(
         name: business.legalName,
         url: config.canonicalOrigin + '/home/',
         logo: config.canonicalOrigin + business.logo,
-        telephone: business.contact.phone,
+        contactPoint: {
+          '@type': 'ContactPoint',
+          contactType: 'SMS only',
+          telephone: business.contact.phone,
+          url: 'sms:' + business.contact.phone,
+        },
       },
       {
         '@type': 'WebSite',
@@ -165,8 +170,10 @@ export function llmsText(config: DiscoveryConfig) {
           `- [${config.pages[page].en.title}](${pageUrl(config, page, 'en')}): ${config.pages[page].en.description}${config.pages[page].en.answer ? ' ' + config.pages[page].en.answer : ''}`,
       )
       .join('\n') +
-    '\n\nFacts: ' +
+    '\n\nSMS only: ' +
     business.contact.phone +
+    '. WeChat: ' +
+    business.contact.wechat +
     '. Confirm availability, service area and arrangements directly with the business.\n'
   );
 }

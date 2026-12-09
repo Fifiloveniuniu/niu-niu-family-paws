@@ -1,3 +1,4 @@
+import { cardIcons, cardIconLicense } from '../../../packages/brand/card-icons.mjs';
 import tokens from '../../../packages/brand/marketing-tokens.json';
 export const marketingPageBackdrops = {
   about: tokens.colors.roseMist,
@@ -202,11 +203,23 @@ export default function MarketingPageArtwork({
 export function MarketingDetailIcon({
   kind,
 }: {
-  kind: 'heart' | 'phone' | 'chat' | 'tag' | 'question';
+  kind: 'heart' | 'sms' | 'wechat' | 'chat' | 'tag' | 'question';
 }) {
+  if (kind === 'wechat')
+    return (
+      <svg
+        className="marketing-detail-icon"
+        viewBox="0 0 24 24"
+        aria-hidden="true"
+        fill="currentColor"
+      >
+        <metadata>{cardIconLicense}</metadata>
+        <g dangerouslySetInnerHTML={{ __html: cardIcons.wechat }} />
+      </svg>
+    );
   const paths = {
     heart: 'M12 21C-3 12 4 1 12 8c8-7 15 4 0 13Z',
-    phone: 'M6 3 3 6c-1 8 7 16 15 15l3-3-5-4-3 3-6-6 3-3Z',
+    sms: 'M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-6 4V6a2 2 0 0 1 1-2ZM7 9h10M7 13h7',
     chat: 'M21 11a9 9 0 0 1-9 9H8l-5 2 1-6a9 9 0 1 1 17-5ZM8 11h.01M12 11h.01M16 11h.01',
     tag: 'M3 3h9l9 9-9 9-9-9ZM8 8h.01',
     question: 'M9 8a3 3 0 1 1 4 3c-1 1-1 2-1 3m0 4h.01M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z',
@@ -230,6 +243,7 @@ export function MarketingDetailIcon({
 /** Original compact scale graphic for the live pricing component. */
 export function PricingCalculatorArtwork() {
   const c = tokens.colors;
+  const stroke = tokens.geometry.illustrationStrokeWidth;
   return (
     <svg
       className="pricing-calculator-artwork"
@@ -246,10 +260,23 @@ export function PricingCalculatorArtwork() {
         rx="16"
         fill={c.cream}
         stroke={c.primary}
-        strokeWidth="2"
+        strokeWidth={stroke}
+        vectorEffect="non-scaling-stroke"
       />
-      <path d="M46 64a34 34 0 0 1 68 0Z" fill={c.butter} stroke={c.primary} strokeWidth="2" />
-      <path d="m80 60 15-16" stroke={c.primary} strokeWidth="2" strokeLinecap="round" />
+      <path
+        d="M46 64a34 34 0 0 1 68 0Z"
+        fill={c.butter}
+        stroke={c.primary}
+        strokeWidth={stroke}
+        vectorEffect="non-scaling-stroke"
+      />
+      <path
+        d="m80 60 15-16"
+        stroke={c.primary}
+        strokeWidth={stroke}
+        vectorEffect="non-scaling-stroke"
+        strokeLinecap="round"
+      />
       <circle cx="80" cy="60" r="4" fill={c.primary} />
       <g fill={c.coral}>
         <ellipse cx="62" cy="82" rx="4" ry="5" />
@@ -302,32 +329,552 @@ export function CarePrincipleArtwork({ kind }: { kind: number }) {
   );
 }
 
+/** Small editorial scenes use the same paints and construction as the estimate scale. */
+export function PricingNoteArtwork({
+  kind,
+  percent,
+}: {
+  kind: 'daily' | 'holiday' | 'booking';
+  percent?: number;
+}) {
+  const c = tokens.colors;
+  const stroke = tokens.geometry.illustrationStrokeWidth;
+  const paw = (x: number, y: number, color: string, scale = 1) => (
+    <g transform={`translate(${x} ${y}) scale(${scale})`} fill={color}>
+      <ellipse cx="-13" cy="-7" rx="4" ry="5" />
+      <ellipse cx="-4" cy="-13" rx="4" ry="5" />
+      <ellipse cx="6" cy="-13" rx="4" ry="5" />
+      <ellipse cx="15" cy="-6" rx="4" ry="5" />
+      <path d="M-12 8Q1-12 14 8q4 10-8 6l-5-2-5 2q-12 4-8-6Z" />
+    </g>
+  );
+  return (
+    <svg
+      className="pricing-note-artwork"
+      data-note={kind}
+      viewBox="0 0 160 120"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <ellipse cx="80" cy="106" rx="59" ry="8" fill={kind === 'booking' ? c.mint : c.sky} />
+      {kind === 'daily' ? (
+        <>
+          <rect
+            x="20"
+            y="88"
+            width="120"
+            height="15"
+            rx="7"
+            fill={c.cream}
+            stroke={c.primary}
+            strokeWidth={stroke}
+            vectorEffect="non-scaling-stroke"
+          />
+          {[
+            { x: 30, y: 60, color: c.mint },
+            { x: 68, y: 43, color: c.sky },
+            { x: 106, y: 26, color: c.roseMist },
+          ].map((item, index) => (
+            <g key={item.x}>
+              <rect
+                x={item.x}
+                y={item.y}
+                width="24"
+                height={89 - item.y}
+                rx="7"
+                fill={item.color}
+                stroke={c.primary}
+                strokeWidth={stroke}
+                vectorEffect="non-scaling-stroke"
+              />
+              {paw(item.x + 12, item.y - 10, index === 1 ? c.primary : c.coral, 0.55)}
+            </g>
+          ))}
+          <circle cx="31" cy="96" r="2" fill={c.primary} />
+          <circle cx="129" cy="96" r="2" fill={c.primary} />
+        </>
+      ) : kind === 'holiday' ? (
+        <>
+          <rect x="30" y="24" width="100" height="82" rx="12" fill={c.cream} />
+          <path d="M42 24h76q12 0 12 12v10H30V36q0-12 12-12Z" fill={c.roseMist} />
+          <rect x="52" y="14" width="6" height="22" rx="3" fill={c.primary} />
+          <rect x="102" y="14" width="6" height="22" rx="3" fill={c.primary} />
+          {[46, 74, 102].map((x) => (
+            <g key={x}>
+              <rect x={x} y="53" width="12" height="8" rx="3" fill={c.mint} />
+              <rect
+                x={x}
+                y="66"
+                width="12"
+                height="8"
+                rx="3"
+                fill={x === 74 ? c.coral : c.lavender}
+              />
+            </g>
+          ))}
+          <rect x="55" y="79" width="50" height="20" rx="10" fill={c.butter} />
+          {percent === undefined ? (
+            paw(80, 89, c.coral, 0.48)
+          ) : (
+            <text
+              x="80"
+              y="89"
+              dominantBaseline="central"
+              textAnchor="middle"
+              fill={c.cocoa}
+              fontFamily={tokens.fonts.heading}
+              fontSize="14"
+              fontWeight="700"
+            >
+              {percent}%
+            </text>
+          )}
+          <rect
+            data-calendar-frame
+            x="30"
+            y="24"
+            width="100"
+            height="82"
+            rx="12"
+            fill="none"
+            stroke={c.primary}
+            strokeWidth={stroke}
+            vectorEffect="non-scaling-stroke"
+          />
+        </>
+      ) : (
+        <>
+          <rect
+            x="38"
+            y="21"
+            width="86"
+            height="83"
+            rx="12"
+            fill={c.cream}
+            stroke={c.primary}
+            strokeWidth={stroke}
+            vectorEffect="non-scaling-stroke"
+          />
+          <rect
+            x="66"
+            y="12"
+            width="30"
+            height="18"
+            rx="6"
+            fill={c.mint}
+            stroke={c.primary}
+            strokeWidth={stroke}
+            vectorEffect="non-scaling-stroke"
+          />
+          <rect x="51" y="41" width="60" height="46" rx="10" fill={c.sky} />
+          <path
+            d="m64 62 11 10 24-25"
+            fill="none"
+            stroke={c.primary}
+            strokeWidth={stroke}
+            vectorEffect="non-scaling-stroke"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+          {paw(122, 85, c.coral, 0.75)}
+          <path d="m135 13 3 7 8 3-8 3-3 8-3-8-7-3 7-3Z" fill={c.sunshine} />
+        </>
+      )}
+    </svg>
+  );
+}
+
+export function WeightBandArtwork({
+  minimum,
+  maximum,
+  limit,
+}: {
+  minimum: number;
+  maximum: number;
+  limit: number;
+}) {
+  const c = tokens.colors,
+    stroke = tokens.geometry.illustrationStrokeWidth;
+  const left = 8 + (minimum / Math.max(limit, 1)) * 104,
+    right = 8 + (maximum / Math.max(limit, 1)) * 104;
+  return (
+    <svg className="weight-band-artwork" viewBox="0 0 120 32" aria-hidden="true" focusable="false">
+      <path
+        d="M8 19h104M8 14v10m52-10v10m52-10v10"
+        fill="none"
+        stroke={c.border}
+        strokeWidth={stroke}
+        vectorEffect="non-scaling-stroke"
+        strokeLinecap="round"
+      />
+      <rect x={left} y="14" width={Math.max(0, right - left)} height="10" rx="5" fill={c.primary} />
+      <circle cx={left} cy="19" r="3.5" fill={c.primary} />
+      <circle cx={right} cy="19" r="3.5" fill={c.primary} />
+    </svg>
+  );
+}
+
+/** Relative pet sizes and coat textures support the exact published category labels. */
+export function PriceCategoryArtwork({
+  species,
+  size = 2,
+  coat,
+  deep = false,
+}: {
+  species: 'dog' | 'cat' | 'rabbit';
+  size?: number;
+  coat?: 'short' | 'long' | 'curly' | 'straight';
+  deep?: boolean;
+}) {
+  const c = tokens.colors,
+    stroke = tokens.geometry.illustrationStrokeWidth;
+  const scale = 0.58 + Math.max(0, Math.min(4, size)) * 0.09;
+  return (
+    <svg
+      className="price-category-artwork"
+      viewBox="0 0 100 76"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <ellipse cx="50" cy="67" rx="34" ry="5" fill={c.sky} />
+      <g transform={`translate(50 45) scale(${scale})`}>
+        <path
+          d="M15 8q20-15 14-21-9-4-13 15Z"
+          fill={c.furLight}
+          stroke="none"
+          strokeWidth={stroke}
+          vectorEffect="non-scaling-stroke"
+        />
+        <rect
+          x="-18"
+          y="-7"
+          width="36"
+          height="25"
+          rx="12"
+          fill={species === 'cat' ? c.roseMist : c.mint}
+          stroke="none"
+          strokeWidth={stroke}
+          vectorEffect="non-scaling-stroke"
+        />
+        <rect x="-18" y="10" width="10" height="9" rx="4" fill={c.furLight} />
+        <rect x="8" y="10" width="10" height="9" rx="4" fill={c.furLight} />
+        {species === 'rabbit' ? (
+          <>
+            <ellipse cx="-8" cy="-36" rx="6" ry="18" fill={c.furLight} />
+            <ellipse cx="8" cy="-36" rx="6" ry="18" fill={c.furLight} />
+            <ellipse cx="-8" cy="-37" rx="2" ry="11" fill={c.roseMist} />
+            <ellipse cx="8" cy="-37" rx="2" ry="11" fill={c.roseMist} />
+            <circle cy="-17" r="17" fill={c.furLight} />
+          </>
+        ) : species === 'cat' ? (
+          <path
+            d={
+              coat === 'long'
+                ? 'M-17-19-20-37-6-28q6-3 12 0l14-9-3 18 6 9-6-1 4 9-9-3q-12 12-24 0l-9 3 4-9-6 1Z'
+                : 'M-17-19-20-37-6-28q6-3 12 0l14-9-3 18q7 17-17 20-24-3-17-20Z'
+            }
+            fill={c.furLight}
+            stroke="none"
+            strokeWidth={stroke}
+            vectorEffect="non-scaling-stroke"
+          />
+        ) : (
+          <>
+            <ellipse
+              cx="-16"
+              cy="-18"
+              rx="7"
+              ry="14"
+              fill={c.furLight}
+              stroke="none"
+              strokeWidth={stroke}
+              vectorEffect="non-scaling-stroke"
+            />
+            <ellipse
+              cx="16"
+              cy="-18"
+              rx="7"
+              ry="14"
+              fill={c.furLight}
+              stroke="none"
+              strokeWidth={stroke}
+              vectorEffect="non-scaling-stroke"
+            />
+            <circle
+              cy="-17"
+              r="17"
+              fill={c.furLight}
+              stroke="none"
+              strokeWidth={stroke}
+              vectorEffect="non-scaling-stroke"
+            />
+          </>
+        )}
+        <circle cx="-6" cy="-20" r="2" fill={c.cocoa} />
+        <circle cx="6" cy="-20" r="2" fill={c.cocoa} />
+        <ellipse cy="-12" rx="3" ry="2.2" fill={c.cocoa} />
+        <path
+          d="M-4-7q4 5 8 0"
+          fill="none"
+          stroke={c.cocoa}
+          strokeWidth={stroke}
+          vectorEffect="non-scaling-stroke"
+          strokeLinecap="round"
+        />
+        {coat === 'curly' ? (
+          <g
+            fill="none"
+            stroke={c.cocoa}
+            strokeWidth={stroke}
+            vectorEffect="non-scaling-stroke"
+            strokeLinecap="round"
+          >
+            <path d="M-10-28q-5-6 0-7t7 3M2-31q2-7 7-3t0 7M-9 1q-5 5 0 7t8-3M6 0q-3 5 2 6" />
+          </g>
+        ) : coat === 'long' || coat === 'straight' ? (
+          <g
+            fill="none"
+            stroke={c.cocoa}
+            strokeWidth={stroke}
+            vectorEffect="non-scaling-stroke"
+            strokeLinecap="round"
+          >
+            <path d="m-9 0-3 7M-1 0l-1 8M7 0l3 7" />
+          </g>
+        ) : null}
+        {species === 'cat' && (
+          <path
+            d="m-11-10-13-4m13 9-13 1m35-6 13-4m-13 9 13 1"
+            stroke={c.cocoa}
+            strokeWidth={stroke}
+            vectorEffect="non-scaling-stroke"
+            strokeLinecap="round"
+          />
+        )}
+      </g>
+      {deep && (
+        <g fill={c.mint}>
+          <circle cx="17" cy="26" r="5" />
+          <circle cx="81" cy="18" r="4" />
+          <circle cx="84" cy="39" r="3" />
+        </g>
+      )}
+    </svg>
+  );
+}
+
+export type CoatCueKind =
+  | 'short'
+  | 'long'
+  | 'double'
+  | 'straight'
+  | 'wavy'
+  | 'curly'
+  | 'body'
+  | 'back'
+  | 'belly'
+  | 'paws'
+  | 'ears'
+  | 'tooth'
+  | 'flea';
+/** Borderless, composable visual cues separate hair texture, layers, and treatment coverage. */
+export function CoatCueArtwork({ kind }: { kind: CoatCueKind }) {
+  const c = tokens.colors;
+  const scope = ['body', 'back', 'belly', 'paws', 'ears'].includes(kind);
+  return (
+    <svg
+      className="coat-cue-artwork"
+      data-coat-cue={kind}
+      viewBox="0 0 40 32"
+      aria-hidden="true"
+      focusable="false"
+    >
+      {kind === 'short' ? (
+        <g fill={c.cocoa}>
+          {[8, 18, 28].map((x) => (
+            <path key={x} d={`M${x} 26v-9q2-3 4 0v9Z`} />
+          ))}
+        </g>
+      ) : kind === 'long' ? (
+        <g fill={c.cocoa}>
+          {[6, 17, 28].map((x) => (
+            <path key={x} d={`M${x} 27q-4-12 2-24 3 15 5 21l-3 3-2-4Z`} />
+          ))}
+        </g>
+      ) : kind === 'straight' ? (
+        <g fill={c.cocoa}>
+          {[8, 18, 28].map((x) => (
+            <rect key={x} x={x} y="4" width="4" height="24" rx="2" />
+          ))}
+        </g>
+      ) : kind === 'wavy' ? (
+        <g fill={c.cocoa}>
+          {[7, 18, 29].map((x) => (
+            <path
+              key={x}
+              transform={`translate(${x} 0)`}
+              d="M-2 3C10 9-6 15 6 24l-3 4C-12 17 5 10-5 6Z"
+            />
+          ))}
+        </g>
+      ) : kind === 'curly' ? (
+        <g>
+          {[9, 21, 32].map((x, index) => (
+            <g key={x} transform={`translate(${x} ${index === 1 ? 10 : 19})`}>
+              <circle r="6" fill={c.cocoa} />
+              <circle cx="1" cy="-1" r="3" fill={c.white} />
+              <path d="M-5 1q-3 7 3 9l2-3q-4-1-2-5Z" fill={c.cocoa} />
+            </g>
+          ))}
+        </g>
+      ) : kind === 'double' ? (
+        <>
+          <rect x="3" y="3" width="34" height="11" rx="5" fill={c.furLight} />
+          <rect x="3" y="18" width="34" height="11" rx="5" fill={c.mint} />
+          <path
+            d="m8 5 2 7h3l-1-7Zm10 0 1 7h3l1-7Zm10 0-1 7h3l2-7ZM7 22q4-6 8 0t8 0 10 0v4H7Z"
+            fill={c.cocoa}
+          />
+        </>
+      ) : scope ? (
+        <>
+          <path d="M8 14Q1 6 2 2l4-1q-2 6 5 9Z" fill={kind === 'body' ? c.coral : c.furLight} />
+          <rect
+            x="7"
+            y="12"
+            width="20"
+            height="13"
+            rx="6"
+            fill={kind === 'body' ? c.coral : c.furLight}
+          />
+          {kind === 'back' && <path d="M13 12h8q6 0 6 6H7q0-6 6-6Z" fill={c.coral} />}
+          {kind === 'belly' && <path d="M7 20h20q-1 5-6 5h-8q-5 0-6-5Z" fill={c.coral} />}
+          <rect
+            x="9"
+            y="22"
+            width="4"
+            height="8"
+            rx="2"
+            fill={kind === 'body' || kind === 'paws' ? c.coral : c.furLight}
+          />
+          <rect
+            x="21"
+            y="22"
+            width="4"
+            height="8"
+            rx="2"
+            fill={kind === 'body' || kind === 'paws' ? c.coral : c.furLight}
+          />
+          <path
+            d="m25 10-1-8 6 4 6-4-1 8Z"
+            fill={kind === 'body' || kind === 'ears' ? c.coral : c.furLight}
+          />
+          <circle cx="30" cy="12" r="7" fill={kind === 'body' ? c.coral : c.furLight} />
+          <circle cx="32" cy="10" r="1" fill={c.cocoa} />
+        </>
+      ) : kind === 'tooth' ? (
+        <path
+          d="M12 3q8 4 16 0 11-3 7 10l-6 16q-3 4-5-7t-7 0q-2 11-5 7L6 13Q2 0 12 3Z"
+          fill={c.cocoa}
+        />
+      ) : (
+        <>
+          <path d="m20 2 14 5v9q-1 10-14 15Q7 26 6 16V7Z" fill={c.mint} />
+          <ellipse cx="20" cy="17" rx="6" ry="8" fill={c.cocoa} />
+          <path d="m12 10 16 16 2-3-16-16Z" fill={c.coral} />
+        </>
+      )}
+    </svg>
+  );
+}
+
 /** Original service-specific symbols for rate headings and downloadable Assets. */
 export function PricingServiceIcon({ kind }: { kind: string }) {
   const c = tokens.colors;
-  const paths: Record<string, string> = {
-    boarding: 'M3 11 12 3l9 8M5 10v11h14V10M9 21v-7h6v7',
-    'price2.jpg': 'M3 12h18l-2 7H5ZM6 12V6a3 3 0 0 1 6 0M8 22h.01M17 22h.01M16 5v2m4 0v2',
-    'price3.jpg':
-      'M8 8 20 20M8 16 20 4M8 8a3 3 0 1 1-6 0 3 3 0 0 1 6 0ZM8 16a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z',
-    'price4.jpg': 'M5 10 4 3l6 4h4l6-4-1 7v5a7 7 0 0 1-14 0ZM9 13h.01M16 13h.01M10 17l2 1 2-1',
-    package: 'M4 5h16v17H4ZM8 2v6m8-6v6M4 10h16m-12 4h2m4 0h2m-8 4h2m4 0h2',
-    other: 'M12 21C-3 12 4 1 12 8c8-7 15 4 0 13Z',
-  };
+  const paw =
+    'M12 21c-6 0-9-3-7-6l4-5c2-2 4-2 6 0l4 5c2 3-1 6-7 6ZM5 4a2 3 0 1 0 0 6 2 3 0 1 0 0-6ZM11 1a2 3 0 1 0 0 6 2 3 0 1 0 0-6ZM18 3a2 3 0 1 0 0 6 2 3 0 1 0 0-6ZM21 9a1.5 3 0 1 0 0 6 1.5 3 0 1 0 0-6Z';
   return (
     <svg
       className="marketing-detail-icon pricing-service-icon"
       data-service={kind}
+      data-icon-style="solid"
       viewBox="0 0 24 24"
       aria-hidden="true"
       focusable="false"
-      fill="none"
-      stroke={c.primary}
-      strokeWidth="1.7"
-      strokeLinecap="round"
-      strokeLinejoin="round"
+      fill={c.primary}
     >
-      <path d={paths[kind] ?? paths.other} />
+      {kind === 'boarding' ? (
+        <path fillRule="evenodd" d="M2 11 12 2l10 9v2h-2v9H4v-9H2ZM10 15v7h4v-7Z" />
+      ) : kind === 'price2.jpg' || kind === 'bath' ? (
+        <>
+          <rect x="3" y="12" width="18" height="7" rx="3" />
+          <rect x="5" y="18" width="3" height="4" rx="1" />
+          <rect x="16" y="18" width="3" height="4" rx="1" />
+          <path d="M5 12V6a4 4 0 0 1 8 0v2h-3V6a1 1 0 0 0-2 0v6Z" />
+          <circle cx="18" cy="6" r="2" />
+        </>
+      ) : kind === 'price3.jpg' || kind === 'grooming' ? (
+        <>
+          <path d="m8 7 14 12-2 3L7 10Zm0 10L20 2l2 3L10 19Z" />
+          <circle cx="6" cy="6" r="4" />
+          <circle cx="6" cy="18" r="4" />
+          <circle cx="6" cy="6" r="1.8" fill={c.white} />
+          <circle cx="6" cy="18" r="1.8" fill={c.white} />
+        </>
+      ) : kind === 'price4.jpg' ? (
+        <>
+          <path d="m3 3 6 3h6l6-3-1 10v2a8 8 0 0 1-16 0v-2Z" />
+          <circle cx="9" cy="13" r="1.2" fill={c.white} />
+          <circle cx="15" cy="13" r="1.2" fill={c.white} />
+          <path d="m10 17 2 2 2-2Z" fill={c.white} />
+        </>
+      ) : kind === 'package' ? (
+        <>
+          <rect x="3" y="5" width="18" height="17" rx="3" />
+          <rect x="7" y="2" width="3" height="6" rx="1" />
+          <rect x="14" y="2" width="3" height="6" rx="1" />
+          <path d="M7 11h3v3H7Zm7 0h3v3h-3Zm-7 6h3v3H7Zm7 0h3v3h-3Z" fill={c.white} />
+        </>
+      ) : kind === 'visit' ? (
+        <>
+          <path d="M2 11 12 2l10 9v2h-2v9H4v-9H2Z" />
+          <path d="M8 15h8v3H8Zm3-3h3v9h-3Z" fill={c.white} />
+        </>
+      ) : kind === 'walk' ? (
+        <>
+          <circle cx="16" cy="4" r="3" />
+          <path d="m12 7 5 2 3 6-3 1-3-5-2 5 5 5-3 2-6-6 2-7-4 3-2-3Z" />
+          <path d="m8 17 3 2-4 4-3-2Z" />
+        </>
+      ) : kind === 'training' ? (
+        <>
+          <path d="m1 8 11-6 11 6-11 6Zm4 5 7 4 7-4v6q-7 5-14 0Z" />
+          <rect x="21" y="9" width="2" height="10" rx="1" />
+        </>
+      ) : kind === 'table-service' ? (
+        <path d={paw} />
+      ) : kind === 'table-price' ? (
+        <>
+          <circle cx="12" cy="12" r="10" />
+          <path
+            d="M16 7h-6a3 3 0 0 0 0 6h4a3 3 0 0 1 0 6H8M12 4v17"
+            fill="none"
+            stroke={c.white}
+            strokeWidth="1.8"
+            strokeLinecap="round"
+          />
+        </>
+      ) : kind === 'table-savings' ? (
+        <>
+          <path d="m5 21-2-2L19 3l2 2Z" />
+          <circle cx="7" cy="7" r="4" />
+          <circle cx="17" cy="17" r="4" />
+          <circle cx="7" cy="7" r="1.5" fill={c.white} />
+          <circle cx="17" cy="17" r="1.5" fill={c.white} />
+        </>
+      ) : (
+        <path d="M12 22C-4 12 3 0 12 7c9-7 16 5 0 15Z" />
+      )}
     </svg>
   );
 }
