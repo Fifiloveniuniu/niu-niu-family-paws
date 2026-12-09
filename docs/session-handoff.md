@@ -1,3 +1,9 @@
+## Matching storybook Spaces and walking art — local, 2026-12-08
+
+Owner clarified that Our Spaces and dog-walking visuals must match the rest of the site’s soft storybook style. Generated two original transparent paintings using the existing illustration library as style references: a simple peach/cream house with mint paw doorway, and a cream/caramel dog walking with a leash. Spaces stays deliberately uncluttered; no dogs/plants/windows in that title icon. Small service/estimate symbols retain the normal icon language. Sources are retained in Branding, optimized WebPs and matching SVG compositions regenerate through design:marketing. No title/body artwork repeats.
+
+Production build passes (`/tmp/matching-spaces-walking-build.log`); actual localhost EN desktop/zh phone screenshots inspected in `docs/review/matching-spaces-walking/`. Final regression will run with the owner-photo layer at the stack submission boundary. Owner also authorized using all15supplied JPGs by filename; integrate into matching photo sections next, keep these illustrations and all other working features. Preserve unrelated deleted WebPs and running local servers; keep building the stack without waiting for earlier merges.
+
 ## Filled navbar icon states — local, 2026-12-08
 
 All seven public navbar tabs now use purpose-drawn filled silhouettes on hover, focus and the active page. Inactive icons retain outlines. Dropdown parents stay filled while open/hovered/focused; mobile expanded navigation shares the same rules. Both shapes occupy one fixed SVG box, with presentation-opacity defaults that also work in standalone downloads. Assets adds all seven filled variants alongside the existing outlines. No navigation labels, destinations, dropdown behavior, colors or indicator geometry changed.

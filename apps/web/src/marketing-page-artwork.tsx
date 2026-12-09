@@ -33,22 +33,13 @@ export default function MarketingPageArtwork({
               fill={marketingPageBackdrops.spaces}
               stroke="none"
             />
-            <g strokeWidth="4" strokeLinejoin="round">
-              <path d="M116 143v157h248V143L240 61Z" fill={c.cream} stroke={c.gold} />
-              <path
-                d="M82 143 231 44q9-6 18 0l149 99-14 21L240 69 96 164Z"
-                fill={c.peach}
-                stroke={c.primary}
-              />
-              <path d="M178 300v-74a62 62 0 0 1 124 0v74Z" fill={c.mint} stroke={c.primary} />
-            </g>
-            <g fill={c.primary} stroke="none" transform="translate(240 239) scale(1.5)">
-              <ellipse cx="-16" cy="-8" rx="5" ry="7" transform="rotate(-24 -16 -8)" />
-              <ellipse cx="-6" cy="-18" rx="5" ry="7" />
-              <ellipse cx="7" cy="-18" rx="5" ry="7" />
-              <ellipse cx="17" cy="-8" rx="5" ry="7" transform="rotate(24 17 -8)" />
-              <path d="M-15 8Q0-14 15 8q6 14-8 10l-7-2-7 2q-14 4-8-10Z" />
-            </g>
+            <image
+              href="/images/marketing/illustrations/spacesHouse.webp"
+              x="70"
+              y="20"
+              width="340"
+              height="310"
+            />
           </>
         )}
         {kind === 'academy' && (
@@ -298,9 +289,8 @@ export function DogWalkingMark({ color = 'currentColor' }: { color?: string }) {
   );
 }
 
-/** Simple walking scene, distinct from the page-title and other care illustrations. */
+/** Painterly walking scene matches the existing storybook illustration library. */
 export function DogWalkingArtwork() {
-  const c = tokens.colors;
   return (
     <svg
       className="service-illustration dog-walking-artwork"
@@ -308,34 +298,12 @@ export function DogWalkingArtwork() {
       aria-hidden="true"
       focusable="false"
     >
-      <ellipse cx="125" cy="153" rx="77" ry="7" fill={c.mint} />
-      <g
-        stroke={c.primary}
-        strokeWidth="2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        fill={c.cream}
-      >
-        <path d="M80 105Q48 98 54 81" fill="none" strokeWidth="4" />
-        <path d="m85 119-10 31h18l10-28M134 119l18 25 12-8-17-23" />
-        <rect x="76" y="90" width="84" height="39" rx="19" />
-        <path d="m144 108 10-44 29 2 6 20 17 7-4 15h-29l-11 17" />
-        <path d="M157 68q-16-13-20 2l6 28q13 8 16-7V68Z" fill={c.peach} />
-        <circle cx="182" cy="81" r="2.5" fill={c.primary} stroke="none" />
-        <ellipse cx="204" cy="95" rx="4" ry="3" fill={c.primary} stroke="none" />
-        <path d="m151 111 19 5" fill="none" strokeWidth="5" />
-        <path d="M155 110C117 100 109 61 71 54" fill="none" stroke={c.gold} strokeWidth="4" />
-        <ellipse
-          cx="54"
-          cy="44"
-          rx="21"
-          ry="12"
-          transform="rotate(25 54 44)"
-          fill="none"
-          stroke={c.gold}
-          strokeWidth="4"
-        />
-      </g>
+      <image
+        href="/images/marketing/illustrations/walkingCompanion.webp"
+        width="240"
+        height="180"
+        preserveAspectRatio="xMidYMid meet"
+      />
     </svg>
   );
 }
