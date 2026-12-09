@@ -1698,7 +1698,7 @@ test('owner photos appear with matching services and each viewer has its own URL
     await page.setViewportSize({ width, height: 950 });
     await page.goto('/services/?lang=en');
     for (const [id, count] of [
-      ['boarding', 6],
+      ['boarding', 10],
       ['grooming', 7],
       ['drop-in', 1],
       ['dog-walking', 7],
@@ -1760,11 +1760,22 @@ test('owner photos appear with matching services and each viewer has its own URL
     );
     await page.goto('/about/?lang=zh');
     await expect(page.locator('.founder-introduction')).toContainText('Niu Niu');
-    await expect(page.locator('.about-care-photo figcaption')).toContainText('Niu Niu');
-    await expect(page.locator('.about-care-photo .photo-open img')).toHaveAttribute(
+    await expect(page.locator('.about-care-photo .service-photo-caption')).toContainText('Niu Niu');
+    await expect(page.locator('.about-care-photo .service-photo-current img')).toHaveAttribute(
       'src',
       '/images/marketing/photos/groomer/groomer-niu-niu-01.webp',
     );
+    await page.locator('.about-care-photo [data-photo-thumbnail="1"]').click();
+    await expect(page.locator('.about-care-photo .service-photo-current img')).toHaveAttribute(
+      'src',
+      '/images/marketing/photos/groomer/groomer-niu-niu-02.webp',
+    );
+    await page.locator('.about-care-photo .service-photo-current').click();
+    await expect(page.locator('.photo-dialog img')).toHaveAttribute(
+      'src',
+      '/images/marketing/photos/groomer/groomer-niu-niu-02.webp',
+    );
+    await page.keyboard.press('Escape');
     await page.goto('/academy/?lang=en');
     await expect(page.locator('.photo-open')).toHaveCount(0);
   }
