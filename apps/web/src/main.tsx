@@ -1,7 +1,8 @@
 import PublicDiscovery from './public-discovery';
 import { trackPage, trackActivity } from './site-analytics';
 import MarketingErrorPage from './marketing-error-page';
-import MarketingPageArtwork, { MarketingDetailIcon } from './marketing-page-artwork';
+import { MarketingDetailIcon } from './marketing-page-artwork';
+import MarketingPageHeading from './marketing-page-heading';
 import AnimatedDisclosure from './animated-disclosure';
 import marketingTokens from '../../../packages/brand/marketing-tokens.json';
 import business from './business-brand';
@@ -43,6 +44,7 @@ import './marketing-tokens.css';
 import './marketing-consistency.css';
 import './marketing-refinement.css';
 import './pricing-page.css';
+import './marketing-page-heading.css';
 import './marketing-error-page.css';
 import './material-theme.css';
 import './theme-presets.css';
@@ -123,7 +125,6 @@ export function App({ initialPath = '/' }: { initialPath?: string } = {}) {
   React.useEffect(() => {
     if (appVisible) setVisitedApp(true);
   }, [appVisible]);
-  const SectionHeading = 'h1';
   React.useEffect(() => {
     document.documentElement.lang = htmlLanguage(i18n.language);
     const names: Record<string, string> = {
@@ -243,27 +244,19 @@ export function App({ initialPath = '/' }: { initialPath?: string } = {}) {
             {page === 'services' && <PetCareStories />}
             {page === 'about' && (
               <section data-scroll-scene id="about" className="about">
-                <div className="marketing-illustrated-heading">
-                  <MarketingPageArtwork kind="about" />
-                  <div>
-                    <p className="eyebrow">{t('aboutLabel')}</p>
-                    <SectionHeading>{t('approach')}</SectionHeading>
-                    <p className="page-lead">{t('aboutBody')}</p>
-                  </div>
-                </div>
+                <MarketingPageHeading
+                  kind="about"
+                  eyebrow={t('aboutLabel')}
+                  title={t('approach')}
+                  description={t('aboutBody')}
+                />
               </section>
             )}
             {page === 'about' && <CareStory />}
             {page === 'about' && <FamilyStories />}
             {page === 'faqs' && (
               <section data-scroll-scene id="faq" className="faq">
-                <div className="marketing-illustrated-heading">
-                  <MarketingPageArtwork kind="faq" />
-                  <div>
-                    <p className="eyebrow">{t('faqLabel')}</p>
-                    <SectionHeading>{t('questions')}</SectionHeading>
-                  </div>
-                </div>
+                <MarketingPageHeading kind="faq" eyebrow={t('faqLabel')} title={t('questions')} />
                 <div>
                   {[4].map((n) => (
                     <AnimatedDisclosure

@@ -1,5 +1,6 @@
 import { serviceContent } from './marketing-services';
-import MarketingPageArtwork, { MarketingDetailIcon } from './marketing-page-artwork';
+import { MarketingDetailIcon } from './marketing-page-artwork';
+import MarketingPageHeading from './marketing-page-heading';
 import { cardIcons, cardIconLicense } from '../../../packages/brand/card-icons.mjs';
 import business, { businessContacts } from './business-brand';
 import PublicPrices from './public-prices';
@@ -81,14 +82,12 @@ export function ServicesPage() {
   const zh = i18n.language === 'zh';
   return (
     <section data-scroll-scene className="services service-guide">
-      <div className="marketing-illustrated-heading">
-        <MarketingPageArtwork kind="services" />
-        <div className="section-heading">
-          <p className="eyebrow">{uiText('ui.marketingPages.careNewBeginnings')}</p>
-          <h1>{uiText('ui.marketingPages.careForEveryChapter')}</h1>
-          <p>{uiText('ui.marketingPages.fromDaysTogetherAndOvernightStaysToFreshCoats')}</p>
-        </div>
-      </div>
+      <MarketingPageHeading
+        kind="services"
+        eyebrow={uiText('ui.marketingPages.careNewBeginnings')}
+        title={uiText('ui.marketingPages.careForEveryChapter')}
+        description={uiText('ui.marketingPages.fromDaysTogetherAndOvernightStaysToFreshCoats')}
+      />
       <div className="service-guide-grid">
         {serviceContent().map((service) => (
           <article key={service.id} id={service.id} data-icon-scene>
@@ -128,13 +127,11 @@ export function PricingPage() {
   return (
     <>
       <section className="editorial-page pricing-page" data-scroll-scene>
-        <div className="marketing-illustrated-heading">
-          <MarketingPageArtwork kind="pricing" />
-          <div>
-            <h1>{uiText('ui.marketingPages.goodPlansStartWithClarity')}</h1>
-            <p className="page-lead">{uiText('ui.publicPrices.intro')}</p>
-          </div>
-        </div>
+        <MarketingPageHeading
+          kind="pricing"
+          title={uiText('ui.marketingPages.goodPlansStartWithClarity')}
+          description={uiText('ui.publicPrices.intro')}
+        />
         <PublicPrices />
       </section>
       <section
@@ -172,14 +169,12 @@ export function ContactPage() {
   const zh = i18n.language === 'zh';
   return (
     <section className="editorial-page contact-page" data-scroll-scene>
-      <div className="marketing-illustrated-heading">
-        <MarketingPageArtwork kind="contact" />
-        <div>
-          <p className="eyebrow">{uiText('ui.marketingPages.everyGoodStoryStartsWithHello')}</p>
-          <h1>{uiText('ui.marketingPages.letSTalkAboutYourLittleOne')}</h1>
-          <p className="page-lead">{uiText('ui.marketingPages.tellUsAboutYourPetTheCareYouRe')}</p>
-        </div>
-      </div>
+      <MarketingPageHeading
+        kind="contact"
+        eyebrow={uiText('ui.marketingPages.everyGoodStoryStartsWithHello')}
+        title={uiText('ui.marketingPages.letSTalkAboutYourLittleOne')}
+        description={uiText('ui.marketingPages.tellUsAboutYourPetTheCareYouRe')}
+      />
       <dl className="contact-details">
         {businessContacts(i18n.language).map(({ kind, label, value, href }) => (
           <div key={kind}>
@@ -213,13 +208,16 @@ export function SpacesPage() {
   const zh = i18n.language === 'zh';
   return (
     <section className="editorial-page spaces-page" data-scroll-scene>
-      <p className="eyebrow">{uiText('ui.marketingPages.aLittleLookAround')}</p>
-      <h1>{uiText('ui.marketingPages.roomForTheLittleThings')}</h1>
-      <p className="page-lead">
-        {marketingPreview
-          ? uiText('ui.marketingPages.stepIntoThePlacesForEverydayCareFreshCoats')
-          : uiText('ui.marketingPages.getToKnowOurCareHomesAndGroomingShop')}
-      </p>
+      <MarketingPageHeading
+        kind="spaces"
+        eyebrow={uiText('ui.marketingPages.aLittleLookAround')}
+        title={uiText('ui.marketingPages.roomForTheLittleThings')}
+        description={
+          marketingPreview
+            ? uiText('ui.marketingPages.stepIntoThePlacesForEverydayCareFreshCoats')
+            : uiText('ui.marketingPages.getToKnowOurCareHomesAndGroomingShop')
+        }
+      />
       <div className="space-previews">
         <article id="care-homes">
           <div className="space-illustration" aria-hidden="true">
@@ -261,11 +259,12 @@ export function AcademyPage() {
   const content = usePublicMarketingContent();
   return (
     <section className="editorial-page academy-page" data-scroll-scene>
-      <p className="eyebrow">{uiText('ui.marketingPages.newHandsNewPossibilities')}</p>
-      <h1>{uiText('ui.marketingPages.aLittleSparkANewCraft')}</h1>
-      <p className="page-lead">
-        {uiText('ui.marketingPages.trainingClassesForNewGroomersANewBeginningFor')}
-      </p>
+      <MarketingPageHeading
+        kind="academy"
+        eyebrow={uiText('ui.marketingPages.newHandsNewPossibilities')}
+        title={uiText('ui.marketingPages.aLittleSparkANewCraft')}
+        description={uiText('ui.marketingPages.trainingClassesForNewGroomersANewBeginningFor')}
+      />
       <div className="academy-intro">
         <div className="academy-symbol">
           <ServiceArtwork kind="academy" />

@@ -1396,7 +1396,6 @@ body:has(.marketing-site) :is(.custom-select-options, .custom-date-options) {
 .marketing-site.public-page > #about {
   padding-bottom: 24px;
 }
-.marketing-site.public-page #about .marketing-illustrated-heading,
 .marketing-site.public-page #about .page-lead {
   margin-bottom: 0;
 }

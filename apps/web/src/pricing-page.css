@@ -2,29 +2,6 @@
 .marketing-site.public-page .pricing-page {
   --pricing-width: 880px;
 }
-.marketing-site.public-page .pricing-page .marketing-illustrated-heading {
-  display: flex;
-  flex-direction: row-reverse;
-  align-items: center;
-  justify-content: space-between;
-  gap: 40px;
-  width: min(100%, var(--pricing-width));
-  margin: 0 auto 40px;
-  text-align: left;
-}
-.marketing-site.public-page .pricing-page .marketing-illustrated-heading > svg {
-  width: 180px;
-  height: 150px;
-  margin: 0;
-  flex: none;
-}
-.marketing-site.public-page .pricing-page .marketing-illustrated-heading h1 {
-  margin: 0 0 16px;
-}
-.marketing-site.public-page .pricing-page .marketing-illustrated-heading .page-lead {
-  margin: 0;
-  max-width: 42ch;
-}
 .marketing-site.public-page .pricing-page .public-source-prices {
   gap: 56px;
 }
@@ -186,16 +163,6 @@
   }
 }
 @media (max-width: 560px) {
-  .marketing-site.public-page .pricing-page .marketing-illustrated-heading {
-    gap: 16px;
-  }
-  .marketing-site.public-page .pricing-page .marketing-illustrated-heading > svg {
-    width: 100px;
-    height: 100px;
-  }
-  .marketing-site.public-page .pricing-page .marketing-illustrated-heading h1 {
-    font-size: 36px;
-  }
   .marketing-site.public-page
     .pricing-page
     .public-source-prices
@@ -234,31 +201,6 @@
     margin-left: 0;
   }
 }
-
-.marketing-site.public-page .pricing-page .marketing-illustrated-heading :is(h1, .page-lead),
-.marketing-site.public-page .pricing-page .estimate-entry :is(h2, p) {
-  text-align: left;
-  justify-content: flex-start;
-}
-.marketing-site.public-page .pricing-page .marketing-illustrated-heading .marketing-page-artwork {
-  width: 180px;
-  height: 150px;
-}
-@media (max-width: 560px) {
-  .marketing-site.public-page .pricing-page .marketing-illustrated-heading .marketing-page-artwork {
-    width: 100px;
-    height: 100px;
-  }
-}
-
-.marketing-site.public-page .pricing-page .marketing-illustrated-heading > div {
-  flex: 1;
-  min-width: 0;
-  text-align: left;
-}
-.marketing-site.public-page .pricing-page .marketing-illustrated-heading > div > .page-lead {
-  margin-inline: 0;
-}
 @media (max-width: 360px) {
   .marketing-site.public-page .pricing-page .price-weight-visual svg {
     width: 40px;
@@ -267,4 +209,9 @@
 
 .marketing-site.public-page .pricing-page .pricing-policy-grid article > button {
   margin-top: 20px;
+}
+
+.marketing-site.public-page .pricing-page .estimate-entry :is(h2, p) {
+  text-align: left;
+  justify-content: flex-start;
 }
