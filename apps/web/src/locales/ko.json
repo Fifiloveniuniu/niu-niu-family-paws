@@ -2018,5 +2018,10 @@
   "ui.branding.groomingStore": "미용실 내부",
   "ui.marketingPhotos.owner_1": "미용 테이블에서의 세심한 돌봄",
   "ui.branding.careAtWork": "미용 테이블에서의 세심한 돌봄",
-  "ui.marketingPhotos.careInAction": "돌봄의 현장"
+  "ui.marketingPhotos.careInAction": "돌봄의 현장",
+  "ui.marketingPhotos.previous": "이전 사진",
+  "ui.marketingPhotos.next": "다음 사진",
+  "ui.marketingPhotos.count": "사진 {{count}}장",
+  "ui.marketingPhotos.show": "사진 보기: ",
+  "ui.marketingPhotos.position": "{{current}} / {{count}}"
 }
