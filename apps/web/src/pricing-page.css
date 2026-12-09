@@ -308,6 +308,64 @@
 
 .marketing-site.public-page .cancellation-section .policy-milestones {
   grid-template-columns: repeat(3, minmax(0, 1fr));
+  max-width: 920px;
+  gap: 18px;
+  margin-inline: auto;
+}
+.marketing-site.public-page .cancellation-section .policy-milestones article {
+  padding: 18px 16px 20px;
+}
+.marketing-site.public-page .cancellation-section .policy-milestones .refund-artwork {
+  width: 124px;
+  height: 92px;
+}
+.marketing-site.public-page .cancellation-section .policy-milestones h3 {
+  font-size: 25px;
+  margin: 10px 0 6px;
+}
+.marketing-site.public-page .cancellation-section .policy-milestones .policy-timing {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 6px;
+  font-size: 14px;
+  line-height: 1.35;
+}
+.marketing-site.public-page .cancellation-section .policy-milestones .policy-number {
+  display: inline;
+  width: auto;
+  font-size: 27px;
+  line-height: 1;
+}
+.marketing-site.public-page .cancellation-section .policy-milestones article:first-child {
+  background: color-mix(in srgb, var(--marketing-mint) 62%, white);
+}
+.marketing-site.public-page .cancellation-section .policy-milestones article:nth-child(2) {
+  background: color-mix(in srgb, var(--marketing-butterLight) 62%, white);
+}
+.marketing-site.public-page .cancellation-section .policy-milestones article:nth-child(3) {
+  background: color-mix(in srgb, var(--marketing-roseMist) 62%, white);
+}
+.marketing-site.public-page
+  .cancellation-section
+  .policy-milestones
+  article:first-child
+  :is(.policy-number, h3, p) {
+  color: var(--marketing-primary);
+}
+.marketing-site.public-page
+  .cancellation-section
+  .policy-milestones
+  article:nth-child(2)
+  :is(.policy-number, h3, p) {
+  color: var(--marketing-warning);
+}
+.marketing-site.public-page
+  .cancellation-section
+  .policy-milestones
+  article:nth-child(3)
+  :is(.policy-number, h3, p) {
+  color: var(--marketing-error);
 }
 @media (max-width: 760px) {
   .marketing-site.public-page .cancellation-section .policy-milestones {

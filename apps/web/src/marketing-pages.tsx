@@ -1,5 +1,10 @@
 import { serviceContent } from './marketing-services';
-import { MarketingDetailIcon, DogWalkingMark, DogWalkingArtwork } from './marketing-page-artwork';
+import {
+  MarketingDetailIcon,
+  DogWalkingMark,
+  DogWalkingArtwork,
+  RefundArtwork,
+} from './marketing-page-artwork';
 import MarketingPageHeading from './marketing-page-heading';
 import { cardIcons, cardIconLicense } from '../../../packages/brand/card-icons.mjs';
 import business, { businessContacts } from './business-brand';
@@ -155,19 +160,25 @@ export function PricingPage() {
         <h2>{uiText('ui.marketingPages.cancellationPolicy')}</h2>
         <div className="policy-milestones">
           <article>
-            <span className="policy-number">14+</span>
-            <h3>{uiText('ui.marketingPages.daysAhead')}</h3>
-            <p>{uiText('ui.marketingPages.cancellationReceivesAFullRefund')}</p>
+            <RefundArtwork percent={100} />
+            <h3>{uiText('ui.marketingPages.cancellationReceivesAFullRefund')}</h3>
+            <p className="policy-timing">
+              <span className="policy-number">14+</span> {uiText('ui.marketingPages.daysAhead')}
+            </p>
           </article>
           <article>
-            <span className="policy-number">7–13</span>
-            <h3>{uiText('ui.marketingPages.daysAhead')}</h3>
-            <p>{uiText('ui.marketingPages.cancellationReceivesAHalfRefund')}</p>
+            <RefundArtwork percent={50} />
+            <h3>{uiText('ui.marketingPages.cancellationReceivesAHalfRefund')}</h3>
+            <p className="policy-timing">
+              <span className="policy-number">7–13</span> {uiText('ui.marketingPages.daysAhead')}
+            </p>
           </article>
           <article>
-            <span className="policy-number">&lt;7</span>
-            <h3>{uiText('ui.marketingPages.daysAhead')}</h3>
-            <p>{uiText('ui.marketingPages.cancellationReceivesNoRefund')}</p>
+            <RefundArtwork percent={0} />
+            <h3>{uiText('ui.marketingPages.cancellationReceivesNoRefund')}</h3>
+            <p className="policy-timing">
+              <span className="policy-number">&lt;7</span> {uiText('ui.marketingPages.daysAhead')}
+            </p>
           </article>
         </div>
         <p className="policy-note">
