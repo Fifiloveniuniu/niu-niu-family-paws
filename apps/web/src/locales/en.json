@@ -2022,8 +2022,8 @@
   "ui.branding.groomingEquipment": "Grooming equipment",
   "ui.marketingPhotos.grooming_store_1": "Inside the grooming shop",
   "ui.branding.groomingStore": "Inside the grooming shop",
-  "ui.marketingPhotos.owner_1": "Care at the grooming table",
-  "ui.branding.careAtWork": "Care at the grooming table",
+  "ui.marketingPhotos.owner_1": "Niu Niu, founder and groomer",
+  "ui.branding.careAtWork": "Niu Niu, founder and groomer",
   "ui.marketingPhotos.careInAction": "Care in action",
   "ui.marketingPhotos.previous": "Previous photos",
   "ui.marketingPhotos.next": "Next photos",
@@ -2050,5 +2050,8 @@
   "ui.marketingPhotos.walking_06": "Dog walking photo",
   "ui.branding.walking_06": "Dog walking photo",
   "ui.marketingPhotos.walking_07": "Dog walking photo",
-  "ui.branding.walking_07": "Dog walking photo"
+  "ui.branding.walking_07": "Dog walking photo",
+  "ui.marketingPhotos.founderLabel": "Our founder",
+  "ui.marketingPhotos.meetNiuNiu": "Meet Niu Niu",
+  "ui.marketingPhotos.founderIntroduction": "Niu Niu is the founder and groomer behind Niu Niu Family Paws Sitting. Here she is caring for a pet at the grooming table."
 }

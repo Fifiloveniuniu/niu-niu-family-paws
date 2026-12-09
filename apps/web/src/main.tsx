@@ -249,26 +249,32 @@ export function App({ initialPath = '/' }: { initialPath?: string } = {}) {
               <section data-scroll-scene id="about" className="about">
                 <MarketingPageHeading
                   kind="about"
-                  eyebrow={t('aboutLabel')}
+                  eyebrow={uiText('ui.marketingPhotos.founderLabel')}
                   title={t('approach')}
                   description={t('aboutBody')}
                 />
               </section>
             )}
-            {page === 'about' && <CareStory />}
             {page === 'about' && (
               <section
                 id="care-in-action"
                 className="editorial-page about-care-photo"
                 data-scroll-scene
               >
+                <div className="founder-introduction">
+                  <p className="eyebrow">{uiText('ui.marketingPhotos.founderLabel')}</p>
+                  <h2>{uiText('ui.marketingPhotos.meetNiuNiu')}</h2>
+                  <p>{uiText('ui.marketingPhotos.founderIntroduction')}</p>
+                </div>
                 <PhotoGallery
                   photos={[ownerPhotos.owner_1]}
-                  heading={uiText('ui.marketingPhotos.careInAction')}
+                  heading={uiText('ui.marketingPhotos.meetNiuNiu')}
+                  hideHeading
                   galleryId="about-care"
                 />
               </section>
             )}
+            {page === 'about' && <CareStory />}
             {page === 'about' && <FamilyStories />}
             {page === 'faqs' && (
               <section data-scroll-scene id="faq" className="faq">

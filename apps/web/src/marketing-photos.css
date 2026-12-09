@@ -221,3 +221,61 @@
     transition: none;
   }
 }
+
+/* About introduces the founder as a person, with one compact reading flow. */
+.marketing-site.public-page > #about {
+  min-height: 0;
+  padding-top: 48px;
+}
+.marketing-site.public-page > #care-approach {
+  padding-block: 24px 40px;
+}
+.marketing-site.public-page #care-approach .story-flower {
+  font-size: 40px;
+  margin-bottom: 16px;
+}
+.marketing-site.public-page > .about-care-photo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  gap: 24px;
+  text-align: center;
+  justify-items: center;
+  max-width: 1000px;
+  padding-block: 16px 32px;
+}
+.marketing-site .founder-introduction {
+  max-width: 650px;
+}
+.marketing-site .founder-introduction h2 {
+  margin: 8px 0 16px;
+}
+.marketing-site .founder-introduction > p:last-child {
+  color: var(--marketing-muted);
+  line-height: 1.65;
+  margin: 0;
+}
+.marketing-site.public-page .about-care-photo .photo-gallery {
+  margin: 0;
+  padding: 0;
+  max-width: 320px;
+}
+.marketing-site .about-care-photo .photo-grid {
+  margin-top: 0;
+}
+.marketing-site .about-care-photo figcaption {
+  font: 400 15px/1.5 var(--marketing-font-body);
+}
+@media (max-width: 760px) {
+  .marketing-site.public-page > #about {
+    padding-top: 32px;
+  }
+  .marketing-site.public-page > .about-care-photo {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+    text-align: center;
+  }
+  .marketing-site .about-care-photo .photo-gallery {
+    max-width: 320px;
+  }
+}

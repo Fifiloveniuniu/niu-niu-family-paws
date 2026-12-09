@@ -1761,6 +1761,8 @@ test('owner photos appear with matching services and each viewer has its own URL
       '/images/marketing/photos/premises/premises-01.webp',
     );
     await page.goto('/about/?lang=zh');
+    await expect(page.locator('.founder-introduction')).toContainText('Niu Niu');
+    await expect(page.locator('.about-care-photo figcaption')).toContainText('Niu Niu');
     await expect(page.locator('.about-care-photo .photo-open img')).toHaveAttribute(
       'src',
       '/images/marketing/photos/groomer/groomer-niu-niu-01.webp',
