@@ -413,3 +413,34 @@
   font-size: 13px;
   font-weight: 600;
 }
+
+.site-analytics-panel {
+  padding-top: 24px;
+}
+.site-analytics-panel .business-period-fields {
+  margin-block: 24px;
+  align-items: end;
+}
+.analytics-table {
+  min-width: 0;
+  overflow: auto;
+}
+.analytics-table table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.analytics-table caption {
+  text-align: left;
+  font-weight: 600;
+  font-size: 18px;
+  padding: 16px 0;
+}
+.analytics-table :is(th, td) {
+  text-align: left;
+  padding: 12px;
+  border-bottom: 1px solid var(--md-outline-variant);
+}
+.analytics-table :is(th, td):last-child {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}

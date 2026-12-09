@@ -1,0 +1,101 @@
+.discovery-admin {
+  max-width: 1080px;
+  margin-inline: auto;
+}
+.discovery-admin .business-section-heading {
+  align-items: start;
+  gap: 24px;
+}
+.discovery-admin .business-section-heading p {
+  max-width: 65ch;
+  line-height: 1.6;
+}
+.discovery-selectors {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  margin-block: 28px 20px;
+}
+.discovery-selectors label,
+.discovery-form label {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+.discovery-result {
+  padding: 28px;
+  margin-block: 24px;
+  border: 1px solid var(--md-outline-variant);
+  border-radius: var(--component-radius);
+  background: var(--md-surface);
+  overflow-wrap: anywhere;
+}
+.discovery-result h3 {
+  font-size: 22px;
+  line-height: 1.4;
+  margin: 12px 0;
+}
+.discovery-result p {
+  max-width: 72ch;
+  line-height: 1.7;
+}
+.discovery-result-url {
+  font-size: 13px;
+  margin-top: 6px;
+  color: var(--md-on-surface-variant);
+}
+.discovery-result-brand {
+  font-weight: 600;
+}
+.google-result h3 {
+  color: var(--md-primary);
+}
+.discovery-facts {
+  margin-block: 24px;
+}
+.discovery-facts pre {
+  max-height: 360px;
+  overflow: auto;
+  padding: 16px;
+  background: var(--md-surface-container-low);
+  font-size: 13px;
+}
+.discovery-dialog {
+  width: min(720px, calc(100vw - 32px));
+}
+.discovery-form {
+  display: grid;
+  gap: 20px;
+}
+.discovery-form textarea,
+.discovery-form input:not([type='checkbox']) {
+  width: 100%;
+  min-height: 44px;
+  padding: 12px;
+  border: 1px solid var(--md-outline-variant);
+  border-radius: var(--component-radius);
+  background: var(--md-surface);
+  color: var(--md-on-surface);
+  font: inherit;
+}
+.discovery-form textarea {
+  resize: vertical;
+}
+.discovery-form .discovery-check {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.discovery-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+@media (max-width: 760px) {
+  .discovery-selectors {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+  .discovery-result {
+    padding: 20px;
+  }
+}

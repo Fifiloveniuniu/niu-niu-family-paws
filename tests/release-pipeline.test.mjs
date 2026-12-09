@@ -146,7 +146,12 @@ test('release manifests require an exact commit and live verification rejects st
     if (url.endsWith('/api/identity'))
       return Response.json({ code: 'unauthenticated' }, { status: publicIdentity ? 200 : 401 });
     if (url.endsWith('/api/public/pricing')) return Response.json({ rates: [] });
-    return new Response('<!doctype html>', { headers: { 'content-type': 'text/html' } });
+    if (url.endsWith('/api/public/discovery'))
+      return Response.json({ canonicalOrigin: 'https://niu-niu-family-paws.web.app' });
+    return new Response(
+      '<!doctype html><script id="site-discovery" type="application/json">{}</script>',
+      { headers: { 'content-type': 'text/html' } },
+    );
   };
   await verifyRelease(sha, read);
   stale = true;

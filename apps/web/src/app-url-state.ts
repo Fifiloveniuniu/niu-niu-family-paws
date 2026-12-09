@@ -39,7 +39,7 @@ export function readAppUrl(input: string) {
       }
     }
     const brand = basePath.match(
-      /^\/app\/branding\/(cards|info|assets|guide)\/(?:([a-z0-9-]+)\/)?$/,
+      /^\/app\/branding\/(cards|info|assets|guide|discovery)\/(?:([a-z0-9-]+)\/)?$/,
     );
     if (
       brand &&
@@ -94,7 +94,7 @@ export function canonicalAppUrl(input: string) {
     const section =
       requested === 'details'
         ? 'info'
-        : ['info', 'assets', 'guide'].includes(requested ?? '')
+        : ['info', 'assets', 'guide', 'discovery'].includes(requested ?? '')
           ? requested!
           : 'cards';
     path += section + '/';

@@ -207,7 +207,11 @@ test('live estimate preserves exact band boundaries, units, holiday totals and r
   let reads = 0;
   const writes: string[] = [];
   page.on('request', (request) => {
-    if (request.url().includes('/api/') && request.method() !== 'GET')
+    if (
+      request.url().includes('/api/') &&
+      request.method() !== 'GET' &&
+      new URL(request.url()).pathname !== '/api/public/analytics'
+    )
       writes.push(request.method());
   });
   await page.route('**/api/public/pricing', (route) => {

@@ -217,6 +217,43 @@ test('quote typography is documented in every language without crowding the guid
   }
 });
 
+test('administrator discovery previews, analytics and Paw Party remain usable on desktop and phones', async ({
+  page,
+}) => {
+  test.setTimeout(120_000);
+  await sign(page);
+  for (const width of [1440, 390]) {
+    await page.setViewportSize({ width, height: 1000 });
+    await page.goto('/app/branding/discovery/?lang=en');
+    await expect(page.getByRole('heading', { name: 'Search & AI', exact: true })).toBeVisible();
+    await expect(page.locator('.google-result')).toBeVisible();
+    await page.locator('.discovery-selectors').getByRole('combobox').nth(2).click();
+    await page.getByRole('option', { name: 'ChatGPT', exact: true }).click();
+    await expect(page.locator('.ai-result')).toBeVisible();
+    await expect(page.locator('.discovery-admin')).toContainText('does not run a live search');
+    await page.getByRole('button', { name: 'Edit settings', exact: true }).click();
+    await expect(page.locator('dialog')).toBeVisible();
+    await page.getByLabel('Search title', { exact: true }).fill('Draft preview title');
+    await expect(page.locator('.ai-result h3')).toHaveText('Draft preview title');
+    page.once('dialog', (dialog) => dialog.accept());
+    await page.keyboard.press('Escape');
+    await expect(page.locator('dialog')).toHaveCount(0);
+    await page.goto('/app/metrics/?metricsTab=analytics&lang=en');
+    await expect(page.locator('.site-analytics-panel')).toBeVisible();
+    await expect(page.locator('.site-analytics-panel .business-metric').first()).toBeVisible();
+    await page.goto('/app/branding/cards/pawparty/?lang=en');
+    const card = page.locator('[data-card-design="pawparty"]');
+    await expect(card).toBeVisible();
+    await expect(card.locator('svg').first().locator('image[data-card-illustration]')).toHaveCount(
+      4,
+    );
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(
+      true,
+    );
+    await card.screenshot({ path: `docs/review/marketing-system/pawparty-${width}.png` });
+  }
+});
+
 test('Paw Party keeps text, artwork and QR fully inside both faces in all six languages', async ({
   page,
 }) => {

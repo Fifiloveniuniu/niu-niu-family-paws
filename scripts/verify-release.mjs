@@ -7,6 +7,16 @@ export async function verifyApi(read = fetch) {
   const pricing = await read(origin + '/api/public/pricing');
   if (!pricing.ok || !Array.isArray((await pricing.json()).rates))
     throw Error('Deployed API is missing public pricing');
+  const discovery = await read(origin + '/api/public/discovery');
+  if (!discovery.ok || typeof (await discovery.json()).canonicalOrigin !== 'string')
+    throw Error('Deployed API is missing discovery settings');
+  const publicHtml = await read(origin + '/home/?lang=en');
+  if (
+    !publicHtml.ok ||
+    !publicHtml.headers.get('content-type')?.includes('text/html') ||
+    !(await publicHtml.text()).includes('site-discovery')
+  )
+    throw Error('Deployed API is missing the matching public HTML templates');
 }
 export async function verifyRelease(commit, read = fetch) {
   releaseManifest(commit);
