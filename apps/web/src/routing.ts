@@ -67,6 +67,8 @@ export function canonicalUrl(input: string) {
   }
   if (url.pathname.replace(/\/+$/, '') === '/cancellation-policy')
     return '/pricing/' + url.search + '#cancellation-policy';
+  const errorAlias = url.pathname.replace(/\/+$/, '').match(/^\/(404|500)(?:\.html)?$/);
+  if (errorAlias) return '/errors/' + errorAlias[1] + '/' + url.search + url.hash;
   const path = url.pathname === '/' ? '/' : url.pathname.replace(/\/+$/, '') + '/';
   const state = readAppUrl(path + url.search + url.hash);
   const retired =
@@ -100,8 +102,8 @@ export function parseRoute(input: string): AppRoute {
     '/spaces/': 'spaces',
     '/academy/': 'academy',
     '/contact/': 'contact',
-    '/500/': 'server-error',
-    '/500.html/': 'server-error',
+    '/errors/404/': 'not-found',
+    '/errors/500/': 'server-error',
     '/app/sign-in/': 'login',
     '/app/': 'calendar',
     '/app/calendar/': 'calendar',

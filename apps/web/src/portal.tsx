@@ -1,4 +1,5 @@
 import { trackActivity } from './site-analytics';
+import { authServiceFailure, serviceUnavailable } from './service-recovery';
 import Button from './button';
 import IconButton from './icon-button';
 import { englishCatalog, localeFor, type Language, uiText, uiValue } from './i18n.ts';
@@ -80,14 +81,11 @@ export default function Portal({
                   : 'denied',
           );
       } catch (error) {
-        // Own-profile routing can survive a role-display outage; staff access is never inferred.
-        const temporary = !(error instanceof ApiError) || error.status >= 500;
-        const google = token.claims.firebase?.sign_in_provider === 'google.com';
-        if (temporary && current.emailVerified && token.claims.email_verified === true && google) {
-          if (request === generation.current) setAccess('customer');
-        } else throw error;
+        if (!(error instanceof ApiError) || error.status >= 500) serviceUnavailable();
+        throw error;
       }
-    } catch {
+    } catch (cause) {
+      if (authServiceFailure(cause)) serviceUnavailable();
       if (request === generation.current) {
         setAccess('denied');
         setError('network');
@@ -95,9 +93,13 @@ export default function Portal({
     }
   }, []);
   React.useEffect(() => {
-    const unsubscribe = onIdTokenChanged(auth, (current) => {
-      void verify(current);
-    });
+    const unsubscribe = onIdTokenChanged(
+      auth,
+      (current) => {
+        void verify(current);
+      },
+      () => serviceUnavailable(),
+    );
     const refresh = () => {
       if (document.visibilityState === 'visible') void verify(auth.currentUser, true);
     };
@@ -112,12 +114,19 @@ export default function Portal({
       window.clearInterval(timer);
     };
   }, [verify]);
+  React.useEffect(() => {
+    if (active) void verify(auth.currentUser, true);
+  }, [active, verify]);
   async function run(action: () => Promise<unknown>) {
     setBusy(true);
     setError(null);
     try {
       await action();
     } catch (e) {
+      if (authServiceFailure(e)) {
+        serviceUnavailable();
+        return;
+      }
       const code = (e as { code?: string }).code;
       if (code !== 'auth/popup-closed-by-user' && code !== 'auth/cancelled-popup-request') {
         setError(

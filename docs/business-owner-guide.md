@@ -701,3 +701,25 @@ Open **Assets**, then choose **All, Web, Photos, Art or Cards**. Preview an item
 在“品牌 → 设计系统”中，从左侧选择配色、字体、间距、圆角与边框、图形、组件或页面模式。手机端点击文章上方的主题选择器。配色集中在同一套色板中。
 
 在“素材”中选择“全部、网页、照片、插画、名片”，点击素材预览并下载。网站采用与名片一致的已批准插画库；关于我们、价格、常见问题和联系我们均有专属图形及行内图标。标志保留在设计系统中。
+
+## Paw Party, search previews and analytics / 缤纷爪印、搜索预览与分析
+
+In **Branding → Business cards**, find **Paw Party**, the new 51st design. It keeps the familiar logo, soft paw-print colors and four original pet illustrations, with a clear contact side and website QR. Both faces download together as PDF, PNG ZIP or editable SVG ZIP. Changing the website language changes the card text. Existing approved choices remain intact; the new card is available to approve rather than automatically marked approved.
+
+In **Branding → Design system → Card layout**, Paw Party appears with the existing examples. Its decorative front and back SVG artwork is also available in **Assets → Cards**. Do not stretch the logo, crop the pet artwork or place anything inside the QR clear space.
+
+In **Branding → Search & AI**, choose a page, language and preview type. **Edit settings** changes that page’s search title, description and optional factual answer summary. The summary also appears on the public page. You can adjust the canonical website origin, rename AI preview choices and turn aggregate analytics on/off. Save applies the configuration to public page metadata and discovery files; search and AI services choose when to revisit. Previews illustrate your content and citations, not actual Google/AI rankings or live model responses. Use only confirmed business information.
+
+In **Metrics → Site & app analytics**, choose a UTC date range to see page views, contact clicks, estimate opens, sign-in starts and card downloads. Daily views, page categories and referral sources help compare activity. Counts are events, not unique visitors or confirmed bookings. The system does not collect names, emails, pet details, entered form values or full URLs for these analytics. Browser privacy settings can prevent recording. Empty periods stay empty.
+
+If a server is unavailable, the matching **500** recovery view replaces the account screen. **Try again** rechecks the connection; open app drafts are kept hidden and restored when the service returns. **Back to home** leaves the workspace; an unsaved form may ask you to confirm leaving. Unknown links automatically open `/errors/404/`. Preview the two error designs at `/errors/404/` and `/errors/500/`.
+
+在**品牌 → 名片**中查看新增的第 51 款**缤纷爪印**：熟悉的标志、柔和爪印配色和四幅原创宠物插画，背面保留清晰联系方式与网站二维码。PDF、PNG ZIP 和可编辑 SVG ZIP 均同时包含正反面。切换网站语言会更新名片文字。原有已批准选择保持不变，新款由管理员自行批准。
+
+在**品牌 → 设计系统 → 名片布局**中查看排版示例；**素材 → 名片**中可下载正反面装饰 SVG。请保持标志比例、完整插画及二维码四周净空。
+
+打开**品牌 → 搜索与 AI**，选择页面、语言与预览类型。点击**编辑设置**修改搜索标题、描述及可选的事实回答摘要；摘要也会显示在公开页面上。还可设置规范域名、修改 AI 预览名称、开启或关闭汇总分析。保存后会更新公开页面的搜索信息和发现文件，但搜索与 AI 服务会自行决定重新抓取的时间。预览不是实时搜索、实际排名或真实模型回复。请只填写已确认的商家信息。
+
+打开**指标 → 网站与应用分析**，按 UTC 日期查看浏览量、联系点击、估算打开、登录发起及名片下载。可查看每日浏览、页面分类和访问来源。这些是事件计数，不是独立访客或已确认预约。分析不会收集姓名、邮箱、宠物资料、表单内容或完整网址；浏览器隐私设置可能阻止记录。没有活动时会明确显示空状态。
+
+服务不可用时，会显示同风格的 **500** 恢复页面。点击**重试**重新检查连接；应用中已打开的草稿会暂时隐藏，恢复后重新显示。点击**返回首页**会离开工作区，未保存表单可能要求确认。未知链接会自动进入 `/errors/404/`。可在 `/errors/404/` 与 `/errors/500/` 预览两种错误页面。

@@ -294,6 +294,16 @@
         "source": "/cancellation-policy{,/**}",
         "destination": "/pricing/#cancellation-policy",
         "type": 301
+      },
+      {
+        "source": "/404{,/**}",
+        "destination": "/errors/404/",
+        "type": 301
+      },
+      {
+        "source": "/500{,/**}",
+        "destination": "/errors/500/",
+        "type": 301
       }
     ]
   },

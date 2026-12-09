@@ -100,7 +100,7 @@ test('complete localized guide and every editable website asset render on deskto
         if (topic === 'typography')
           await expect(page.locator('.branding-font-card')).toHaveCount(12);
         if (topic === 'pages')
-          await expect(guide.locator('.marketing-guide-table tbody tr')).toHaveCount(9);
+          await expect(guide.locator('.marketing-guide-table tbody tr')).toHaveCount(10);
         if (lang === 'en' && ['colors', 'components', 'imagery'].includes(topic))
           await page.screenshot({
             path: `docs/review/marketing-system/${topic}-${width}.png`,
@@ -235,6 +235,15 @@ test('administrator discovery previews, analytics and Paw Party remain usable on
     await expect(page.locator('dialog')).toBeVisible();
     await page.getByLabel('Search title', { exact: true }).fill('Draft preview title');
     await expect(page.locator('.ai-result h3')).toHaveText('Draft preview title');
+    await page.evaluate(() => window.dispatchEvent(new Event('family-paws:service-unavailable')));
+    await expect(page.locator('[data-error-code="500"]')).toBeVisible();
+    await expect(page.locator('dialog[open]')).toHaveCount(0);
+    await page.locator('.error-actions button').click();
+    await expect(page.locator('[data-error-code="500"]')).toHaveCount(0);
+    await expect(page.getByLabel('Search title', { exact: true })).toHaveValue(
+      'Draft preview title',
+    );
+
     page.once('dialog', (dialog) => dialog.accept());
     await page.keyboard.press('Escape');
     await expect(page.locator('dialog')).toHaveCount(0);
