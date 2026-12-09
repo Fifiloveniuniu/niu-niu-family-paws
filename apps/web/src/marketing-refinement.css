@@ -184,6 +184,20 @@ header.marketing-header:not([data-app-header]) {
 .marketing-site .home-story .home-contact .contact-bloom {
   color: var(--marketing-primary);
 }
+.marketing-site .home-story .contact-graphic {
+  width: 144px;
+  margin: 0 auto 12px;
+}
+.marketing-site .home-story .contact-graphic svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+@media (max-width: 760px) {
+  .marketing-site .home-story .contact-graphic {
+    width: 112px;
+  }
+}
 .marketing-site .home-story[data-cinema-enabled] .cinema-controls {
   background: color-mix(in srgb, var(--marketing-white) 94%, transparent);
   border: 1px solid var(--marketing-border);
