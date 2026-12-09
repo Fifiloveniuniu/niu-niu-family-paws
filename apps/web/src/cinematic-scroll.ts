@@ -295,8 +295,12 @@ export function installCinematicStory(story: HTMLElement) {
       panel.style.setProperty('--side-entry', String(clamp(-distance / 0.65)));
       panel.style.setProperty('--side-exit', String(clamp(distance / 0.65)));
       if (index === 0) {
-        const heroFrame = Math.round(clamp(distance / 0.65) * 19);
+        // Finish the twenty-beat grooming gesture while the full scene is visible.
+        const heroFrame = Math.round(clamp(distance / 0.27) * 19);
+        const departure = ease(clamp((distance - 0.3) / 0.35));
         panel.style.setProperty('--hero-frame', String(heroFrame));
+        panel.style.setProperty('--hero-hold-offset', `${-shift * (1 - departure)}px`);
+        panel.style.setProperty('--hero-departure', String(departure));
         panel.style.setProperty(
           '--hero-table-lift',
           String(Math.sin((heroFrame / 19) * Math.PI) * 3),
@@ -672,6 +676,8 @@ export function installCinematicStory(story: HTMLElement) {
         '--enter-progress',
         '--side-exit',
         '--hero-frame',
+        '--hero-hold-offset',
+        '--hero-departure',
         '--hero-table-lift',
         '--hero-handle-depth',
       ])

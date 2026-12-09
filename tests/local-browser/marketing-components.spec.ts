@@ -196,6 +196,42 @@ test('hero frames join groomer, puppy and level table throughout the gesture', a
   await expect(page.locator('.hero-equipment-photo, .care-trail, .world-note')).toHaveCount(0);
 });
 
+test('the grooming gesture finishes in view before its chapter departs', async ({ page }) => {
+  for (const width of [1440, 390]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/home/?lang=en');
+    await page.evaluate(() => scrollTo(0, 275));
+    await expect
+      .poll(() =>
+        page
+          .locator('.scroll-hero')
+          .evaluate((hero) => hero.style.getPropertyValue('--hero-frame')),
+      )
+      .toBe('19');
+    const completed = await page.locator('.world-dog').boundingBox();
+    expect(completed).not.toBeNull();
+    expect(completed!.y).toBeGreaterThan(65);
+    expect(completed!.y + completed!.height).toBeLessThan(900);
+    await expect(page.locator('.scroll-hero')).toHaveCSS('--hero-departure', '0');
+    await page.evaluate(() => scrollTo(0, 660));
+    await expect
+      .poll(() =>
+        page
+          .locator('.scroll-hero')
+          .evaluate((hero) => Number(hero.style.getPropertyValue('--hero-departure'))),
+      )
+      .toBeGreaterThan(0.9);
+    await page.evaluate(() => scrollTo(0, 0));
+    await expect
+      .poll(() =>
+        page
+          .locator('.scroll-hero')
+          .evaluate((hero) => hero.style.getPropertyValue('--hero-frame')),
+      )
+      .toBe('0');
+  }
+});
+
 test('public sign-in remains a focused dialog with a working close action', async ({ page }) => {
   await page.goto('/services/?lang=en');
   await page.locator('.sign-in-link').click();
