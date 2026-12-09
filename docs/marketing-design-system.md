@@ -145,8 +145,12 @@ Care principles and Numbers use three equal desktop columns, with a divider only
 
 ## Paw Party, discovery and error recovery — 2026-12-08
 
-The 51st card, Paw Party, extends the approved card system with a four-illustration strip, five familiar service symbols and soft existing accent colors. Print cards may deliberately frame their illustration strip; public marketing artwork remains unboxed. Card layout includes a live Paw Party specimen, six-language guidance and source SVG artwork in Assets. Logo proportions, readable contact text, opaque faces, safe margins and QR clear space remain shared requirements.
+The 51st card, Paw Party, extends the approved card system with a four-illustration strip and soft existing accent colors. Print cards may deliberately frame their illustration strip; public marketing artwork remains unboxed. Card layout includes a live Paw Party specimen, six-language guidance and source SVG artwork in Assets. Logo proportions, readable contact text, opaque faces, safe margins and QR clear space remain shared requirements.
 
 Error previews use `/errors/404/` and `/errors/500/`, with legacy aliases upgrading to these paths. A compact centered illustration/status composition, bounded balanced heading, readable paragraph and centered primary action form one vertically centered stack. Unknown client destinations automatically enter the 404 route. Backend/Auth failures use the same 500 shell, suppress stale account UI and temporarily close native dialogs/popovers while retaining app drafts for reconnection. Normal signed-out 401 responses continue to offer sign-in.
 
 Branding → Search & AI and Metrics → Site & app analytics reuse the existing theme-aware selectors, fields, dialogs, tabs, action controls and chart/table patterns. Search previews derive from the exact shared public metadata/configuration. AI cards are clearly marked illustrative, with editable provider labels and source links. Answers are real public content when configured. Analytics use aggregate event counts with explicit coverage limits and empty states; no invented popularity, visitors or conversions. See [discovery and analytics](discovery-and-analytics.md).
+
+Paw Party uses existing White faces, Rose Ink pink title and Cocoa reading/QR ink directly from marketing-tokens.json. Pale illustration panels retain separation. Its four illustrations exclude Academy; redundant service icons are omitted. Other designs and the marketing Academy page retain their existing services.
+
+Rose Ink (#ad426d) is the shared accessible pink for Paw Party’s brand name on White; suffix/contact/QR text remain Cocoa. The new token appears in the color guide and generated Assets.
