@@ -202,3 +202,47 @@ test('API source uploads include runtime packages and exclude generated credenti
     await rm(folder, { recursive: true, force: true });
   }
 });
+
+// Firebase CLI14 updates every pinned rewrite concurrently, including duplicates.
+// One service rule avoids conflicting Cloud Run generation updates at publication.
+test('Hosting pins one API service rule and routes only intended public resources', async () => {
+  const { hosting } = JSON.parse(
+    await readFile(new URL('../firebase.json', import.meta.url), 'utf8'),
+  );
+  const pinned = hosting.rewrites.filter((rule) => rule.run?.pinTag);
+  assert.equal(pinned.length, 1);
+  assert.equal(pinned[0].run.serviceId, 'family-paws-api');
+  const pattern = new RegExp(pinned[0].regex);
+  for (const page of [
+    'home',
+    'services',
+    'about',
+    'pricing',
+    'spaces',
+    'academy',
+    'faqs',
+    'contact',
+  ]) {
+    assert.ok(pattern.test('/' + page));
+    assert.ok(pattern.test('/' + page + '/'));
+    assert.equal(pattern.test('/' + page + '/unknown'), false);
+  }
+  for (const path of [
+    '/api/profile',
+    '/api/public/discovery',
+    '/robots.txt',
+    '/sitemap.xml',
+    '/llms.txt',
+  ])
+    assert.ok(pattern.test(path));
+  for (const path of [
+    '/',
+    '/app/',
+    '/app/metrics/',
+    '/errors/404/',
+    '/assets/main.js',
+    '/unknown/',
+    '/robotsXtxt',
+  ])
+    assert.equal(pattern.test(path), false);
+});
