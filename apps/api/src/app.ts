@@ -1,3 +1,10 @@
+import { discoveryAdminRoutes, type DiscoveryStore } from './discovery.ts';
+import {
+  analyticsPublicRoutes,
+  analyticsAdminRoutes,
+  type AnalyticsStore,
+} from './site-analytics.ts';
+import { publicDiscoveryRoutes } from './public-discovery.ts';
 import { brandCardRoutes, type BrandCardStore } from './brand-cards.ts';
 import {
   AccessError,
@@ -49,6 +56,10 @@ export interface CustomerStore {
 }
 export class Conflict extends Error {}
 export function buildApp(deps: {
+  localTesting?: boolean;
+  discovery?: DiscoveryStore;
+  analytics?: AnalyticsStore;
+  publicHtmlRoot?: string;
   accessManagement?: AccessManagementStore;
   brandCards?: BrandCardStore;
   holidayCatalog?: ReturnType<typeof holidayCatalogStore>;
@@ -76,7 +87,7 @@ export function buildApp(deps: {
   });
   app.register(rateLimit, {
     timeWindow: '1 minute',
-    max: (request) => (requestIdentity(request)?.uid ? 600 : 120),
+    max: (request) => (deps.localTesting ? 6000 : requestIdentity(request)?.uid ? 600 : 120),
     keyGenerator: (request) =>
       requestIdentity(request)?.uid ? 'user:' + requestIdentity(request).uid : 'ip:' + request.ip,
   });
@@ -84,6 +95,8 @@ export function buildApp(deps: {
     reply.header('Cache-Control', 'private, no-store').header('X-Content-Type-Options', 'nosniff');
   });
   app.get('/health', async () => ({ ok: true }));
+  if (deps.discovery) publicDiscoveryRoutes(app, deps.discovery, deps.publicHtmlRoot);
+  if (deps.discovery && deps.analytics) analyticsPublicRoutes(app, deps.analytics, deps.discovery);
   if (deps.holidayCatalog)
     app.get<{ Querystring: { year: string } }>(
       '/api/public/holiday-presets',
@@ -133,6 +146,9 @@ export function buildApp(deps: {
       if (deps.operations) operationsRoutes(api, deps.operations);
       if (deps.pricing) pricingRoutes(api, deps.pricing);
       if (deps.brandCards) brandCardRoutes(api, deps.brandCards);
+      if (deps.discovery) discoveryAdminRoutes(api, deps.discovery);
+      if (deps.discovery && deps.analytics)
+        analyticsAdminRoutes(api, deps.analytics, deps.discovery);
       if (deps.cancellationDraft) cancellationDraftRoutes(api, deps.cancellationDraft);
       if (deps.validityTemplates) validityTemplateRoutes(api, deps.validityTemplates);
       if (deps.workspace) workspaceRoutes(api, deps.workspace);

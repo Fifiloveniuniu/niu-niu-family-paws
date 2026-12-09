@@ -1,0 +1,270 @@
+{
+  "version": 0,
+  "updatedAt": null,
+  "canonicalOrigin": "https://niu-niu-family-paws.web.app",
+  "analyticsEnabled": true,
+  "providers": [
+    "ChatGPT",
+    "Codex",
+    "Cloudcode",
+    "Muse"
+  ],
+  "pages": {
+    "home": {
+      "en": {
+        "title": "Pet boarding & grooming · Niu Niu Family Paws",
+        "description": "Explore pet boarding, grooming, drop-in visits, dog walking and grooming classes at Niu Niu Family Paws. Contact us to confirm care arrangements.",
+        "answer": ""
+      },
+      "zh": {
+        "title": "宠物寄养与美容 · Niu Niu Family Paws",
+        "description": "了解 Niu Niu Family Paws 的宠物寄养、美容、上门照护、遛狗及美容课程。请联系我们确认照护安排。",
+        "answer": ""
+      },
+      "es": {
+        "title": "Alojamiento y peluquería para mascotas · Niu Niu Family Paws",
+        "description": "Explora alojamiento, peluquería, visitas a domicilio, paseos y clases en Niu Niu Family Paws. Contáctanos para confirmar los cuidados.",
+        "answer": ""
+      },
+      "tl": {
+        "title": "Boarding at grooming ng alaga · Niu Niu Family Paws",
+        "description": "Alamin ang boarding, grooming, pagbisita sa bahay, dog walking at mga klase sa Niu Niu Family Paws. Makipag-ugnayan upang kumpirmahin ang pag-aalaga.",
+        "answer": ""
+      },
+      "vi": {
+        "title": "Lưu trú và làm đẹp thú cưng · Niu Niu Family Paws",
+        "description": "Tìm hiểu lưu trú, làm đẹp, thăm nhà, dắt chó và các lớp học tại Niu Niu Family Paws. Liên hệ để xác nhận việc chăm sóc.",
+        "answer": ""
+      },
+      "ko": {
+        "title": "반려동물 호텔 및 미용 · Niu Niu Family Paws",
+        "description": "Niu Niu Family Paws의 호텔, 미용, 방문 돌봄, 산책과 미용 수업을 살펴보세요. 돌봄 일정은 문의하여 확인해 주세요.",
+        "answer": ""
+      }
+    },
+    "services": {
+      "en": {
+        "title": "Pet care services · Niu Niu Family Paws",
+        "description": "Find pet boarding, grooming, drop-in visits, dog walking and grooming classes. Confirm availability, service area, care needs and pricing with us.",
+        "answer": ""
+      },
+      "zh": {
+        "title": "宠物照护服务 · Niu Niu Family Paws",
+        "description": "查看宠物寄养、美容、上门照护、遛狗和美容课程。请与我们确认档期、服务区域、照护需求及价格。",
+        "answer": ""
+      },
+      "es": {
+        "title": "Servicios para mascotas · Niu Niu Family Paws",
+        "description": "Encuentra alojamiento, peluquería, visitas, paseos y clases. Confirma disponibilidad, zona de servicio, necesidades y precios.",
+        "answer": ""
+      },
+      "tl": {
+        "title": "Mga serbisyo sa alaga · Niu Niu Family Paws",
+        "description": "Tingnan ang boarding, grooming, home visits, dog walking at mga klase. Kumpirmahin ang availability, lugar ng serbisyo, pangangailangan at presyo.",
+        "answer": ""
+      },
+      "vi": {
+        "title": "Dịch vụ chăm sóc thú cưng · Niu Niu Family Paws",
+        "description": "Xem dịch vụ lưu trú, làm đẹp, thăm nhà, dắt chó và lớp học. Xác nhận lịch trống, khu vực phục vụ, nhu cầu và giá với chúng tôi.",
+        "answer": ""
+      },
+      "ko": {
+        "title": "반려동물 돌봄 서비스 · Niu Niu Family Paws",
+        "description": "호텔, 미용, 방문 돌봄, 산책과 수업을 확인하세요. 이용 가능 여부, 서비스 지역, 돌봄 필요사항과 요금은 문의해 주세요.",
+        "answer": ""
+      }
+    },
+    "about": {
+      "en": {
+        "title": "About us · Niu Niu Family Paws",
+        "description": "Meet the care approach behind Niu Niu Family Paws and read family stories. A thoughtful welcome begins with listening.",
+        "answer": ""
+      },
+      "zh": {
+        "title": "关于我们 · Niu Niu Family Paws",
+        "description": "了解 Niu Niu Family Paws 的照护理念和家庭故事。用心的欢迎，从倾听开始。",
+        "answer": ""
+      },
+      "es": {
+        "title": "Sobre nosotros · Niu Niu Family Paws",
+        "description": "Conoce el enfoque de cuidado de Niu Niu Family Paws y las historias de las familias. Una buena bienvenida comienza por escuchar.",
+        "answer": ""
+      },
+      "tl": {
+        "title": "Tungkol sa amin · Niu Niu Family Paws",
+        "description": "Kilalanin ang paraan ng pag-aalaga ng Niu Niu Family Paws at mga kuwento ng pamilya. Nagsisimula ang pagtanggap sa pakikinig.",
+        "answer": ""
+      },
+      "vi": {
+        "title": "Về chúng tôi · Niu Niu Family Paws",
+        "description": "Tìm hiểu cách chăm sóc của Niu Niu Family Paws và câu chuyện của các gia đình. Sự đón tiếp chu đáo bắt đầu từ lắng nghe.",
+        "answer": ""
+      },
+      "ko": {
+        "title": "소개 · Niu Niu Family Paws",
+        "description": "Niu Niu Family Paws의 돌봄 방식과 가족들의 이야기를 만나 보세요. 세심한 환영은 귀 기울이는 것에서 시작됩니다.",
+        "answer": ""
+      }
+    },
+    "pricing": {
+      "en": {
+        "title": "Boarding & grooming prices · Niu Niu Family Paws",
+        "description": "Prices in USD. Try the calculator or browse rates below.",
+        "answer": ""
+      },
+      "zh": {
+        "title": "寄养与美容价格 · Niu Niu Family Paws",
+        "description": "价格以美元计。可即时估算或查看下方价目表。",
+        "answer": ""
+      },
+      "es": {
+        "title": "Precios de alojamiento y peluquería · Niu Niu Family Paws",
+        "description": "Precios en USD. Calcula tu visita o consulta las tarifas.",
+        "answer": ""
+      },
+      "tl": {
+        "title": "Presyo ng boarding at grooming · Niu Niu Family Paws",
+        "description": "Presyo sa USD. Gamitin ang calculator o tingnan ang mga presyo sa ibaba.",
+        "answer": ""
+      },
+      "vi": {
+        "title": "Giá lưu trú và làm đẹp · Niu Niu Family Paws",
+        "description": "Giá bằng USD. Tính chi phí hoặc xem bảng giá bên dưới.",
+        "answer": ""
+      },
+      "ko": {
+        "title": "호텔 및 미용 요금 · Niu Niu Family Paws",
+        "description": "미국 달러 기준입니다. 예상 비용을 계산하거나 아래 요금을 확인하세요.",
+        "answer": ""
+      }
+    },
+    "spaces": {
+      "en": {
+        "title": "Our spaces · Niu Niu Family Paws",
+        "description": "Get to know our care homes and grooming shop. Our own space, equipment, and location galleries are being prepared.",
+        "answer": ""
+      },
+      "zh": {
+        "title": "我们的空间 · Niu Niu Family Paws",
+        "description": "了解我们的照护家庭与宠物美容店。真实空间、设备与地址照片即将更新。",
+        "answer": ""
+      },
+      "es": {
+        "title": "Nuestros espacios · Niu Niu Family Paws",
+        "description": "Conoce nuestras casas de cuidado y peluquería. Estamos preparando las galerías de instalaciones, equipo y ubicaciones.",
+        "answer": ""
+      },
+      "tl": {
+        "title": "Aming mga lugar · Niu Niu Family Paws",
+        "description": "Kilalanin ang aming mga care home at grooming shop. Ang aming sariling espasyo, kagamitan, at mga gallery ng lokasyon ay inihahanda.",
+        "answer": ""
+      },
+      "vi": {
+        "title": "Không gian của chúng tôi · Niu Niu Family Paws",
+        "description": "Tìm hiểu các trung tâm chăm sóc và cửa hàng chăm sóc tóc của chúng tôi. Không gian, thiết bị và phòng trưng bày địa điểm của chúng tôi đang được chuẩn bị.",
+        "answer": ""
+      },
+      "ko": {
+        "title": "돌봄 공간 · Niu Niu Family Paws",
+        "description": "저희 요양원과 미용실에 대해 알아보세요. 우리만의 공간과 장비, 로케이션 갤러리를 준비하고 있습니다.",
+        "answer": ""
+      }
+    },
+    "academy": {
+      "en": {
+        "title": "Grooming Academy · Niu Niu Family Paws",
+        "description": "Training classes for new groomers. A new beginning for people who love pets and want to learn the craft.",
+        "answer": ""
+      },
+      "zh": {
+        "title": "宠物美容学院 · Niu Niu Family Paws",
+        "description": "面向新手美容师的培训课程。在热爱宠物的路上，开启新的学习之旅。",
+        "answer": ""
+      },
+      "es": {
+        "title": "Academia de peluquería · Niu Niu Family Paws",
+        "description": "Clases para nuevos peluqueros de mascotas. Un nuevo comienzo para quienes aman a los animales y quieren aprender el oficio.",
+        "answer": ""
+      },
+      "tl": {
+        "title": "Grooming Academy · Niu Niu Family Paws",
+        "description": "Mga klase sa pagsasanay para sa mga bagong groomer. Isang bagong simula para sa mga taong mahilig sa mga alagang hayop at gustong matuto ng craft.",
+        "answer": ""
+      },
+      "vi": {
+        "title": "Học viện làm đẹp thú cưng · Niu Niu Family Paws",
+        "description": "Lớp đào tạo dành cho thợ cắt tóc mới. Một khởi đầu mới cho những người yêu thích thú cưng và muốn học nghề.",
+        "answer": ""
+      },
+      "ko": {
+        "title": "미용 아카데미 · Niu Niu Family Paws",
+        "description": "신입 미용사를 위한 교육 수업입니다. 애완동물을 사랑하고 공예를 배우고 싶은 사람들의 새로운 시작입니다.",
+        "answer": ""
+      }
+    },
+    "faqs": {
+      "en": {
+        "title": "Pet care FAQs · Niu Niu Family Paws",
+        "description": "Answers about signing in and planning pet care. Signing in does not confirm a booking; contact us to arrange care.",
+        "answer": ""
+      },
+      "zh": {
+        "title": "宠物照护常见问题 · Niu Niu Family Paws",
+        "description": "了解登录及宠物照护安排的常见问题。登录不代表预约成功，请联系我们确认照护。",
+        "answer": ""
+      },
+      "es": {
+        "title": "Preguntas sobre el cuidado · Niu Niu Family Paws",
+        "description": "Respuestas sobre iniciar sesión y planificar cuidados. Iniciar sesión no confirma una reserva; contáctanos para coordinarla.",
+        "answer": ""
+      },
+      "tl": {
+        "title": "Mga tanong sa pag-aalaga · Niu Niu Family Paws",
+        "description": "Mga sagot tungkol sa pag-sign in at pagpaplano ng pag-aalaga. Hindi pagkumpirma ng booking ang pag-sign in; makipag-ugnayan sa amin.",
+        "answer": ""
+      },
+      "vi": {
+        "title": "Câu hỏi chăm sóc thú cưng · Niu Niu Family Paws",
+        "description": "Giải đáp về đăng nhập và lên kế hoạch chăm sóc. Đăng nhập không xác nhận đặt chỗ; hãy liên hệ để sắp xếp.",
+        "answer": ""
+      },
+      "ko": {
+        "title": "반려동물 돌봄 질문 · Niu Niu Family Paws",
+        "description": "로그인과 돌봄 계획에 대한 답변입니다. 로그인만으로 예약이 확정되지 않으니 문의하여 일정을 확인해 주세요.",
+        "answer": ""
+      }
+    },
+    "contact": {
+      "en": {
+        "title": "Contact us · Niu Niu Family Paws",
+        "description": "Tell us about your pet, the care you’re planning, or the grooming classes you’d like to explore.",
+        "answer": ""
+      },
+      "zh": {
+        "title": "联系我们 · Niu Niu Family Paws",
+        "description": "告诉我们宠物的日常、希望安排的服务，或你想了解的美容课程。",
+        "answer": ""
+      },
+      "es": {
+        "title": "Contáctanos · Niu Niu Family Paws",
+        "description": "Cuéntanos sobre tu mascota, los cuidados que planeas o las clases de peluquería que te interesan.",
+        "answer": ""
+      },
+      "tl": {
+        "title": "Makipag-ugnayan · Niu Niu Family Paws",
+        "description": "Sabihin sa amin ang tungkol sa iyong alagang hayop, ang pag-aalaga na iyong pinaplano, o ang mga klase sa pag-aayos na gusto mong tuklasin.",
+        "answer": ""
+      },
+      "vi": {
+        "title": "Liên hệ · Niu Niu Family Paws",
+        "description": "Hãy cho chúng tôi biết về thú cưng của bạn, kế hoạch chăm sóc mà bạn đang lên kế hoạch hoặc các lớp học chải lông mà bạn muốn khám phá.",
+        "answer": ""
+      },
+      "ko": {
+        "title": "문의하기 · Niu Niu Family Paws",
+        "description": "애완동물, 계획 중인 돌봄, 탐구하고 싶은 미용 수업에 대해 알려주십시오.",
+        "answer": ""
+      }
+    }
+  }
+}
