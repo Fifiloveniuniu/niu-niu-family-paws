@@ -18,12 +18,14 @@ export function PhotoGallery({
   photos,
   heading,
   compact = false,
+  hideHeading = false,
   galleryId,
 }: {
   student?: boolean;
   photos?: PublicPhoto[];
   heading?: string;
   compact?: boolean;
+  hideHeading?: boolean;
   galleryId?: string;
 }) {
   const { i18n } = useTranslation();
@@ -100,10 +102,10 @@ export function PhotoGallery({
         (!student ? ' owner-photo-gallery' : '')
       }
       data-photo-count={entries.length}
-      aria-labelledby={compact ? undefined : title}
-      aria-label={compact ? heading : undefined}
+      aria-labelledby={compact || hideHeading ? undefined : title}
+      aria-label={compact || hideHeading ? heading : undefined}
     >
-      {!compact && (
+      {!compact && !hideHeading && (
         <>
           <p className="eyebrow">{uiText('ui.marketingGalleries.aCloserLook')}</p>
           <h2 id={title}>

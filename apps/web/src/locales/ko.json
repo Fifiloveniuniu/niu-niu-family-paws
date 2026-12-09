@@ -2016,8 +2016,8 @@
   "ui.branding.groomingEquipment": "미용 장비",
   "ui.marketingPhotos.grooming_store_1": "미용실 내부",
   "ui.branding.groomingStore": "미용실 내부",
-  "ui.marketingPhotos.owner_1": "미용 테이블에서의 세심한 돌봄",
-  "ui.branding.careAtWork": "미용 테이블에서의 세심한 돌봄",
+  "ui.marketingPhotos.owner_1": "Niu Niu, 설립자이자 반려동물 미용사",
+  "ui.branding.careAtWork": "Niu Niu, 설립자이자 반려동물 미용사",
   "ui.marketingPhotos.careInAction": "돌봄의 현장",
   "ui.marketingPhotos.previous": "이전 사진",
   "ui.marketingPhotos.next": "다음 사진",
@@ -2044,5 +2044,8 @@
   "ui.marketingPhotos.walking_06": "강아지 산책 사진",
   "ui.branding.walking_06": "강아지 산책 사진",
   "ui.marketingPhotos.walking_07": "강아지 산책 사진",
-  "ui.branding.walking_07": "강아지 산책 사진"
+  "ui.branding.walking_07": "강아지 산책 사진",
+  "ui.marketingPhotos.founderLabel": "우리의 설립자",
+  "ui.marketingPhotos.meetNiuNiu": "Niu Niu를 소개합니다",
+  "ui.marketingPhotos.founderIntroduction": "Niu Niu는 Niu Niu Family Paws Sitting의 설립자이자 반려동물 미용사입니다. 사진 속 그녀는 미용 테이블에서 반려동물을 돌보고 있습니다."
 }

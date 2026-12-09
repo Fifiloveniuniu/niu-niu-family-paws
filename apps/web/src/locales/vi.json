@@ -2022,8 +2022,8 @@
   "ui.branding.groomingEquipment": "Thiết bị chăm sóc lông",
   "ui.marketingPhotos.grooming_store_1": "Bên trong tiệm chăm sóc lông",
   "ui.branding.groomingStore": "Bên trong tiệm chăm sóc lông",
-  "ui.marketingPhotos.owner_1": "Chăm sóc trên bàn làm đẹp",
-  "ui.branding.careAtWork": "Chăm sóc trên bàn làm đẹp",
+  "ui.marketingPhotos.owner_1": "Niu Niu, người sáng lập và chuyên viên chăm sóc lông",
+  "ui.branding.careAtWork": "Niu Niu, người sáng lập và chuyên viên chăm sóc lông",
   "ui.marketingPhotos.careInAction": "Chăm sóc trong từng khoảnh khắc",
   "ui.marketingPhotos.previous": "Ảnh trước",
   "ui.marketingPhotos.next": "Ảnh tiếp theo",
@@ -2050,5 +2050,8 @@
   "ui.marketingPhotos.walking_06": "Ảnh dắt chó đi dạo",
   "ui.branding.walking_06": "Ảnh dắt chó đi dạo",
   "ui.marketingPhotos.walking_07": "Ảnh dắt chó đi dạo",
-  "ui.branding.walking_07": "Ảnh dắt chó đi dạo"
+  "ui.branding.walking_07": "Ảnh dắt chó đi dạo",
+  "ui.marketingPhotos.founderLabel": "Người sáng lập",
+  "ui.marketingPhotos.meetNiuNiu": "Gặp gỡ Niu Niu",
+  "ui.marketingPhotos.founderIntroduction": "Niu Niu là người sáng lập và chuyên viên chăm sóc lông của Niu Niu Family Paws Sitting. Trong ảnh, cô đang chăm sóc thú cưng tại bàn làm đẹp."
 }

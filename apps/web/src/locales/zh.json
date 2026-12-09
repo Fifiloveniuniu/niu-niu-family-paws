@@ -2016,8 +2016,8 @@
   "ui.branding.groomingEquipment": "美容设备",
   "ui.marketingPhotos.grooming_store_1": "美容店内",
   "ui.branding.groomingStore": "美容店内",
-  "ui.marketingPhotos.owner_1": "美容台上的细心照护",
-  "ui.branding.careAtWork": "美容台上的细心照护",
+  "ui.marketingPhotos.owner_1": "Niu Niu，创始人兼宠物美容师",
+  "ui.branding.careAtWork": "Niu Niu，创始人兼宠物美容师",
   "ui.marketingPhotos.careInAction": "照护进行时",
   "ui.marketingPhotos.previous": "上一组照片",
   "ui.marketingPhotos.next": "下一组照片",
@@ -2044,5 +2044,8 @@
   "ui.marketingPhotos.walking_06": "遛狗照片",
   "ui.branding.walking_06": "遛狗照片",
   "ui.marketingPhotos.walking_07": "遛狗照片",
-  "ui.branding.walking_07": "遛狗照片"
+  "ui.branding.walking_07": "遛狗照片",
+  "ui.marketingPhotos.founderLabel": "我们的创始人",
+  "ui.marketingPhotos.meetNiuNiu": "认识 Niu Niu",
+  "ui.marketingPhotos.founderIntroduction": "Niu Niu 是 Niu Niu Family Paws Sitting 的创始人兼宠物美容师。照片中的她正在美容台旁照护宠物。"
 }
