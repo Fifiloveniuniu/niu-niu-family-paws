@@ -1,6 +1,6 @@
 ## Our Spaces house illustration — local, 2026-12-08
 
-Replaced the window-cat title composition with a welcoming house, arched doorway, three illustrated dogs and a potted plant. Uses existing tinyTeam artwork with original editable vector house details; conceptual illustration, not a depiction of the actual premises. Distinct from the body’s cozyReading/grooming artwork. Shared centered column sizing/title/spacing remain unchanged. Generated page-spaces SVG matches the website.
+Replaced the window-cat title composition with a simple house-and-paw icon. Owner found the first house/dogs/plant composition too detailed; final version has only a peach roof, cream house and mint arched doorway with an evergreen paw. Fully editable original vectors; conceptual symbol, not a depiction of actual premises. Distinct from the body’s cozyReading/grooming artwork. Shared centered column sizing/title/spacing remain unchanged. Generated page-spaces SVG matches the website.
 
 Validation: production build, scoped format/diff and two headless Chrome public regressions pass, including seven-page title/body non-repetition. Actual localhost EN/zh×1440/390/320 walkthrough checks the new illustration, overflow and care-home/shop/gallery sections; desktop EN/phone zh screenshots inspected in `docs/review/spaces-home-art/`. Logs `/tmp/spaces-home-art-{build,browser}.log`. Submit as next focused layer in stack268without waiting on merges. Owner subsequently requested a clearer dog-walking icon; continue in the next layer. Preserve unrelated owner photos/local servers.
 
