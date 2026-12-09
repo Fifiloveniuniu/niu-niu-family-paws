@@ -316,7 +316,13 @@ export default function PublicPriceCalculator({
         <strong className="estimate-pending-total">{pending}</strong>
       )}
       {draftLine.totalCents !== null && <p>{t('includesCurrent')}</p>}
-      {!tax.configured && <p>{t('taxPending')}</p>}
+      {!tax.configured && (
+        <p>
+          {taxLocation?.status === 'matched' && !config?.estimateTax
+            ? t('taxRulesPending')
+            : t('taxPending')}
+        </p>
+      )}
     </div>
   );
   return (
@@ -749,7 +755,12 @@ export default function PublicPriceCalculator({
               </div>
               <PublicHolidayList config={config} />
               <div hidden={!!config?.estimateTax && !config.estimateTax.useLocationRate}>
-                <EstimateTaxLocation onChange={setTaxLocation} />
+                <EstimateTaxLocation
+                  onChange={setTaxLocation}
+                  autoLocate={
+                    !loading && (!config?.estimateTax || config.estimateTax.useLocationRate)
+                  }
+                />
               </div>
               <div className="estimate-dialog-actions">
                 <Button

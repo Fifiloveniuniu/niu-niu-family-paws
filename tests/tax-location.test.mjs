@@ -10,7 +10,15 @@ test('ZIP tax lookup uses fixed official hosts, caches approximate rates and kee
     return Response.json(
       url.includes('zippopotam')
         ? { places: [{ 'state abbreviation': 'CA', latitude: '37.3', longitude: '-121.9' }] }
-        : { taxRateInfo: [{ rate: 0.09375, jurisdiction: 'TEST REGION' }] },
+        : url.includes('census.gov')
+          ? {
+              result: {
+                geographies: {
+                  '2020 Census ZIP Code Tabulation Areas': [{ GEOID: '95112' }],
+                },
+              },
+            }
+          : { taxRateInfo: [{ rate: 0.09375, jurisdiction: 'TEST REGION' }] },
     );
   });
   const result = await lookup({ zip: '95112' });
@@ -24,7 +32,9 @@ test('ZIP tax lookup uses fixed official hosts, caches approximate rates and kee
   assert.ok(calls[1].startsWith('https://services.maps.cdtfa.ca.gov/api/'));
   const located = await lookup({ latitude: 37.3, longitude: -121.9 });
   assert.equal(located.approximate, false);
+  assert.equal(located.zip, '95112');
   assert.equal(JSON.stringify(located).includes('37.3'), false);
+  assert.ok(calls[3].startsWith('https://geocoding.geo.census.gov/geocoder/'));
 });
 test('ambiguous, unsupported and failed tax lookups never invent a rate', async () => {
   const ambiguous = taxLookupService(async () =>

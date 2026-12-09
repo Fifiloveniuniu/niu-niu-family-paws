@@ -49,6 +49,21 @@ export function taxLookupService(read: typeof fetch = fetch): TaxLookup {
         .slice(0, 160),
     };
   }
+  async function zipAt(latitude: number, longitude: number) {
+    const value = await json(
+      'https://geocoding.geo.census.gov/geocoder/geographies/coordinates?' +
+        new URLSearchParams({
+          x: String(longitude),
+          y: String(latitude),
+          benchmark: 'Public_AR_Current',
+          vintage: 'Current_Current',
+          layers: '2',
+          format: 'json',
+        }),
+    );
+    const zip = value.result?.geographies?.['2020 Census ZIP Code Tabulation Areas']?.[0]?.GEOID;
+    return typeof zip === 'string' && /^\d{5}$/.test(zip) ? zip : undefined;
+  }
   return async (input) => {
     const zip = 'zip' in input ? input.zip.slice(0, 5) : undefined;
     if (zip) {
@@ -104,7 +119,18 @@ export function taxLookupService(read: typeof fetch = fetch): TaxLookup {
           point.longitude > -113
         )
           return pending('unsupported', false);
-        result = { ...(await at(point.latitude, point.longitude)), approximate: false, source };
+        const [rate, locatedZip] = await Promise.allSettled([
+          at(point.latitude, point.longitude),
+          zipAt(point.latitude, point.longitude),
+        ]);
+        result = {
+          ...(rate.status === 'fulfilled' ? rate.value : pending('unavailable', false)),
+          approximate: false,
+          source,
+          ...(locatedZip.status === 'fulfilled' && locatedZip.value
+            ? { zip: locatedZip.value }
+            : {}),
+        };
       }
       if (zip && result.status === 'matched') {
         if (cache.size >= 500) cache.delete(cache.keys().next().value!);
