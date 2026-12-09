@@ -1921,14 +1921,6 @@ body:has(.marketing-site) :is(.custom-select-options, .custom-date-options) {
   font-variant-numeric: tabular-nums;
   font-weight: 600;
 }
-.marketing-site
-  .pricing-page
-  .public-source-prices
-  .public-price-group
-  tr[data-estimate-match='true']
-  td {
-  background: var(--marketing-cream);
-}
 .marketing-site .pricing-policy-notes {
   margin: 32px auto 0;
   width: min(100%, 960px);

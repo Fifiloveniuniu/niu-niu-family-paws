@@ -202,20 +202,6 @@
   font-size: 13px;
   color: var(--marketing-muted);
 }
-.marketing-site .public-source-prices tr[data-estimate-match] td {
-  background: color-mix(in srgb, var(--marketing-primary) 6%, var(--marketing-white));
-}
-.marketing-site .public-source-prices tr[data-estimate-match] td:first-child {
-  box-shadow: inset 3px 0 var(--marketing-primary);
-  padding-left: 16px;
-}
-.marketing-site .public-source-prices .price-estimate-match {
-  display: block;
-  color: var(--marketing-primary);
-  font-size: 12px;
-  font-weight: 600;
-  margin-top: 4px;
-}
 @media (max-width: 760px) {
   .public-estimate-dialog .estimate-pet-fields {
     grid-template-columns: repeat(2, minmax(0, 1fr));

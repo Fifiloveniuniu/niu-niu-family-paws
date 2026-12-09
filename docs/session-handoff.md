@@ -1,3 +1,7 @@
+## Estimate modal without table selection — local, 2026-12-09
+
+Owner requested that working in the public estimate modal no longer selects or highlights a pricing table item. Removed the rate-match callback, highlight styling and “Matches your estimate” label from the public table; modal calculations and itemized receipt remain unchanged. The existing requirement about matching table rows is superseded. Validate the production build and focused headless Chrome pricing regression, then deliver as a focused signed PR above the Jewish reference calendar. Preserve unrelated legacy WebP deletions.
+
 ## Jewish holiday calendar — local, 2026-12-09
 
 The Holiday calendar dropdown now supports a religion group for major Jewish holidays alongside the six country groups. The bundled 2025–2028 dates use Hebcal’s Diaspora calendar (appropriate to the US business), with daytime Hanukkah dates derived from the preceding candle-lighting evening; the picker explicitly states the sunset convention and credits Hebcal under CC BY 4.0. Admins still select fee dates individually; no dates are activated by adding the reference. Legacy stored country groups remain untouched and missing religion groups are appended on read. Six-language festival names and guidance are included. Validate build, API/unit tests and focused headless Chrome desktop/phone review, then submit as a separate signed stack PR. Preserve unrelated legacy WebP deletions.
