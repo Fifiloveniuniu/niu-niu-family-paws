@@ -164,6 +164,7 @@ export default function PublicPrices() {
                       /double coat/.test(sourceLabel) ? 'double' : null,
                       /straight/.test(sourceLabel) ? 'straight' : null,
                       /wavy/.test(sourceLabel) ? 'wavy' : null,
+                      /doodle/.test(sourceLabel) ? 'doodle' : null,
                       /curly/.test(sourceLabel) ? 'curly' : null,
                       /full body/.test(sourceLabel)
                         ? 'body'
