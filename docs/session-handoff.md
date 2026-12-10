@@ -2,8 +2,6 @@
 
 The reviewed 60-frame sequence now lives in `public/images/marketing/hero` and loads directly on the homepage. Scroll advances and reverses the gesture, and reduced motion displays the opening pose. The old draft and preview directories, query selectors and playback controls have been removed. Earlier preview links below are historical.
 
-[PR #331](https://github.com/Fifiloveniuniu/niu-niu-family-paws/pull/331) retains the original grooming artwork, extends the existing comb grip in 13 and 15, and shortens the longest poses. [Comb frames 13–34](review/home-hero/comb-grip-review.jpg).
-
 ## Current Home hero and contact delivery — 2026-12-09
 
 The three signed [PRs #326](https://github.com/Fifiloveniuniu/niu-niu-family-paws/pull/326), [#327](https://github.com/Fifiloveniuniu/niu-niu-family-paws/pull/327), and [#329](https://github.com/Fifiloveniuniu/niu-niu-family-paws/pull/329) merged into main as verified squash `6385c59edd8ddce607579f9bcb8f1f29590f59d3`. Main validation, Firebase Hosting/Cloud Run deployment and the hosted `release.json` succeeded. PR #326 completes the hero fade before chapter two. PR #327 keeps the groomer, puppy and level table centered inside a light dashed orbit with four opaque colored paws; the paws travel around the ellipse, the guest walks toward the groomer with alternating four-leg poses, the comb remains in one groomer paw, the other paw rests above the table edge, and the complete scene lifts slightly while fading before the next chapter. The scroll timeline has 60 discrete positions with five groomer illustrations and six guest pose slots. The old traveling flower is removed. PR #329 adds a distinct two-bubble conversation illustration above “Let’s talk.”
