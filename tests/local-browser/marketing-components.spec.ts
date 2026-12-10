@@ -119,12 +119,13 @@ test('the homepage uses the brand artwork and keeps all chapters readable with r
   await page.goto('/home/?lang=en');
   await expect(page.locator('[data-cinematic-panel]')).toHaveCount(9);
   await expect(page.locator('[data-cinema-enabled]')).toHaveCount(0);
+  await expect(page.locator('.story-sun')).toBeVisible();
   const illustrations = await page
     .locator('main image, main img')
     .evaluateAll((nodes) =>
       nodes.map((node) => node.getAttribute('href') ?? node.getAttribute('src')),
     );
-  expect(illustrations).toContain('/images/marketing/illustrations/shihTzuGreeting.webp');
+  expect(illustrations).toContain('/images/marketing/hero/frame-000.png');
   await expect(page.locator('.live-number')).toHaveCount(0);
   await expect(page.locator('.home-stories blockquote')).toHaveCount(0);
   for (const section of await page.locator('[data-cinematic-panel]').all()) {
@@ -137,55 +138,9 @@ test('the homepage uses the brand artwork and keeps all chapters readable with r
 test('hero frames join groomer, puppy and level table throughout the gesture', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/home/?lang=en');
-  const poseState = await page.evaluate(() => {
-    const hero = document.querySelector<HTMLElement>('.scroll-hero')!;
-    const groomer = [...document.querySelectorAll('.hero-dog-frame')];
-    const puppy = [...document.querySelectorAll('.hero-guest-frame')];
-    const table = document.querySelector('.hero-table-frame')!;
-    const handle = document.querySelector('.hero-table-handle')!;
-    const loop = document.querySelector('.hero-grooming-loop')!;
-    const guest = document.querySelector('.hero-grooming-guest')!;
-    return Array.from({ length: 60 }, (_, frame) => {
-      hero.style.setProperty('--hero-frame', String(frame));
-      hero.style.setProperty('--hero-table-lift', String(Math.sin((frame / 59) * Math.PI) * 3));
-      hero.style.setProperty('--hero-handle-depth', String(Math.sin((frame / 59) * Math.PI)));
-      hero.style.setProperty('--hero-loop-swing', String(Math.sin((frame / 59) * Math.PI * 2) * 8));
-      return {
-        groomer: groomer.map((part) => Number(getComputedStyle(part).opacity)),
-        puppy: puppy.map((part) => Number(getComputedStyle(part).opacity)),
-        table: getComputedStyle(table).transform,
-        handle: getComputedStyle(handle).transform,
-        loop: getComputedStyle(loop).transform,
-        guest: getComputedStyle(guest).transform,
-      };
-    });
-  });
-  expect(poseState).toHaveLength(60);
-  expect(poseState[0].groomer).toEqual([1, 0, 0, 0, 0]);
-  expect(poseState[16].groomer).toEqual([0, 1, 0, 0, 0]);
-  expect(poseState[28].groomer).toEqual([0, 0, 1, 0, 0]);
-  expect(poseState[40].groomer).toEqual([0, 0, 0, 1, 0]);
-  expect(poseState[59].groomer).toEqual([0, 0, 0, 0, 1]);
-  expect(poseState[0].puppy).toEqual([1, 0, 0, 0, 0, 0]);
-  expect(poseState[15].puppy).toEqual([0, 1, 0, 0, 0, 0]);
-  expect(poseState[25].puppy).toEqual([0, 0, 1, 0, 0, 0]);
-  expect(poseState[35].puppy).toEqual([0, 0, 0, 1, 0, 0]);
-  expect(poseState[45].puppy).toEqual([0, 0, 0, 0, 1, 0]);
-  expect(poseState[59].puppy).toEqual([0, 0, 0, 0, 0, 1]);
-  for (const pose of poseState) {
-    expect(pose.groomer.reduce((sum, opacity) => sum + opacity, 0)).toBe(1);
-    expect(pose.puppy.reduce((sum, opacity) => sum + opacity, 0)).toBe(1);
-    expect(pose.table).toMatch(/^matrix\(1, 0, 0, [^,]+, 0, 0\)$/);
-    expect(pose.handle).toMatch(/^matrix\([^,]+, 0, 0, [^,]+, /);
-  }
-  expect(poseState[20].table).not.toBe(poseState[0].table);
-  expect(poseState[20].handle).not.toBe(poseState[0].handle);
-  expect(poseState[20].loop).not.toBe(poseState[0].loop);
-  expect(poseState[59].guest).not.toBe(poseState[0].guest);
-  await expect(page.locator('.hero-grooming-guest image').last()).toHaveAttribute(
-    'href',
-    '/images/marketing/illustrations/heroGroomingPuppyFinish.webp',
-  );
+  const scene = page.locator('.hero-scene-frame');
+  await expect(scene).toHaveAttribute('src', '/images/marketing/hero/frame-000.png');
+  await expect(scene).toHaveJSProperty('naturalWidth', 1448);
   const pawColors = await page
     .locator('.hero-orbit-paw svg')
     .evaluateAll((nodes) =>
@@ -193,20 +148,47 @@ test('hero frames join groomer, puppy and level table throughout the gesture', a
         ...new Set([...node.querySelectorAll('[fill]')].map((part) => part.getAttribute('fill'))),
       ]),
     );
-  expect(pawColors).toHaveLength(4);
+  expect(pawColors).toHaveLength(5);
   expect(pawColors.every((colors) => colors.length === 1)).toBe(true);
-  expect(new Set(pawColors.map(([color]) => color)).size).toBe(4);
+  expect(new Set(pawColors.map(([color]) => color)).size).toBe(5);
   for (const paw of await page.locator('.hero-orbit-paw').all())
     await expect(paw).toHaveCSS('opacity', '1');
-  await expect(page.locator('.hero-paw-orbit ellipse')).toHaveCSS('stroke-dasharray', '3px, 3px');
+  await expect(page.locator('.hero-paw-orbit circle')).toHaveCSS('stroke-dasharray', 'none');
   await expect(page.locator('.shared-flower, .hero-flower')).toHaveCount(0);
   await expect(page.locator('.hero-equipment-photo, .care-trail, .world-note')).toHaveCount(0);
+});
+
+test('mobile leaves 40px between the care button and painted hero circle', async ({ page }) => {
+  for (const [width, height] of [
+    [320, 568],
+    [360, 740],
+    [390, 844],
+    [430, 932],
+  ]) {
+    await page.setViewportSize({ width, height });
+    await page.goto('/home/');
+    await expect
+      .poll(() =>
+        page.evaluate(() => {
+          const circle = document.querySelector('.hero-paw-orbit circle')!;
+          const button = document.querySelector('.hero-actions .button')!;
+          const stroke = parseFloat(getComputedStyle(circle).strokeWidth);
+          return Math.round(
+            circle.getBoundingClientRect().top - stroke / 2 - button.getBoundingClientRect().bottom,
+          );
+        }),
+      )
+      .toBe(40);
+  }
 });
 
 test('the grooming gesture finishes in view before its chapter departs', async ({ page }) => {
   for (const width of [1440, 390]) {
     await page.setViewportSize({ width, height: 900 });
     await page.goto('/home/?lang=en');
+    await expect(page.locator('.story-sun')).toHaveCSS('opacity', '1');
+    const initialMessage = await page.locator('.hero-message').boundingBox();
+    const initialWorld = await page.locator('.hero-world').boundingBox();
     await page.evaluate(() => scrollTo(0, 280));
     await expect
       .poll(() =>
@@ -215,30 +197,47 @@ test('the grooming gesture finishes in view before its chapter departs', async (
           .evaluate((hero) => hero.style.getPropertyValue('--hero-frame')),
       )
       .toBe('59');
+    await expect(page.locator('.hero-scene-frame')).toHaveAttribute(
+      'src',
+      '/images/marketing/hero/frame-059.png',
+    );
+    const centerError = await page.locator('.hero-world').evaluate((world) => {
+      const circle = world.querySelector('circle')!.getBoundingClientRect();
+      const image = world.querySelector('img')!.getBoundingClientRect();
+      // Center of the visible artwork bounds across the 60 source frames.
+      return Math.hypot(
+        image.left + image.width * (690.5 / 1448) - (circle.left + circle.width / 2),
+        image.top + image.height * (542 / 1200) - (circle.top + circle.height / 2),
+      );
+    });
+    expect(centerError).toBeLessThan(1);
     const completed = await page.locator('.world-dog').boundingBox();
     expect(completed).not.toBeNull();
     expect(completed!.y).toBeGreaterThan(65);
     expect(completed!.y + completed!.height).toBeLessThan(900);
-    await expect(page.locator('.scroll-hero')).toHaveCSS('--hero-departure', '0');
-    const held = await page.locator('.hero-world').boundingBox();
-    await page.evaluate(() => scrollTo(0, 440));
+    const completedMessage = await page.locator('.hero-message').boundingBox();
+    const completedWorld = await page.locator('.hero-world').boundingBox();
+    expect(
+      Math.abs(completedMessage!.y - initialMessage!.y - (completedWorld!.y - initialWorld!.y)),
+    ).toBeLessThan(16);
+    const pawAtLastFrame = await page.locator('.hero-orbit-paw').first().getAttribute('style');
+    await page.evaluate(() => scrollTo(0, 660));
     await expect
       .poll(() =>
         page.locator('.hero-world').evaluate((world) => Number(getComputedStyle(world).opacity)),
       )
-      .toBe(0);
-    await expect(page.locator('.home-story')).toHaveAttribute('data-active-chapter', '0');
-    const fading = await page.locator('.hero-world').boundingBox();
-    expect(fading!.y - held!.y).toBeGreaterThan(-26);
-    expect(fading!.y - held!.y).toBeLessThan(-22);
-    await page.evaluate(() => scrollTo(0, 660));
-    await expect
-      .poll(() =>
-        page
-          .locator('.scroll-hero')
-          .evaluate((hero) => Number(hero.style.getPropertyValue('--hero-departure'))),
-      )
-      .toBeGreaterThan(0.9);
+      .toBe(1);
+    await expect(page.locator('.hero-orbit-paw').first()).not.toHaveAttribute(
+      'style',
+      pawAtLastFrame!,
+    );
+    const departingMessage = await page.locator('.hero-message').boundingBox();
+    const departingWorld = await page.locator('.hero-world').boundingBox();
+    expect(departingMessage!.y).toBeLessThan(completedMessage!.y);
+    expect(departingWorld!.y).toBeLessThan(completedWorld!.y);
+    expect(
+      Math.abs(departingMessage!.y - completedMessage!.y - (departingWorld!.y - completedWorld!.y)),
+    ).toBeLessThan(16);
     await page.evaluate(() => scrollTo(0, 0));
     await expect
       .poll(() =>
@@ -1043,7 +1042,7 @@ test('illustrated page backdrops have distinct brand colors', async ({ page }) =
   await page.setViewportSize({ width: 1440, height: 1000 });
   const fills: string[] = [];
   for (const [route, color] of [
-    ['home', '#fff4d6'],
+    ['home', '#ffffff'],
     ['services', '#d4ecfa'],
     ['about', '#ffdfd4'],
     ['pricing', '#ead8bc'],
@@ -1051,17 +1050,15 @@ test('illustrated page backdrops have distinct brand colors', async ({ page }) =
     ['contact', '#bfe2cf'],
   ]) {
     await page.goto(`/${route}/?lang=en`);
-    const backdrop = page
-      .locator(
-        route === 'home'
-          ? '.garden-arch > path'
-          : '.marketing-illustrated-heading .page-artwork-backdrop',
-      )
-      .first();
-    await expect(backdrop).toHaveAttribute('fill', color);
-    fills.push((await backdrop.getAttribute('fill'))!);
-    if (route === 'home')
-      await expect(page.locator('.world-note')).toHaveCSS('color', 'rgb(135, 83, 56)');
+    if (route === 'home') {
+      await expect(page.locator('.hero-paw-orbit circle')).toHaveCSS('fill', 'rgb(255, 255, 255)');
+    } else {
+      const backdrop = page
+        .locator('.marketing-illustrated-heading .page-artwork-backdrop')
+        .first();
+      await expect(backdrop).toHaveAttribute('fill', color);
+    }
+    fills.push(color);
     if (['about', 'pricing', 'contact'].includes(route)) {
       await page
         .locator('.marketing-illustrated-heading')
