@@ -1,3 +1,4 @@
+import { heroFrameUrl } from './hero-frames';
 import tokens from '../../../packages/brand/marketing-tokens.json';
 const brandRgb = (hex: string) =>
   [1, 3, 5].map((index) => parseInt(hex.slice(index, index + 2), 16));
@@ -57,6 +58,7 @@ export function installCinematicStory(story: HTMLElement) {
   const introStart = introTimes.get(story)!;
   let introActive = !location.hash && scrollY < 5 && performance.now() - introStart < 800;
   const panels = Array.from(story.querySelectorAll<HTMLElement>('[data-cinematic-panel]'));
+  const heroImage = story.querySelector<HTMLImageElement>('[data-hero-frame]');
   const heroOrbitPaws = Array.from(
     panels[0]?.querySelectorAll<HTMLElement>('[data-orbit-paw]') ?? [],
   );
@@ -219,7 +221,7 @@ export function installCinematicStory(story: HTMLElement) {
     sun?.style.setProperty('--orb-strength', String(0.4 + dark * 0.6));
     const sunProgress = ease(progress);
     if (sun) {
-      const inset = innerWidth <= 760 ? 18 : 28;
+      const inset = innerWidth <= 760 ? 12 : 28;
       sun.style.left = `${inset + Math.max(0, stage.clientWidth - sun.getBoundingClientRect().width - inset * 2) * (1 - sunProgress)}px`;
       sun.style.top = `${innerWidth <= 760 ? 6 + (1 - Math.sin(sunProgress * Math.PI)) * 4 : 18 + (1 - Math.sin(sunProgress * Math.PI)) * 18}px`;
     }
@@ -299,29 +301,17 @@ export function installCinematicStory(story: HTMLElement) {
       panel.style.setProperty('--side-entry', String(clamp(-distance / 0.65)));
       panel.style.setProperty('--side-exit', String(clamp(distance / 0.65)));
       if (index === 0) {
-        // Finish the sixty-beat grooming gesture while the full scene is visible.
+        // Complete the gesture before the hero panel carries copy and artwork away together.
         const heroFrame = Math.round(clamp(distance / 0.27) * heroLastFrame);
-        const departure = ease(clamp((distance - 0.28) / 0.1));
+        if (heroImage && heroImage.dataset.heroFrame !== String(heroFrame)) {
+          heroImage.src = heroFrameUrl(heroFrame);
+          heroImage.dataset.heroFrame = String(heroFrame);
+        }
         panel.style.setProperty('--hero-frame', String(heroFrame));
-        panel.style.setProperty('--hero-hold-offset', `${-shift}px`);
-        panel.style.setProperty('--hero-departure', String(departure));
-        panel.style.setProperty('--hero-lift', `${departure * 24}px`);
-        panel.style.setProperty(
-          '--hero-table-lift',
-          String(Math.sin((heroFrame / heroLastFrame) * Math.PI) * 3),
-        );
-        panel.style.setProperty(
-          '--hero-handle-depth',
-          String(Math.sin((heroFrame / heroLastFrame) * Math.PI)),
-        );
-        panel.style.setProperty(
-          '--hero-loop-swing',
-          String(Math.sin((heroFrame / heroLastFrame) * Math.PI * 2) * 8),
-        );
         heroOrbitPaws.forEach((paw, pawIndex) => {
-          const angle =
-            -Math.PI / 2 + pawIndex * (Math.PI / 2) + (heroFrame / heroLastFrame) * (Math.PI / 2);
-          paw.style.left = `${50 + Math.cos(angle) * 62}%`;
+          const pawStep = (Math.PI * 2) / heroOrbitPaws.length;
+          const angle = -Math.PI / 2 + pawIndex * pawStep + clamp(distance) * Math.PI * 3;
+          paw.style.left = `${50 + Math.cos(angle) * 48}%`;
           paw.style.top = `${50 + Math.sin(angle) * 48}%`;
         });
       }
@@ -691,18 +681,19 @@ export function installCinematicStory(story: HTMLElement) {
         '--enter-progress',
         '--side-exit',
         '--hero-frame',
-        '--hero-hold-offset',
-        '--hero-lift',
-        '--hero-departure',
         '--hero-table-lift',
         '--hero-handle-depth',
         '--hero-loop-swing',
       ])
         panel.style.removeProperty(key);
     });
+    if (heroImage && heroImage.dataset.heroFrame !== '0') {
+      heroImage.src = heroFrameUrl(0);
+      heroImage.dataset.heroFrame = '0';
+    }
     heroOrbitPaws.forEach((paw, pawIndex) => {
-      const angle = -Math.PI / 2 + pawIndex * (Math.PI / 2);
-      paw.style.left = `${50 + Math.cos(angle) * 62}%`;
+      const angle = -Math.PI / 2 + pawIndex * ((Math.PI * 2) / heroOrbitPaws.length);
+      paw.style.left = `${50 + Math.cos(angle) * 48}%`;
       paw.style.top = `${50 + Math.sin(angle) * 48}%`;
     });
   };

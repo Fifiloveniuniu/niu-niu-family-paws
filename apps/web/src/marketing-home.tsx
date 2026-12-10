@@ -5,7 +5,7 @@ import { HomeSpaces, HomeNumbers, HomeStories, HomeServiceExtras } from './marke
 import { useTranslation } from 'react-i18next';
 import type { CSSProperties } from 'react';
 import './cinematic-story.css';
-import HomeIllustration from './home-illustration';
+import { heroFrameUrl } from './hero-frames';
 import StoryLandscape, { CareSymbol } from './story-landscape';
 import { PetPortrait } from './marketing-sections';
 import { GardenBlossom } from './garden-art';
@@ -66,31 +66,31 @@ export default function MarketingHome() {
               </div>
             </div>
             <div className="hero-world" aria-hidden="true">
-              <svg
-                className="hero-paw-orbit"
-                viewBox="0 0 100 100"
-                preserveAspectRatio="none"
-                aria-hidden="true"
-              >
-                <ellipse cx="50" cy="50" rx="62" ry="48" pathLength="100" />
-              </svg>
-              {[
-                { color: '#e87954', left: '50%', top: '2%' },
-                { color: '#9a83c9', left: '112%', top: '50%' },
-                { color: '#5aaecd', left: '50%', top: '98%' },
-                { color: '#df6b9c', left: '-12%', top: '50%' },
-              ].map((paw, index) => (
-                <div
-                  key={paw.color}
-                  className="hero-orbit-paw"
-                  data-orbit-paw={index}
-                  style={{ left: paw.left, top: paw.top }}
-                >
-                  <GardenBlossom color={paw.color} />
+              <div className="hero-orbit-track">
+                <svg className="hero-paw-orbit" viewBox="0 0 100 100" aria-hidden="true">
+                  <circle cx="50" cy="50" r="48" pathLength="100" />
+                </svg>
+                {['#e87954', '#9a83c9', '#6cac91', '#df6b9c', '#5aaecd'].map((color, index) => (
+                  <div
+                    key={color}
+                    className="hero-orbit-paw"
+                    data-orbit-paw={index}
+                    style={{
+                      left: `${50 + Math.cos(-Math.PI / 2 + (index * Math.PI * 2) / 5) * 48}%`,
+                      top: `${50 + Math.sin(-Math.PI / 2 + (index * Math.PI * 2) / 5) * 48}%`,
+                    }}
+                  >
+                    <GardenBlossom color={color} />
+                  </div>
+                ))}
+                <div className="world-dog">
+                  <img
+                    className="hero-scene-frame"
+                    data-hero-frame="0"
+                    src={heroFrameUrl(0)}
+                    alt=""
+                  />
                 </div>
-              ))}
-              <div className="world-dog" data-scroll-object="hero-pet">
-                <HomeIllustration />
               </div>
             </div>
             <div className="scene-caption">

@@ -68,7 +68,6 @@
 }
 .home-story.cinematic-story[data-cinema-enabled] .hero-world {
   max-width: 520px;
-  opacity: calc(1 - var(--hero-departure, 0));
 }
 .home-story.cinematic-story[data-cinema-enabled] .scene-caption {
   display: none;
@@ -479,10 +478,6 @@
   border-radius: calc(50% - var(--scroll) * 12%) calc(50% - var(--scroll) * 4%) 42% 42%;
 }
 
-/* Hold the completed grooming scene in place while it fades into the next chapter. */
-.home-story.cinematic-story[data-cinema-enabled] .hero-world {
-  transform: translateY(calc(var(--hero-hold-offset, 0px) - var(--hero-lift, 0px)));
-}
 .home-story.cinematic-story[data-cinema-enabled] .garden-arch {
   transform-origin: center bottom;
   transform: scaleX(calc(1 - var(--scroll) * 0.14)) scaleY(calc(1 + var(--scroll) * 0.05));
@@ -501,6 +496,27 @@
 /* The sun has its own square viewport so landscape cropping never clips its disc/rays. */
 .story-sun {
   display: none;
+}
+.home-story.cinematic-story:not([data-cinema-enabled]) .cinematic-stage {
+  position: relative;
+}
+.home-story.cinematic-story:not([data-cinema-enabled]) .story-sun {
+  display: block;
+  position: absolute;
+  top: 18px;
+  right: 28px;
+  width: clamp(84px, 9vw, 128px);
+  height: clamp(84px, 9vw, 128px);
+  color: var(--marketing-gold);
+  --orb-strength: 0.4;
+  pointer-events: none;
+  z-index: 3;
+}
+@media (max-width: 760px) {
+  .home-story.cinematic-story:not([data-cinema-enabled]) .story-sun {
+    top: 10px;
+    right: 12px;
+  }
 }
 .home-story.cinematic-story[data-cinema-enabled] .story-sun {
   display: block;
