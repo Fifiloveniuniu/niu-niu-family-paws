@@ -74,7 +74,7 @@ html[data-ui-style]
   outline-offset: 3px;
 }
 html[data-ui-style]
-  :is(.portal, .saved-workspace, .marketing-site, .marketing-header)
+  :is(.portal, .saved-workspace, .marketing-site, .marketing-header, .app-dialog)
   :is(.button, .hc-apply) {
   min-height: 44px;
   border: 1px solid var(--md-primary);
@@ -90,7 +90,7 @@ html[data-ui-style]
     box-shadow 150ms ease;
 }
 html[data-ui-style]
-  :is(.portal, .saved-workspace, .marketing-site, .marketing-header)
+  :is(.portal, .saved-workspace, .marketing-site, .marketing-header, .app-dialog)
   :is(.button, .hc-apply):hover:not(:disabled) {
   background: var(--md-primary-hover);
   border-color: var(--md-primary-hover);

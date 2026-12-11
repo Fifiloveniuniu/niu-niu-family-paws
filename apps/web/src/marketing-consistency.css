@@ -568,7 +568,7 @@
 .marketing-site,
 .marketing-header:not([data-app-header]),
 .marketing-footer,
-.marketing-sign-in,
+html:not([data-ui-style]) .marketing-sign-in,
 .photo-dialog {
   --md-primary: var(--marketing-primary);
   --md-on-surface: var(--marketing-ink);
