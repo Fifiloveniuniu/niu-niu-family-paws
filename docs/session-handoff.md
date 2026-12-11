@@ -1,3 +1,7 @@
+## Google sign-in modal theme — 2026-12-10
+
+The Welcome back modal ("Your little world of care, all in one place.") now applies semantic primary button colors to Continue with Google through the shared app-dialog theme selectors. Normal, hover and disabled states pass focused headless Chrome checks across Google, Apple and VS Code light/dark palettes. Production build and actual localhost Chrome modal preview passed. Header theme PR #332 merged and its automatic release succeeded.
+
 ## Homepage hero promotion — 2026-12-10
 
 The reviewed 60-frame sequence now lives in `public/images/marketing/hero` and loads directly on the homepage. Scroll advances and reverses the gesture, and reduced motion displays the opening pose. The old draft and preview directories, query selectors and playback controls have been removed. Earlier preview links below are historical.
