@@ -2616,3 +2616,7 @@ Owner requested checking in every remaining project change after reconciliation.
 ## Remaining local workflow tooling — 2026-11-18
 
 Owner requested all remaining changes checked in. Restored the guarded local preparation/seeding scripts, optional headless Chrome configuration and populated-preview walkthrough. Named fixture database selection permits isolated validation without resetting the default demo data. Seeding now checks both customer and pet fixture markers before creating balances/bookings, preserving non-fixture pets and existing edits. New guard and named-emulator integration tests cover refusal outside demo mode and repeat-run preservation. The actual localhost4180 headless Chrome walkthrough passes; no production or owner record was changed. Usage is in local-workflow-preview.md.
+
+## Sign-in header theme colors — 2026-12-10
+
+The sign-in header action now uses the theme's on-primary foreground at rest and on hover. Its hover background blends the selected primary color instead of switching to hard-coded green. Regression checks cover Google, Apple, VS Code light/dark at390px and1440px, including the mobile menu, white dark-mode text, and unchanged button geometry. Production build, TypeScript, focused formatting and eight headless Chrome checks passed.

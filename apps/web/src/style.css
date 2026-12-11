@@ -612,13 +612,14 @@ footer {
   padding: 10px 24px;
   border-radius: var(--component-radius);
   background: var(--md-primary);
-  color: var(--md-surface);
+  color: var(--md-on-primary);
   font-size: 15px;
   font-weight: 700;
   white-space: nowrap;
 }
 .sign-in-link:hover {
-  background: #244539;
+  background: color-mix(in srgb, var(--md-primary) 92%, var(--md-on-primary));
+  color: var(--md-on-primary);
 }
 @media (max-width: 420px) {
   header .header-actions {
