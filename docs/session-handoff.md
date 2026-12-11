@@ -1,6 +1,6 @@
 ## Google sign-in modal theme — 2026-12-10
 
-The Welcome back modal ("Your little world of care, all in one place.") now applies semantic primary button colors to Continue with Google through the shared app-dialog theme selectors. Normal, hover and disabled states pass focused headless Chrome checks across Google, Apple and VS Code light/dark palettes. Production build and actual localhost Chrome modal preview passed. Header theme PR #332 merged and its automatic release succeeded.
+The Welcome back modal ("Your little world of care, all in one place.") now applies semantic primary button colors to Continue with Google through the shared app-dialog theme selectors. The public-site token override is scoped away from app sign-in modals so their primary and text colors inherit the selected palette. Regression expectations resolve colors at the document root, independently of modal overrides. Normal, hover and disabled states pass focused headless Chrome checks across Google, Apple and VS Code light/dark palettes. Production build and actual localhost Chrome modal preview passed. Header theme PR #332 merged and its automatic release succeeded.
 
 ## Homepage hero promotion — 2026-12-10
 

@@ -14,9 +14,9 @@ for (const palette of ['google', 'apple', 'vscode-light', 'vscode-dark']) {
     const dialog = page.getByRole('dialog', { name: 'Welcome back', exact: true });
     const button = dialog.getByRole('button', { name: 'Continue with Google', exact: true });
     await expect(button).toBeEnabled();
-    const colors = await button.evaluate((element) => {
+    const colors = await page.evaluate(() => {
       const probe = document.createElement('span');
-      element.append(probe);
+      document.documentElement.append(probe);
       const color = (token: string) => {
         probe.style.color = `var(${token})`;
         return getComputedStyle(probe).color;
