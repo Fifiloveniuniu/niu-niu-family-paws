@@ -1,3 +1,7 @@
+## Academy catalog backend — local draft, 2026-12-14
+
+A private administrator-only academy draft catalog API is being prepared. It stores bounded course names, descriptions, lesson names and HTTPS video links in Firestore, with version checks, idempotent writes and history. It is not yet connected to the website and does not publish content, enroll students, collect payment or issue certifications. The owner asked for backend work; priorities for enrollment, progress and certification are awaiting clarification. Tests include administrator access/validation and isolated Firestore transaction checks. The sample specialist certificate has been revised with the NiuNiu logo, placeholder name/number/date, sample signature and watermark; the actual signature and existing certificate design have not been supplied.
+
 ## Academy assessment and sample syllabus — 2026-12-14
 
 The owner requested a sample curriculum, syllabus, learning paths and levels, a link to Our Spaces, ID verification, in-person tests by NiuNiu and a NiuNiu specialist certification (not a completion certificate). They stated that certified specialists must renew the test every two years to remain on the NiuNiu platform. The academy page presents an illustrative syllabus and a clearly marked sample certificate, with original academy graphics. The existing certificate design was not found; the owner was asked to supply it so the sample can match. Course details, actual video/images, prices, discount terms and enrollment remain unconfirmed.

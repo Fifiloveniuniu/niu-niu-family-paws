@@ -1,3 +1,4 @@
+import { academyCatalogRoutes, type AcademyCatalogStore } from './academy-catalog.ts';
 import { taxLocationRoutes, taxLookupService, type TaxLookup } from './tax-location.ts';
 import { discoveryAdminRoutes, type DiscoveryStore } from './discovery.ts';
 import {
@@ -60,6 +61,7 @@ export function buildApp(deps: {
   localTesting?: boolean;
   taxLookup?: TaxLookup;
   discovery?: DiscoveryStore;
+  academyCatalog?: AcademyCatalogStore;
   analytics?: AnalyticsStore;
   publicHtmlRoot?: string;
   accessManagement?: AccessManagementStore;
@@ -150,6 +152,7 @@ export function buildApp(deps: {
       if (deps.pricing) pricingRoutes(api, deps.pricing);
       if (deps.brandCards) brandCardRoutes(api, deps.brandCards);
       if (deps.discovery) discoveryAdminRoutes(api, deps.discovery);
+      if (deps.academyCatalog) academyCatalogRoutes(api, deps.academyCatalog);
       if (deps.discovery && deps.analytics)
         analyticsAdminRoutes(api, deps.analytics, deps.discovery);
       if (deps.cancellationDraft) cancellationDraftRoutes(api, deps.cancellationDraft);
