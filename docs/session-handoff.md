@@ -1,6 +1,6 @@
 ## Academy journey illustration — 2026-12-14
 
-The owner asked for a page-wide conceptual map showing the school, a student, and franchise stores in multiple cities, with distinct but stylistically consistent graphics throughout. The transparent original miniature city uses imagined locations, not confirmed store addresses; it was generated after reviewing the owner’s Pinterest isometric-city references. Each learning card now has its own subject scene, full-card hover/focus color, and a rounded floating detail panel. Pinterest city-map searches were reviewed for inspiration. The production build and focused desktop/phone Chrome tests passed.
+The owner asked for a page-wide conceptual map showing the school, a student, and franchise stores in multiple cities, with distinct but stylistically consistent graphics throughout. A transparent original miniature city and its full-page road and neighborhoods use imagined locations, not confirmed store addresses. The art preserves its proportions, anchors at the bottom, and stays subdued behind content; the miniature city was generated after reviewing the owner’s Pinterest isometric-city references. Each learning card now has its own subject scene, full-card hover/focus color, and a rounded floating detail panel. Pinterest city-map searches were reviewed for inspiration. The production build and focused desktop/phone Chrome tests passed.
 
 ## Academy personalization and artwork — 2026-12-14
 
