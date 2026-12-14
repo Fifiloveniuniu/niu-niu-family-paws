@@ -2449,16 +2449,38 @@ header.marketing-header {
   width: 100%;
 }
 
-.academy-bay-place {
-  position: absolute;
+.academy-bay-partners {
   display: grid;
-  padding: 4px 9px;
-  border-radius: 8px;
-  background: var(--marketing-white);
-  color: var(--marketing-ink);
-  font-size: clamp(11px, 2vw, 16px);
-  line-height: 1.2;
-  text-align: left;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
+  gap: 12px;
+  list-style: none;
+  margin: 0;
+  padding: 16px 0 0;
+}
+
+.academy-bay-partners li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
   border: 1px solid var(--marketing-border);
-  transform: translate(-100%, -50%);
+  border-radius: 12px;
+  background: var(--marketing-white);
+}
+
+.academy-bay-index {
+  display: grid;
+  place-items: center;
+  min-width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 50%;
+  background: #376b53;
+  color: white;
+  font-weight: 700;
+}
+
+.academy-bay-partner-copy {
+  display: grid;
+  gap: 2px;
+  overflow-wrap: anywhere;
 }
