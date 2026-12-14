@@ -534,6 +534,12 @@ function AcademyCertificatePreview({ language }: { language: string }) {
     </div>
   );
 }
+// Positions use the 600 × 400 illustrated Bay Area viewBox.
+const bayAreaPartners = [
+  { city: 'ui.academy.bayFremont', service: 'ui.academy.bayGrooming', x: 387, y: 221 },
+  { city: 'ui.academy.baySanJose', service: 'ui.academy.bayBoarding', x: 455, y: 331 },
+] as const;
+
 export function AcademyPage() {
   const { i18n } = useTranslation();
   const zh = i18n.language === 'zh';
@@ -825,50 +831,44 @@ export function AcademyPage() {
                 strokeLinecap="round"
               />
             </g>
-            <g
-              transform="translate(410 163)"
-              stroke="#4f6256"
-              strokeWidth="2"
-              strokeLinejoin="round"
-            >
-              <path d="M0 20h67v38H0z" fill="#ffefd7" />
-              <path d="M-4 22 4 6h55l11 16z" fill="#d49481" />
-              <path
-                d="M4 22h9l5-16h-9m12 16h9l2-16h-9m15 16h9l-2-16h-9m16 16h9L55 6h-9"
-                fill="#fff5e5"
-                stroke="none"
-              />
-              <path d="M8 31h26v17H8z" fill="#b7ded8" />
-              <path d="M46 58V31h14v27" fill="#8dab8d" />
-              <path d="m16 36 12 8m0-8-12 8" strokeLinecap="round" />
-            </g>
-            <g
-              transform="translate(478 267)"
-              stroke="#4f6256"
-              strokeWidth="2"
-              strokeLinejoin="round"
-            >
-              <path d="M3 27h63v37H3z" fill="#f4d3a5" />
-              <path d="M-3 29 34 3l38 26z" fill="#84a48a" />
-              <path d="M24 64V48a10 10 0 0 1 20 0v16z" fill="#fff2df" />
-              <path d="M10 37h9v12h-9zm42 0h8v12h-8z" fill="#b7ded8" />
-              <path d="M27 55q7-8 14 0v5H27z" fill="#d79780" />
-            </g>
-            <g fill="#df7043" stroke="#fffdf6" strokeWidth="2">
-              <path d="M387 221q-11-10-11-17a11 11 0 0 1 22 0q0 7-11 17Z" />
-              <path d="M455 331q-11-10-11-17a11 11 0 0 1 22 0q0 7-11 17Z" />
-              <circle cx="387" cy="204" r="3" fill="#fffdf6" />
-              <circle cx="455" cy="314" r="3" fill="#fffdf6" />
-            </g>
+            {bayAreaPartners.map(({ city, x, y }) => (
+              <g key={city} transform={`translate(${x} ${y})`}>
+                <g
+                  transform="translate(23 -58)"
+                  stroke="#4f6256"
+                  strokeWidth="2"
+                  strokeLinejoin="round"
+                >
+                  <path d="M0 20h67v38H0z" fill="#ffefd7" />
+                  <path d="M-4 22 4 6h55l11 16z" fill="#d49481" />
+                  <path
+                    d="M4 22h9l5-16h-9m12 16h9l2-16h-9m15 16h9l-2-16h-9m16 16h9L55 6h-9"
+                    fill="#fff5e5"
+                    stroke="none"
+                  />
+                  <path d="M8 31h26v17H8z" fill="#b7ded8" />
+                  <path d="M46 58V31h14v27" fill="#8dab8d" />
+                </g>
+                <path
+                  d="M0 0q-11-10-11-17a11 11 0 0 1 22 0q0 7-11 17Z"
+                  fill="#df7043"
+                  stroke="#fffdf6"
+                  strokeWidth="2"
+                />
+                <circle cy="-17" r="3" fill="#fffdf6" />
+              </g>
+            ))}
           </svg>
-          <span className="academy-bay-place academy-bay-fremont">
-            <strong>{uiText('ui.academy.bayFremont')}</strong>
-            <span>{uiText('ui.academy.bayGrooming')}</span>
-          </span>
-          <span className="academy-bay-place academy-bay-sanjose">
-            <strong>{uiText('ui.academy.baySanJose')}</strong>
-            <span>{uiText('ui.academy.bayBoarding')}</span>
-          </span>
+          {bayAreaPartners.map(({ city, service, x, y }) => (
+            <span
+              className="academy-bay-place"
+              key={city}
+              style={{ left: `calc(${x / 6}% - 12px)`, top: `${(y - 17) / 4}%` }}
+            >
+              <strong>{uiText(city)}</strong>
+              <span>{uiText(service)}</span>
+            </span>
+          ))}
         </figure>
         <a className="text-link academy-city-contact" href="/contact/">
           {uiText('ui.academy.cityContact')} ↗
