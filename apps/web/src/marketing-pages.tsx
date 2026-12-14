@@ -1,3 +1,4 @@
+import marketingTokens from '../../../packages/brand/marketing-tokens.json';
 import { serviceContent } from './marketing-services';
 import {
   MarketingDetailIcon,
@@ -329,17 +330,48 @@ function AcademyVisual({ text, label, icon }: { text: string; label: string; ico
   return (
     <details className="academy-visual">
       <summary aria-label={text} title={text}>
-        <svg
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.5"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          aria-hidden="true"
-        >
-          <metadata>{cardIconLicense}</metadata>
-          <g dangerouslySetInnerHTML={{ __html: (academyIcons as Record<string, string>)[icon] }} />
+        <svg viewBox="0 0 160 120" aria-hidden="true" focusable="false">
+          <ellipse cx="80" cy="106" rx="59" ry="8" fill={marketingTokens.colors.sky} />
+          <rect
+            x="20"
+            y="88"
+            width="120"
+            height="15"
+            rx="7"
+            fill={marketingTokens.colors.mint}
+            stroke={marketingTokens.colors.primary}
+            strokeWidth="2"
+          />
+          <circle cx="31" cy="28" r="6" fill={marketingTokens.colors.mint} />
+          <path d="m128 18 3 7 7 3-7 3-3 7-3-7-7-3 7-3Z" fill={marketingTokens.colors.sunshine} />
+          <circle cx="127" cy="70" r="7" fill={marketingTokens.colors.coral} />
+          <circle
+            cx="80"
+            cy="47"
+            r="31"
+            fill={
+              icon === 'wash' || icon === 'globe'
+                ? marketingTokens.colors.sky
+                : icon === 'house' || icon === 'clock'
+                  ? marketingTokens.colors.butter
+                  : icon === 'scissors' || icon === 'discount'
+                    ? marketingTokens.colors.lavender
+                    : marketingTokens.colors.roseMist
+            }
+          />
+          <g
+            transform="translate(46 8) scale(2.7)"
+            fill="none"
+            stroke={marketingTokens.colors.primary}
+            strokeWidth="1.5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
+            <metadata>{cardIconLicense}</metadata>
+            <g
+              dangerouslySetInnerHTML={{ __html: (academyIcons as Record<string, string>)[icon] }}
+            />
+          </g>
         </svg>
         <span className="academy-visual-label">{label}</span>
         <span className="academy-visual-plus" aria-hidden="true">

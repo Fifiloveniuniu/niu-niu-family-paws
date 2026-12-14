@@ -2239,3 +2239,42 @@ header.marketing-header {
 .academy-visual summary::before {
   top: 12px;
 }
+/* Use the same artwork scale and clean surfaces as Pricing's Included cards. */
+.academy-syllabus {
+  padding: 0;
+  background: transparent;
+}
+.academy-course-grid article {
+  background: transparent;
+  box-shadow: none;
+}
+.academy-visual summary::before,
+.academy-visual summary::after {
+  content: none;
+}
+.academy-visual svg {
+  width: 88px;
+  height: 66px;
+}
+.academy-visual summary {
+  min-height: 130px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .academy-visual summary:hover svg,
+  .academy-visual summary:focus-visible svg {
+    transform-origin: 50% 85%;
+    animation: academy-art-wave 2.4s ease-in-out infinite;
+  }
+  @keyframes academy-art-wave {
+    0%,
+    100% {
+      transform: rotate(0deg);
+    }
+    25% {
+      transform: rotate(-4deg);
+    }
+    75% {
+      transform: rotate(4deg);
+    }
+  }
+}

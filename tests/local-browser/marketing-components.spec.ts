@@ -2273,6 +2273,9 @@ test('academy illustrations reveal their details on desktop and phones', async (
     await expect(card.locator('p')).toContainText('300 hours');
     await expect(page.locator('.academy-syllabus .academy-visual')).toHaveCount(6);
     await expect(page.locator('.academy-certificate img')).toBeVisible();
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await expect(control.locator('svg')).toHaveCSS('animation-name', 'none');
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(
       true,
     );
