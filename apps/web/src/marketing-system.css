@@ -2363,7 +2363,6 @@ header.marketing-header {
   margin: 80px 0;
   padding: clamp(20px, 4vw, 36px);
   border-radius: 24px;
-  background: var(--marketing-cream);
 }
 .academy-city-section > p:not(.cute-note) {
   max-width: 64ch;
@@ -2390,7 +2389,6 @@ header.marketing-header {
 .academy-certificate {
   padding: clamp(20px, 3vw, 36px);
   border-radius: 24px;
-  background: var(--marketing-cream);
 }
 .academy-visual:is(:hover, :focus-within, [open]),
 .academy-visual:nth-child(3n + 2):is(:hover, :focus-within, [open]),
