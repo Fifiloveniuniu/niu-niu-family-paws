@@ -1,3 +1,9 @@
+## Pet Town map — 2026-12-14
+
+The owner replaced the old background image with a final franchise-journey section named NiuNiu Pet Town. The imaginary, pannable low-poly 3D world has a central store carrying the real NiuNiu logo, a nearby academy, boarding, play and training, and procedurally varied surrounding neighborhoods. It uses independent meshes, extends as the camera moves in all directions, keeps a fixed scale, stays still when the page scrolls, and has a return-to-store control and a no-WebGL fallback. It is an original simplified interpretation of the owner's detailed isometric references, not a literal reproduction. The plan is in `docs/academy-city-map-plan.md`; no franchise locations or terms are asserted as confirmed. The old backdrop asset is removed. Local production build, API type check, format check, 151 unit tests, and focused headless Chrome checks passed.
+
+The annual customer threshold for the proposed certification retest exception remains unconfirmed; no customer-counting or certification-renewal workflow has been implemented.
+
 ## Academy map boundaries — 2026-12-14
 
 The owner requested the scrolling city background stay below the header and above the footer. Its visible area follows those boundaries on scroll and resize; local Chrome checks cover phone and desktop. Academy city release e3c222d5e1ff15a874ce796efdee5c5267ee3c05 deployed successfully before this follow-up. The game-map image is a finite panorama, not a procedurally infinite map.

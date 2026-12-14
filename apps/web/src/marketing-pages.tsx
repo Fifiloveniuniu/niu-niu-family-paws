@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import marketingTokens from '../../../packages/brand/marketing-tokens.json';
 import { serviceContent } from './marketing-services';
 import {
@@ -19,6 +19,7 @@ import { usePublicMarketingContent } from './public-marketing-content';
 import { useTranslation } from 'react-i18next';
 import { CareSymbol } from './story-landscape';
 import { GardenBlossom } from './garden-art';
+import AcademyCityMap from './academy-city-map';
 
 export function ServiceSymbol({
   kind,
@@ -535,41 +536,11 @@ function AcademyCertificatePreview({ language }: { language: string }) {
   );
 }
 export function AcademyPage() {
-  const pageRef = useRef<HTMLElement>(null);
-  useEffect(() => {
-    const page = pageRef.current;
-    if (!page) return;
-    let frame = 0;
-    const updateBounds = () => {
-      frame = 0;
-      const header = document.querySelector('.marketing-header');
-      const footer = document.querySelector('.marketing-footer');
-      const top = Math.max(0, header?.getBoundingClientRect().bottom || 0);
-      const end = Math.min(
-        page.getBoundingClientRect().bottom,
-        footer?.getBoundingClientRect().top ?? Infinity,
-      );
-      const bottom = Math.max(0, window.innerHeight - end);
-      page.style.setProperty('--academy-map-top', `${top}px`);
-      page.style.setProperty('--academy-map-bottom', `${bottom}px`);
-    };
-    const scheduleUpdate = () => {
-      if (!frame) frame = requestAnimationFrame(updateBounds);
-    };
-    updateBounds();
-    window.addEventListener('scroll', scheduleUpdate, { passive: true });
-    window.addEventListener('resize', scheduleUpdate);
-    return () => {
-      window.removeEventListener('scroll', scheduleUpdate);
-      window.removeEventListener('resize', scheduleUpdate);
-      if (frame) cancelAnimationFrame(frame);
-    };
-  }, []);
   const { i18n } = useTranslation();
   const zh = i18n.language === 'zh';
   const content = usePublicMarketingContent();
   return (
-    <section ref={pageRef} className="editorial-page academy-page" data-scroll-scene>
+    <section className="editorial-page academy-page" data-scroll-scene>
       <MarketingPageHeading
         kind="academy"
         eyebrow={uiText('ui.marketingPages.newHandsNewPossibilities')}
@@ -753,6 +724,19 @@ export function AcademyPage() {
             : uiText('ui.marketingPages.studentClassPhotosWorkAndFirstHandStoriesWill')}
         </p>
         <StoryQuotes stories={content.studentStories} student />
+      </section>
+      <section className="academy-city-section" aria-labelledby="academy-city-title">
+        <p className="cute-note">{uiText('ui.academy.cityEyebrow')}</p>
+        <h2 id="academy-city-title">{uiText('ui.academy.cityTitle')}</h2>
+        <p>{uiText('ui.academy.cityDescription')}</p>
+        <AcademyCityMap
+          label={uiText('ui.academy.cityMapLabel')}
+          resetLabel={uiText('ui.academy.cityReset')}
+          unavailableLabel={uiText('ui.academy.cityUnavailable')}
+        />
+        <a className="text-link academy-city-contact" href="/contact/">
+          {uiText('ui.academy.cityContact')} ↗
+        </a>
       </section>
     </section>
   );
