@@ -753,7 +753,8 @@ export function AcademyPage() {
               d="M74 102c58 20 75 55 106 109s62 73 124 103 120 41 168 74M475 0c-44 52-72 84-78 137s8 83 21 119 20 69 11 144M259 206l113-44"
               fill="none"
               stroke="#fffdf6"
-              strokeWidth="7"
+              strokeWidth="4"
+              opacity="0.75"
               strokeLinecap="round"
             />
             <g fill="#f4bf63">
@@ -768,9 +769,14 @@ export function AcademyPage() {
             <g fill="none" stroke="#fffdf6" strokeWidth="4" strokeLinecap="round">
               <path d="M412 62q57 12 139 1M401 112q77 16 176-8M405 155q67 12 162 0M438 314q64-17 140 3M455 351q53-14 126-5M493 16q-12 76 5 166m35-66q-8 39 2 61m-12 114q-13 44 5 92M43 164q71-23 124-10m-84 25 18 37" />
             </g>
-            <g stroke="#fffdf6" fill="none" strokeWidth="2" strokeLinecap="round" opacity="0.65">
-              <path d="M26 123q67 3 126-15M23 137q68 8 140-15M29 157q43 10 81-4m-56-52-7 73m26-69-6 81m29-78-4 89m25-81-1 96m24-92 2 112M109 221q37-14 76-8m-58 32 74-12m-57 36 69-15m-48 35 66-10m-43 34 69-12m-51 37 80-12m-39 31 56-10m-133-71-29-70m62 88-31-72m69 109-30-79m56 93-13-49m35 60-4-51M351 78q65 20 96 6m-103 16q64 19 103 7m-96 18q46 10 80 4m-65 18 61 5m-47 18 38 1m-47-96 13 89m13-83 9 79m15-80 10 61M470 43q61 13 112 0m-51-13-4 60m23-63-2 63m20-72-3 66M471 369q60-13 105-1m-91 24 1-72m76 76 5-77" />
-            </g>
+            <path
+              d="M412 62q57 12 139 1M405 155q67 12 162 0M486 42q-8 57 5 100M39 150q57-15 119-16m-74-21q5 24 12 47"
+              fill="none"
+              stroke="#fffdf6"
+              strokeWidth="2"
+              opacity="0.7"
+              strokeLinecap="round"
+            />
             <g
               transform="translate(156 74)"
               fill="none"

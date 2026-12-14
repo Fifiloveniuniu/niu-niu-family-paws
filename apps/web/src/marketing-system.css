@@ -2458,16 +2458,17 @@ header.marketing-header {
   color: var(--marketing-ink);
   font-size: clamp(11px, 2vw, 16px);
   line-height: 1.2;
-  text-align: right;
+  text-align: left;
+  border: 1px solid var(--marketing-border);
   transform: translate(-100%, -50%);
 }
 
 .academy-bay-fremont {
   left: 62%;
-  top: 55.25%;
+  top: 51%;
 }
 
 .academy-bay-sanjose {
   left: 73.25%;
-  top: 82.75%;
+  top: 78.5%;
 }
