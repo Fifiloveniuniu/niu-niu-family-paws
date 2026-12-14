@@ -1,3 +1,7 @@
+## Academy map boundaries — 2026-12-14
+
+The owner requested the scrolling city background stay below the header and above the footer. Its visible area follows those boundaries on scroll and resize; local Chrome checks cover phone and desktop. Academy city release e3c222d5e1ff15a874ce796efdee5c5267ee3c05 deployed successfully before this follow-up. The game-map image is a finite panorama, not a procedurally infinite map.
+
 ## Legendary grooming city — 2026-12-14
 
 The owner requested an original, stylized game-map lost-city backdrop inspired by Pinterest's miniature city maps. The transparent panoramic city suggests districts continuing beyond the screen and sits at its intrinsic size along the bottom of the viewport, shifts horizontally with scrolling and respects reduced motion; foreground content remains legible. It depicts an imaginary academy, grooming, boarding, play, training and other pet services, not real locations. Each learning card has a distinct subject scene, full-card hover/focus color, and a rounded floating detail panel. Local production build and focused desktop/phone Chrome checks passed before the latest styling adjustment.

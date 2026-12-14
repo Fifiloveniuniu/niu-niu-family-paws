@@ -2351,3 +2351,25 @@ test('sample academy certificate follows sign-in and today’s local date', asyn
   });
   await expect(art.locator('text').first()).toHaveText('You');
 });
+
+test('academy city stays between header and footer', async ({ page }) => {
+  for (const width of [390, 1440]) {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto('/academy/?lang=en');
+    const bounds = () =>
+      page.locator('.academy-page').evaluate((node) => ({
+        top: parseFloat(getComputedStyle(node).getPropertyValue('--academy-map-top')),
+        bottom: parseFloat(getComputedStyle(node).getPropertyValue('--academy-map-bottom')),
+        header: document.querySelector('.marketing-header')!.getBoundingClientRect().bottom,
+        footer: document.querySelector('.marketing-footer')!.getBoundingClientRect().top,
+        height: innerHeight,
+      }));
+    await expect.poll(async () => (await bounds()).top).toBeGreaterThan(0);
+    const start = await bounds();
+    expect(Math.abs(start.top - start.header)).toBeLessThan(1);
+    await page.locator('.marketing-footer').scrollIntoViewIfNeeded();
+    await expect.poll(async () => (await bounds()).bottom).toBeGreaterThan(0);
+    const end = await bounds();
+    expect(Math.abs(end.bottom - (end.height - end.footer))).toBeLessThan(1);
+  }
+});

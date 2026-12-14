@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import marketingTokens from '../../../packages/brand/marketing-tokens.json';
 import { serviceContent } from './marketing-services';
 import {
@@ -535,11 +535,41 @@ function AcademyCertificatePreview({ language }: { language: string }) {
   );
 }
 export function AcademyPage() {
+  const pageRef = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const page = pageRef.current;
+    if (!page) return;
+    let frame = 0;
+    const updateBounds = () => {
+      frame = 0;
+      const header = document.querySelector('.marketing-header');
+      const footer = document.querySelector('.marketing-footer');
+      const top = Math.max(0, header?.getBoundingClientRect().bottom || 0);
+      const end = Math.min(
+        page.getBoundingClientRect().bottom,
+        footer?.getBoundingClientRect().top ?? Infinity,
+      );
+      const bottom = Math.max(0, window.innerHeight - end);
+      page.style.setProperty('--academy-map-top', `${top}px`);
+      page.style.setProperty('--academy-map-bottom', `${bottom}px`);
+    };
+    const scheduleUpdate = () => {
+      if (!frame) frame = requestAnimationFrame(updateBounds);
+    };
+    updateBounds();
+    window.addEventListener('scroll', scheduleUpdate, { passive: true });
+    window.addEventListener('resize', scheduleUpdate);
+    return () => {
+      window.removeEventListener('scroll', scheduleUpdate);
+      window.removeEventListener('resize', scheduleUpdate);
+      if (frame) cancelAnimationFrame(frame);
+    };
+  }, []);
   const { i18n } = useTranslation();
   const zh = i18n.language === 'zh';
   const content = usePublicMarketingContent();
   return (
-    <section className="editorial-page academy-page" data-scroll-scene>
+    <section ref={pageRef} className="editorial-page academy-page" data-scroll-scene>
       <MarketingPageHeading
         kind="academy"
         eyebrow={uiText('ui.marketingPages.newHandsNewPossibilities')}
