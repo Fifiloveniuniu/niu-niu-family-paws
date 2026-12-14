@@ -1,3 +1,7 @@
+## Academy hover details — local, 2026-12-14
+
+The owner requested distinct detailed academy graphics with the Pricing Included style, transparent illustration backgrounds, consistent card sizing, and floating details on hover rather than flipping or rotating. Cards also open via tap and keyboard; details use a short reduced-motion-aware fade/slide without reflowing the page. A generated lesson scene was evaluated but not used because its background was not cleanly transparent. The certificate sample still needs the owner-provided real recipient, issue date, certificate number and existing certificate/signature source. The owner requested further creative refinement; continue from the local preview and preserve accessibility.
+
 ## Academy visual journey and certificate — local, 2026-12-14
 
 Academy details, sample levels, paths, syllabus and certification use illustrated disclosure cards styled after Pricing’s Included cards; selecting a card reveals the full explanation. The sample specialist certificate uses the existing logo with the site’s circular clip, a handwritten-font sample signature, a SAMPLE watermark, a level placeholder and placeholder recipient/date/number. The owner requested real recipient/date/number and was asked for them; do not invent actual credentials or NiuNiu’s actual signature. The owner also requested a highly creative page; continue refining the graphics with the existing Services/Pricing design. The owner was asked which backend workflows to prioritize; only the private course/lesson draft API is implemented so far.

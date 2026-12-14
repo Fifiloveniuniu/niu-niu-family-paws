@@ -325,10 +325,45 @@ const academyIcons = {
   wash: '<path d="M3 12h18l-2 7H5L3 12ZM6 12V7a3 3 0 0 1 6 0M12 4h4"/><circle cx="16" cy="8" r="1"/><circle cx="19" cy="5" r="1"/>',
   renewal:
     '<path d="M20 7v5h-5M4 17v-5h5"/><path d="M5 9a7 7 0 0 1 12-3l3 3M19 15a7 7 0 0 1-12 3l-3-3"/>',
+  learning:
+    '<rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4M10 7l5 3-5 3Z"/>',
+  mentorship:
+    '<circle cx="8" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M2 20v-2c0-4 12-4 12 0v2M14 15c4-1 8 0 8 3v2M10 12l3 3 3-3"/>',
+  foundation:
+    '<path d="M3 20h18M5 20v-5h4v5M10 20v-9h4v9M15 20V7h4v13"/><path d="M4 9l4-4 4 3 7-5"/>',
+  development: '<path d="M4 19h16M6 19V9l6-5 6 5v10M9 14l2 2 4-5"/>',
+  expert: '<circle cx="12" cy="9" r="6"/><path d="m8 14-1 7 5-3 5 3-1-7M9 9l2 2 4-4"/>',
+  groomer:
+    '<circle cx="5" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><path d="M7 6l13 13M7 18 20 5M11 10l2 2"/><path d="M16 3h5M19 1v4"/>',
+  salon:
+    '<path d="M3 10h18l-2-6H5l-2 6ZM5 10v10h14V10M9 20v-6h6v6M3 10c0 3 4 3 4 0 0 3 4 3 5 0 1 3 5 3 5 0 0 3 4 3 4 0"/>',
+  safety:
+    '<path d="M12 2 4 5v6c0 5 3 8 8 11 5-3 8-6 8-11V5l-8-3Z"/><path d="M9 12c1-2 5-2 6 0 1 3-2 4-3 3-1 1-4 0-3-3ZM8 9h.01M11 7h.01M14 7h.01M17 9h.01"/>',
+  equipment: '<path d="M5 8h14l-1 12H6L5 8ZM8 8V5h8v3M8 13h8M8 16h5"/><path d="M3 3v4M21 3v4"/>',
+  bathing:
+    '<path d="M3 12h18l-2 7H5L3 12ZM6 12V7a3 3 0 0 1 6 0M13 5h4"/><circle cx="16" cy="9" r="1"/><circle cx="20" cy="6" r="1"/>',
+  finishing:
+    '<path d="M4 4l15 15M4 20 19 5"/><circle cx="4" cy="3" r="2"/><circle cx="4" cy="21" r="2"/><path d="M18 2v4M16 4h4M19 12v4M17 14h4"/>',
+  clients: '<path d="M3 4h18v12H9l-5 4v-4H3V4ZM7 8h10M7 11h7"/><path d="M16 19h5M18.5 17v4"/>',
+  evaluation: '<path d="M6 3h12v18H6zM9 3V2h6v1M9 8h6M9 12h6M9 16l2 2 4-4"/>',
+  renewaltest: '<circle cx="12" cy="12" r="8"/><path d="M12 6v6l4 2M17 3h4v4M7 21H3v-4"/>',
+  certificate:
+    '<rect x="3" y="3" width="18" height="14" rx="1"/><path d="M7 7h10M7 10h6M7 13h4M15 14l2 2 2-2v7l-2-1-2 1z"/>',
 };
 function AcademyVisual({ text, label, icon }: { text: string; label: string; icon: string }) {
   return (
-    <details className="academy-visual">
+    <details
+      className="academy-visual"
+      onKeyDown={(event) => {
+        if (event.key === 'Escape') event.currentTarget.open = false;
+      }}
+      onMouseEnter={(event) => {
+        if (matchMedia('(hover: hover)').matches) event.currentTarget.open = true;
+      }}
+      onMouseLeave={(event) => {
+        if (matchMedia('(hover: hover)').matches) event.currentTarget.open = false;
+      }}
+    >
       <summary aria-label={text} title={text}>
         <svg viewBox="0 0 160 120" aria-hidden="true" focusable="false">
           <ellipse cx="80" cy="106" rx="59" ry="8" fill={marketingTokens.colors.sky} />
@@ -418,7 +453,7 @@ export function AcademyPage() {
           <p className="academy-visual-hint">{uiText('ui.academy.visualHint')}</p>
           <div className="academy-visual-grid academy-visual-grid-intro">
             <AcademyVisual
-              icon="globe"
+              icon="learning"
               label={uiText('ui.academy.label.online')}
               text={uiText('ui.academy.onlineDescription')}
             />
@@ -428,7 +463,7 @@ export function AcademyPage() {
               text={uiText('ui.academy.trainingHours')}
             />
             <AcademyVisual
-              icon="hand-heart"
+              icon="mentorship"
               label={uiText('ui.academy.label.practice')}
               text={uiText('ui.academy.handsOn')}
             />
@@ -468,17 +503,17 @@ export function AcademyPage() {
             <h3>{uiText('ui.academy.levels')}</h3>
             <div className="academy-visual-grid">
               <AcademyVisual
-                icon="hand-heart"
+                icon="foundation"
                 label={uiText('ui.academy.label.foundation')}
                 text={uiText('ui.academy.sampleFoundation')}
               />
               <AcademyVisual
-                icon="scissors"
+                icon="development"
                 label={uiText('ui.academy.label.developing')}
                 text={uiText('ui.academy.sampleDeveloping')}
               />
               <AcademyVisual
-                icon="graduation-cap"
+                icon="expert"
                 label={uiText('ui.academy.label.professional')}
                 text={uiText('ui.academy.sampleProfessional')}
               />
@@ -491,12 +526,12 @@ export function AcademyPage() {
             <h3>{uiText('ui.academy.paths')}</h3>
             <div className="academy-visual-grid">
               <AcademyVisual
-                icon="scissors"
+                icon="groomer"
                 label={uiText('ui.academy.label.groomer')}
                 text={uiText('ui.academy.sampleGroomer')}
               />
               <AcademyVisual
-                icon="house"
+                icon="salon"
                 label={uiText('ui.academy.label.owner')}
                 text={uiText('ui.academy.sampleOwner')}
               />
@@ -507,32 +542,32 @@ export function AcademyPage() {
           <h3>{uiText('ui.academy.syllabusTitle')}</h3>
           <div className="academy-visual-grid academy-visual-grid-syllabus">
             <AcademyVisual
-              icon="hand-heart"
+              icon="safety"
               label={uiText('ui.academy.label.safety')}
               text={uiText('ui.academy.syllabus1')}
             />
             <AcademyVisual
-              icon="house"
+              icon="equipment"
               label={uiText('ui.academy.label.tools')}
               text={uiText('ui.academy.syllabus2')}
             />
             <AcademyVisual
-              icon="wash"
+              icon="bathing"
               label={uiText('ui.academy.label.bathing')}
               text={uiText('ui.academy.syllabus3')}
             />
             <AcademyVisual
-              icon="scissors"
+              icon="finishing"
               label={uiText('ui.academy.label.styling')}
               text={uiText('ui.academy.syllabus4')}
             />
             <AcademyVisual
-              icon="sms"
+              icon="clients"
               label={uiText('ui.academy.label.clients')}
               text={uiText('ui.academy.syllabus5')}
             />
             <AcademyVisual
-              icon="graduation-cap"
+              icon="evaluation"
               label={uiText('ui.academy.label.assessment')}
               text={uiText('ui.academy.syllabus6')}
             />
@@ -546,12 +581,12 @@ export function AcademyPage() {
           <h2 id="academy-certificate-title">{uiText('ui.academy.certificateTitle')}</h2>
           <div className="academy-visual-grid">
             <AcademyVisual
-              icon="graduation-cap"
+              icon="renewaltest"
               label={uiText('ui.academy.label.renewal')}
               text={uiText('ui.academy.certificateDescription')}
             />
             <AcademyVisual
-              icon="sms"
+              icon="certificate"
               label={uiText('ui.academy.label.sample')}
               text={uiText('ui.academy.certificateSample')}
             />

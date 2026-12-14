@@ -2267,10 +2267,17 @@ test('academy illustrations reveal their details on desktop and phones', async (
     const card = page.locator('.academy-online .academy-visual').nth(1);
     const control = card.locator('summary');
     await expect(control).toHaveAttribute('aria-label', /300 hours/);
+    const before = await card.evaluate((node) => node.getBoundingClientRect().height);
+    await control.hover();
+    await expect(card.locator('p')).toBeVisible();
+    expect(await card.evaluate((node) => node.getBoundingClientRect().height)).toBe(before);
+    await page.mouse.move(0, 0);
+    await expect(card.locator('p')).toBeHidden();
     await control.focus();
     await page.keyboard.press('Enter');
     await expect(card.locator('p')).toBeVisible();
     await expect(card.locator('p')).toContainText('300 hours');
+    expect(await card.evaluate((node) => node.getBoundingClientRect().height)).toBe(before);
     await expect(page.locator('.academy-syllabus .academy-visual')).toHaveCount(6);
     const cardSizes = await page
       .locator('.academy-syllabus .academy-visual summary')
