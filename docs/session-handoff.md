@@ -1,3 +1,7 @@
+## Recovery header contact link — 2026-12-14
+
+The render-error and API recovery shell uses the shared header action styling for its Contact link, including the mobile layout and theme colors. The original working checkout still contains local review experiments and historical changes; do not reset it. The pet-selector and retired-frame changes were delivered in PRs #334 and #335.
+
 ## Retired hero frames — 2026-12-14
 
 Removed the unused 60-frame hero sequence, its URL helper and three legacy marketing WebPs after switching the homepage to the selected pet scenes. Historical review screenshots remain in the repository.
