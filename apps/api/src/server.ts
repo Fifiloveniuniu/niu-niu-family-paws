@@ -1,3 +1,4 @@
+import { academyCatalogStore } from './academy-catalog.ts';
 import { discoveryStore } from './discovery.ts';
 import { analyticsStore } from './site-analytics.ts';
 import { brandCardStore } from './brand-cards.ts';
@@ -45,6 +46,7 @@ const auth = getAuth();
 const app = buildApp({
   localTesting: emulated,
   discovery: discoveryStore(getFirestore()),
+  academyCatalog: academyCatalogStore(getFirestore()),
   analytics: analyticsStore(getFirestore()),
   ...(emulated ? {} : { publicHtmlRoot: new URL('../public-html/', import.meta.url).pathname }),
   brandCards: brandCardStore(getFirestore()),
