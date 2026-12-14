@@ -351,6 +351,10 @@ export function AcademyPage() {
           <p>{uiText('ui.academy.trainingHours')}</p>
           <p>{uiText('ui.academy.handsOn')}</p>
           <p>{uiText('ui.academy.discounts')}</p>
+          <p>{uiText('ui.academy.idCheck')}</p>
+          <a className="text-link" href="/spaces/">
+            {uiText('ui.academy.ourSpaces')} ↗
+          </a>
           <p className="academy-online-status">{uiText('ui.academy.paidCourses')}</p>
           <a className="text-link" href="/contact/">
             {uiText('ui.academy.onlineContact')} ↗
@@ -368,7 +372,7 @@ export function AcademyPage() {
         <div className="academy-course-grid">
           <article>
             <div className="academy-image-placeholder" aria-hidden="true">
-              <ServiceArtwork kind="academy" />
+              <img src="/images/marketing/academy/learning-levels.svg" alt="" />
             </div>
             <h3>{uiText('ui.academy.levels')}</h3>
             <ol>
@@ -379,7 +383,7 @@ export function AcademyPage() {
           </article>
           <article>
             <div className="academy-image-placeholder" aria-hidden="true">
-              <ServiceArtwork kind="grooming" />
+              <img src="/images/marketing/academy/learning-paths.svg" alt="" />
             </div>
             <h3>{uiText('ui.academy.paths')}</h3>
             <ul>
@@ -388,7 +392,30 @@ export function AcademyPage() {
             </ul>
           </article>
         </div>
+        <div className="academy-syllabus">
+          <h3>{uiText('ui.academy.syllabusTitle')}</h3>
+          <ol>
+            <li>{uiText('ui.academy.syllabus1')}</li>
+            <li>{uiText('ui.academy.syllabus2')}</li>
+            <li>{uiText('ui.academy.syllabus3')}</li>
+            <li>{uiText('ui.academy.syllabus4')}</li>
+            <li>{uiText('ui.academy.syllabus5')}</li>
+            <li>{uiText('ui.academy.syllabus6')}</li>
+          </ol>
+        </div>
         <p>{uiText('ui.academy.courseDetails')}</p>
+      </section>
+      <section className="academy-certificate" aria-labelledby="academy-certificate-title">
+        <div>
+          <p className="cute-note">{uiText('ui.academy.certificateEyebrow')}</p>
+          <h2 id="academy-certificate-title">{uiText('ui.academy.certificateTitle')}</h2>
+          <p>{uiText('ui.academy.certificateDescription')}</p>
+          <p>{uiText('ui.academy.certificateSample')}</p>
+        </div>
+        <img
+          src="/images/marketing/academy/sample-certificate.svg"
+          alt={uiText('ui.academy.certificateAlt')}
+        />
       </section>
       <div id="academy-gallery">
         <PhotoGallery student />
