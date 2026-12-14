@@ -2435,3 +2435,39 @@ header.marketing-header {
 .academy-city-map[hidden] {
   display: none;
 }
+
+.academy-bay-map {
+  position: relative;
+  max-width: 760px;
+  margin: 24px 0 0;
+  border-radius: 18px;
+  overflow: hidden;
+}
+
+.academy-bay-map svg {
+  display: block;
+  width: 100%;
+}
+
+.academy-bay-place {
+  position: absolute;
+  display: grid;
+  padding: 4px 9px;
+  border-radius: 8px;
+  background: var(--marketing-white);
+  color: var(--marketing-ink);
+  font-size: clamp(11px, 2vw, 16px);
+  line-height: 1.2;
+  text-align: right;
+  transform: translate(-100%, -50%);
+}
+
+.academy-bay-fremont {
+  left: 62%;
+  top: 55.25%;
+}
+
+.academy-bay-sanjose {
+  left: 65.5%;
+  top: 82.75%;
+}

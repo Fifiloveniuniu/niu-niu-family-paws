@@ -19,7 +19,6 @@ import { usePublicMarketingContent } from './public-marketing-content';
 import { useTranslation } from 'react-i18next';
 import { CareSymbol } from './story-landscape';
 import { GardenBlossom } from './garden-art';
-import AcademyCityMap from './academy-city-map';
 
 export function ServiceSymbol({
   kind,
@@ -726,14 +725,50 @@ export function AcademyPage() {
         <StoryQuotes stories={content.studentStories} student />
       </section>
       <section className="academy-city-section" aria-labelledby="academy-city-title">
-        <p className="cute-note">{uiText('ui.academy.cityEyebrow')}</p>
         <h2 id="academy-city-title">{uiText('ui.academy.cityTitle')}</h2>
         <p>{uiText('ui.academy.cityDescription')}</p>
-        <AcademyCityMap
-          label={uiText('ui.academy.cityMapLabel')}
-          resetLabel={uiText('ui.academy.cityReset')}
-          unavailableLabel={uiText('ui.academy.cityUnavailable')}
-        />
+        <figure className="academy-bay-map" aria-label={uiText('ui.academy.cityMapLabel')}>
+          <svg viewBox="0 0 600 400" aria-hidden="true">
+            <rect width="600" height="400" fill="#edf3df" />
+            <path
+              d="M0 0h150c-6 26 9 49 34 56l25 3c6 11 1 21-8 28l-19 6c-4 14 11 23 22 25l20-3c7 12-3 23 0 39 7 22 19 30 29 41 16 19 13 45 35 55 19 8 37 19 47 36 12 22 23 23 38 27 13 3 22-5 17-16-14-25-23-48-43-63-19-14-24-35-32-56-8-28-34-42-30-69 4-24 29-25 49-36 23-12 14-25-8-22-26 5-34 19-60 13-21-6-10-31-29-44C219 6 196 8 191 0Z"
+              fill="#c5e5ed"
+            />
+            <path
+              d="M74 102c58 20 75 55 106 109s62 73 124 103 120 41 168 74M475 0c-44 52-72 84-78 137s8 83 21 119 20 69 11 144M259 206l113-44"
+              fill="none"
+              stroke="#fffdf6"
+              strokeWidth="7"
+              strokeLinecap="round"
+            />
+            <path
+              d="M33 250q36-56 78 0 38-72 84 0M39 321q42-54 86 0m364-190q26-48 50 0 24-41 50 0"
+              fill="none"
+              stroke="#a8c58c"
+              strokeWidth="5"
+              strokeLinecap="round"
+            />
+            <g fill="#f4bf63">
+              <circle cx="98" cy="54" r="17" />
+              <path
+                d="M98 26v-8m0 64v8M70 54h-8m64 0h8"
+                stroke="#f4bf63"
+                strokeWidth="4"
+                strokeLinecap="round"
+              />
+            </g>
+            <circle cx="387" cy="221" r="7" fill="#376b53" stroke="white" strokeWidth="3" />
+            <circle cx="408" cy="331" r="7" fill="#376b53" stroke="white" strokeWidth="3" />
+          </svg>
+          <span className="academy-bay-place academy-bay-fremont">
+            <strong>{uiText('ui.academy.bayFremont')}</strong>
+            <span>{uiText('ui.academy.bayGrooming')}</span>
+          </span>
+          <span className="academy-bay-place academy-bay-sanjose">
+            <strong>{uiText('ui.academy.baySanJose')}</strong>
+            <span>{uiText('ui.academy.bayBoarding')}</span>
+          </span>
+        </figure>
         <a className="text-link academy-city-contact" href="/contact/">
           {uiText('ui.academy.cityContact')} ↗
         </a>

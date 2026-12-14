@@ -2352,54 +2352,14 @@ test('sample academy certificate follows sign-in and today’s local date', asyn
   await expect(art.locator('text').first()).toHaveText('You');
 });
 
-test('franchise city is last and can be explored without resizing', async ({ page }) => {
+test('the Academy partnership map shows both Bay Area services', async ({ page }) => {
   for (const width of [390, 1440]) {
     await page.setViewportSize({ width, height: 800 });
     await page.goto('/academy/?lang=en');
-    const section = page.locator('.academy-city-section');
-    const map = section.locator('canvas');
-    await expect(section).toBeVisible();
-    expect(await section.evaluate((node) => node.nextElementSibling)).toBeNull();
-    await map.scrollIntoViewIfNeeded();
-    await expect(map).toHaveAttribute('aria-label', /arrow keys/i);
-    await page.waitForLoadState('networkidle');
-    const dimensions = await map.evaluate((node) => ({ width: node.width, height: node.height }));
-    const before = await map.evaluate((node) => node.toDataURL());
-    await page.evaluate(() => window.scrollBy(0, -100));
-    await page.evaluate(
-      () => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))),
-    );
-    expect(await map.evaluate((node) => node.toDataURL())).toBe(before);
-    await map.focus();
-    let previous = before;
-    for (const key of ['ArrowRight', 'ArrowUp', 'ArrowLeft', 'ArrowDown', 'ArrowRight']) {
-      await page.keyboard.press(key);
-      await expect.poll(() => map.evaluate((node) => node.toDataURL())).not.toBe(previous);
-      previous = await map.evaluate((node) => node.toDataURL());
-    }
-    expect(await map.evaluate((node) => ({ width: node.width, height: node.height }))).toEqual(
-      dimensions,
-    );
-    await section.getByRole('button', { name: 'Return to NiuNiu' }).click();
-    await expect.poll(() => map.evaluate((node) => node.toDataURL())).toBe(before);
+    const section = page.getByRole('region', { name: 'Partner with us' });
+    const map = section.getByRole('figure', { name: 'Illustrated San Francisco Bay Area map' });
+    await expect(map).toContainText(/Fremont\s*Grooming/);
+    await expect(map).toContainText(/San Jose\s*Boarding/);
+    await expect(section.getByRole('link', { name: /Talk to us about partnering/ })).toBeVisible();
   }
-});
-
-test('franchise town shows a fallback when 3D is unavailable', async ({ page }) => {
-  await page.addInitScript(() => {
-    HTMLCanvasElement.prototype.getContext = new Proxy(HTMLCanvasElement.prototype.getContext, {
-      apply(target, receiver, args) {
-        if (args[0] === 'webgl2' || args[0] === 'webgl' || args[0] === 'experimental-webgl')
-          return null;
-        return Reflect.apply(target, receiver, args);
-      },
-    });
-  });
-  await page.goto('/academy/?lang=en');
-  const section = page.locator('.academy-city-section');
-  await section.scrollIntoViewIfNeeded();
-  await expect(section.getByRole('status')).toHaveText(
-    'The interactive town is unavailable on this device.',
-  );
-  await expect(section.locator('canvas')).toBeHidden();
 });
