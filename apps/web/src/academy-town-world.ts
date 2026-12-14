@@ -30,6 +30,7 @@ export function createTown(canvas: HTMLCanvasElement) {
   const sphereGeometry = new THREE.SphereGeometry(1, 8, 6);
   const coneGeometry = new THREE.ConeGeometry(1, 1, 4);
   const hoopGeometry = new THREE.TorusGeometry(0.45, 0.07, 6, 12);
+  const logoRimGeometry = new THREE.RingGeometry(0.91, 1.04, 32);
   const gableGeometry = new THREE.BufferGeometry();
   gableGeometry.setAttribute(
     'position',
@@ -143,6 +144,18 @@ export function createTown(canvas: HTMLCanvasElement) {
       addRound(parent, 0.35, h + 0.62, -0.2, 0.25, 0.3, '#89b97c');
     } else {
       addBox(parent, -w * 0.2, h + 0.35, -d * 0.15, 0.5, 0.25, 0.45, '#e3dacb');
+    }
+    if (main) {
+      // The flagship has its own facade, entrance, cornice, and roof crown.
+      addBox(parent, 0, h + 0.35, 0, w * 0.88, 0.17, d * 0.88, '#e7d9c1');
+      addBox(parent, 0, h + 0.62, -0.15, 1.5, 0.42, 1.25, '#f4e8d0');
+      addBox(parent, 0, h + 0.88, -0.15, 1.65, 0.12, 1.35, '#5d8b77');
+      for (const side of [-1, 1]) {
+        addBox(parent, side * w * 0.38, h * 0.5, d / 2 + 0.07, 0.14, h * 0.85, 0.16, '#fff4e2');
+        addBox(parent, side * 0.45, 0.68, d / 2 + 0.13, 0.08, 1.25, 0.1, '#e8d9c2');
+      }
+      addBox(parent, 0, 0.12, d / 2 + 0.42, 1.55, 0.17, 0.65, '#dfd3bf');
+      addBox(parent, 0, 0.22, d / 2 + 0.28, 1.15, 0.16, 0.4, '#f8eddb');
     }
     if (kind === 'academy') {
       addBox(parent, 0, h + 0.7, -0.4, 1.0, 1.0, 1.0, '#f5edda');
@@ -311,6 +324,9 @@ export function createTown(canvas: HTMLCanvasElement) {
             new THREE.MeshBasicMaterial({ color: '#fff9e9', map: logoTexture, transparent: true }),
           );
           sign.position.set(0, dimensions.h - 1.05, dimensions.d / 2 + 0.22);
+          const rim = new THREE.Mesh(logoRimGeometry, material('#bd9a68'));
+          rim.position.set(0, dimensions.h - 1.05, dimensions.d / 2 + 0.2);
+          group.add(rim);
           group.add(sign);
           logoSign = sign;
         }
@@ -445,6 +461,7 @@ export function createTown(canvas: HTMLCanvasElement) {
       sphereGeometry.dispose();
       coneGeometry.dispose();
       hoopGeometry.dispose();
+      logoRimGeometry.dispose();
       gableGeometry.dispose();
       for (const item of materials.values()) item.dispose();
       renderer.dispose();
