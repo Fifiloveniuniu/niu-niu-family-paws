@@ -2462,13 +2462,3 @@ header.marketing-header {
   border: 1px solid var(--marketing-border);
   transform: translate(-100%, -50%);
 }
-
-.academy-bay-fremont {
-  left: calc(64.5% - 12px);
-  top: 51%;
-}
-
-.academy-bay-sanjose {
-  left: calc(75.8333% - 12px);
-  top: 78.5%;
-}
