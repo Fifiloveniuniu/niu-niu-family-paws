@@ -4,7 +4,7 @@ The render-error and API recovery shell uses the shared header action styling fo
 
 ## Retired hero frames — 2026-12-14
 
-Removed the unused 60-frame hero sequence, its URL helper and three legacy marketing WebPs after switching the homepage to the selected pet scenes. Historical review screenshots remain in the repository.
+Removed the unused 60-frame hero sequence, its URL helper and three legacy marketing WebPs after switching the homepage to the selected pet scenes. Retired groomer and home-hero review screenshots were subsequently removed as well.
 
 ## Homepage pet selection — 2026-12-14
 
