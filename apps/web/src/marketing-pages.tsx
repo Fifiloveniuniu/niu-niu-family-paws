@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import marketingTokens from '../../../packages/brand/marketing-tokens.json';
 import { serviceContent } from './marketing-services';
 import {
@@ -368,34 +369,52 @@ function AcademyVisual({ text, label, icon }: { text: string; label: string; ico
         <svg viewBox="0 0 160 120" aria-hidden="true" focusable="false">
           <ellipse cx="80" cy="106" rx="59" ry="8" fill={marketingTokens.colors.sky} />
           <rect
-            x="20"
-            y="88"
-            width="120"
-            height="15"
-            rx="7"
-            fill={marketingTokens.colors.mint}
+            x="24"
+            y="24"
+            width="112"
+            height="78"
+            rx="15"
+            fill={marketingTokens.colors.cream}
             stroke={marketingTokens.colors.primary}
             strokeWidth="2"
           />
-          <circle cx="31" cy="28" r="6" fill={marketingTokens.colors.mint} />
-          <path d="m128 18 3 7 7 3-7 3-3 7-3-7-7-3 7-3Z" fill={marketingTokens.colors.sunshine} />
-          <circle cx="127" cy="70" r="7" fill={marketingTokens.colors.coral} />
-          <circle
-            cx="80"
-            cy="47"
-            r="31"
+          <path
+            d="M39 24h82c8 0 15 7 15 15v4H24v-4c0-8 7-15 15-15Z"
             fill={
-              icon === 'wash' || icon === 'globe'
+              ['learning', 'clock', 'renewaltest', 'identity', 'evaluation'].includes(icon)
                 ? marketingTokens.colors.sky
-                : icon === 'house' || icon === 'clock'
+                : ['salon', 'discount', 'clients', 'mentorship'].includes(icon)
+                  ? marketingTokens.colors.roseMist
+                  : marketingTokens.colors.butter
+            }
+          />
+          <circle cx="34" cy="33" r="2" fill={marketingTokens.colors.primary} />
+          <circle cx="41" cy="33" r="2" fill={marketingTokens.colors.primary} />
+          <path
+            d="M107 33h17"
+            stroke={marketingTokens.colors.primary}
+            strokeWidth="2"
+            strokeLinecap="round"
+            opacity=".5"
+          />
+          <rect
+            x="37"
+            y="50"
+            width="86"
+            height="40"
+            rx="11"
+            fill={
+              ['wash', 'bathing', 'learning', 'identity'].includes(icon)
+                ? marketingTokens.colors.sky
+                : ['expert', 'certificate', 'evaluation', 'renewaltest'].includes(icon)
                   ? marketingTokens.colors.butter
-                  : icon === 'scissors' || icon === 'discount'
-                    ? marketingTokens.colors.lavender
-                    : marketingTokens.colors.roseMist
+                  : ['salon', 'clients', 'mentorship', 'discount'].includes(icon)
+                    ? marketingTokens.colors.roseMist
+                    : marketingTokens.colors.mint
             }
           />
           <g
-            transform="translate(46 8) scale(2.7)"
+            transform="translate(55 45) scale(2.05)"
             fill="none"
             stroke={marketingTokens.colors.primary}
             strokeWidth="1.5"
@@ -407,6 +426,39 @@ function AcademyVisual({ text, label, icon }: { text: string; label: string; ico
               dangerouslySetInnerHTML={{ __html: (academyIcons as Record<string, string>)[icon] }}
             />
           </g>
+          {['expert', 'certificate', 'evaluation', 'renewaltest'].includes(icon) ? (
+            <g
+              fill={marketingTokens.colors.coral}
+              stroke={marketingTokens.colors.primary}
+              strokeWidth="1.5"
+              strokeLinejoin="round"
+            >
+              <path d="m113 80-3 14 7-3 6 4-1-15Z" />
+              <circle cx="117" cy="78" r="7" fill={marketingTokens.colors.butter} />
+              <path d="m114 78 2 2 4-4" fill="none" strokeLinecap="round" />
+            </g>
+          ) : ['wash', 'bathing', 'safety', 'mentorship'].includes(icon) ? (
+            <g fill={marketingTokens.colors.coral}>
+              <ellipse cx="113" cy="82" rx="2" ry="2.5" />
+              <ellipse cx="119" cy="80" rx="2" ry="2.5" />
+              <ellipse cx="125" cy="82" rx="2" ry="2.5" />
+              <path d="M112 89q7-10 14 0 1 4-4 2l-3-1-3 1q-5 2-4-2Z" />
+            </g>
+          ) : (
+            <g stroke={marketingTokens.colors.primary} strokeWidth="1.5" strokeLinecap="round">
+              <rect
+                x="111"
+                y="78"
+                width="15"
+                height="14"
+                rx="4"
+                fill={marketingTokens.colors.roseMist}
+              />
+              <path d="M115 75v6m4-8v8m4-5v5" />
+            </g>
+          )}
+          <path d="m131 10 2 5 5 2-5 2-2 5-2-5-5-2 5-2Z" fill={marketingTokens.colors.sunshine} />
+          <circle cx="20" cy="58" r="3" fill={marketingTokens.colors.coral} />
         </svg>
         <span className="academy-visual-label">{label}</span>
         <span className="academy-visual-plus" aria-hidden="true">
@@ -415,6 +467,103 @@ function AcademyVisual({ text, label, icon }: { text: string; label: string; ico
       </summary>
       <p>{text}</p>
     </details>
+  );
+}
+function AcademyCertificatePreview({ language }: { language: string }) {
+  const [name, setName] = useState('');
+  const [number, setNumber] = useState('XXXXX');
+  const [today, setToday] = useState<Date | null>(null);
+  useEffect(() => {
+    let active = true;
+    let unsubscribe: (() => void) | undefined;
+    void Promise.all([import('./auth-client'), import('firebase/auth')])
+      .then(([{ auth }, { onIdTokenChanged }]) => {
+        if (active)
+          unsubscribe = onIdTokenChanged(
+            auth,
+            (user) => setName(user?.displayName?.trim() || ''),
+            () => setName(''),
+          );
+      })
+      .catch(() => {
+        if (active) setName('');
+      });
+    return () => {
+      active = false;
+      unsubscribe?.();
+    };
+  }, []);
+  useEffect(() => {
+    const alphabet = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+    const bytes = crypto.getRandomValues(new Uint8Array(5));
+    setNumber(Array.from(bytes, (value) => alphabet[value % alphabet.length]).join(''));
+  }, []);
+  useEffect(() => {
+    let timer: ReturnType<typeof setTimeout>;
+    const update = () => {
+      const now = new Date();
+      setToday(now);
+      const next = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+      timer = setTimeout(update, next.getTime() - now.getTime() + 50);
+    };
+    update();
+    return () => clearTimeout(timer);
+  }, []);
+  const recipient = name || uiText('ui.academy.certificateYou', {}, language);
+  const date = today
+    ? new Intl.DateTimeFormat(localeFor(language), {
+        year: 'numeric',
+        month: 'short',
+        day: 'numeric',
+      }).format(today)
+    : '';
+  return (
+    <div
+      className="academy-certificate-preview"
+      role="img"
+      aria-label={`${uiText('ui.academy.certificateAlt', {}, language)}: ${recipient}${date ? ', ' + date : ''}`}
+    >
+      <img src="/images/marketing/academy/sample-certificate.svg" alt="" />
+      <svg
+        viewBox="0 0 1000 700"
+        aria-hidden="true"
+        className="academy-certificate-personalization"
+      >
+        <text
+          x="500"
+          y="393"
+          textAnchor="middle"
+          fill="#285B4C"
+          fontFamily="Georgia,serif"
+          fontStyle="italic"
+          fontSize="36"
+          textLength={recipient.length > 24 ? 430 : undefined}
+          lengthAdjust="spacingAndGlyphs"
+        >
+          {recipient}
+        </text>
+        <text
+          x="285"
+          y="548"
+          textAnchor="middle"
+          fill="#525B50"
+          fontFamily="Arial,sans-serif"
+          fontSize="15"
+        >
+          {date}
+        </text>
+        <text
+          x="715"
+          y="548"
+          textAnchor="middle"
+          fill="#525B50"
+          fontFamily="Arial,sans-serif"
+          fontSize="15"
+        >
+          {number}
+        </text>
+      </svg>
+    </div>
   );
 }
 export function AcademyPage() {
@@ -592,10 +741,7 @@ export function AcademyPage() {
             />
           </div>
         </div>
-        <img
-          src="/images/marketing/academy/sample-certificate.svg"
-          alt={uiText('ui.academy.certificateAlt')}
-        />
+        <AcademyCertificatePreview language={i18n.language} />
       </section>
       <div id="academy-gallery">
         <PhotoGallery student />
