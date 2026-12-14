@@ -1,3 +1,7 @@
+## Retired hero frames — 2026-12-14
+
+Removed the unused 60-frame hero sequence, its URL helper and three legacy marketing WebPs after switching the homepage to the selected pet scenes. Historical review screenshots remain in the repository.
+
 ## Homepage pet selection — 2026-12-14
 
 The homepage offers dog, cat and rabbit grooming scenes with individually positioned apron logos. Pet buttons use distinct colors, filled hover states and short linear color transitions; reduced-motion preferences turn off transitions. The circle scales with the viewport. Selection stays manual. The image masks and artwork remain approximate and should be reviewed at full size. Production build and 150 unit tests passed locally under Node 24.
