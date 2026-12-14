@@ -2272,6 +2272,20 @@ test('academy illustrations reveal their details on desktop and phones', async (
     await expect(card.locator('p')).toBeVisible();
     await expect(card.locator('p')).toContainText('300 hours');
     await expect(page.locator('.academy-syllabus .academy-visual')).toHaveCount(6);
+    const cardSizes = await page
+      .locator('.academy-syllabus .academy-visual summary')
+      .evaluateAll((nodes) =>
+        nodes.map((node) => ({
+          width: node.getBoundingClientRect().width,
+          height: node.getBoundingClientRect().height,
+        })),
+      );
+    expect(
+      cardSizes.every(
+        (size) =>
+          Math.abs(size.width - cardSizes[0].width) < 1 && size.height === cardSizes[0].height,
+      ),
+    ).toBe(true);
     await expect(page.locator('.academy-certificate img')).toBeVisible();
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await expect(control.locator('svg')).toHaveCSS('animation-name', 'none');

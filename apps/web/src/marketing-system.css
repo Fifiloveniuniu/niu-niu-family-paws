@@ -443,8 +443,7 @@ header.marketing-header nav {
   display: grid;
   place-items: center;
   min-height: 200px;
-  border-radius: var(--component-radius);
-  background: var(--marketing-sand);
+  background: transparent;
 }
 .academy-image-placeholder img {
   width: 100%;
@@ -2276,5 +2275,30 @@ header.marketing-header {
     75% {
       transform: rotate(4deg);
     }
+  }
+}
+.academy-visual-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(128px, 1fr));
+  align-items: start;
+  gap: 12px;
+}
+.academy-visual {
+  min-width: 0;
+  max-width: none;
+}
+.academy-visual summary {
+  height: 150px;
+  min-height: 150px;
+  box-sizing: border-box;
+}
+.academy-visual-label {
+  min-height: 2.8em;
+  display: grid;
+  place-items: start center;
+}
+@media (max-width: 420px) {
+  .academy-visual-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
