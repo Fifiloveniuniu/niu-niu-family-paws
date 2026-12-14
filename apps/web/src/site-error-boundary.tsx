@@ -69,7 +69,7 @@ export function ErrorRecoveryShell({ onRetry }: { onRetry?: () => void }) {
           void i18n.changeLanguage(language);
         }}
         account={
-          <a className="button" href={withLanguage('/contact/', i18n.language)}>
+          <a className="sign-in-link" href={withLanguage('/contact/', i18n.language)}>
             {uiText('contact')}
           </a>
         }
