@@ -2438,7 +2438,7 @@ header.marketing-header {
 
 .academy-bay-map {
   position: relative;
-  max-width: 760px;
+  width: 100%;
   margin: 24px 0 0;
   border-radius: 18px;
   overflow: hidden;
@@ -2468,6 +2468,6 @@ header.marketing-header {
 }
 
 .academy-bay-sanjose {
-  left: 65.5%;
+  left: 73.25%;
   top: 82.75%;
 }
