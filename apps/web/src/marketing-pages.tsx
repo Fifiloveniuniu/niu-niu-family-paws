@@ -831,44 +831,31 @@ export function AcademyPage() {
                 strokeLinecap="round"
               />
             </g>
-            {bayAreaPartners.map(({ city, x, y }) => (
+            {bayAreaPartners.map(({ city, x, y }, index) => (
               <g key={city} transform={`translate(${x} ${y})`}>
-                <g
-                  transform="translate(23 -58)"
-                  stroke="#4f6256"
-                  strokeWidth="2"
-                  strokeLinejoin="round"
-                >
-                  <path d="M0 20h67v38H0z" fill="#ffefd7" />
-                  <path d="M-4 22 4 6h55l11 16z" fill="#d49481" />
-                  <path
-                    d="M4 22h9l5-16h-9m12 16h9l2-16h-9m15 16h9l-2-16h-9m16 16h9L55 6h-9"
-                    fill="#fff5e5"
-                    stroke="none"
-                  />
-                  <path d="M8 31h26v17H8z" fill="#b7ded8" />
-                  <path d="M46 58V31h14v27" fill="#8dab8d" />
-                </g>
                 <path
-                  d="M0 0q-11-10-11-17a11 11 0 0 1 22 0q0 7-11 17Z"
-                  fill="#df7043"
+                  d="M0 0q-14-10-14-22a14 14 0 0 1 28 0q0 12-14 22Z"
+                  fill="#376b53"
                   stroke="#fffdf6"
                   strokeWidth="2"
                 />
-                <circle cy="-17" r="3" fill="#fffdf6" />
+                <text y="-17" textAnchor="middle" fill="white" fontSize="14" fontWeight="700">
+                  {index + 1}
+                </text>
               </g>
             ))}
           </svg>
-          {bayAreaPartners.map(({ city, service, x, y }) => (
-            <span
-              className="academy-bay-place"
-              key={city}
-              style={{ left: `calc(${x / 6}% - 12px)`, top: `${(y - 17) / 4}%` }}
-            >
-              <strong>{uiText(city)}</strong>
-              <span>{uiText(service)}</span>
-            </span>
-          ))}
+          <ol className="academy-bay-partners" role="list">
+            {bayAreaPartners.map(({ city, service }, index) => (
+              <li key={city}>
+                <span className="academy-bay-index">{index + 1}</span>
+                <span className="academy-bay-partner-copy">
+                  <strong>{uiText(city)}</strong>
+                  <span>{uiText(service)}</span>
+                </span>
+              </li>
+            ))}
+          </ol>
         </figure>
         <a className="text-link academy-city-contact" href="/contact/">
           {uiText('ui.academy.cityContact')} ↗
