@@ -1,4 +1,3 @@
-import { heroFrameUrl } from './hero-frames';
 import tokens from '../../../packages/brand/marketing-tokens.json';
 const brandRgb = (hex: string) =>
   [1, 3, 5].map((index) => parseInt(hex.slice(index, index + 2), 16));
@@ -58,7 +57,6 @@ export function installCinematicStory(story: HTMLElement) {
   const introStart = introTimes.get(story)!;
   let introActive = !location.hash && scrollY < 5 && performance.now() - introStart < 800;
   const panels = Array.from(story.querySelectorAll<HTMLElement>('[data-cinematic-panel]'));
-  const heroImage = story.querySelector<HTMLImageElement>('[data-hero-frame]');
   const heroOrbitPaws = Array.from(
     panels[0]?.querySelectorAll<HTMLElement>('[data-orbit-paw]') ?? [],
   );
@@ -303,10 +301,6 @@ export function installCinematicStory(story: HTMLElement) {
       if (index === 0) {
         // Complete the gesture before the hero panel carries copy and artwork away together.
         const heroFrame = Math.round(clamp(distance / 0.27) * heroLastFrame);
-        if (heroImage && heroImage.dataset.heroFrame !== String(heroFrame)) {
-          heroImage.src = heroFrameUrl(heroFrame);
-          heroImage.dataset.heroFrame = String(heroFrame);
-        }
         panel.style.setProperty('--hero-frame', String(heroFrame));
         heroOrbitPaws.forEach((paw, pawIndex) => {
           const pawStep = (Math.PI * 2) / heroOrbitPaws.length;
@@ -687,10 +681,6 @@ export function installCinematicStory(story: HTMLElement) {
       ])
         panel.style.removeProperty(key);
     });
-    if (heroImage && heroImage.dataset.heroFrame !== '0') {
-      heroImage.src = heroFrameUrl(0);
-      heroImage.dataset.heroFrame = '0';
-    }
     heroOrbitPaws.forEach((paw, pawIndex) => {
       const angle = -Math.PI / 2 + pawIndex * ((Math.PI * 2) / heroOrbitPaws.length);
       paw.style.left = `${50 + Math.cos(angle) * 48}%`;

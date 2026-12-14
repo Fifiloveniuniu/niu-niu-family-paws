@@ -1,0 +1,204 @@
+.marketing-site .home-story .hero-world .world-dog.human-groomer-hero {
+  translate: -50% -50%;
+  width: 54%;
+}
+
+.human-groomer-hero-logo {
+  position: absolute;
+  left: 21.8%;
+  top: 54.5%;
+  width: 7%;
+  height: auto;
+  transform: translate(-50%, -50%);
+  clip-path: circle(44% at 50% 50%);
+  mix-blend-mode: multiply;
+  opacity: 0.88;
+}
+
+.human-groomer-hero-logo[data-pet='cat'] {
+  left: 22.1%;
+  top: 54.5%;
+}
+
+.human-groomer-hero-logo[data-pet='rabbit'] {
+  left: 22.8%;
+  top: 53.5%;
+}
+
+.human-groomer-hero-choices {
+  position: absolute;
+  z-index: 3;
+  bottom: 9%;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 3vw, 24px);
+  transform: translateX(-50%);
+}
+
+.human-groomer-hero-choices::before {
+  content: '';
+  position: absolute;
+  left: 15%;
+  right: 15%;
+  top: 50%;
+  border-top: 2px solid #c6d8ca;
+  z-index: -1;
+}
+
+.human-groomer-hero-choices button {
+  width: clamp(34px, 3.5vw, 40px);
+  height: clamp(34px, 3.5vw, 40px);
+  padding: 2px;
+  border: 2px solid #d9e4dc;
+  border-radius: 50%;
+  background: #fffdf9;
+  cursor: pointer;
+}
+
+.human-groomer-hero-choices button[aria-pressed='true'] {
+  border-color: #275c49;
+  background: #e2f1e6;
+}
+
+.human-groomer-hero-choices button:focus-visible {
+  outline: 3px solid #275c49;
+  outline-offset: 3px;
+}
+
+.human-groomer-hero-choices svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.marketing-site .home-story.cinematic-story .hero-world .hero-orbit-track {
+  width: min(40vw, 58vh);
+}
+
+.human-groomer-hero-choices {
+  pointer-events: auto;
+}
+
+.human-groomer-hero-choices svg {
+  fill: none;
+  stroke: #275c49;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  color: #275c49;
+}
+
+.human-groomer-hero-choices button {
+  box-shadow: 0 2px 8px rgb(39 92 73 / 12%);
+  color: #275c49;
+  transition:
+    background-color 0.3s linear,
+    border-color 0.3s linear,
+    color 0.3s linear;
+}
+
+.human-groomer-hero-choices button:hover {
+  background: var(--pet-color);
+  border-color: var(--pet-color);
+}
+
+.human-groomer-hero-choices svg {
+  padding: 3px;
+  box-sizing: border-box;
+  stroke-width: 2;
+}
+
+.human-groomer-hero-choices svg {
+  fill: currentColor;
+  stroke: none;
+}
+
+.human-groomer-hero-choices .pet-icon-detail {
+  fill: #fffdf9;
+}
+
+.human-groomer-pet-layer {
+  position: absolute;
+  left: 12%;
+  top: -5%;
+  width: 80%;
+  height: auto;
+}
+
+.human-groomer-pet-layer.pet-layer-rabbit {
+  top: -1%;
+}
+
+.human-groomer-pet-layer.pet-layer-cat {
+  top: -9%;
+}
+
+@media (max-width: 760px) {
+  .marketing-site .home-story.cinematic-story .hero-world .hero-orbit-track {
+    width: min(88vw, 43vh);
+  }
+}
+
+.human-groomer-hero-choices button[aria-pressed='true'],
+.human-groomer-hero-choices button[aria-pressed='true']:hover {
+  background: #275c49;
+  color: #fff;
+}
+
+.human-groomer-hero-choices button[aria-pressed='true'] svg {
+  color: inherit;
+}
+
+.human-groomer-hero-choices button[aria-pressed='true'] .pet-icon-detail {
+  fill: #275c49;
+}
+
+.human-groomer-hero-choices svg {
+  padding: 2px;
+  color: inherit;
+  transition: color 0.3s linear;
+}
+
+.human-groomer-hero-choices button:nth-child(1) {
+  --pet-color: #a7462c;
+  color: var(--pet-color);
+}
+
+.human-groomer-hero-choices button:nth-child(2) {
+  --pet-color: #694d91;
+  color: var(--pet-color);
+}
+
+.human-groomer-hero-choices button:nth-child(3) {
+  --pet-color: #176d76;
+  color: var(--pet-color);
+}
+
+.human-groomer-hero-choices button[aria-pressed='true'],
+.human-groomer-hero-choices button[aria-pressed='true']:hover {
+  background: var(--pet-color);
+  border-color: var(--pet-color);
+}
+
+.human-groomer-hero-choices button[aria-pressed='true'] svg,
+.human-groomer-hero-choices button:hover svg {
+  color: white;
+}
+
+.human-groomer-hero-choices button[aria-pressed='true'] .pet-icon-detail,
+.human-groomer-hero-choices button:hover .pet-icon-detail {
+  fill: var(--pet-color);
+}
+
+.human-groomer-hero-choices .pet-icon-detail {
+  transition: fill 0.3s linear;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .human-groomer-hero-choices button,
+  .human-groomer-hero-choices svg,
+  .human-groomer-hero-choices .pet-icon-detail {
+    transition: none;
+  }
+}

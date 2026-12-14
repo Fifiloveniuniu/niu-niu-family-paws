@@ -3,15 +3,22 @@ import { ServiceArtwork, ServiceSymbol } from './marketing-pages';
 import { uiText } from './i18n.ts';
 import { HomeSpaces, HomeNumbers, HomeStories, HomeServiceExtras } from './marketing-home-sections';
 import { useTranslation } from 'react-i18next';
+import { useState } from 'react';
 import type { CSSProperties } from 'react';
 import './cinematic-story.css';
-import { heroFrameUrl } from './hero-frames';
+import './human-groomer-hero.css';
 import StoryLandscape, { CareSymbol } from './story-landscape';
 import { PetPortrait } from './marketing-sections';
 import { GardenBlossom } from './garden-art';
 
 export default function MarketingHome() {
   const { t, i18n } = useTranslation();
+  const [heroPet, setHeroPet] = useState<'dog' | 'cat' | 'rabbit'>('dog');
+  const heroPets = {
+    dog: '/images/marketing/niu-niu-dog-open-rings-draft.png',
+    cat: '/images/marketing/niu-niu-cat-open-rings-draft.png',
+    rabbit: '/images/marketing/niu-niu-rabbit-open-rings-draft.png',
+  };
   const chapters = [
     { anchor: 'main', label: t('home') },
     { anchor: 'services', label: t('services') },
@@ -65,7 +72,7 @@ export default function MarketingHome() {
                 </a>
               </div>
             </div>
-            <div className="hero-world" aria-hidden="true">
+            <div className="hero-world">
               <div className="hero-orbit-track">
                 <svg className="hero-paw-orbit" viewBox="0 0 100 100" aria-hidden="true">
                   <circle cx="50" cy="50" r="48" pathLength="100" />
@@ -73,6 +80,7 @@ export default function MarketingHome() {
                 {['#e87954', '#9a83c9', '#6cac91', '#df6b9c', '#5aaecd'].map((color, index) => (
                   <div
                     key={color}
+                    aria-hidden="true"
                     className="hero-orbit-paw"
                     data-orbit-paw={index}
                     style={{
@@ -83,13 +91,60 @@ export default function MarketingHome() {
                     <GardenBlossom color={color} />
                   </div>
                 ))}
-                <div className="world-dog">
+                <div className="world-dog human-groomer-hero">
+                  <img className="hero-scene-frame" src={heroPets[heroPet]} alt="" />
                   <img
-                    className="hero-scene-frame"
-                    data-hero-frame="0"
-                    src={heroFrameUrl(0)}
+                    className="human-groomer-hero-logo"
+                    data-pet={heroPet}
+                    src="/images/marketing/logo.png"
                     alt=""
                   />
+                </div>
+                <div
+                  className="human-groomer-hero-choices"
+                  role="group"
+                  aria-label={uiText('ui.houseCalendar.pets', {}, i18n.language)}
+                >
+                  {(['dog', 'cat', 'rabbit'] as const).map((pet) => (
+                    <button
+                      type="button"
+                      key={pet}
+                      aria-pressed={heroPet === pet}
+                      aria-label={uiText(`common.species.${pet}`, {}, i18n.language)}
+                      title={uiText(`common.species.${pet}`, {}, i18n.language)}
+                      onClick={() => setHeroPet(pet)}
+                    >
+                      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                        {pet === 'dog' && (
+                          <>
+                            <path d="M7 7C5 3 2 4 2 9v5c0 2 2 3 4 2 1 4 3 6 6 6s5-2 6-6c2 1 4 0 4-2V9c0-5-3-6-5-2a10 10 0 0 0-10 0Z" />
+                            <circle cx="9" cy="13" r="1" className="pet-icon-detail" />
+                            <circle cx="15" cy="13" r="1" className="pet-icon-detail" />
+                            <path className="pet-icon-detail" d="M10 16h4l-2 2z" />
+                          </>
+                        )}
+                        {pet === 'cat' && (
+                          <>
+                            <path d="M4 10 3 3l6 3a10 10 0 0 1 6 0l6-3-1 7c1 1 2 3 2 5 0 4-4 7-10 7S2 19 2 15c0-2 1-4 2-5Z" />
+                            <circle cx="9" cy="13" r="1" className="pet-icon-detail" />
+                            <circle cx="15" cy="13" r="1" className="pet-icon-detail" />
+                            <path
+                              className="pet-icon-detail"
+                              d="M10.5 16h3L12 18zM4 16h4v1H4zm12 0h4v1h-4zM10 7h1v3h-1zm3 0h1v3h-1z"
+                            />
+                          </>
+                        )}
+                        {pet === 'rabbit' && (
+                          <>
+                            <path d="M7 10C5 6 5 2 7 2c2 0 3 4 4 7h2c1-3 2-7 4-7 2 0 2 4 0 8 3 1 5 3 5 6 0 4-4 6-10 6S2 20 2 16c0-3 2-5 5-6Z" />
+                            <circle cx="9" cy="15" r="1" className="pet-icon-detail" />
+                            <circle cx="15" cy="15" r="1" className="pet-icon-detail" />
+                            <path className="pet-icon-detail" d="M10.5 18h3L12 20z" />
+                          </>
+                        )}
+                      </svg>
+                    </button>
+                  ))}
                 </div>
               </div>
             </div>
