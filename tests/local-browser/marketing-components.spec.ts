@@ -2259,3 +2259,46 @@ test('services use borderless single-photo fades and preserve reduced-motion sup
     );
   }
 });
+
+test('academy illustrations reveal their details on desktop and phones', async ({ page }) => {
+  for (const width of [1440, 390]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/academy/?lang=en');
+    const card = page.locator('.academy-online .academy-visual').nth(1);
+    const control = card.locator('summary');
+    await expect(control).toHaveAttribute('aria-label', /300 hours/);
+    const before = await card.evaluate((node) => node.getBoundingClientRect().height);
+    await control.hover();
+    await expect(card.locator('p')).toBeVisible();
+    expect(await card.evaluate((node) => node.getBoundingClientRect().height)).toBe(before);
+    await page.mouse.move(0, 0);
+    await expect(card.locator('p')).toBeHidden();
+    await control.focus();
+    await page.keyboard.press('Enter');
+    await expect(card.locator('p')).toBeVisible();
+    await expect(card.locator('p')).toContainText('300 hours');
+    expect(await card.evaluate((node) => node.getBoundingClientRect().height)).toBe(before);
+    await expect(page.locator('.academy-syllabus .academy-visual')).toHaveCount(6);
+    const cardSizes = await page
+      .locator('.academy-syllabus .academy-visual summary')
+      .evaluateAll((nodes) =>
+        nodes.map((node) => ({
+          width: node.getBoundingClientRect().width,
+          height: node.getBoundingClientRect().height,
+        })),
+      );
+    expect(
+      cardSizes.every(
+        (size) =>
+          Math.abs(size.width - cardSizes[0].width) < 1 && size.height === cardSizes[0].height,
+      ),
+    ).toBe(true);
+    await expect(page.locator('.academy-certificate img')).toBeVisible();
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await expect(control.locator('svg')).toHaveCSS('animation-name', 'none');
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(
+      true,
+    );
+  }
+});

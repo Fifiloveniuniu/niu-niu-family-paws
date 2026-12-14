@@ -443,11 +443,10 @@ header.marketing-header nav {
   display: grid;
   place-items: center;
   min-height: 200px;
-  border-radius: var(--component-radius);
-  background: var(--marketing-sand);
+  background: transparent;
 }
 .academy-image-placeholder img {
-  width: 100%;
+  width: min(65%, 240px);
   height: auto;
 }
 .academy-course-grid article {
@@ -2122,4 +2121,202 @@ header.marketing-header nav {
 /* Opening a menu in the sticky header must not become a document scroll anchor. */
 header.marketing-header {
   overflow-anchor: none;
+}
+
+/* Illustrated cards reveal the full explanation on selection. */
+.academy-visual-grid {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 14px;
+  margin: 24px 28px;
+}
+.academy-online .academy-visual-grid,
+.academy-certificate .academy-visual-grid,
+.academy-syllabus .academy-visual-grid {
+  margin: 24px 0;
+}
+.academy-visual {
+  flex: 1 1 100px;
+  min-width: 100px;
+  max-width: 220px;
+  border-radius: 22px;
+  background: #f7e7d6;
+  color: #8d493a;
+}
+.academy-visual:nth-child(3n + 2) {
+  background: #e1ecdf;
+  color: #285b4c;
+}
+.academy-visual:nth-child(3n) {
+  background: #f4dcd4;
+  color: #874c46;
+}
+.academy-visual summary {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 110px;
+  padding: 22px;
+  cursor: pointer;
+  list-style: none;
+}
+.academy-visual summary::-webkit-details-marker {
+  display: none;
+}
+.academy-visual summary:focus-visible {
+  outline: 3px solid #285b4c;
+  outline-offset: 3px;
+  border-radius: 22px;
+}
+.academy-visual svg {
+  width: 52px;
+  height: 52px;
+}
+.academy-visual-plus {
+  position: absolute;
+  right: 12px;
+  bottom: 8px;
+  font-size: 20px;
+  font-weight: 700;
+}
+.academy-visual p {
+  margin: 0;
+  padding: 0 18px 20px;
+  color: #263a30;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+.academy-visual summary::before {
+  content: '';
+  position: absolute;
+  width: 76px;
+  height: 76px;
+  border: 1px solid currentColor;
+  border-radius: 42% 58% 58% 42% / 49% 40% 60% 51%;
+  opacity: 0.25;
+  transform: rotate(-14deg);
+}
+.academy-visual summary::after {
+  content: '✦';
+  position: absolute;
+  top: 12px;
+  left: 15px;
+  font-size: 15px;
+  opacity: 0.65;
+}
+.academy-visual svg {
+  position: relative;
+}
+/* Match the Pricing page's Included cards: artwork above a compact label. */
+.academy-visual,
+.academy-visual:nth-child(3n + 2),
+.academy-visual:nth-child(3n) {
+  border: 1px solid var(--marketing-border);
+  border-radius: 16px;
+  background: var(--marketing-white);
+  color: var(--marketing-terracotta);
+}
+.academy-visual summary {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+  min-height: 150px;
+  padding: 16px 10px;
+  text-align: center;
+}
+.academy-visual-label {
+  color: var(--marketing-ink);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+.academy-visual summary::before {
+  top: 12px;
+}
+/* Use the same artwork scale and clean surfaces as Pricing's Included cards. */
+.academy-syllabus {
+  padding: 0;
+  background: transparent;
+}
+.academy-course-grid article {
+  background: transparent;
+  box-shadow: none;
+}
+.academy-visual summary::before,
+.academy-visual summary::after {
+  content: none;
+}
+.academy-visual svg {
+  width: 88px;
+  height: 66px;
+}
+.academy-visual summary {
+  min-height: 130px;
+}
+
+.academy-visual-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(128px, 1fr));
+  align-items: start;
+  gap: 12px;
+}
+.academy-visual {
+  min-width: 0;
+  max-width: none;
+}
+.academy-visual summary {
+  height: 150px;
+  min-height: 150px;
+  box-sizing: border-box;
+}
+.academy-visual-label {
+  min-height: 2.8em;
+  display: grid;
+  place-items: start center;
+}
+@media (max-width: 420px) {
+  .academy-visual-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+/* Floating details leave the card grid and surrounding sections in place. */
+.academy-course-grid article {
+  overflow: visible;
+}
+.academy-visual {
+  position: relative;
+}
+.academy-visual[open] {
+  z-index: 5;
+}
+.academy-visual p {
+  position: absolute;
+  top: calc(100% - 1px);
+  left: -1px;
+  right: -1px;
+  z-index: 6;
+  max-height: 260px;
+  overflow: auto;
+  padding: 16px;
+  border: 1px solid var(--marketing-border);
+  border-radius: 0 0 16px 16px;
+  background: var(--marketing-white);
+  box-shadow: 0 12px 22px rgb(32 37 34 / 12%);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .academy-visual[open] p {
+    animation: academy-detail-appear 180ms ease-out;
+  }
+  @keyframes academy-detail-appear {
+    from {
+      opacity: 0;
+      transform: translateY(-6px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
 }
