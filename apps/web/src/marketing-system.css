@@ -2464,11 +2464,11 @@ header.marketing-header {
 }
 
 .academy-bay-fremont {
-  left: 62%;
+  left: calc(64.5% - 12px);
   top: 51%;
 }
 
 .academy-bay-sanjose {
-  left: 73.25%;
+  left: calc(75.8333% - 12px);
   top: 78.5%;
 }

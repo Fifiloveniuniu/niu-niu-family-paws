@@ -826,7 +826,7 @@ export function AcademyPage() {
               />
             </g>
             <g
-              transform="translate(447 192)"
+              transform="translate(410 163)"
               stroke="#4f6256"
               strokeWidth="2"
               strokeLinejoin="round"
@@ -843,7 +843,7 @@ export function AcademyPage() {
               <path d="m16 36 12 8m0-8-12 8" strokeLinecap="round" />
             </g>
             <g
-              transform="translate(487 286)"
+              transform="translate(478 267)"
               stroke="#4f6256"
               strokeWidth="2"
               strokeLinejoin="round"
