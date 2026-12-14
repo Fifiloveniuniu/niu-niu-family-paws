@@ -343,6 +343,44 @@ export function AcademyPage() {
           </a>
         </div>
       </div>
+      <section className="academy-online" aria-labelledby="academy-online-title">
+        <div className="academy-online-copy">
+          <p className="cute-note">{uiText('ui.academy.onlineEyebrow')}</p>
+          <h2 id="academy-online-title">{uiText('ui.academy.onlineTitle')}</h2>
+          <p>{uiText('ui.academy.onlineDescription')}</p>
+          <p>{uiText('ui.academy.trainingHours')}</p>
+          <p className="academy-online-status">{uiText('ui.academy.paidCourses')}</p>
+          <a className="text-link" href="/contact/">
+            {uiText('ui.academy.onlineContact')} ↗
+          </a>
+        </div>
+        <div className="academy-video">
+          <video controls preload="none" aria-label={uiText('ui.academy.videoLabel')} />
+          <p>{uiText('ui.academy.videoPlaceholder')}</p>
+        </div>
+      </section>
+      <section className="academy-courses" aria-labelledby="academy-courses-title">
+        <p className="cute-note">{uiText('ui.academy.courseEyebrow')}</p>
+        <h2 id="academy-courses-title">{uiText('ui.academy.courseTitle')}</h2>
+        <p>{uiText('ui.academy.courseDescription')}</p>
+        <div className="academy-course-grid">
+          <article>
+            <div className="academy-image-placeholder" aria-hidden="true">
+              <ServiceArtwork kind="academy" />
+            </div>
+            <h3>{uiText('ui.academy.levels')}</h3>
+            <p>{uiText('ui.academy.levelsPlaceholder')}</p>
+          </article>
+          <article>
+            <div className="academy-image-placeholder" aria-hidden="true">
+              <ServiceArtwork kind="grooming" />
+            </div>
+            <h3>{uiText('ui.academy.paths')}</h3>
+            <p>{uiText('ui.academy.pathsPlaceholder')}</p>
+          </article>
+        </div>
+        <p>{uiText('ui.academy.courseDetails')}</p>
+      </section>
       <div id="academy-gallery">
         <PhotoGallery student />
       </div>

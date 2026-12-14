@@ -406,6 +406,57 @@ header.marketing-header nav {
   width: 100%;
   height: auto;
 }
+.academy-online {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: clamp(28px, 5vw, 64px);
+  margin: 64px 0;
+}
+.academy-online h2,
+.academy-courses h2 {
+  font-size: clamp(30px, 3vw, 44px);
+}
+.academy-online-status {
+  font-weight: 700;
+}
+.academy-video video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--component-radius);
+  background: #282d2b;
+}
+.academy-video p {
+  color: var(--marketing-muted);
+}
+.academy-courses {
+  margin: 80px 0;
+}
+.academy-course-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px;
+  margin: 32px 0;
+}
+.academy-image-placeholder {
+  display: grid;
+  place-items: center;
+  min-height: 200px;
+  border-radius: var(--component-radius);
+  background: var(--marketing-sand);
+}
+.academy-image-placeholder img {
+  width: min(65%, 240px);
+  height: auto;
+}
+@media (max-width: 700px) {
+  .academy-online,
+  .academy-course-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+}
 .student-stories {
   padding: 48px;
   margin: 48px 0;
