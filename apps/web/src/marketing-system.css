@@ -2347,15 +2347,13 @@ header.marketing-header {
 }
 .academy-page::before {
   content: '';
-  position: absolute;
+  position: fixed;
   z-index: -1;
-  top: 20%;
-  left: 50%;
+  inset: 0;
   width: 100vw;
-  height: min(55vw, 650px);
-  transform: translateX(-50%);
-  background: url('/images/marketing/academy/learning-city.png') center top / contain no-repeat;
-  opacity: 0.18;
+  height: 100svh;
+  background: url('/images/marketing/academy/learning-city.png') center / cover no-repeat;
+  opacity: 0.12;
   pointer-events: none;
 }
 
