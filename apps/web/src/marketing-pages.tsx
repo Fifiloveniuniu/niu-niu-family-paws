@@ -320,8 +320,6 @@ export function SpacesPage() {
 const academyIcons = {
   ...cardIcons,
   clock: '<circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/>',
-  identity:
-    '<rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="8" cy="10" r="2"/><path d="M5 16c0-3 6-3 6 0M14 9h5M14 13h5"/>',
   discount:
     '<path d="M3 12V4h8l10 10-7 7L3 12Z"/><circle cx="8" cy="8" r="1"/><path d="m10 16 5-5M10 11h.01M15 16h.01"/>',
   wash: '<path d="M3 12h18l-2 7H5L3 12ZM6 12V7a3 3 0 0 1 6 0M12 4h4"/><circle cx="16" cy="8" r="1"/><circle cx="19" cy="5" r="1"/>',
@@ -363,7 +361,7 @@ const academyScenes: Record<string, string> = {
   discount:
     '<path d="M22 32h83l30 29-30 30H22z" fill="#e6d6f6"/><circle cx="120" cy="61" r="5" fill="#fff8ef"/><path d="M22 49v24M32 37v13M32 72v13"/><path d="M108 22h25v18" fill="#ffecae"/>',
   identity:
-    '<rect x="21" y="23" width="118" height="73" rx="10" fill="#d4ecfa"/><path d="M21 39h118"/><path d="M30 32h21M110 32h19"/><rect x="111" y="71" width="19" height="16" rx="3" fill="#ffecae"/><path d="M116 79h9M120 75v8"/>',
+    '<rect x="21" y="23" width="112" height="70" rx="11" fill="#d4ecfa"/><path d="M21 39h112"/><rect x="32" y="48" width="35" height="34" rx="6" fill="#fff8ef"/><circle cx="49.5" cy="59" r="5" fill="#ffdfd4"/><path d="M39 75c0-10 21-10 21 0Z" fill="#bfe2cf"/><path d="M79 53h40M79 64h33M79 75h17"/><circle cx="124" cy="86" r="16" fill="#bfe2cf"/><path d="m117 86 5 5 9-10" stroke-width="3"/>',
   foundation:
     '<path d="M22 99h34V82h29V64h28V46h25v53z" fill="#bfe2cf"/><path d="M22 99h116"/><path d="M25 75v-8h18v8M111 35l7-9 7 9" fill="#ffecae"/>',
   development:
@@ -415,19 +413,21 @@ function AcademyVisual({ text, label, icon }: { text: string; label: string; ico
             strokeLinejoin="round"
             dangerouslySetInnerHTML={{ __html: academyScenes[icon] || '' }}
           />
-          <g
-            transform="translate(54 32) scale(2.15)"
-            fill="none"
-            stroke={marketingTokens.colors.primary}
-            strokeWidth="1.5"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          >
-            <metadata>{cardIconLicense}</metadata>
+          {icon !== 'identity' && (
             <g
-              dangerouslySetInnerHTML={{ __html: (academyIcons as Record<string, string>)[icon] }}
-            />
-          </g>
+              transform="translate(54 32) scale(2.15)"
+              fill="none"
+              stroke={marketingTokens.colors.primary}
+              strokeWidth="1.5"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <metadata>{cardIconLicense}</metadata>
+              <g
+                dangerouslySetInnerHTML={{ __html: (academyIcons as Record<string, string>)[icon] }}
+              />
+            </g>
+          )}
         </svg>
         <span className="academy-visual-label">{label}</span>
         <span className="academy-visual-plus" aria-hidden="true">
