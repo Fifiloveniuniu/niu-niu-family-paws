@@ -351,6 +351,45 @@ const academyIcons = {
   certificate:
     '<rect x="3" y="3" width="18" height="14" rx="1"/><path d="M7 7h10M7 10h6M7 13h4M15 14l2 2 2-2v7l-2-1-2 1z"/>',
 };
+// Each subject has its own compact scene, using the same illustration palette as Pricing.
+const academyScenes: Record<string, string> = {
+  learning:
+    '<rect x="24" y="17" width="112" height="75" rx="12" fill="#d4ecfa"/><path d="M66 100h28M80 92v8"/><rect x="111" y="70" width="28" height="24" rx="5" fill="#ffecae"/><path d="m122 76 9 6-9 6z" fill="#e87954"/>',
+  clock:
+    '<path d="M41 19h78v82H41z" fill="#fff8ef"/><path d="M41 38h78V25a6 6 0 0 0-6-6H47a6 6 0 0 0-6 6z" fill="#ffdfd4"/><path d="M55 12v16M105 12v16M51 87h18M94 87h14"/><circle cx="116" cy="88" r="11" fill="#ffecae"/>',
+  mentorship:
+    '<path d="M24 95h112v7H24z" fill="#bfe2cf"/><path d="M29 90V67q0-23 21-23M131 90V67q0-23-21-23" fill="#fff8ef"/><path d="M35 47q5-12 15 0M110 47q10-12 15 0" fill="#e87954"/><path d="M48 97h64"/>',
+  discount:
+    '<path d="M22 32h83l30 29-30 30H22z" fill="#e6d6f6"/><circle cx="120" cy="61" r="5" fill="#fff8ef"/><path d="M22 49v24M32 37v13M32 72v13"/><path d="M108 22h25v18" fill="#ffecae"/>',
+  identity:
+    '<rect x="21" y="23" width="118" height="73" rx="10" fill="#d4ecfa"/><path d="M21 39h118"/><path d="M30 32h21M110 32h19"/><rect x="111" y="71" width="19" height="16" rx="3" fill="#ffecae"/><path d="M116 79h9M120 75v8"/>',
+  foundation:
+    '<path d="M22 99h34V82h29V64h28V46h25v53z" fill="#bfe2cf"/><path d="M22 99h116"/><path d="M25 75v-8h18v8M111 35l7-9 7 9" fill="#ffecae"/>',
+  development:
+    '<path d="M23 92V48l57-27 57 27v44" fill="#ffecae"/><path d="M15 50 80 18l65 32M37 92h86"/><path d="M108 67h18v22h-18z" fill="#d4ecfa"/><path d="M113 74h8M113 80h8"/>',
+  expert:
+    '<path d="m48 73-5 30 24-11 13 8 13-8 24 11-5-30" fill="#e6d6f6"/><circle cx="80" cy="55" r="39" fill="#ffecae"/><path d="M31 30l-7-7M129 30l7-7M80 7v9"/>',
+  groomer:
+    '<path d="M24 91q56 18 112 0" fill="#d4ecfa"/><path d="M30 29v46M24 29h12M124 28v48M118 28h12"/><rect x="114" y="72" width="21" height="19" rx="5" fill="#ffdfd4"/><path d="M118 79h13M118 84h10"/>',
+  salon:
+    '<path d="M31 48h98v48H31z" fill="#fff8ef"/><path d="M24 47h112l-9-23H33z" fill="#ffecae"/><path d="M24 47q7 12 14 0 7 12 14 0 7 12 14 0M94 47q7 12 14 0 7 12 14 0 7 12 14 0" fill="#ffdfd4"/><path d="M104 96V76h14v20" fill="#bfe2cf"/>',
+  safety:
+    '<path d="M80 14 34 31v29q0 29 46 47 46-18 46-47V31z" fill="#bfe2cf"/><path d="M39 39 27 32M121 39l12-7M47 91l-9 8M113 91l9 8"/>',
+  equipment:
+    '<rect x="29" y="42" width="102" height="54" rx="10" fill="#ffdfd4"/><path d="M58 42v-9q0-7 7-7h30q7 0 7 7v9M29 60h102"/><rect x="112" y="73" width="12" height="15" rx="3" fill="#ffecae"/>',
+  bathing:
+    '<path d="M25 69h110l-7 26H32z" fill="#d4ecfa"/><path d="M38 69V38q0-15 15-15h4M125 96l6 8M35 96l-6 8"/><circle cx="118" cy="30" r="8" fill="#fff8ef"/><circle cx="102" cy="20" r="4" fill="#fff8ef"/>',
+  finishing:
+    '<path d="M29 94h102"/><path d="M41 94V65q0-37 39-43 39 6 39 43v29" fill="#e6d6f6"/><path d="m26 27 3 8 8 3-8 3-3 8-3-8-8-3 8-3zM132 56l2 6 6 2-6 2-2 6-2-6-6-2 6-2z" fill="#ffecae"/>',
+  clients:
+    '<path d="M24 24h112v63H92l-18 16V87H24z" fill="#ffdfd4"/><path d="M32 32h19M109 32h19M37 77h12M111 77h12"/><circle cx="125" cy="95" r="8" fill="#bfe2cf"/>',
+  evaluation:
+    '<rect x="36" y="16" width="88" height="88" rx="9" fill="#fff8ef"/><rect x="65" y="10" width="30" height="14" rx="5" fill="#bfe2cf"/><path d="M47 35h10M103 35h10M47 86h10M103 86h10"/><circle cx="116" cy="92" r="9" fill="#ffecae"/>',
+  renewaltest:
+    '<path d="M43 35a46 46 0 0 1 76 8l6 11M117 28l8 26 14-13M117 85a46 46 0 0 1-76-8l-6-11M43 92 35 66 21 79" fill="#d4ecfa" stroke-width="4"/><circle cx="80" cy="60" r="34" fill="#fff8ef"/>',
+  certificate:
+    '<path d="M27 22h106v70H27z" fill="#fff8ef"/><path d="M34 29h92v56H34z" stroke="#b6814f"/><path d="M110 75v27l10-6 10 6V75" fill="#ffdfd4"/><circle cx="120" cy="73" r="11" fill="#ffecae"/>',
+};
 function AcademyVisual({ text, label, icon }: { text: string; label: string; icon: string }) {
   return (
     <details
@@ -367,54 +406,16 @@ function AcademyVisual({ text, label, icon }: { text: string; label: string; ico
     >
       <summary aria-label={text} title={text}>
         <svg viewBox="0 0 160 120" aria-hidden="true" focusable="false">
-          <ellipse cx="80" cy="106" rx="59" ry="8" fill={marketingTokens.colors.sky} />
-          <rect
-            x="24"
-            y="24"
-            width="112"
-            height="78"
-            rx="15"
-            fill={marketingTokens.colors.cream}
-            stroke={marketingTokens.colors.primary}
-            strokeWidth="2"
-          />
-          <path
-            d="M39 24h82c8 0 15 7 15 15v4H24v-4c0-8 7-15 15-15Z"
-            fill={
-              ['learning', 'clock', 'renewaltest', 'identity', 'evaluation'].includes(icon)
-                ? marketingTokens.colors.sky
-                : ['salon', 'discount', 'clients', 'mentorship'].includes(icon)
-                  ? marketingTokens.colors.roseMist
-                  : marketingTokens.colors.butter
-            }
-          />
-          <circle cx="34" cy="33" r="2" fill={marketingTokens.colors.primary} />
-          <circle cx="41" cy="33" r="2" fill={marketingTokens.colors.primary} />
-          <path
-            d="M107 33h17"
+          <g
+            fill="none"
             stroke={marketingTokens.colors.primary}
             strokeWidth="2"
             strokeLinecap="round"
-            opacity=".5"
-          />
-          <rect
-            x="37"
-            y="50"
-            width="86"
-            height="40"
-            rx="11"
-            fill={
-              ['wash', 'bathing', 'learning', 'identity'].includes(icon)
-                ? marketingTokens.colors.sky
-                : ['expert', 'certificate', 'evaluation', 'renewaltest'].includes(icon)
-                  ? marketingTokens.colors.butter
-                  : ['salon', 'clients', 'mentorship', 'discount'].includes(icon)
-                    ? marketingTokens.colors.roseMist
-                    : marketingTokens.colors.mint
-            }
+            strokeLinejoin="round"
+            dangerouslySetInnerHTML={{ __html: academyScenes[icon] || '' }}
           />
           <g
-            transform="translate(55 45) scale(2.05)"
+            transform="translate(54 32) scale(2.15)"
             fill="none"
             stroke={marketingTokens.colors.primary}
             strokeWidth="1.5"
@@ -426,39 +427,6 @@ function AcademyVisual({ text, label, icon }: { text: string; label: string; ico
               dangerouslySetInnerHTML={{ __html: (academyIcons as Record<string, string>)[icon] }}
             />
           </g>
-          {['expert', 'certificate', 'evaluation', 'renewaltest'].includes(icon) ? (
-            <g
-              fill={marketingTokens.colors.coral}
-              stroke={marketingTokens.colors.primary}
-              strokeWidth="1.5"
-              strokeLinejoin="round"
-            >
-              <path d="m113 80-3 14 7-3 6 4-1-15Z" />
-              <circle cx="117" cy="78" r="7" fill={marketingTokens.colors.butter} />
-              <path d="m114 78 2 2 4-4" fill="none" strokeLinecap="round" />
-            </g>
-          ) : ['wash', 'bathing', 'safety', 'mentorship'].includes(icon) ? (
-            <g fill={marketingTokens.colors.coral}>
-              <ellipse cx="113" cy="82" rx="2" ry="2.5" />
-              <ellipse cx="119" cy="80" rx="2" ry="2.5" />
-              <ellipse cx="125" cy="82" rx="2" ry="2.5" />
-              <path d="M112 89q7-10 14 0 1 4-4 2l-3-1-3 1q-5 2-4-2Z" />
-            </g>
-          ) : (
-            <g stroke={marketingTokens.colors.primary} strokeWidth="1.5" strokeLinecap="round">
-              <rect
-                x="111"
-                y="78"
-                width="15"
-                height="14"
-                rx="4"
-                fill={marketingTokens.colors.roseMist}
-              />
-              <path d="M115 75v6m4-8v8m4-5v5" />
-            </g>
-          )}
-          <path d="m131 10 2 5 5 2-5 2-2 5-2-5-5-2 5-2Z" fill={marketingTokens.colors.sunshine} />
-          <circle cx="20" cy="58" r="3" fill={marketingTokens.colors.coral} />
         </svg>
         <span className="academy-visual-label">{label}</span>
         <span className="academy-visual-plus" aria-hidden="true">

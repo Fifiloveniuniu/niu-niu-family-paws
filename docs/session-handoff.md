@@ -1,3 +1,7 @@
+## Legendary grooming city — 2026-12-14
+
+The owner requested an original, stylized game-map lost-city backdrop inspired by Pinterest's miniature city maps. The transparent panoramic city suggests districts continuing beyond the screen and sits at its intrinsic size along the bottom of the viewport, shifts horizontally with scrolling and respects reduced motion; foreground content remains legible. It depicts an imaginary academy, grooming, boarding, play, training and other pet services, not real locations. Each learning card has a distinct subject scene, full-card hover/focus color, and a rounded floating detail panel. Local production build and focused desktop/phone Chrome checks passed before the latest styling adjustment.
+
 ## Academy personalization and artwork — 2026-12-14
 
 The academy certificate preview shows the signed-in display name or localized “You,” the visitor’s local date, and a random five-character preview number. The diagonal PREVIEW watermark remains; this does not issue or verify a credential. Pricing-inspired illustrations and rounded colored curriculum panels refresh the academy page. The annual platform-customer threshold for the proposed retest exception remains unconfirmed, and no customer counting or recertification workflow exists yet. Local production build, 151 unit tests, locale checks, and focused desktop/phone Chrome checks passed.

@@ -2302,7 +2302,7 @@ header.marketing-header {
   overflow: auto;
   padding: 16px;
   border: 1px solid var(--marketing-border);
-  border-radius: 0 0 16px 16px;
+  border-radius: 16px;
   background: var(--marketing-white);
   box-shadow: 0 12px 22px rgb(32 37 34 / 12%);
 }
@@ -2338,4 +2338,45 @@ header.marketing-header {
 }
 .academy-course-grid article:nth-child(2) .academy-image-placeholder {
   background: var(--marketing-sky);
+}
+
+/* A conceptual learning journey, behind the content rather than a claim about locations. */
+.academy-page {
+  position: relative;
+  isolation: isolate;
+}
+.academy-page::before {
+  content: '';
+  position: fixed;
+  z-index: -1;
+  inset: 0;
+  background-image: url('/images/marketing/academy/pet-city-map.webp');
+  background-position: calc(50% + (0.5 - var(--scroll, 0.5)) * max(160px, 1774px - 100vw)) bottom;
+  background-size: auto;
+  background-repeat: no-repeat;
+  opacity: 0.12;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .academy-page::before {
+    background-position: center bottom;
+  }
+}
+
+.academy-visual {
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease;
+}
+.academy-visual:is(:hover, :focus-within, [open]) {
+  background: var(--marketing-butterLight);
+  border-color: var(--marketing-gold);
+}
+.academy-visual[open] p {
+  top: calc(100% + 6px);
+}
+@media (prefers-reduced-motion: reduce) {
+  .academy-visual {
+    transition: none;
+  }
 }
