@@ -1,3 +1,13 @@
+## Academy personalization and artwork — 2026-12-14
+
+The academy certificate preview shows the signed-in display name or localized “You,” the visitor’s local date, and a random five-character preview number. The diagonal PREVIEW watermark remains; this does not issue or verify a credential. Pricing-inspired illustrations and rounded colored curriculum panels refresh the academy page. The annual platform-customer threshold for the proposed retest exception remains unconfirmed, and no customer counting or recertification workflow exists yet. Local production build, 151 unit tests, locale checks, and focused desktop/phone Chrome checks passed.
+
+## Academy live release — 2026-12-14
+
+Signed PRs [#340](https://github.com/Fifiloveniuniu/niu-niu-family-paws/pull/340), [#341](https://github.com/Fifiloveniuniu/niu-niu-family-paws/pull/341), [#342](https://github.com/Fifiloveniuniu/niu-niu-family-paws/pull/342) and [#343](https://github.com/Fifiloveniuniu/niu-niu-family-paws/pull/343) delivered the academy page and private draft catalog. The last stack merged as verified ce5e96f2c0e6a9625bbd8c399772da2423b5b3fc; automatic build/deploy and hosted release.json succeeded. Academy returns 200 and the unauthenticated catalog returns 401. Local build, 151 unit tests, focused desktop/phone headless Chrome checks, API types and isolated Firestore transaction tests passed. Local preview API proxy was repaired by restarting the localhost web server in test mode.
+
+The owner still needs to supply lesson videos, actual course imagery, confirmed syllabus/levels, course and discount prices/terms, the existing certificate and signature, and the recipient name/date/number for the sample. The private catalog is not connected to a management UI or student enrollment, payments, certificate issuance or renewal tracking. The owner requested more creative graphics and backend work; continue refining and clarify priorities. The generated lesson illustration was not used because its background was not cleanly transparent.
+
 ## Academy hover details — local, 2026-12-14
 
 The owner requested distinct detailed academy graphics with the Pricing Included style, transparent illustration backgrounds, consistent card sizing, and floating details on hover rather than flipping or rotating. Cards also open via tap and keyboard; details use a short reduced-motion-aware fade/slide without reflowing the page. A generated lesson scene was evaluated but not used because its background was not cleanly transparent. The certificate sample still needs the owner-provided real recipient, issue date, certificate number and existing certificate/signature source. The owner requested further creative refinement; continue from the local preview and preserve accessibility.

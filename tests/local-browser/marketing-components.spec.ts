@@ -2302,3 +2302,52 @@ test('academy illustrations reveal their details on desktop and phones', async (
     );
   }
 });
+
+test('sample academy certificate follows sign-in and today’s local date', async ({ page }) => {
+  await page.goto('/academy/?lang=en');
+  const art = page.locator('.academy-certificate-personalization');
+  await expect(art.locator('text').first()).toHaveText('You');
+  const expectedDate = await page.evaluate(() =>
+    new Intl.DateTimeFormat('en-US', { year: 'numeric', month: 'short', day: 'numeric' }).format(
+      new Date(),
+    ),
+  );
+  await expect(art.locator('text').nth(1)).toHaveText(expectedDate);
+  await expect(art.locator('text').nth(2)).toHaveText(/^[A-Z0-9]{5}$/);
+  await page.evaluate(async () => {
+    // @ts-ignore Vite test-only modules.
+    const { auth } = await import('/apps/web/src/auth-client.ts');
+    if (auth.app.options.projectId !== 'demo-niu-niu' || auth.emulatorConfig?.port !== 9099)
+      throw Error('Demo only');
+    // @ts-ignore Vite test-only modules.
+    const { GoogleAuthProvider, signInWithCredential } =
+      await import('/tests/helpers/browser-auth.ts');
+    const email = `academy-test-${Date.now()}@example.test`;
+    const token =
+      [
+        { alg: 'none', typ: 'JWT' },
+        {
+          iss: 'https://accounts.google.com',
+          aud: 'demo-test',
+          sub: email,
+          email,
+          email_verified: true,
+          name: 'Taylor Example',
+        },
+      ]
+        .map((value) =>
+          btoa(JSON.stringify(value)).replaceAll('+', '-').replaceAll('/', '_').replaceAll('=', ''),
+        )
+        .join('.') + '.';
+    await signInWithCredential(auth, GoogleAuthProvider.credential(token));
+  });
+  await expect(art.locator('text').first()).toHaveText('Taylor Example');
+  await page.reload();
+  await expect(art.locator('text').first()).toHaveText('Taylor Example');
+  await page.evaluate(async () => {
+    // @ts-ignore Vite test-only module.
+    const { auth } = await import('/apps/web/src/auth-client.ts');
+    await auth.currentUser!.delete();
+  });
+  await expect(art.locator('text').first()).toHaveText('You');
+});
