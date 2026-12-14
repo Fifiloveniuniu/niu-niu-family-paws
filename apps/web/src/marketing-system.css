@@ -2350,7 +2350,7 @@ header.marketing-header {
   position: fixed;
   z-index: -1;
   inset: 0;
-  background-image: url('/images/marketing/academy/lost-grooming-city.webp');
+  background-image: url('/images/marketing/academy/pet-services-city.webp');
   background-position: calc(50% + (0.5 - var(--scroll, 0.5)) * max(160px, 1672px - 100vw)) bottom;
   background-size: auto;
   background-repeat: no-repeat;

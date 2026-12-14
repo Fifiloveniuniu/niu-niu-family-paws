@@ -1,6 +1,6 @@
 ## Legendary grooming city — 2026-12-14
 
-The owner requested an original, realistic architectural lost-city backdrop inspired by Pinterest's miniature city maps. The transparent city sits at its intrinsic size along the bottom of the viewport, shifts horizontally with scrolling and respects reduced motion; foreground content remains legible. It depicts an imaginary academy and salons, not real locations. Each learning card has a distinct subject scene, full-card hover/focus color, and a rounded floating detail panel. Local production build and focused desktop/phone Chrome checks passed before the latest styling adjustment.
+The owner requested an original, stylized miniature lost-city backdrop inspired by Pinterest's miniature city maps. The transparent city sits at its intrinsic size along the bottom of the viewport, shifts horizontally with scrolling and respects reduced motion; foreground content remains legible. It depicts an imaginary academy, grooming, boarding, play, training and other pet services, not real locations. Each learning card has a distinct subject scene, full-card hover/focus color, and a rounded floating detail panel. Local production build and focused desktop/phone Chrome checks passed before the latest styling adjustment.
 
 ## Academy personalization and artwork — 2026-12-14
 
