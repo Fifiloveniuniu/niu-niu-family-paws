@@ -349,6 +349,8 @@ export function AcademyPage() {
           <h2 id="academy-online-title">{uiText('ui.academy.onlineTitle')}</h2>
           <p>{uiText('ui.academy.onlineDescription')}</p>
           <p>{uiText('ui.academy.trainingHours')}</p>
+          <p>{uiText('ui.academy.handsOn')}</p>
+          <p>{uiText('ui.academy.discounts')}</p>
           <p className="academy-online-status">{uiText('ui.academy.paidCourses')}</p>
           <a className="text-link" href="/contact/">
             {uiText('ui.academy.onlineContact')} ↗
@@ -369,14 +371,21 @@ export function AcademyPage() {
               <ServiceArtwork kind="academy" />
             </div>
             <h3>{uiText('ui.academy.levels')}</h3>
-            <p>{uiText('ui.academy.levelsPlaceholder')}</p>
+            <ol>
+              <li>{uiText('ui.academy.sampleFoundation')}</li>
+              <li>{uiText('ui.academy.sampleDeveloping')}</li>
+              <li>{uiText('ui.academy.sampleProfessional')}</li>
+            </ol>
           </article>
           <article>
             <div className="academy-image-placeholder" aria-hidden="true">
               <ServiceArtwork kind="grooming" />
             </div>
             <h3>{uiText('ui.academy.paths')}</h3>
-            <p>{uiText('ui.academy.pathsPlaceholder')}</p>
+            <ul>
+              <li>{uiText('ui.academy.sampleGroomer')}</li>
+              <li>{uiText('ui.academy.sampleOwner')}</li>
+            </ul>
           </article>
         </div>
         <p>{uiText('ui.academy.courseDetails')}</p>

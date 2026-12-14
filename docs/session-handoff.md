@@ -1,6 +1,6 @@
 ## Grooming academy online learning — 2026-12-14
 
-The /academy/ page linked from Services has a six-language online learning section with an empty video player, course level and learning-path placeholders, and illustrations awaiting course images. The owner stated that each training includes video lessons and over 300 hours of in-person training at Niu Niu’s office, and that additional courses are paid. Actual videos, images, course outlines, prices and enrollment details are still needed from the owner; do not invent them. No course purchase or enrollment is enabled. Validate and deliver through the signed PR and automatic release workflow.
+The /academy/ page linked from Services has a six-language online learning section with an empty video player, an explicitly illustrative sample curriculum for levels and learning paths, and illustrations awaiting course images. The owner stated that each training includes video lessons and over 300 hours of in-person training at Niu Niu’s office, that additional courses are paid, that students practice on customer dogs with NiuNiu’s personal guidance to gain experience toward opening their own stores, and that franchise and digital-platform discounts are offered. Discount amounts and terms remain unconfirmed. Actual videos, images, course outlines, prices and enrollment details are still needed from the owner; do not invent them. No course purchase or enrollment is enabled. Validate and deliver through the signed PR and automatic release workflow.
 
 ## Recovery header contact link — 2026-12-14
 
