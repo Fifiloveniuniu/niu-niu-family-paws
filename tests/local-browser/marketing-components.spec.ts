@@ -125,7 +125,7 @@ test('the homepage uses the brand artwork and keeps all chapters readable with r
     .evaluateAll((nodes) =>
       nodes.map((node) => node.getAttribute('href') ?? node.getAttribute('src')),
     );
-  expect(illustrations).toContain('/images/marketing/hero/frame-000.png');
+  expect(illustrations).toContain('/images/marketing/niu-niu-dog-open-rings-draft.png');
   await expect(page.locator('.live-number')).toHaveCount(0);
   await expect(page.locator('.home-stories blockquote')).toHaveCount(0);
   for (const section of await page.locator('[data-cinematic-panel]').all()) {
@@ -135,12 +135,30 @@ test('the homepage uses the brand artwork and keeps all chapters readable with r
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
 
-test('hero frames join groomer, puppy and level table throughout the gesture', async ({ page }) => {
+test('hero artwork and orbit remain visible with reduced motion', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/home/?lang=en');
   const scene = page.locator('.hero-scene-frame');
-  await expect(scene).toHaveAttribute('src', '/images/marketing/hero/frame-000.png');
-  await expect(scene).toHaveJSProperty('naturalWidth', 1448);
+  await expect(scene).toHaveAttribute('src', '/images/marketing/niu-niu-dog-open-rings-draft.png');
+  await expect
+    .poll(() => scene.evaluate((image: HTMLImageElement) => image.naturalWidth))
+    .toBeGreaterThan(0);
+  for (const [name, pet] of [
+    ['Cat', 'cat'],
+    ['Rabbit', 'rabbit'],
+    ['Dog', 'dog'],
+  ]) {
+    const button = page.getByRole('button', { name, exact: true });
+    await button.click();
+    await expect(button).toHaveAttribute('aria-pressed', 'true');
+    await expect(scene).toHaveAttribute(
+      'src',
+      `/images/marketing/niu-niu-${pet}-open-rings-draft.png`,
+    );
+    await expect
+      .poll(() => scene.evaluate((image: HTMLImageElement) => image.naturalWidth))
+      .toBeGreaterThan(0);
+  }
   const pawColors = await page
     .locator('.hero-orbit-paw svg')
     .evaluateAll((nodes) =>
@@ -182,7 +200,7 @@ test('mobile leaves 40px between the care button and painted hero circle', async
   }
 });
 
-test('the grooming gesture finishes in view before its chapter departs', async ({ page }) => {
+test('the hero artwork stays in view before its chapter departs', async ({ page }) => {
   for (const width of [1440, 390]) {
     await page.setViewportSize({ width, height: 900 });
     await page.goto('/home/?lang=en');
@@ -199,18 +217,8 @@ test('the grooming gesture finishes in view before its chapter departs', async (
       .toBe('59');
     await expect(page.locator('.hero-scene-frame')).toHaveAttribute(
       'src',
-      '/images/marketing/hero/frame-059.png',
+      '/images/marketing/niu-niu-dog-open-rings-draft.png',
     );
-    const centerError = await page.locator('.hero-world').evaluate((world) => {
-      const circle = world.querySelector('circle')!.getBoundingClientRect();
-      const image = world.querySelector('img')!.getBoundingClientRect();
-      // Center of the visible artwork bounds across the 60 source frames.
-      return Math.hypot(
-        image.left + image.width * (690.5 / 1448) - (circle.left + circle.width / 2),
-        image.top + image.height * (542 / 1200) - (circle.top + circle.height / 2),
-      );
-    });
-    expect(centerError).toBeLessThan(1);
     const completed = await page.locator('.world-dog').boundingBox();
     expect(completed).not.toBeNull();
     expect(completed!.y).toBeGreaterThan(65);
