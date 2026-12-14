@@ -1,3 +1,7 @@
+## Academy journey illustration — 2026-12-14
+
+The owner asked for a page-wide conceptual map showing the school, a student, and franchise stores in multiple cities, with distinct but stylistically consistent graphics throughout. The decorative route uses imagined locations, not confirmed store addresses. Each learning card now has its own subject scene, full-card hover/focus color, and a rounded floating detail panel. Pinterest city-map searches were reviewed for inspiration. The production build and focused desktop/phone Chrome tests passed.
+
 ## Academy personalization and artwork — 2026-12-14
 
 The academy certificate preview shows the signed-in display name or localized “You,” the visitor’s local date, and a random five-character preview number. The diagonal PREVIEW watermark remains; this does not issue or verify a credential. Pricing-inspired illustrations and rounded colored curriculum panels refresh the academy page. The annual platform-customer threshold for the proposed retest exception remains unconfirmed, and no customer counting or recertification workflow exists yet. Local production build, 151 unit tests, locale checks, and focused desktop/phone Chrome checks passed.
