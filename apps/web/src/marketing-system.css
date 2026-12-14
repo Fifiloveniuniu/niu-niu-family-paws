@@ -2123,3 +2123,119 @@ header.marketing-header nav {
 header.marketing-header {
   overflow-anchor: none;
 }
+
+/* Illustrated cards reveal the full explanation on selection. */
+.academy-visual-grid {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 14px;
+  margin: 24px 28px;
+}
+.academy-online .academy-visual-grid,
+.academy-certificate .academy-visual-grid,
+.academy-syllabus .academy-visual-grid {
+  margin: 24px 0;
+}
+.academy-visual {
+  flex: 1 1 100px;
+  min-width: 100px;
+  max-width: 220px;
+  border-radius: 22px;
+  background: #f7e7d6;
+  color: #8d493a;
+}
+.academy-visual:nth-child(3n + 2) {
+  background: #e1ecdf;
+  color: #285b4c;
+}
+.academy-visual:nth-child(3n) {
+  background: #f4dcd4;
+  color: #874c46;
+}
+.academy-visual summary {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 110px;
+  padding: 22px;
+  cursor: pointer;
+  list-style: none;
+}
+.academy-visual summary::-webkit-details-marker {
+  display: none;
+}
+.academy-visual summary:focus-visible {
+  outline: 3px solid #285b4c;
+  outline-offset: 3px;
+  border-radius: 22px;
+}
+.academy-visual svg {
+  width: 52px;
+  height: 52px;
+}
+.academy-visual-plus {
+  position: absolute;
+  right: 12px;
+  bottom: 8px;
+  font-size: 20px;
+  font-weight: 700;
+}
+.academy-visual[open] .academy-visual-plus {
+  transform: rotate(45deg);
+}
+.academy-visual p {
+  margin: 0;
+  padding: 0 18px 20px;
+  color: #263a30;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+.academy-visual summary::before {
+  content: '';
+  position: absolute;
+  width: 76px;
+  height: 76px;
+  border: 1px solid currentColor;
+  border-radius: 42% 58% 58% 42% / 49% 40% 60% 51%;
+  opacity: 0.25;
+  transform: rotate(-14deg);
+}
+.academy-visual summary::after {
+  content: '✦';
+  position: absolute;
+  top: 12px;
+  left: 15px;
+  font-size: 15px;
+  opacity: 0.65;
+}
+.academy-visual svg {
+  position: relative;
+}
+/* Match the Pricing page's Included cards: artwork above a compact label. */
+.academy-visual,
+.academy-visual:nth-child(3n + 2),
+.academy-visual:nth-child(3n) {
+  border: 1px solid var(--marketing-border);
+  border-radius: 16px;
+  background: var(--marketing-white);
+  color: var(--marketing-terracotta);
+}
+.academy-visual summary {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+  min-height: 150px;
+  padding: 16px 10px;
+  text-align: center;
+}
+.academy-visual-label {
+  color: var(--marketing-ink);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+.academy-visual summary::before {
+  top: 12px;
+}

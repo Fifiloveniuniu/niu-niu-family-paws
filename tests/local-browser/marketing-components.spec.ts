@@ -2259,3 +2259,22 @@ test('services use borderless single-photo fades and preserve reduced-motion sup
     );
   }
 });
+
+test('academy illustrations reveal their details on desktop and phones', async ({ page }) => {
+  for (const width of [1440, 390]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/academy/?lang=en');
+    const card = page.locator('.academy-online .academy-visual').nth(1);
+    const control = card.locator('summary');
+    await expect(control).toHaveAttribute('aria-label', /300 hours/);
+    await control.focus();
+    await page.keyboard.press('Enter');
+    await expect(card.locator('p')).toBeVisible();
+    await expect(card.locator('p')).toContainText('300 hours');
+    await expect(page.locator('.academy-syllabus .academy-visual')).toHaveCount(6);
+    await expect(page.locator('.academy-certificate img')).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(
+      true,
+    );
+  }
+});
