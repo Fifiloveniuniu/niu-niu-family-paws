@@ -407,6 +407,7 @@ function AcademyVisual({ text, label, icon }: { text: string; label: string; ico
       <summary aria-label={text} title={text}>
         <svg viewBox="0 0 160 120" aria-hidden="true" focusable="false">
           <g
+            fill="none"
             stroke={marketingTokens.colors.primary}
             strokeWidth="2"
             strokeLinecap="round"

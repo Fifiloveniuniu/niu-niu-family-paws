@@ -2352,10 +2352,10 @@ header.marketing-header {
   top: 20%;
   left: 50%;
   width: 100vw;
-  height: min(40vw, 480px);
+  height: min(55vw, 650px);
   transform: translateX(-50%);
-  background: url('/images/marketing/academy/learning-map.svg') center top / contain no-repeat;
-  opacity: 0.12;
+  background: url('/images/marketing/academy/learning-city.png') center top / contain no-repeat;
+  opacity: 0.18;
   pointer-events: none;
 }
 
