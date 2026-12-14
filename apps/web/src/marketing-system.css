@@ -2381,3 +2381,18 @@ header.marketing-header {
     transition: none;
   }
 }
+
+.academy-online,
+.academy-courses,
+.academy-certificate {
+  padding: clamp(20px, 3vw, 36px);
+  border-radius: 24px;
+  background: var(--marketing-cream);
+}
+.academy-visual:is(:hover, :focus-within, [open]),
+.academy-visual:nth-child(3n + 2):is(:hover, :focus-within, [open]),
+.academy-visual:nth-child(3n):is(:hover, :focus-within, [open]) {
+  background: #edf5e9;
+  border-color: var(--marketing-primary);
+  box-shadow: 0 6px 18px rgb(39 104 87 / 12%);
+}
