@@ -1,0 +1,58 @@
+.social-post-preview {
+  padding-block: 24px;
+  min-width: 0;
+}
+.social-post-layout {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  margin-block-start: 18px;
+  max-width: 960px;
+}
+.social-post-fields,
+.social-post-fields label {
+  display: grid;
+  gap: 8px;
+}
+.social-post-fields {
+  align-content: start;
+  gap: 16px;
+  min-width: 0;
+}
+.social-post-fields :is(select, textarea) {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px;
+  font: inherit;
+  color: var(--md-on-surface);
+  background: var(--md-surface);
+  border: 1px solid var(--md-outline-variant);
+  border-radius: 8px;
+}
+.social-post-fields textarea {
+  resize: vertical;
+}
+.social-post-card {
+  display: grid;
+  gap: 12px;
+  padding: 16px;
+  background: var(--md-surface);
+  border: 1px solid var(--md-outline-variant);
+  border-radius: 12px;
+  overflow-wrap: anywhere;
+}
+.social-post-account {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.social-post-caption {
+  white-space: pre-wrap;
+  margin: 0;
+}
+@media (max-width: 700px) {
+  .social-post-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

@@ -28,7 +28,12 @@ export default function useLanguageUrl(route: AppRoute) {
     const update = (root: ParentNode) => {
       const language = urlLanguage(location.href) ?? resolveLanguage(i18n.resolvedLanguage);
       for (const anchor of root.querySelectorAll<HTMLAnchorElement>('a[href]')) {
-        if (anchor.hasAttribute('download') || !isPageLink(anchor.href, location.href)) continue;
+        if (
+          anchor.hasAttribute('download') ||
+          anchor.hasAttribute('data-fixed-language') ||
+          !isPageLink(anchor.href, location.href)
+        )
+          continue;
         const target = withLanguage(anchor.href, language, location.origin);
         if (anchor.getAttribute('href') !== target) anchor.setAttribute('href', target);
       }

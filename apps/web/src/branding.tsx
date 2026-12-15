@@ -1,3 +1,4 @@
+import SocialPostPreview from './social-post-preview';
 import DiscoveryAdmin from './discovery-admin';
 import { trackActivity } from './site-analytics';
 import React from 'react';
@@ -81,7 +82,7 @@ export default function Branding() {
   const section =
     requested === 'details'
       ? 'info'
-      : ['assets', 'info', 'guide', 'discovery'].includes(requested ?? '')
+      : ['assets', 'info', 'guide', 'discovery', 'social'].includes(requested ?? '')
         ? (requested ?? 'card')
         : 'card';
   const [sourceAssets, setSourceAssets] =
@@ -266,7 +267,7 @@ export default function Branding() {
         label={text('tab')}
         value={section}
         onChange={(value) => updateQuery({ brand: value === 'card' ? null : value })}
-        items={['info', 'card', 'assets', 'guide', 'discovery'].map((value) => ({
+        items={['info', 'card', 'assets', 'guide', 'discovery', 'social'].map((value) => ({
           value,
           label: text(value),
           id: 'brand-tab-' + value,
@@ -519,6 +520,7 @@ export default function Branding() {
           </div>
         )}
         {section === 'discovery' && <DiscoveryAdmin />}
+        {section === 'social' && <SocialPostPreview />}
         {section === 'guide' && <BrandGuide collection={collection} />}
       </div>
       {selected && (
