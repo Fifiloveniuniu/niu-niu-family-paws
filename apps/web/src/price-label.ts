@@ -18,6 +18,6 @@ export function displayPriceName(rate: PriceRate, language: string) {
   const text = priceName(rate, language);
   const original = supplied.find((row) => row.id === rate.id && row.name === rate.name);
   return original && text === priceName(original as PriceRate, language)
-    ? sentenceCaseRateLabel(text)
+    ? sentenceCaseRateLabel(text).replace(/;\s*/g, ', ').replaceAll('；', '，')
     : text;
 }

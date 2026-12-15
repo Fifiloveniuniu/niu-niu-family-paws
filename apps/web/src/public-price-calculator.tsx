@@ -27,6 +27,7 @@ import {
 } from '../../../packages/pricing/public-estimate';
 import { localeFor, speciesText, uiText } from './i18n';
 import { displayPriceName as priceName } from './price-label';
+import useBoardingPackagePreview from './boarding-package-preview';
 import {
   CoatCueArtwork,
   PriceCategoryArtwork,
@@ -184,6 +185,11 @@ export default function PublicPriceCalculator({
           )
         : [...pets, draft];
   const running = estimatePublicVisit(config, previewPets);
+  const packagePreview = useBoardingPackagePreview({
+    config,
+    pets: previewPets,
+    lines: running.lines,
+  });
   const hasDraftDetails = !!(
     draft.name ||
     draft.weight ||
@@ -197,8 +203,16 @@ export default function PublicPriceCalculator({
         service.endTime,
     )
   );
-  const tax = estimateLocationTaxPreview(config, previewPets, taxLocation?.percent);
-  const displayedTotal = tax.configured ? tax.totalCents : running.totalCents;
+  const tax = estimateLocationTaxPreview(
+    config,
+    previewPets,
+    taxLocation?.percent,
+    packagePreview.prepaid,
+  );
+  const applyingPackage = !!packagePreview.prepaid;
+  const showPrepaidTax = applyingPackage && (tax.taxCents === null || tax.taxCents === 0);
+  const showTaxEstimate = tax.configured || (applyingPackage && tax.taxCents === 0);
+  const displayedTotal = showTaxEstimate ? tax.totalCents : tax.subtotalCents;
   const pending = !config
     ? loading
       ? uiText('ui.publicPrices.checking')
@@ -303,14 +317,14 @@ export default function PublicPriceCalculator({
   };
   const summary = (
     <div className="estimate-grand-total" aria-live="polite" aria-atomic="true">
-      <span>{tax.configured ? t('combinedTotal') : t('subtotalBeforeTax')}</span>
+      <span>{showTaxEstimate ? t('combinedTotal') : t('subtotalBeforeTax')}</span>
       {displayedTotal !== null ? (
         <output className="price-calculator-total">{money(displayedTotal)}</output>
       ) : (
         <strong className="estimate-pending-total">{pending}</strong>
       )}
       {draftLine.totalCents !== null && <p>{t('includesCurrent')}</p>}
-      {!tax.configured && (
+      {!showTaxEstimate && !applyingPackage && (
         <p>
           {taxLocation?.status === 'matched' && !config?.estimateTax
             ? t('taxRulesPending')
@@ -780,6 +794,7 @@ export default function PublicPriceCalculator({
                   </p>
                 )}
               </div>
+              {packagePreview.picker}
               <p className="price-calculator-note">{t('estimateRules')}</p>
             </div>
             <aside
@@ -851,8 +866,8 @@ export default function PublicPriceCalculator({
                   </div>
                   <div>
                     <dt>
-                      {t('tax')}
-                      {tax.configured
+                      {showPrepaidTax ? uiText('ui.packagePreview.taxOnPrepaid') : t('tax')}
+                      {tax.configured && !showPrepaidTax
                         ? ' (' +
                           (tax.illustrative || config!.estimateTax!.useLocationRate
                             ? taxLocation!.percent
@@ -860,9 +875,15 @@ export default function PublicPriceCalculator({
                           '%)'
                         : ''}
                     </dt>
-                    <dd>{tax.taxCents === null ? t('taxPending') : money(tax.taxCents)}</dd>
+                    <dd>
+                      {showPrepaidTax
+                        ? money(0)
+                        : tax.taxCents === null
+                          ? t('taxPending')
+                          : money(tax.taxCents)}
+                    </dd>
                   </div>
-                  {tax.configured && (
+                  {showTaxEstimate && (
                     <div>
                       <dt>{t('combinedTotal')}</dt>
                       <dd>
@@ -870,13 +891,14 @@ export default function PublicPriceCalculator({
                       </dd>
                     </div>
                   )}
-                  {config?.estimateTax?.included && (
+                  {!showPrepaidTax && config?.estimateTax?.included && (
                     <div>
                       <dt>{t('includedTax')}</dt>
                     </div>
                   )}
                 </dl>
               )}
+              {packagePreview.result}
 
               {!pets.length && draftLine.totalCents === null && (
                 <p className="estimate-receipt-empty">{t('emptyItems')}</p>

@@ -2,9 +2,34 @@
 
 Public pricing tables use a thin outer border with the shared pricing card corner radius. The border stays on the scroll container. Package cards use a solid color from the artwork through the title and down to the divider, with a white body below.
 
+Signed [PR #366](https://github.com/Fifiloveniuniu/niu-niu-family-paws/pull/366) deployed as `95eb5cabeaa070c593a5a0233dd50384c3445399`. Hosted Chrome verified four rounded rate tables and three package cards on English and Simplified Chinese phone and desktop views.
+
 ## Mobile public pages — 2026-12-14
 
 The homepage pet controls fit above chapter navigation on phones. The mobile menu has a vertically centered hamburger and one navigation link per row, with submenus opening within the scrollable panel. Build estimate fills the pricing card’s inner width on phones. Academy headings, text, video and training-card rows are centered on phones, including the final card in an odd row. Local preview is at http://localhost:4180. The local pricing API responds through the preview server.
+
+Signed [PR #363](https://github.com/Fifiloveniuniu/niu-niu-family-paws/pull/363) and [PR #364](https://github.com/Fifiloveniuniu/niu-niu-family-paws/pull/364) deployed as `8629cd8459bd83af03fe17fcd46e165961db57af`. Hosted Chrome checked pet selection, menu rows, estimate width and Chinese Academy heading alignment. The narrow Tagalog hero also passed a 320 × 568 local regression.
+
+## Public site polish and boarding package comparison — 2026-12-14
+
+- Local preview runs at http://localhost:4180. Marketing updates include consistent care cards, refreshed Academy and rabbit artwork, and illustrated boarding package tiers. These changes are included in the public-site and prepaid boarding release stack.
+- Owner-approved standard package discounts are 2% for 30 days, 4% for 60 days, and 8% for 90 days. The public site calculates price ranges and weight-specific estimate options from the published boarding rates. Only dog boarding rates are published locally. Cat and rabbit prices need a base rate.
+- The estimate treats selected prepaid days as a credit against regular boarding. It shows the covered days, remaining days, and boarding due. Prepaid days have zero tax at use because tax is paid at purchase. An available tax policy applies proportionally to remaining charges, and separate holiday fees remain in the estimate. This does not debit a customer balance or change a purchase. The 30-day package copy describes three months from first use. Exact cutoff rules and other tiers' expiry terms still need confirmation.
+- Built-in image generation produced three transparent, watercolor-style illustrations saved under `public/images/marketing/illustrations/`. The prompts called for a lop rabbit beside a hay bowl on a woven mat (`rabbit-familiar-routine.webp`), an apricot poodle with a training notebook, comb, and towel (`home-academy-lesson.webp`), and a chocolate-and-white spaniel with a wooden brush and sage towel (`home-grooming-care.webp`). All three prompts requested warm colored-pencil detail, compact horizontal framing, and no lettering or logos.
+- Our Spaces uses the new transparent `grooming-studio-watercolor.webp` illustration, generated in built-in ImageGen. Prompted for a cream-and-caramel papillon at a grooming station with a peach towel, wooden brush, and bottle, using the Our Care Homes artwork as a watercolor and scale reference.
+- Homepage chapter navigation uses icon buttons. Optional playback advances after eight seconds and stops on user interaction or at the final chapter. Desktop keyboard and mobile touch checks passed.
+
+- The homepage hero ring and its floral markers rotate as Chapter 1 exits. Autoplay uses a 600 ms ease-in-out transition. Starting between chapters immediately centers the upcoming chapter. The timer appears after the motion ends, and each countdown gets the full eight seconds. Manual scrolling tracks the scroll position directly. Local headless Chrome confirmed rotation when scrolling and using Next at desktop and mobile widths.
+
+- The public FAQ has six expandable answers covering boarding, visit preparation, pricing and packages, locations, Grooming Academy, and sign-in. The homepage FAQ teaser reflects the wider scope. All six locales are updated. Local Chrome verified the location link on English desktop and Simplified Chinese mobile.
+
+- Branding → Assets → Profile Pictures includes a downloadable square NiuNiu portrait cropped from the taller version with a blush pink background and four watercolor hearts at `/images/branding/niu-niu-profile.png`. Built-in ImageGen used the existing founder illustration as the reference for character and watercolor style.
+
+- Paw Party business cards label their four illustrations with the localized service names for boarding, drop-in visits, dog walking and grooming. The captions are included in the shared print and preview renderer. Paw Party appears first in the business card gallery. The four tiles use the owner’s selected Services photos, with crops positioned around each pet’s face. A smaller front logo makes room for taller photos, with extra zoom on Dog Walking. The pink raincoat photo moved from Boarding to Drop-in Visits on the Services page. The earlier upright-scissors illustration remains in Branding Assets.
+
+## Pet Town release verified — 2026-12-14
+
+Signed PRs [#350](https://github.com/Fifiloveniuniu/niu-niu-family-paws/pull/350) and [#351](https://github.com/Fifiloveniuniu/niu-niu-family-paws/pull/351) merged as 6014f6ffbbeb494327b0721dd469e70c3a895cda. The automatic Cloud Run/Firebase deployment completed; hosted release.json reported that commit and the academy page returned 200. The prior static backdrop was removed. The owner requested the reference's exact detail; the delivered real 3D town is a simplified, procedurally varied low-poly interpretation, not a faithful detailed recreation. The annual customer threshold for the certification retest exception remains unconfirmed; no automatic counting or exception workflow exists.
 
 ## Pet Town map — 2026-12-14
 

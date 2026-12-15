@@ -202,6 +202,90 @@
   font-size: 13px;
   color: var(--marketing-muted);
 }
+.estimate-package-preview {
+  margin-top: 16px;
+  padding: var(--marketing-panel-padding, 16px);
+  border: 1px solid var(--marketing-border);
+  border-radius: var(--marketing-cardRadius);
+  background: var(--marketing-surface);
+}
+.estimate-package-preview p,
+.estimate-package-summary p {
+  margin: 10px 0 0;
+  color: var(--marketing-muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+.estimate-package-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr));
+  gap: 12px;
+}
+.estimate-package-fields label {
+  display: grid;
+  align-content: end;
+  gap: 5px;
+  min-width: 0;
+  font-size: 13px;
+  font-weight: 600;
+}
+.estimate-package-result,
+.estimate-package-purchase {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  font-size: 14px;
+}
+.estimate-package-result > div,
+.estimate-package-purchase > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 4px 12px;
+}
+.estimate-package-result dd,
+.estimate-package-purchase dd {
+  margin: 0;
+  font-weight: 700;
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+.estimate-package-summary {
+  margin: 16px 0;
+  padding-block: 14px;
+  border-block: 1px solid var(--marketing-border);
+}
+.estimate-package-summary h4 {
+  margin: 0 0 10px;
+  font-size: 16px;
+}
+.estimate-package-cost dd {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 2px 8px;
+}
+.estimate-package-cost s {
+  color: var(--marketing-muted);
+  font-weight: 400;
+}
+.estimate-package-summary .estimate-package-purchase-savings {
+  color: var(--marketing-primary);
+}
+.estimate-package-summary .estimate-package-result {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--marketing-border);
+}
+.estimate-package-savings {
+  color: var(--marketing-primary);
+}
+.estimate-package-result > div:last-child {
+  margin-top: 3px;
+  padding-top: 8px;
+  border-top: 1px solid var(--marketing-border);
+  color: var(--marketing-primary);
+  font-size: 16px;
+}
 @media (max-width: 760px) {
   .public-estimate-dialog .estimate-pet-fields {
     grid-template-columns: repeat(2, minmax(0, 1fr));

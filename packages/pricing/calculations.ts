@@ -1,6 +1,29 @@
 import type { components } from '../contracts/generated.ts';
 export type PriceRate = components['schemas']['PriceRate'];
 export type PricingConfig = components['schemas']['PricingConfig'];
+export const publicPackageTerms = [
+  { days: 30, discount: 2 },
+  { days: 60, discount: 4 },
+  { days: 90, discount: 8 },
+] as const;
+
+/** Apply the discount to the full regular value before flooring to cents. */
+export function discountedPackageCents(
+  daily: { numerator: bigint; denominator: bigint },
+  term: (typeof publicPackageTerms)[number],
+) {
+  return Number(
+    (daily.numerator * BigInt(term.days) * BigInt(100 - term.discount)) /
+      (daily.denominator * 100n),
+  );
+}
+
+export function regularBoardingCents(
+  daily: { numerator: bigint; denominator: bigint },
+  days: number,
+) {
+  return Number((daily.numerator * BigInt(days)) / daily.denominator);
+}
 
 // Inputs have at most six decimal places; keep interpolation rational until cent flooring.
 function weightUnits(value: number): bigint {
@@ -46,9 +69,24 @@ export function packageSavings(rate: PriceRate, rates: PriceRate[]) {
     return null;
   const regular = boardingRate(rates, rate.species, rate.comparisonWeightLb);
   if (!regular || regular.rate.id !== rate.comparisonRateId) return null;
-  const equivalent = Number((regular.numerator * BigInt(rate.days)) / regular.denominator);
+  return compareBoardingPackage(regular, rate.days, rate.minCents);
+}
+
+export function compareBoardingPackage(
+  regular: { numerator: bigint; denominator: bigint },
+  usedDays: number,
+  packageCents: number,
+) {
+  if (
+    !Number.isSafeInteger(usedDays) ||
+    usedDays < 1 ||
+    !Number.isSafeInteger(packageCents) ||
+    packageCents <= 0
+  )
+    return null;
+  const equivalent = regularBoardingCents(regular, usedDays);
   if (equivalent <= 0) return null;
-  const saved = equivalent - rate.minCents;
+  const saved = equivalent - packageCents;
   return {
     regularCents: equivalent,
     savingsCents: saved,

@@ -2,11 +2,13 @@ import type { PricingConfig } from './calculations.ts';
 import type { EstimatePet } from './public-estimate.ts';
 import { estimatePublicVisit } from './public-estimate.ts';
 export type EstimateTax = NonNullable<PricingConfig['estimateTax']>;
+export type PrepaidBoardingCredit = { petId: string; serviceId: string; cents: number };
 /** Display-only estimate: never posts tax, charges cards, or changes account balances. */
 export function estimateVisitTax(
   config: PricingConfig | null,
   pets: EstimatePet[],
   locationPercent?: number | null,
+  prepaid?: PrepaidBoardingCredit | null,
 ) {
   const visit = estimatePublicVisit(config, pets);
   const policy = config?.estimateTax;
@@ -20,13 +22,34 @@ export function estimateVisitTax(
     : policy;
   if (visit.totalCents === null)
     return { subtotalCents: null, taxCents: null, totalCents: null, configured: !!tax };
-  if (!tax)
-    return { subtotalCents: visit.totalCents, taxCents: null, totalCents: null, configured: false };
+  const appliedLine =
+    prepaid &&
+    visit.lines.find(
+      (line) =>
+        line.petId === prepaid.petId && line.serviceId === prepaid.serviceId && line.boarding,
+    );
+  const credit =
+    appliedLine?.boarding && prepaid
+      ? Math.min(
+          prepaid.cents,
+          (appliedLine.boarding.normalCents ?? 0) + (appliedLine.boarding.holidayCents ?? 0),
+        )
+      : 0;
+  const adjustedTotal = visit.totalCents - credit;
+  if (!tax) {
+    const fullyPrepaid = credit > 0 && adjustedTotal === 0;
+    return {
+      subtotalCents: adjustedTotal,
+      taxCents: fullyPrepaid ? 0 : null,
+      totalCents: fullyPrepaid ? 0 : null,
+      configured: false,
+    };
+  }
   const taxable = visit.lines.reduce(
     (sum, line) =>
       sum +
       (line.boarding && line.rateId && tax.taxableRateIds.includes(line.rateId)
-        ? (line.boarding.totalCents ?? 0)
+        ? (line.boarding.totalCents ?? 0) - (line === appliedLine ? credit : 0)
         : line.selected && tax.taxableRateIds.includes(line.selected.id)
           ? line.selected.minCents
           : 0) +
@@ -42,11 +65,11 @@ export function estimateVisitTax(
   const cents = Number(
     (numerator + (tax.rounding === 'nearest' ? denominator / 2n : 0n)) / denominator,
   );
-  const totalCents = visit.totalCents + (tax.included ? 0 : cents);
+  const totalCents = adjustedTotal + (tax.included ? 0 : cents);
   if (!Number.isSafeInteger(totalCents))
-    return { subtotalCents: visit.totalCents, taxCents: null, totalCents: null, configured: true };
+    return { subtotalCents: adjustedTotal, taxCents: null, totalCents: null, configured: true };
   return {
-    subtotalCents: visit.totalCents - (tax.included ? cents : 0),
+    subtotalCents: adjustedTotal - (tax.included ? cents : 0),
     taxCents: cents,
     totalCents,
     configured: true,
@@ -58,6 +81,7 @@ export function estimateLocationTaxPreview(
   config: PricingConfig | null,
   pets: EstimatePet[],
   locationPercent?: number | null,
+  prepaid?: PrepaidBoardingCredit | null,
 ) {
   const illustrative =
     !!config &&
@@ -78,5 +102,5 @@ export function estimateLocationTaxPreview(
         },
       }
     : config;
-  return { ...estimateVisitTax(previewConfig, pets, locationPercent), illustrative };
+  return { ...estimateVisitTax(previewConfig, pets, locationPercent, prepaid), illustrative };
 }
