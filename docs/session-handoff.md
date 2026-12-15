@@ -1,3 +1,9 @@
+## First-party marketing workspace — 2026-12-14
+
+The marketing stack adds route categories, combined/marketing/app analytics filters, campaign-source attribution, an acquisition table, bilingual social copy previews, and local image/video playback across channel frames. All collection stays on the existing Google Cloud stack. Recognized UTM sources are bucketed without saving their raw value or referrer URLs. Interest events are separate from confirmed bookings.
+
+The PR sequence and remaining work are in [the marketing workspace plan](marketing-workspace-plan.md). Continue with saved administrator drafts, protected media storage, paid/organic campaign tags, and eligible booking attribution. Customer-initiated paid bookings remain gated by the existing booking workflow. Social previews use device files while the panel is open. No production media, ad credentials, campaign budget, or social publishing access was supplied.
+
 ## Workspace release stack — 2026-12-14
 
 The four signed layers are [Paw Party assets and cards #367](https://github.com/Fifiloveniuniu/niu-niu-family-paws/pull/367), [public pages #368](https://github.com/Fifiloveniuniu/niu-niu-family-paws/pull/368), [prepaid boarding estimates #369](https://github.com/Fifiloveniuniu/niu-niu-family-paws/pull/369), and [workspace record layout #370](https://github.com/Fifiloveniuniu/niu-niu-family-paws/pull/370). They cover the 62 paths from the local working tree, including the refreshed generated assets. Workspace tables start at the top of their scroll area, shared tabs fit their labels, and empty balances show a centered message with 16 px horizontal padding.

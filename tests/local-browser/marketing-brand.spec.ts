@@ -480,3 +480,51 @@ test('shared social copy follows the selected language and channel', async ({ pa
     await preview.evaluate((element) => element.getBoundingClientRect().right),
   ).toBeLessThanOrEqual(391);
 });
+
+test('plays the same promotional video in multiple channel frames', async ({ page }) => {
+  await sign(page);
+  await page.goto('/app/branding/social/?lang=en');
+  const bytes = await page.evaluate(async () => {
+    const canvas = document.createElement('canvas');
+    canvas.width = 96;
+    canvas.height = 54;
+    const context = canvas.getContext('2d')!;
+    const stream = canvas.captureStream(20);
+    const recorder = new MediaRecorder(stream, { mimeType: 'video/webm' });
+    const recording = new Promise<Blob>((resolve) => {
+      recorder.ondataavailable = ({ data }) => resolve(data);
+    });
+    recorder.start();
+    for (const color of ['#49766d', '#f9d8b9', '#49766d', '#f9d8b9']) {
+      context.fillStyle = color;
+      context.fillRect(0, 0, canvas.width, canvas.height);
+      await new Promise((resolve) => setTimeout(resolve, 70));
+    }
+    recorder.stop();
+    const data = await recording;
+    stream.getTracks().forEach((track) => track.stop());
+    return [...new Uint8Array(await data.arrayBuffer())];
+  });
+  await page.getByLabel('Choose a photo or promotional video').setInputFiles({
+    name: 'preview.webm',
+    mimeType: 'video/webm',
+    buffer: Buffer.from(bytes),
+  });
+  const video = page.locator('video[aria-label="preview.webm"]');
+  await expect(video).toHaveAttribute('controls', '');
+  await video.evaluate((element: HTMLVideoElement) => {
+    element.muted = true;
+    return element.play();
+  });
+  await expect
+    .poll(() => video.evaluate((element: HTMLVideoElement) => element.currentTime))
+    .toBeGreaterThan(0);
+  const source = await video.getAttribute('src');
+  await page.getByRole('combobox', { name: 'Preview channel' }).selectOption('tiktok');
+  await expect(video).toHaveAttribute('src', source!);
+  await expect(page.locator('.social-post-media')).toHaveCSS('aspect-ratio', '9 / 16');
+  await page.getByRole('combobox', { name: 'Preview aspect ratio' }).selectOption('1 / 1');
+  await expect(page.locator('.social-post-media')).toHaveCSS('aspect-ratio', '1 / 1');
+  await page.getByRole('button', { name: 'Remove media' }).click();
+  await expect(video).toHaveCount(0);
+});
