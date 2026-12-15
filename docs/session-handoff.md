@@ -1,3 +1,9 @@
+## Workspace release stack — 2026-12-14
+
+The four signed layers are [Paw Party assets and cards #367](https://github.com/Fifiloveniuniu/niu-niu-family-paws/pull/367), [public pages #368](https://github.com/Fifiloveniuniu/niu-niu-family-paws/pull/368), [prepaid boarding estimates #369](https://github.com/Fifiloveniuniu/niu-niu-family-paws/pull/369), and [workspace record layout #370](https://github.com/Fifiloveniuniu/niu-niu-family-paws/pull/370). They cover the 62 paths from the local working tree, including the refreshed generated assets. Workspace tables start at the top of their scroll area, shared tabs fit their labels, and empty balances show a centered message with 16 px horizontal padding.
+
+Local validation covered the production build, API types, formatting, 152 unit tests, 57 public Chrome cases, seven branding Chrome cases, and four isolated workspace Chrome cases. The browser totals include focused reruns that passed after updating former copy and layout expectations and the empty-list fixture. Check the GitHub stack and hosted release manifest for the exact published revision.
+
 ## Pricing table borders and package cards — 2026-12-14
 
 Public pricing tables use a thin outer border with the shared pricing card corner radius. The border stays on the scroll container. Package cards use a solid color from the artwork through the title and down to the divider, with a white body below.

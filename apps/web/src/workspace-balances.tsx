@@ -592,7 +592,9 @@ export default function WorkspaceBalances({
           </div>
 
           {!balances.loading && !balances.error && !balances.nextCursor && !rows.length && (
-            <p>{t('emptyMatches')}</p>
+            <p className="balance-empty" role="status">
+              {t('emptyMatches')}
+            </p>
           )}
         </RecordList>
       </section>

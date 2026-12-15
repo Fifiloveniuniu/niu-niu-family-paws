@@ -78,6 +78,11 @@
   border: 1px solid var(--md-outline-variant);
   border-radius: var(--component-radius);
 }
+.balance-empty {
+  margin: 0;
+  padding: 16px;
+  text-align: center;
+}
 @media (max-width: 700px) {
   .workspace-view-heading {
     margin-bottom: 16px;

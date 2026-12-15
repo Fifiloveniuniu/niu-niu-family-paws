@@ -21,6 +21,7 @@ for (const [width, lang] of [
     }, fixture.administrator.jwt);
     const table = page.locator('.workspace-table-scroll:visible').first();
     await expect(table.locator('tbody tr').first()).toBeVisible();
+    await expect(table).toHaveCSS('margin-top', '0px');
     // The desktop viewport owns the frame; phones retain the table's own frame.
     const frame = width > 760 ? page.locator('.record-list-scroll:visible').first() : table;
     // Content must not paint or receive pointer hits outside the curved border.
@@ -56,5 +57,20 @@ for (const [width, lang] of [
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(
       true,
     );
+
+    await page.route(
+      (url) => url.pathname === '/api/workspace/pets' && url.searchParams.has('petId'),
+      (route) => route.fulfill({ json: { items: [], nextCursor: null } }),
+    );
+    const petFilter = page.getByRole('combobox', {
+      name: lang === 'en' ? 'All pets' : '所有宠物',
+    });
+    await petFilter.press('ArrowDown');
+    await page.getByRole('listbox').getByRole('option').first().click();
+    const empty = page.locator('.balance-empty');
+    await expect(empty).toHaveText(lang === 'en' ? 'No matching records.' : '没有匹配的记录。');
+    await expect(empty).toHaveCSS('text-align', 'center');
+    await expect(empty).toHaveCSS('padding-left', '16px');
+    await expect(empty).toHaveCSS('padding-right', '16px');
   });
 }
