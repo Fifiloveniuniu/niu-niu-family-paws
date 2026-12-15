@@ -15,4 +15,11 @@ export const brandGuideTopics = [
   'print',
   'fonts',
 ] as const;
-export const brandAssetCategories = ['all', 'site', 'photos', 'illustrations', 'print'] as const;
+export const brandAssetCategories = [
+  'all',
+  'site',
+  'photos',
+  'illustrations',
+  'print',
+  'profile-pictures',
+] as const;

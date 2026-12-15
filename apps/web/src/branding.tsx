@@ -9,6 +9,7 @@ import {
   renderBusinessCard,
   cardStyles,
   cardArtworkAssets,
+  cardArtworkPath,
 } from '../../../packages/brand/render-card.mjs';
 import SegmentedTabs from './segmented-tabs';
 import CustomSelect from './custom-select';
@@ -33,16 +34,19 @@ const files: Record<string, string> = {
   ...Object.fromEntries(Object.entries(marketingAssets).map(([id, path]) => ['site:' + id, path])),
   ...business.graphics,
   ...business.marketingArtwork,
+  ...business.profilePictures,
   ...vectorAssets,
 };
 type Asset = keyof typeof files;
+const galleryStyles = ['pawparty', ...cardStyles.filter((id) => id !== 'pawparty')];
 
 async function readAsset(path: string, signal: AbortSignal) {
   const response = await fetch(path, { signal });
   if (!response.ok) throw Error('Brand asset unavailable');
   return response;
 }
-async function dataUrl(path: string, signal: AbortSignal) {
+async function dataUrl(path: string | undefined, signal: AbortSignal) {
+  if (!path) throw Error('Brand asset unavailable');
   const blob = await (await readAsset(path, signal)).blob();
   return new Promise<string>((resolve, reject) => {
     const reader = new FileReader();
@@ -70,10 +74,10 @@ export default function Branding() {
   const gallerySection = query.get('cards') === 'approved' ? 'approved' : 'all';
   const visibleStyles =
     gallerySection === 'approved'
-      ? activeStyles.filter((id) =>
+      ? galleryStyles.filter((id) =>
           (approvals.value?.approved as string[] | undefined)?.includes(id),
         )
-      : activeStyles;
+      : galleryStyles;
   const section =
     requested === 'details'
       ? 'info'
@@ -197,10 +201,7 @@ export default function Branding() {
         await Promise.all(
           cardArtworkAssets(id).map(async (name) => [
             name,
-            await dataUrl(
-              (business.marketingArtwork as Record<string, string>)[name],
-              new AbortController().signal,
-            ),
+            await dataUrl(cardArtworkPath(business, name), new AbortController().signal),
           ]),
         ),
       );
@@ -230,7 +231,7 @@ export default function Branding() {
           for (const asset of cardArtworkAssets(id))
             if (!images[asset])
               images[asset] = await dataUrl(
-                (business.marketingArtwork as Record<string, string>)[asset],
+                cardArtworkPath(business, asset),
                 new AbortController().signal,
               );
           yield {
@@ -436,7 +437,9 @@ export default function Branding() {
                           ? Object.hasOwn(business.graphics, kind)
                           : assetFilter === 'illustrations'
                             ? Object.hasOwn(business.marketingArtwork, kind)
-                            : kind.startsWith('art:') || kind.startsWith('icon:')),
+                            : assetFilter === 'profile-pictures'
+                              ? Object.hasOwn(business.profilePictures, kind)
+                              : kind.startsWith('art:') || kind.startsWith('icon:')),
                   )
                   .map(([kind, src]) => (
                     <article className="branding-asset" key={kind}>

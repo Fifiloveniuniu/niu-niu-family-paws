@@ -244,6 +244,12 @@ test('the fifty-card collection preserves the original fourteen and uses origina
     assert.ok(bytes.length > 1000);
   }
   const { cardDesigns } = await import('../packages/brand/card-designs.mjs');
+  const pawParty = await businessCardAssets(undefined, 'en', 'pawparty');
+  for (const asset of ['pet_boarding_09', 'dog1', 'walking_05', 'dog3'])
+    assert.match(
+      pawParty['front.svg'],
+      new RegExp(`data-card-illustration="${asset}"[^>]*href="data:image/webp;base64,`),
+    );
   const signatures = cardStyles.map((id) => JSON.stringify(cardDesigns[id]));
   assert.equal(new Set(signatures).size, 51);
   const rendered = await businessCardAssets(undefined, 'zh', 'cuddle');

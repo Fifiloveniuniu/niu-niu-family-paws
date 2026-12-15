@@ -208,7 +208,7 @@ test('quote typography is documented in every language without crowding the guid
       await page.goto(`/app/branding/guide/typography/?lang=${lang}`);
       const specimens = page.locator('.marketing-guide-type figure');
       await expect(specimens).toHaveCount(4);
-      await expect(specimens.last().locator('p')).toHaveCSS('font-family', /Paws Lora/);
+      await expect(specimens.last().locator('p')).toHaveCSS('font-family', /Paws Caveat/);
       await expect(specimens.last().locator('figcaption')).not.toContainText('ui.');
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(
         true,
@@ -286,9 +286,15 @@ test('Paw Party keeps text, artwork and QR fully inside both faces in all six la
       '#ad426d',
     );
     await expect(card.locator('[data-card-service]')).toHaveCount(0);
+    for (const id of ['boarding', 'drop-in', 'walking', 'grooming']) {
+      const caption = card.locator(`[data-card-element="service-caption-${id}"]`);
+      await expect(caption).toBeVisible();
+      await expect(caption).toHaveText(/\S/);
+    }
     await expect(card.locator('[data-card-service="academy"]')).toHaveCount(0);
     await expect(card.locator('[data-card-illustration="academyPup"]')).toHaveCount(0);
-    await expect(card.locator('[data-card-illustration="walkTime"]')).toHaveCount(1);
+    for (const asset of ['pet_boarding_09', 'dog1', 'walking_05', 'dog3'])
+      await expect(card.locator(`[data-card-illustration="${asset}"]`)).toHaveCount(1);
     await page.evaluate(() => document.fonts.ready);
     const header = await card
       .locator('svg')
@@ -316,7 +322,9 @@ test('Paw Party keeps text, artwork and QR fully inside both faces in all six la
     const bounds = await card.locator('svg').evaluateAll((nodes) =>
       nodes.flatMap((svg) =>
         [...svg.querySelectorAll('text,image')].map((node) => {
-          const r = (node as SVGGraphicsElement).getBBox();
+          const clipId = node.getAttribute('clip-path')?.match(/^url\(#(.+)\)$/)?.[1];
+          const clipRect = clipId && svg.querySelector(`#${CSS.escape(clipId)} > rect`);
+          const r = ((clipRect || node) as SVGGraphicsElement).getBBox();
           return {
             text: node.textContent,
             x: r.x,

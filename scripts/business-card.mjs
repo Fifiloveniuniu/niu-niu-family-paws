@@ -1,7 +1,11 @@
 import { readFile, mkdir, writeFile } from 'node:fs/promises';
 import { resolve, relative, sep, extname } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { cardArtworkAssets, renderBusinessCard } from '../packages/brand/render-card.mjs';
+import {
+  cardArtworkAssets,
+  cardArtworkPath,
+  renderBusinessCard,
+} from '../packages/brand/render-card.mjs';
 
 const root = resolve(import.meta.dirname, '..');
 export const businessConfigPath = resolve(root, 'packages/brand/business.json');
@@ -16,13 +20,14 @@ export async function businessCardAssets(config, language = 'en', style = 'class
   const logoPath = resolve(publicRoot, '.' + business.logo);
   if (!business.logo.startsWith('/') || relative(publicRoot, logoPath).startsWith('..' + sep))
     throw Error('The logo must be a local public asset.');
-  const mime = {
+  const mediaTypes = {
     '.png': 'image/png',
     '.jpg': 'image/jpeg',
     '.jpeg': 'image/jpeg',
     '.webp': 'image/webp',
     '.svg': 'image/svg+xml',
-  }[extname(logoPath).toLowerCase()];
+  };
+  const mime = mediaTypes[extname(logoPath).toLowerCase()];
   if (!mime) throw Error('Unsupported logo format.');
   const logo = `data:${mime};base64,${(await readFile(logoPath)).toString('base64')}`;
   const [lora, nunito, caveat, chinese, vietnamese, korean] = await Promise.all(
@@ -44,9 +49,14 @@ export async function businessCardAssets(config, language = 'en', style = 'class
   ).join('\n\n');
   const illustrations = {};
   for (const assetName of cardArtworkAssets(style)) {
-    const path = resolve(publicRoot, '.' + business.marketingArtwork[assetName]);
-    if (relative(publicRoot, path).startsWith('..' + sep)) throw Error('Artwork must be local.');
-    illustrations[assetName] = 'data:image/png;base64,' + (await readFile(path)).toString('base64');
+    const source = cardArtworkPath(business, assetName);
+    const path = resolve(publicRoot, '.' + source);
+    if (!source?.startsWith('/') || relative(publicRoot, path).startsWith('..' + sep))
+      throw Error('Artwork must be local.');
+    const artworkType = mediaTypes[extname(path).toLowerCase()];
+    if (!artworkType) throw Error('Unsupported artwork format.');
+    illustrations[assetName] =
+      `data:${artworkType};base64,${(await readFile(path)).toString('base64')}`;
   }
   return renderBusinessCard(
     business,

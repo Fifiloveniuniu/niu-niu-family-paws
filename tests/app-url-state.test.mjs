@@ -107,7 +107,7 @@ test('design-system topics and asset groups have stable paths and preserve dialo
       'guide',
       ['colors', 'typography', 'layout', 'components', 'pages', 'imagery', 'logo', 'print'],
     ],
-    ['assetCategory', 'assets', ['site', 'photos', 'illustrations', 'print']],
+    ['assetCategory', 'assets', ['site', 'photos', 'illustrations', 'print', 'profile-pictures']],
   ]) {
     for (const value of values) {
       const path = `/app/branding/${section}/${value}/?lang=zh`;

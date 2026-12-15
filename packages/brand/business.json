@@ -192,6 +192,7 @@
     "kittenYarn": "/images/branding/kitten-yarn-original.png",
     "walkTime": "/images/branding/walk-time-original.png",
     "bubblePoodle": "/images/branding/bubble-poodle-original.png",
+    "pawPartyGroomingScissors": "/images/branding/paw-party-grooming-scissors-original.png",
     "brushBuddy": "/images/branding/brush-buddy-original.png",
     "academyPup": "/images/branding/academy-pup-original.png",
     "catHammock": "/images/branding/cat-hammock-original.png",
@@ -232,6 +233,9 @@
     "heroGroomingPuppyWalkB": "/images/branding/hero-grooming-puppy-walk-b-original.png",
     "heroGroomingPuppyFinish": "/images/branding/hero-grooming-puppy-finish-original.png",
     "founderGroomer": "/images/branding/founder-groomer-original.png"
+  },
+  "profilePictures": {
+    "niuNiuProfile": "/images/branding/niu-niu-profile.png"
   },
   "cardPalette": {
     "white": "#ffffff",
