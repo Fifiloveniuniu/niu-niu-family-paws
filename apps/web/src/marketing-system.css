@@ -2252,6 +2252,37 @@ header.marketing-header {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+@media (max-width: 760px) {
+  .academy-page {
+    text-align: center;
+  }
+
+  .academy-page :is(.academy-online, .academy-course-grid, .academy-certificate) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .academy-page
+    :is(.academy-intro, .academy-online-copy, .academy-courses, .academy-city-section)
+    > div
+    > p,
+  .academy-page :is(.academy-courses, .academy-city-section) > p {
+    margin-inline: auto;
+  }
+
+  .academy-page .academy-visual-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-inline: 0;
+  }
+
+  .academy-page .academy-visual {
+    flex: 0 1 min(170px, calc((100% - 12px) / 2));
+    min-width: 0;
+  }
+}
+
 /* Floating details leave the card grid and surrounding sections in place. */
 .academy-course-grid article {
   overflow: visible;
