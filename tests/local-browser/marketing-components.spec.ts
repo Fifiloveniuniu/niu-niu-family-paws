@@ -21,6 +21,13 @@ test('phone navigation retains language, exposes focused menus and opens page pa
     await page.goto('/home/?lang=' + lang);
     const toggle = page.locator('.marketing-menu-toggle');
     await toggle.click();
+    const rows = await page
+      .locator('.marketing-header nav > :is(a, .nav-dropdown)')
+      .evaluateAll((items) => items.map((item) => item.getBoundingClientRect().toJSON()));
+    for (let index = 1; index < rows.length; index += 1) {
+      expect(rows[index].left).toBeCloseTo(rows[0].left, 0);
+      expect(rows[index].top).toBeGreaterThanOrEqual(rows[index - 1].bottom);
+    }
     await page.locator('.nav-submenu-toggle[aria-controls=spaces-menu]').click();
     await expect(page.locator('#spaces-menu')).toBeVisible();
     await page.locator('#spaces-menu a').first().click();
@@ -32,6 +39,32 @@ test('phone navigation retains language, exposes focused menus and opens page pa
     await expect(toggle).toBeFocused();
     await expect(page.locator('#marketing-menu')).toBeHidden();
   }
+});
+
+test('phone hero and estimate actions fit above the chapter bar and across the card', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 760, height: 680 });
+  await page.goto('/home/');
+  const chapterBar = page.locator('.cinema-controls');
+  await expect(chapterBar).toBeVisible();
+  const choices = page.locator('.human-groomer-hero-choices button');
+  const bar = (await chapterBar.boundingBox())!;
+  for (const choice of await choices.all()) {
+    const button = (await choice.boundingBox())!;
+    expect(button.y + button.height).toBeLessThan(bar.y);
+    await choice.click();
+    await expect(choice).toHaveAttribute('aria-pressed', 'true');
+  }
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/pricing/');
+  const card = page.locator('.estimate-entry');
+  const estimate = card.getByRole('button', { name: 'Build estimate' });
+  await expect(estimate).toBeVisible();
+  expect((await estimate.boundingBox())!.width).toBeCloseTo((await card.boundingBox())!.width, 0);
+  await estimate.click();
+  await expect(page.locator('.public-estimate-dialog')).toBeVisible();
 });
 
 test('FAQ rows support keyboard expansion, readable answers and visible focus', async ({

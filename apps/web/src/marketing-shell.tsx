@@ -205,9 +205,7 @@ export function MarketingHeader({
         onClick={() => setOpen(!open)}
       >
         {open ? uiText('ui.marketingShell.close') : uiText('ui.marketingShell.menu')}{' '}
-        <span aria-hidden="true">
-          <Icon name={open ? 'close' : 'menu'} />
-        </span>
+        <Icon name={open ? 'close' : 'menu'} />
       </button>
       <div id="marketing-menu" className="marketing-menu">
         {navigation}
