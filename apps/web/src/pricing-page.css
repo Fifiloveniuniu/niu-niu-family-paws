@@ -66,7 +66,6 @@
 .marketing-site.public-page .pricing-page .package-offer-grid .package-offer-card {
   width: min(100%, 390px);
 }
-.marketing-site.public-page .pricing-page .package-offer-card,
 .marketing-site.public-page .pricing-page .package-empty-state {
   background: transparent;
   padding: 28px;
@@ -76,9 +75,38 @@
   flex-direction: column;
   align-items: flex-start;
 }
+.marketing-site.public-page .pricing-page :is(.package-offer-card, .package-species-grid article) {
+  position: relative;
+  isolation: isolate;
+  padding: var(--package-card-padding, clamp(14px, 2vw, 28px));
+  border: 1px solid var(--marketing-border);
+  border-radius: var(--marketing-cardRadius);
+  background: var(--marketing-white);
+}
+.marketing-site.public-page
+  .pricing-page
+  :is(.package-offer-card, .package-species-grid article)::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 auto;
+  height: calc(
+    var(--package-artwork-height, 140px) + var(--package-card-padding, clamp(14px, 2vw, 28px)) + 8px
+  );
+  border-radius: inherit;
+  border-end-start-radius: 0;
+  border-end-end-radius: 0;
+  background: var(--package-wash, #fbf1e8);
+  content: '';
+}
+.marketing-site.public-page .pricing-page .package-offers [data-species='cat'] {
+  --package-wash: #edf4ea;
+}
+.marketing-site.public-page .pricing-page .package-offers [data-species='rabbit'] {
+  --package-wash: #f4eef8;
+}
 .marketing-site.public-page .pricing-page .package-artwork {
   width: 180px;
-  height: 140px;
+  height: var(--package-artwork-height, 140px);
   object-fit: contain;
   flex: none;
 }

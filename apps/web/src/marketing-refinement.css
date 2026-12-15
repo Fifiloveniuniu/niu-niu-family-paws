@@ -2133,7 +2133,7 @@ body:has(.marketing-site) :is(.custom-select-options, .custom-date-options) {
 /* Shared table foundation: warm-white header, quiet dividers and aligned amounts. */
 .marketing-site .pricing-page .public-source-prices .public-price-group .public-price-scroll {
   border: 1px solid var(--marketing-border);
-  border-radius: var(--component-radius);
+  border-radius: var(--marketing-cardRadius);
   overflow: auto;
   background: var(--marketing-white);
 }

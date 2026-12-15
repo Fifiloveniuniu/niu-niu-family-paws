@@ -113,7 +113,11 @@ export default function PublicPrices() {
                   {rows.map((rate) => {
                     const savings = packageSavings(rate, rates);
                     return (
-                      <article key={rate.id} className="package-offer-card">
+                      <article
+                        key={rate.id}
+                        className="package-offer-card"
+                        data-species={rate.species}
+                      >
                         <PackageArtwork species={rate.species as 'dog' | 'cat' | 'rabbit'} />
                         <span className="package-species">
                           {uiText(`common.species.${rate.species}`)}
@@ -143,7 +147,7 @@ export default function PublicPrices() {
                 <div className="package-empty-state">
                   <div className="package-species-grid">
                     {(['dog', 'cat', 'rabbit'] as const).map((species) => (
-                      <article key={species}>
+                      <article key={species} data-species={species}>
                         <PackageArtwork species={species} />
                         <h3>{uiText(`common.species.${species}`)}</h3>
                         <p>{t('packageChoices')}</p>
