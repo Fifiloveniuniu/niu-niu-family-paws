@@ -1,3 +1,7 @@
+## Pricing table borders and package cards — 2026-12-14
+
+Public pricing tables use a thin outer border with the shared pricing card corner radius. The border stays on the scroll container. Package cards use a solid color from the artwork through the title and down to the divider, with a white body below.
+
 ## Mobile public pages — 2026-12-14
 
 The homepage pet controls fit above chapter navigation on phones. The mobile menu has a vertically centered hamburger and one navigation link per row, with submenus opening within the scrollable panel. Build estimate fills the pricing card’s inner width on phones. Academy headings, text, video and training-card rows are centered on phones, including the final card in an odd row. Local preview is at http://localhost:4180. The local pricing API responds through the preview server.

@@ -113,28 +113,36 @@ export default function PublicPrices() {
                   {rows.map((rate) => {
                     const savings = packageSavings(rate, rates);
                     return (
-                      <article key={rate.id} className="package-offer-card">
-                        <PackageArtwork species={rate.species as 'dog' | 'cat' | 'rabbit'} />
-                        <span className="package-species">
-                          {uiText(`common.species.${rate.species}`)}
-                        </span>
-                        <span className="package-day-count">
-                          {t('packageDays', { count: rate.days })}
-                        </span>
-                        <h3>{priceName(rate, i18n.language)}</h3>
-                        <strong className="package-offer-price">{money(rate.minCents)}</strong>
-                        {savings && savings.savingsCents > 0 && (
-                          <p className="package-offer-savings">
-                            {t('packageSavings', {
-                              amount: money(savings.savingsCents),
-                              percent: savings.percent.toFixed(2),
-                            })}
-                          </p>
-                        )}
-                        {(!savings || savings.savingsCents <= 0) && (
-                          <p className="package-discount-pending">{t('discountPending')}</p>
-                        )}
-                        <p className="package-purchase-status">{t('purchasePending')}</p>
+                      <article
+                        key={rate.id}
+                        className="package-offer-card"
+                        data-species={rate.species}
+                      >
+                        <div className="package-card-top">
+                          <PackageArtwork species={rate.species as 'dog' | 'cat' | 'rabbit'} />
+                          <span className="package-species">
+                            {uiText(`common.species.${rate.species}`)}
+                          </span>
+                          <span className="package-day-count">
+                            {t('packageDays', { count: rate.days })}
+                          </span>
+                          <h3>{priceName(rate, i18n.language)}</h3>
+                        </div>
+                        <div className="package-card-bottom">
+                          <strong className="package-offer-price">{money(rate.minCents)}</strong>
+                          {savings && savings.savingsCents > 0 && (
+                            <p className="package-offer-savings">
+                              {t('packageSavings', {
+                                amount: money(savings.savingsCents),
+                                percent: savings.percent.toFixed(2),
+                              })}
+                            </p>
+                          )}
+                          {(!savings || savings.savingsCents <= 0) && (
+                            <p className="package-discount-pending">{t('discountPending')}</p>
+                          )}
+                          <p className="package-purchase-status">{t('purchasePending')}</p>
+                        </div>
                       </article>
                     );
                   })}
@@ -143,10 +151,14 @@ export default function PublicPrices() {
                 <div className="package-empty-state">
                   <div className="package-species-grid">
                     {(['dog', 'cat', 'rabbit'] as const).map((species) => (
-                      <article key={species}>
-                        <PackageArtwork species={species} />
-                        <h3>{uiText(`common.species.${species}`)}</h3>
-                        <p>{t('packageChoices')}</p>
+                      <article key={species} data-species={species}>
+                        <div className="package-card-top">
+                          <PackageArtwork species={species} />
+                          <h3>{uiText(`common.species.${species}`)}</h3>
+                        </div>
+                        <div className="package-card-bottom">
+                          <p>{t('packageChoices')}</p>
+                        </div>
                       </article>
                     ))}
                   </div>

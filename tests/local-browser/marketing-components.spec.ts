@@ -168,7 +168,24 @@ test('pricing preserves approved amounts, aligned columns and usable phone scrol
   await page.goto('/pricing/?lang=zh');
   await expect(page.locator('.public-source-prices table').first()).toBeVisible();
   expect(await page.locator('.public-source-prices').innerText()).toContain('$');
+  const packageCard = page
+    .locator('#boarding-packages :is(.package-offer-card, .package-species-grid article)')
+    .first();
+  await expect(packageCard).toHaveCSS('background-color', 'rgb(255, 255, 255)');
+  await expect(packageCard).toHaveCSS('background-image', 'none');
+  const cardRadius = await packageCard.evaluate((node) => getComputedStyle(node).borderRadius);
+  const packageTop = packageCard.locator('.package-card-top');
+  await expect(packageTop.locator('h3')).toBeVisible();
+  await expect(packageTop).toHaveCSS('border-bottom-width', '1px');
+  await expect(packageTop).toHaveCSS('background-image', 'none');
+  expect(await packageTop.evaluate((node) => getComputedStyle(node).backgroundColor)).not.toBe(
+    'rgba(0, 0, 0, 0)',
+  );
+  await expect(packageCard.locator('.package-card-top + .package-card-bottom')).toBeVisible();
   for (const table of await page.locator('.public-price-scroll').all()) {
+    await expect(table).toHaveCSS('border-top-width', '1px');
+    await expect(table).toHaveCSS('border-top-style', 'solid');
+    await expect(table).toHaveCSS('border-radius', cardRadius);
     const result = await table.evaluate((node) => ({
       width: node.clientWidth,
       scroll: node.scrollWidth,
