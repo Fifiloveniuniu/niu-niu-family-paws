@@ -219,7 +219,16 @@ export function MarketingHeader({
             aria-label={uiText('ui.marketingShell.mainNavigation')}
           >
             <span className="nav-indicator" aria-hidden="true" />
-            {link('/home/', t('home'), 'home')}
+            {submenu('home', '/home/', t('home'), [
+              ['/home/#services', t('homeServicesTitle')],
+              ['/home/#experience', t('experienceTitle')],
+              ['/home/#spaces', uiText('ui.marketingHomeSections.littleSpacesThoughtfulDetails')],
+              ['/home/#about', t('trustTitle')],
+              ['/home/#numbers', uiText('ui.marketingHomeSections.everyLittleOneCounts')],
+              ['/home/#stories', uiText('ui.marketingHomeSections.kindWordsFromOurFamilies')],
+              ['/home/#faq', t('homeQuestionsTitle')],
+              ['/home/#contact', t('homeContactTitle')],
+            ])}
             {submenu('services', '/services/', t('services'), [
               ...serviceContent().map((service) => [`/services/#${service.id}`, service.name]),
               ['/services/#prepare', t('prepareTitle')],
@@ -238,10 +247,11 @@ export function MarketingHeader({
               ['/spaces/#care-homes', uiText('ui.marketingPages.ourCareHomes')],
               ['/spaces/#grooming-shop', uiText('ui.marketingPages.theGroomingShopEquipment')],
               ['/spaces/#space-gallery', uiText('ui.marketingGalleries.theLittleDetailsOfCare')],
+              ['/spaces/#locations', uiText('ui.marketingPages.ourLocations')],
             ])}
             {submenu('about', '/about/', t('approach'), [
-              ['/about/#care-approach', uiText('ui.marketingShell.ourApproach')],
               ['/about/#care-in-action', uiText('ui.marketingPhotos.meetNiuNiu')],
+              ['/about/#care-approach', uiText('ui.marketingShell.ourApproach')],
               ['/about/#family-stories', uiText('ui.marketingGalleries.kindWordsFromOurFamilies')],
             ])}
             {link('/faqs/', t('questions'), 'faqs')}

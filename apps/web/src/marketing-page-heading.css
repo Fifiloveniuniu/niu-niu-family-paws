@@ -3,10 +3,9 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: space-between;
-  gap: 16px;
+  gap: var(--marketing-space-group);
   width: min(100%, 880px);
-  margin: 0 auto 40px;
+  margin: 0 auto clamp(28px, 4vw, 44px);
   text-align: center;
 }
 .marketing-site.public-page .public-page-heading > .public-page-heading-copy {
@@ -19,13 +18,13 @@
   flex: none;
   width: 180px;
   max-width: none;
-  height: 150px;
+  height: clamp(110px, 11vw, 144px);
   margin: 0;
 }
 .marketing-site.public-page .public-page-heading .public-page-heading-copy > h1 {
   font-size: clamp(36px, 4.5vw, 64px);
-  line-height: 1.1;
-  margin: 0 0 16px;
+  line-height: 1.12;
+  margin: 0 0 var(--marketing-space-label);
   text-align: center;
 }
 .marketing-site.public-page .public-page-heading .public-page-heading-copy > .eyebrow {
@@ -36,22 +35,15 @@
   max-width: 62ch;
   margin: 0 auto;
   color: var(--marketing-muted);
-  font-size: 18px;
+  font-size: clamp(16px, 1.5vw, 18px);
   line-height: 1.65;
   text-align: center;
 }
 @media (max-width: 560px) {
-  .marketing-site.public-page .public-page-heading.marketing-illustrated-heading {
-    gap: 16px;
-  }
   .marketing-site.public-page .public-page-heading > .marketing-page-artwork {
     width: 140px;
-    height: 116px;
   }
   .marketing-site.public-page .public-page-heading .public-page-heading-copy > h1 {
-    font-size: 36px;
-  }
-  .marketing-site.public-page .public-page-heading .public-page-heading-copy > .page-lead {
-    font-size: 16px;
+    font-size: clamp(32px, 8vw, 36px);
   }
 }

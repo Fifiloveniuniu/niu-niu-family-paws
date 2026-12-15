@@ -1,6 +1,7 @@
 .marketing-site .home-story .hero-world .world-dog.human-groomer-hero {
+  top: 46%;
   translate: -50% -50%;
-  width: 54%;
+  width: 61.5%;
 }
 
 .human-groomer-hero-logo {
@@ -73,7 +74,7 @@
 }
 
 .marketing-site .home-story.cinematic-story .hero-world .hero-orbit-track {
-  width: min(40vw, 58vh);
+  width: min(48vw, 70dvh, 720px);
 }
 
 .human-groomer-hero-choices {
@@ -134,16 +135,28 @@
   top: -9%;
 }
 
+@media (761px <= width <= 1100px) {
+  .marketing-site .home-story.cinematic-story .hero-world .hero-orbit-track {
+    width: min(47vw, 63dvh);
+  }
+  .marketing-site .home-story .hero-world .world-dog.human-groomer-hero {
+    width: 59.5%;
+  }
+}
+
 @media (max-width: 760px) {
   .marketing-site .home-story.cinematic-story .hero-world .hero-orbit-track {
-    width: min(88vw, 43svh);
+    width: min(calc(100vw - 38px), 43svh, 370px);
   }
   .marketing-site .home-story.cinematic-story[data-cinema-enabled] .hero-world .hero-orbit-track {
     /* Keep the ring and pet controls above the chapter navigation. */
-    width: min(88vw, 43svh, max(176px, calc(var(--stage-height) - 390px)));
+    width: min(calc(100vw - 38px), max(176px, calc(var(--stage-height) - 390px)), 370px);
   }
   .human-groomer-hero-choices {
     bottom: 14%;
+  }
+  .marketing-site .home-story .hero-world .world-dog.human-groomer-hero {
+    width: 58%;
   }
 }
 

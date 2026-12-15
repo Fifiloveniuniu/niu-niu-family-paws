@@ -74,23 +74,24 @@ export default function MarketingHome() {
             </div>
             <div className="hero-world">
               <div className="hero-orbit-track">
-                <svg className="hero-paw-orbit" viewBox="0 0 100 100" aria-hidden="true">
-                  <circle cx="50" cy="50" r="48" pathLength="100" />
-                </svg>
-                {['#e87954', '#9a83c9', '#6cac91', '#df6b9c', '#5aaecd'].map((color, index) => (
-                  <div
-                    key={color}
-                    aria-hidden="true"
-                    className="hero-orbit-paw"
-                    data-orbit-paw={index}
-                    style={{
-                      left: `${50 + Math.cos(-Math.PI / 2 + (index * Math.PI * 2) / 5) * 48}%`,
-                      top: `${50 + Math.sin(-Math.PI / 2 + (index * Math.PI * 2) / 5) * 48}%`,
-                    }}
-                  >
-                    <GardenBlossom color={color} />
-                  </div>
-                ))}
+                <div className="hero-orbit-wheel">
+                  <svg className="hero-paw-orbit" viewBox="0 0 100 100" aria-hidden="true">
+                    <circle cx="50" cy="50" r="48" pathLength="100" />
+                  </svg>
+                  {['#e87954', '#9a83c9', '#6cac91', '#df6b9c', '#5aaecd'].map((color, index) => (
+                    <div
+                      key={color}
+                      aria-hidden="true"
+                      className="hero-orbit-paw"
+                      style={{
+                        left: `${50 + Math.cos(-Math.PI / 2 + (index * Math.PI * 2) / 5) * 48}%`,
+                        top: `${50 + Math.sin(-Math.PI / 2 + (index * Math.PI * 2) / 5) * 48}%`,
+                      }}
+                    >
+                      <GardenBlossom color={color} />
+                    </div>
+                  ))}
+                </div>
                 <div className="world-dog human-groomer-hero">
                   <img className="hero-scene-frame" src={heroPets[heroPet]} alt="" />
                   <img
@@ -148,9 +149,6 @@ export default function MarketingHome() {
                 </div>
               </div>
             </div>
-            <div className="scene-caption">
-              <span>01 / NIU NIU FAMILY PAWS</span>
-            </div>
           </div>
         </section>
 
@@ -168,7 +166,7 @@ export default function MarketingHome() {
           </div>
           <a className="service-path" href="/services/#boarding" data-scroll-object="rise">
             <span className="service-path-icon" aria-hidden="true">
-              <ServiceArtwork kind="night" />
+              <ServiceArtwork kind="night" placement="home" />
               <ServiceSymbol kind="night" />
             </span>
             <span>
@@ -272,7 +270,35 @@ export default function MarketingHome() {
           aria-labelledby="home-questions-title"
         >
           <div className="question-art" aria-hidden="true">
-            <img src="/images/marketing/illustrations/rabbitCare.webp" alt="" />
+            <img src="/images/marketing/illustrations/catWindow.webp" alt="" />
+            <svg className="question-art-bubbles" viewBox="0 0 240 170" fill="none">
+              <path
+                d="M26 24h34q10 0 10 10v20q0 10-10 10h-9l-11 8v-8H26q-10 0-10-10V34q0-10 10-10Z"
+                fill="#fff3e8"
+                stroke="#d4a38b"
+                strokeWidth="1.5"
+              />
+              <path
+                d="M37 38q0-7 7-7t7 6q0 4-5 7-3 2-3 5m0 6h.01"
+                stroke="#914b35"
+                strokeWidth="2.5"
+                strokeLinecap="round"
+              />
+              <path
+                d="M176 79h35q10 0 10 10v19q0 10-10 10h-12v8l-11-8h-12q-10 0-10-10V89q0-10 10-10Z"
+                fill="#e3efe2"
+                stroke="#a8c3ac"
+                strokeWidth="1.5"
+              />
+              <path
+                d="m185 99 6 6 11-13"
+                stroke="#42725a"
+                strokeWidth="2.5"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+              <path d="M201 58v10m-5-5h10M35 125v8m-4-4h8" stroke="#d4a38b" strokeLinecap="round" />
+            </svg>
           </div>
           <div data-scroll-object="rise">
             <p className="eyebrow">{t('homeQuestionsLabel')}</p>
@@ -341,17 +367,67 @@ export default function MarketingHome() {
           ))}
         </nav>
         <div className="cinema-controls">
-          <a href="#main" data-cinema-previous hidden>
-            {t('cinemaPrevious')} ↑
+          <a
+            href="#main"
+            data-cinema-previous
+            aria-label={t('cinemaPrevious')}
+            title={t('cinemaPrevious')}
+            hidden
+          >
+            <svg
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.8"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <path d="m17 5-10 7 10 7" />
+            </svg>
           </a>
-          <span className="cinema-count" aria-hidden="true">
-            <span data-cinema-count>01</span> / {String(chapters.length).padStart(2, '0')}
+          <button
+            type="button"
+            data-cinema-autoplay
+            data-play-label={t('cinemaPlay')}
+            data-pause-label={t('cinemaPause')}
+            aria-label={t('cinemaPlay')}
+            title={t('cinemaPlay')}
+          >
+            <svg
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.8"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <path data-play-icon d="m7 5 10 7-10 7Z" />
+              <path data-pause-icon d="M7 5v14m10-14v14" />
+            </svg>
+          </button>
+          <span className="cinema-count">
+            <span data-cinema-position aria-hidden="true">
+              <span data-cinema-count>01</span> / {String(chapters.length).padStart(2, '0')}
+            </span>
+            <span data-cinema-countdown role="timer" aria-label={t('cinemaTimeLeft')} hidden />
           </span>
           <span className="cinema-progress" aria-hidden="true">
             <span />
           </span>
-          <a href="#services" data-cinema-next>
-            {t('cinemaNext')} ↓
+          <a href="#services" data-cinema-next aria-label={t('cinemaNext')} title={t('cinemaNext')}>
+            <svg
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.8"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <path d="m7 5 10 7-10 7" />
+            </svg>
           </a>
         </div>
       </div>

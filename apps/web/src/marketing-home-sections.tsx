@@ -254,7 +254,7 @@ export function HomeServiceExtras() {
       ].map((service) => (
         <a className="service-path" href={service.href} key={service.id} data-scroll-object="rise">
           <span className="service-path-icon" aria-hidden="true">
-            <ServiceArtwork kind={service.kind} />
+            <ServiceArtwork kind={service.kind} placement="home" />
             <ServiceSymbol kind={service.kind} />
           </span>
           <span>
