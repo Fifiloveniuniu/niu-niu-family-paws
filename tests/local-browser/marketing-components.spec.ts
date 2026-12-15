@@ -74,6 +74,35 @@ test('phone hero and estimate actions fit above the chapter bar and across the c
   await expect(page.locator('.public-estimate-dialog')).toBeVisible();
 });
 
+test('phone Academy centers its copy, card rows and video in both languages', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  for (const lang of ['en', 'zh']) {
+    await page.goto('/academy/?lang=' + lang);
+    await expect(page.locator('.academy-page').getByRole('heading', { level: 1 })).toHaveCSS(
+      'text-align',
+      'center',
+    );
+    for (const selector of [
+      '.academy-intro h2',
+      '.academy-online p',
+      '.academy-courses h2',
+      '.academy-syllabus h3',
+      '.academy-certificate h2',
+      '.student-stories h2',
+    ]) {
+      await expect(page.locator(selector).first()).toHaveCSS('text-align', 'center');
+    }
+    const video = (await page.locator('.academy-video video').boundingBox())!;
+    expect(video.x + video.width / 2).toBeCloseTo(195, 0);
+
+    const level = page.locator('.academy-course-grid article').first().locator('summary').last();
+    const box = (await level.boundingBox())!;
+    expect(box.x + box.width / 2).toBeCloseTo(195, 0);
+    await level.press('Enter');
+    await expect(level.locator('..')).toHaveAttribute('open', '');
+  }
+});
+
 test('FAQ rows support keyboard expansion, readable answers and visible focus', async ({
   page,
 }) => {

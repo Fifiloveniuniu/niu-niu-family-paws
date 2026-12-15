@@ -1,3 +1,7 @@
+## Mobile public pages — 2026-12-14
+
+The homepage pet controls fit above chapter navigation on phones. The mobile menu has a vertically centered hamburger and one navigation link per row, with submenus opening within the scrollable panel. Build estimate fills the pricing card’s inner width on phones. Academy headings, text, video and training-card rows are centered on phones, including the final card in an odd row. Local preview is at http://localhost:4180. The local pricing API responds through the preview server.
+
 ## Pet Town map — 2026-12-14
 
 The owner replaced the old background image with a final franchise-journey section named NiuNiu Pet Town. The imaginary, pannable low-poly 3D world has a central store carrying the real NiuNiu logo, a nearby academy, boarding, play and training, and procedurally varied surrounding neighborhoods. It uses independent meshes, extends as the camera moves in all directions, keeps a fixed scale, stays still when the page scrolls, and has a return-to-store control and a no-WebGL fallback. It is an original simplified interpretation of the owner's detailed isometric references, not a literal reproduction. The plan is in `docs/academy-city-map-plan.md`; no franchise locations or terms are asserted as confirmed. The old backdrop asset is removed. Local production build, API type check, format check, 151 unit tests, and focused headless Chrome checks passed.
