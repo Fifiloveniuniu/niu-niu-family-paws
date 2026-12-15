@@ -10,9 +10,11 @@ const channels = {
   x: 'X / Twitter',
   instagram: 'Instagram',
   tiktok: 'TikTok',
-  rednote: 'RedNote / 小红书',
+  rednote: '',
 };
 type Channel = keyof typeof channels;
+const channelName = (channel: Channel) =>
+  channel === 'rednote' ? uiText('ui.analytics.rednote') : channels[channel];
 const destinations = {
   '/services/': 'services',
   '/pricing/': 'pricing',
@@ -42,7 +44,7 @@ export default function SocialPostPreview() {
               onChange={(event) => setLanguage(event.target.value === 'zh' ? 'zh' : 'en')}
             >
               <option value="en">English</option>
-              <option value="zh">简体中文</option>
+              <option value="zh">{text('chinese')}</option>
             </select>
           </label>
           <label>
@@ -73,9 +75,9 @@ export default function SocialPostPreview() {
           <label>
             {text('channel')}
             <select value={channel} onChange={(event) => setChannel(event.target.value as Channel)}>
-              {Object.entries(channels).map(([value, label]) => (
+              {(Object.keys(channels) as Channel[]).map((value) => (
                 <option key={value} value={value}>
-                  {label}
+                  {channelName(value)}
                 </option>
               ))}
             </select>
@@ -83,7 +85,7 @@ export default function SocialPostPreview() {
           <article className="social-post-card" aria-label={text('title')}>
             <div className="social-post-account">
               <strong>{businessName(language)}</strong>
-              <span>{channels[channel]}</span>
+              <span>{channelName(channel)}</span>
             </div>
             <p className="social-post-caption" lang={language}>
               {captions[language] || text('emptyCaption')}

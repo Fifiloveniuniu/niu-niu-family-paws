@@ -2088,6 +2088,7 @@
   "ui.branding.social": "Publicaciones sociales",
   "ui.socialPreview.title": "Publicaciones sociales",
   "ui.socialPreview.localDraft": "Los cambios se conservan mientras el panel esté abierto.",
+  "ui.socialPreview.chinese": "简体中文",
   "ui.socialPreview.language": "Idioma de la publicación",
   "ui.socialPreview.caption": "Texto compartido",
   "ui.socialPreview.destination": "Página de destino",

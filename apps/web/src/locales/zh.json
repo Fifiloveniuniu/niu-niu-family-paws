@@ -2082,6 +2082,7 @@
   "ui.branding.social": "社交帖子",
   "ui.socialPreview.title": "社交帖子",
   "ui.socialPreview.localDraft": "编辑内容仅在此面板开启时保留。",
+  "ui.socialPreview.chinese": "简体中文",
   "ui.socialPreview.language": "帖子语言",
   "ui.socialPreview.caption": "共享文案",
   "ui.socialPreview.destination": "目标页面",

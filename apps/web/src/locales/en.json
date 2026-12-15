@@ -2088,6 +2088,7 @@
   "ui.branding.social": "Social posts",
   "ui.socialPreview.title": "Social posts",
   "ui.socialPreview.localDraft": "Changes are kept while this panel is open.",
+  "ui.socialPreview.chinese": "简体中文",
   "ui.socialPreview.language": "Post language",
   "ui.socialPreview.caption": "Shared caption",
   "ui.socialPreview.destination": "Destination page",
