@@ -1,11 +1,12 @@
 import {
   analyticsPage,
-  analyticsSource,
+  analyticsAcquisitionSource,
   type AnalyticsEvent,
 } from '../../../packages/discovery/analytics';
 import { discoveryLocale } from '../../../packages/discovery/model';
 import { readPublicDiscovery } from './public-discovery';
 let lastPage = '';
+let entrySource: AnalyticsEvent['source'] | undefined;
 export async function trackActivity(
   event: AnalyticsEvent['event'],
   path = location.pathname,
@@ -16,22 +17,17 @@ export async function trackActivity(
     (navigator as Navigator & { globalPrivacyControl?: boolean }).globalPrivacyControl
   )
     return;
+  entrySource ??= analyticsAcquisitionSource(location.search, document.referrer, location.origin);
   const config = await readPublicDiscovery();
   if (!config.analyticsEnabled) return;
   const page = analyticsPage(path);
-  let source = analyticsSource(document.referrer);
-  try {
-    if (new URL(document.referrer).origin === location.origin) source = 'direct';
-  } catch {
-    /* direct */
-  }
   const payload: AnalyticsEvent = {
     eventId: crypto.randomUUID(),
     page,
     surface: page.startsWith('app-') ? 'app' : 'marketing',
     event,
     language: discoveryLocale(language.startsWith('zh') ? 'zh' : language),
-    source,
+    source: entrySource,
   };
   void fetch('/api/public/analytics', {
     method: 'POST',

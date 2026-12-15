@@ -12,7 +12,11 @@ import {
   llmsText,
 } from '../packages/discovery/model.ts';
 import { validDiscovery } from '../apps/api/src/discovery.ts';
-import { analyticsPage, analyticsSource } from '../packages/discovery/analytics.ts';
+import {
+  analyticsAcquisitionSource,
+  analyticsPage,
+  analyticsSource,
+} from '../packages/discovery/analytics.ts';
 function fixture() {
   let config = defaultDiscovery(),
     events = [];
@@ -166,4 +170,33 @@ test('analytics accepts only bounded nonidentifying dimensions, respects disable
   assert.equal(analyticsPage('/missing/'), 'error404');
   assert.equal(analyticsSource('https://chatgpt.com/?private=not-recorded'), 'chatgpt');
   assert.equal(analyticsSource('https://google.com.attacker.test/'), 'other');
+});
+
+test('acquisition uses recognized UTM sources and never returns raw campaign data', () => {
+  const origin = 'https://family-paws.example';
+  for (const [tag, source] of [
+    ['youtube', 'youtube'],
+    ['twitter', 'x'],
+    ['tiktok', 'tiktok'],
+    ['xiaohongshu', 'rednote'],
+  ]) {
+    assert.equal(analyticsAcquisitionSource('?utm_source=' + tag, '', origin), source);
+  }
+  assert.equal(
+    analyticsAcquisitionSource('?utm_source=IG&utm_campaign=private-data', '', origin),
+    'instagram',
+  );
+  assert.equal(
+    analyticsAcquisitionSource(
+      '?utm_source=someone%40example.test',
+      'https://www.google.com/search?q=private',
+      origin,
+    ),
+    'google',
+  );
+  assert.equal(analyticsAcquisitionSource('', origin + '/pricing/', origin), 'direct');
+  assert.equal(
+    analyticsAcquisitionSource('', 'https://l.facebook.com/path?q=private', origin),
+    'facebook',
+  );
 });

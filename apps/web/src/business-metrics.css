@@ -444,3 +444,13 @@
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
+
+.site-analytics-panel,
+.site-analytics-panel > .business-chart-grid {
+  min-width: 0;
+}
+
+.site-analytics-panel > .business-chart-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
