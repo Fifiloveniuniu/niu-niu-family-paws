@@ -263,6 +263,9 @@ header.marketing-header:not([data-app-header]) {
 .marketing-site.public-page > section[data-scroll-scene] {
   background: var(--marketing-white);
 }
+.marketing-site.public-page > :is(.editorial-page, .service-guide, .faq):first-child {
+  padding-block-start: clamp(32px, 5vw, 64px);
+}
 .marketing-site.public-page > section + section {
   padding-top: 40px;
 }
@@ -589,7 +592,15 @@ body:has(.marketing-site) :is(.custom-select-options, .custom-date-options) {
   translate: none;
   box-shadow: none;
 }
-:is(.marketing-site, .marketing-footer) a:not(.button, .service-path, .photo-open, .brand):hover {
+:is(.marketing-site, .marketing-footer)
+  a:not(
+    .button,
+    .service-path,
+    .photo-open,
+    .brand,
+    .academy-bay-pin-card,
+    .academy-bay-location-link
+  ):hover {
   color: var(--marketing-primaryHover);
   text-decoration: underline;
   text-decoration-thickness: 1px;
@@ -597,7 +608,7 @@ body:has(.marketing-site) :is(.custom-select-options, .custom-date-options) {
 }
 :is(.marketing-site, .marketing-sign-in, .photo-dialog)
   :is(.language, .icon-button, .custom-date-toggle):hover,
-.marketing-site summary:hover {
+.marketing-site summary:not(.academy-visual-trigger):hover {
   color: var(--marketing-primary);
   background: color-mix(in srgb, var(--marketing-primary) 6%, var(--marketing-white));
 }
@@ -800,6 +811,8 @@ body:has(.marketing-site) :is(.custom-select-options, .custom-date-options) {
     .service-path,
     .photo-open,
     .brand,
+    .academy-bay-pin-card,
+    .academy-bay-location-link,
     [data-chapter-link],
     [data-cinema-next],
     [data-cinema-prev]
@@ -1153,31 +1166,59 @@ body:has(.marketing-site) :is(.custom-select-options, .custom-date-options) {
   }
 }
 
-/* Stable white controls on a translucent black surface, across every chapter. */
-.marketing-site .home-story[data-cinema-enabled] .cinema-controls {
-  background: var(--marketing-scrim);
-  border-color: color-mix(in srgb, var(--marketing-white) 20%, transparent);
-  color: var(--marketing-white);
+/* Keep the controls quiet until the visitor points to them or tabs into them. */
+.marketing-site .home-story.cinematic-story[data-cinema-enabled] .cinema-controls {
+  background: #292a2d;
+  border: 0;
+  border-radius: 999px;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  color: white;
+  opacity: 0.72;
+}
+@media (hover: hover) {
+  .marketing-site
+    .home-story.cinematic-story[data-cinema-enabled]
+    .cinema-controls:not(:hover):not(:has(:focus-visible)) {
+    opacity: 0.24;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .marketing-site .home-story.cinematic-story[data-cinema-enabled] .cinema-controls {
+    transition:
+      opacity 180ms ease-out,
+      background-color 180ms ease-out;
+  }
+}
+.marketing-site
+  .home-story.cinematic-story[data-cinema-enabled]
+  .cinema-controls:is(:hover, :has(:focus-visible)) {
+  background: #575a60;
+  opacity: 1;
 }
 .marketing-site .home-story[data-cinema-enabled] .cinema-controls :is(a, span),
 .marketing-site .home-story[data-cinema-enabled] .cinema-controls [data-scene-ink] {
-  color: var(--marketing-white);
+  color: white;
   -webkit-text-fill-color: currentColor;
   background-image: none;
   mask-image: none;
 }
 .marketing-site .home-story[data-cinema-enabled] .cinema-progress {
-  background: color-mix(in srgb, var(--marketing-white) 30%, transparent);
+  height: 3px;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 23%);
+  overflow: hidden;
 }
 .marketing-site .home-story[data-cinema-enabled] .cinema-progress > span {
-  background: var(--marketing-white);
+  height: 100%;
+  border-radius: inherit;
+  background: white;
 }
 .marketing-site .home-story[data-cinema-enabled] .cinema-controls a:is(:hover, :focus-visible) {
-  color: var(--marketing-white);
-  text-decoration: underline;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 5px;
-  outline-color: var(--marketing-white);
+  color: white;
+  text-decoration: none;
+  outline-color: white;
 }
 
 /* Restore scroll-linked motion to the current line icons, keeping their new artwork. */
@@ -1280,6 +1321,9 @@ body:has(.marketing-site) :is(.custom-select-options, .custom-date-options) {
 }
 .marketing-footer .footer-brand .brand {
   margin: 0;
+}
+.marketing-footer .footer-brand .brand-logo {
+  width: clamp(112px, 12vw, 152px);
 }
 .marketing-footer .footer-links {
   display: flex;
@@ -1403,7 +1447,7 @@ body:has(.marketing-site) :is(.custom-select-options, .custom-date-options) {
   position: absolute;
   top: 50%;
   left: 50%;
-  width: 80%;
+  width: 86%;
   /* Center the shared artwork bounds (124,12)–(1257,1072) on the 1448×1200 canvas. */
   translate: -47.6865% -45.1667%;
   z-index: 2;
@@ -1418,11 +1462,11 @@ body:has(.marketing-site) :is(.custom-select-options, .custom-date-options) {
   height: auto;
 }
 .marketing-site .home-story .hero-world .hero-orbit-track {
-  width: 112%;
+  width: min(130%, calc(100vw - 48px));
 }
 .marketing-site .home-story.cinematic-story[data-cinema-enabled] .hero-world {
-  width: min(100%, 460px);
-  max-width: 460px;
+  width: min(100%, 560px);
+  max-width: 560px;
   justify-self: center;
 }
 .marketing-site .home-story:not([data-cinema-enabled]) .hero-world .world-dog {
@@ -1443,7 +1487,7 @@ body:has(.marketing-site) :is(.custom-select-options, .custom-date-options) {
     margin-top: 42px;
   }
   .marketing-site .home-story .hero-world .hero-orbit-track {
-    width: 108%;
+    width: min(130%, calc(100vw - 34px));
   }
   .marketing-site .home-story .hero-world .hero-orbit-paw {
     width: 28px;
@@ -1564,7 +1608,7 @@ body:has(.marketing-site) :is(.custom-select-options, .custom-date-options) {
 }
 @media (max-width: 760px) {
   .marketing-site .home-story.cinematic-story[data-cinema-enabled] .hero-world {
-    width: min(78%, 280px);
+    width: min(88%, 320px);
     margin-top: 0;
   }
   .marketing-site .home-story .hero-orbit-paw {
@@ -1583,6 +1627,11 @@ body:has(.marketing-site) :is(.custom-select-options, .custom-date-options) {
     /* The path begins at y=2 in the 100-unit viewBox. */
     top: 0;
     translate: -50% -2%;
+  }
+}
+@media (max-width: 760px) and (max-height: 620px) {
+  .marketing-site .home-story .hero-world .hero-orbit-track {
+    width: min(122%, max(160px, calc(100dvh - 380px)), calc(100vw - 38px));
   }
 }
 .marketing-site .service-guide .section-heading,
@@ -1643,6 +1692,105 @@ body:has(.marketing-site) :is(.custom-select-options, .custom-date-options) {
 }
 .marketing-site.public-page .care-story h2 {
   margin-top: 0;
+}
+
+.care-approach-highlights,
+.academy-service-highlights {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  list-style: none;
+  padding: 0;
+}
+
+.marketing-site {
+  --marketing-panel-padding: clamp(14px, 2vw, 22px);
+}
+
+.care-approach-highlights {
+  gap: var(--marketing-space-group);
+  max-width: 880px;
+  margin: 0 auto var(--marketing-space-content);
+}
+
+.care-approach-highlights > li {
+  display: grid;
+  align-content: start;
+  justify-items: center;
+  gap: 6px;
+  padding: var(--marketing-panel-padding);
+  border: 1px solid var(--marketing-border);
+  border-radius: var(--marketing-cardRadius);
+  background: var(--marketing-surface);
+}
+
+.care-approach-highlights .care-preview-artwork {
+  width: min(100%, 110px);
+  height: 82px;
+  color: var(--marketing-cocoa);
+}
+
+.marketing-site .care-approach-highlights h3 {
+  margin: 0;
+  font-size: 1.125rem;
+}
+
+.marketing-site .care-approach-highlights p:not(.eyebrow) {
+  margin: 0;
+}
+
+.academy-service-highlights {
+  width: min(100%, 440px);
+  gap: 12px;
+  margin: 20px auto 16px;
+}
+
+.academy-service-highlights > li {
+  display: grid;
+  align-content: start;
+  justify-items: center;
+  gap: 8px;
+  padding: 14px 10px;
+  border: 1px solid var(--marketing-border);
+  border-radius: 12px;
+  background: var(--marketing-white);
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.academy-service-highlights svg {
+  width: 58px;
+  max-width: 100%;
+  height: 44px;
+  color: var(--marketing-terracotta);
+}
+
+@media (max-width: 460px) {
+  .academy-service-highlights {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+  .academy-service-highlights > li {
+    grid-template-columns: 44px minmax(0, 1fr);
+    align-items: center;
+    justify-items: start;
+    gap: 12px;
+    min-height: 58px;
+    padding: 10px 14px;
+    text-align: start;
+  }
+  .academy-service-highlights svg {
+    width: 44px;
+    height: 36px;
+  }
+}
+
+@media (max-width: 560px) {
+  .care-approach-highlights {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 360px;
+  }
 }
 
 .marketing-site .preparation-list .preparation-artwork {
@@ -1819,18 +1967,20 @@ body:has(.marketing-site) :is(.custom-select-options, .custom-date-options) {
 }
 .marketing-site.public-page .contact-page .contact-details {
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  max-width: 800px;
-  margin: 32px auto;
-  gap: 16px;
+  max-width: 720px;
+  margin: var(--marketing-space-content) auto 0;
+  gap: var(--marketing-space-group);
   text-align: center;
 }
 .marketing-site.public-page .contact-details > div {
   display: flex;
   flex-direction: column;
   align-items: center;
-  background: transparent;
-  border: 0;
-  padding: 16px 0;
+  gap: var(--marketing-space-inline);
+  background: var(--marketing-surface);
+  border: 1px solid var(--marketing-border);
+  border-radius: var(--marketing-cardRadius);
+  padding: var(--marketing-space-content);
 }
 .marketing-site.public-page .contact-details dt {
   justify-content: center;
@@ -1840,6 +1990,7 @@ body:has(.marketing-site) :is(.custom-select-options, .custom-date-options) {
   width: 100%;
   margin-inline: auto;
   text-align: center;
+  overflow-wrap: anywhere;
 }
 
 .marketing-site.public-page .cancellation-section {
@@ -1908,7 +2059,25 @@ body:has(.marketing-site) :is(.custom-select-options, .custom-date-options) {
   margin-inline: 0;
 }
 .marketing-site .home-story.cinematic-story .question-art {
+  width: min(100%, 240px);
+  height: auto;
+  aspect-ratio: 24 / 17;
   margin-inline: auto;
+  border: 0;
+  border-radius: var(--marketing-artRadius);
+  background: #fff4ea;
+}
+.marketing-site .home-story.cinematic-story .question-art img {
+  position: absolute;
+  inset: 0;
+  padding: 10px 48px;
+}
+.marketing-site .home-story.cinematic-story .question-art-bubbles {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 .marketing-site .home-story.cinematic-story .trust-principles article {
   display: flex;
@@ -1998,24 +2167,21 @@ body:has(.marketing-site) :is(.custom-select-options, .custom-date-options) {
   box-shadow: none;
 }
 
-/* Care and milestones share complete three-column groups with two internal dividers. */
+/* Care and milestones use the same individual cards as the care guide. */
 .marketing-site .home-story.cinematic-story .trust-principles,
 .marketing-site .home-story.cinematic-story .number-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   width: 100%;
-  gap: 0;
+  gap: var(--marketing-space-group);
 }
 .marketing-site .home-story.cinematic-story .trust-principles article,
 .marketing-site .home-story.cinematic-story .number-grid article {
   min-width: 0;
-  border: 0;
-  border-radius: 0;
-  padding: 16px 24px;
-}
-.marketing-site .home-story.cinematic-story .trust-principles article + article,
-.marketing-site .home-story.cinematic-story .number-grid article + article {
-  border-left: 1px solid var(--marketing-border);
+  border: 1px solid var(--marketing-border);
+  border-radius: var(--marketing-cardRadius);
+  background: var(--marketing-surface);
+  padding: var(--marketing-panel-padding);
 }
 .marketing-site .home-story.cinematic-story .trust-principles .trust-symbol {
   width: 128px;
@@ -2056,22 +2222,12 @@ body:has(.marketing-site) :is(.custom-select-options, .custom-date-options) {
   .marketing-site .home-story.cinematic-story .number-grid {
     grid-template-columns: minmax(0, 1fr);
   }
-  .marketing-site .home-story.cinematic-story .trust-principles article,
-  .marketing-site .home-story.cinematic-story .number-grid article {
-    padding: 24px 0;
-  }
-  .marketing-site .home-story.cinematic-story .trust-principles article + article,
-  .marketing-site .home-story.cinematic-story .number-grid article + article {
-    border-left: 0;
-    border-top: 1px solid var(--marketing-border);
-  }
   .marketing-site .home-story.cinematic-story .trust-principles article {
     display: grid;
     grid-template-columns: 80px minmax(0, 1fr);
     align-items: center;
     gap: 16px;
     text-align: left;
-    padding-block: 16px;
   }
   .marketing-site .home-story.cinematic-story .trust-principles .trust-symbol {
     width: 80px;
@@ -2090,7 +2246,6 @@ body:has(.marketing-site) :is(.custom-select-options, .custom-date-options) {
     grid-template-columns: 40px 60px minmax(0, 1fr);
     gap: 12px;
     text-align: left;
-    padding-block: 16px;
   }
 }
 
@@ -2127,6 +2282,11 @@ body:has(.marketing-site) :is(.custom-select-options, .custom-date-options) {
   display: flex;
   justify-content: center;
   width: fit-content;
+  margin-inline: auto;
+}
+
+.marketing-site.public-page .faq > div:has(> details) {
+  max-width: 760px;
   margin-inline: auto;
 }
 

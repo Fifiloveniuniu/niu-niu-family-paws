@@ -1,11 +1,8 @@
 import { useTranslation } from 'react-i18next';
 
 const dogFrames = [
-  '/images/marketing/illustrations/shihTzuGroomerOpening.webp',
   '/images/marketing/illustrations/shihTzuGreeting.webp',
-  '/images/marketing/illustrations/shihTzuGroomerCombing.webp',
   '/images/marketing/illustrations/shihTzuGroomerReach.webp',
-  '/images/marketing/illustrations/shihTzuGroomerFinish.webp',
 ];
 const guestFrames = [
   '/images/marketing/illustrations/heroGroomingPuppyOpening.webp',

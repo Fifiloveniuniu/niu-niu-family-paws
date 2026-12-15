@@ -338,6 +338,94 @@ export function PricingCalculatorArtwork() {
 
 /** Small preparation scenes, drawn with the shared brand palette. */
 /** Topic-specific illustrations; distinct from page heroes and service artwork. */
+export function CarePreviewArtwork({
+  kind,
+}: {
+  kind: 'meals' | 'rest' | 'greetings' | 'video' | 'hours' | 'practice';
+}) {
+  const art = {
+    meals: (
+      <>
+        <path d="M20 29q1-9 8-6 2-7 8-3 5-5 9 2 7-2 8 7" fill="#e9b789" />
+        <path d="M17 30h38l-5 12H22Z" fill="#f7bf8d" />
+        <path d="M19 35h34m-25 6h16" stroke="#a76148" />
+        <path d="M55 17h6m-3-3v6" stroke="#ad7548" />
+      </>
+    ),
+    rest: (
+      <>
+        <path d="M11 37q0-10 9-11h32q9 1 9 11v5H11Z" fill="#d8c6e8" />
+        <path d="M17 36q20-6 38 0v5H17Z" fill="#f3e9fa" />
+        <path d="M23 28q1-12 11-13 9 0 13 8l3 5Z" fill="#e6b894" />
+        <path d="M33 23q3 2 5 0m5 4 4-1" />
+        <path d="M51 12h8l-8 7h8" stroke="#846798" />
+      </>
+    ),
+    greetings: (
+      <>
+        <path d="M11 36h12l9-7q4-3 7 0l2 2 10-3q6-1 6 3L43 42H25l-7 4" fill="#f7d2ad" />
+        <path d="M25 36h15l4-4M11 36l5 11" />
+        <path d="M36 23c-15-7-6-17 0-11 6-6 15 4 0 11Z" fill="#eea398" />
+        <path d="m56 15 4-3m-2 8h6m-45-3-4-3" stroke="#b26b53" />
+      </>
+    ),
+    video: (
+      <>
+        <rect x="13" y="15" width="46" height="30" rx="6" fill="#d4ecfa" />
+        <path d="M15 21h42M19 38h34" />
+        <path d="m32 25 9 5-9 5Z" fill="#eea398" />
+        <path d="m49 10 5 5m2-6 5 5" stroke="#b26b53" />
+      </>
+    ),
+    hours: (
+      <>
+        <path d="M19 40V17h31v23H19Z" fill="#ffecae" />
+        <path d="M19 23h31M26 13v7m16-7v7m-16 9h4m-4 6h4" />
+        <circle cx="47" cy="36" r="10" fill="#fffaf1" />
+        <path d="M47 31v5l4 2" />
+      </>
+    ),
+    practice: (
+      <>
+        <path d="M17 42v-8q0-7 8-9v-8q-4-6-7 0l-3 12q-2 8 2 13Z" fill="#d89a71" />
+        <path d="M24 25q2-10 11-10 8-1 12 6l7 3q4 4-2 8l-8 1v9H17q3-12 7-17Z" fill="#f2c8ad" />
+        <circle cx="39" cy="23" r="1.3" fill="currentColor" />
+        <path d="M49 27h4m1 10h9m-8 4h7m-6 4h5" />
+        <path d="m55 12 4-4m0 9h6" stroke="#b26b53" />
+      </>
+    ),
+  };
+
+  return (
+    <svg
+      className="care-preview-artwork"
+      viewBox="0 0 72 56"
+      aria-hidden="true"
+      focusable="false"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.5"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      {art[kind]}
+    </svg>
+  );
+}
+
+export function GroomingStudioArtwork() {
+  return (
+    <svg viewBox="0 0 400 260" aria-hidden="true">
+      <image
+        href="/images/marketing/illustrations/grooming-studio-watercolor.webp"
+        width="400"
+        height="260"
+        preserveAspectRatio="xMidYMid meet"
+      />
+    </svg>
+  );
+}
+
 export function PreparationArtwork({ kind }: { kind: number }) {
   const image = ['prepareFood', 'prepareHealth', 'prepareComfort', 'prepareArrival'][kind - 1];
   if (!image) return null;
@@ -531,8 +619,6 @@ export function PricingNoteArtwork({
 }
 
 export function RefundArtwork({ percent }: { percent: 100 | 50 | 0 }) {
-  const c = tokens.colors;
-  const color = percent === 100 ? c.primary : percent === 50 ? c.warning : c.error;
   return (
     <svg
       className="refund-artwork"
@@ -541,36 +627,33 @@ export function RefundArtwork({ percent }: { percent: 100 | 50 | 0 }) {
       aria-hidden="true"
       focusable="false"
     >
-      <circle cx="80" cy="60" r="49" fill={c.cream} />
-      <circle
-        cx="80"
-        cy="60"
-        r="40"
-        fill="none"
-        stroke={color}
-        strokeOpacity="0.2"
-        strokeWidth="8"
+      <path
+        d="M32 22h96a10 10 0 0 1 10 10v18a10 10 0 0 0 0 20v18a10 10 0 0 1-10 10H32a10 10 0 0 1-10-10V70a10 10 0 0 0 0-20V32a10 10 0 0 1 10-10Z"
+        fill="white"
+        stroke="currentColor"
+        strokeWidth="2.5"
       />
-      {percent === 100 && (
-        <circle cx="80" cy="60" r="40" fill="none" stroke={color} strokeWidth="8" />
-      )}
-      {percent === 50 && (
-        <path
-          d="M80 20a40 40 0 0 1 0 80"
-          fill="none"
-          stroke={color}
-          strokeWidth="8"
-          strokeLinecap="round"
-        />
+      <path
+        d="M38 37h84"
+        fill="none"
+        stroke="currentColor"
+        strokeDasharray="3 5"
+        strokeLinecap="round"
+        strokeWidth="1.5"
+        opacity=".4"
+      />
+      <rect x="43" y="79" width="74" height="5" rx="2.5" fill="currentColor" opacity=".2" />
+      {percent > 0 && (
+        <rect x="43" y="79" width={(74 * percent) / 100} height="5" rx="2.5" fill="currentColor" />
       )}
       <text
         x="80"
-        y="60"
+        y="63"
         dominantBaseline="middle"
         textAnchor="middle"
-        fill={color}
+        fill="currentColor"
         fontFamily={tokens.fonts.heading}
-        fontSize="20"
+        fontSize="27"
         fontWeight="700"
       >
         {percent}%
@@ -579,17 +662,78 @@ export function RefundArtwork({ percent }: { percent: 100 | 50 | 0 }) {
   );
 }
 
-export function PackageArtwork({ species }: { species?: 'dog' | 'cat' | 'rabbit' }) {
-  const illustration = species
-    ? { dog: 'sleepySpaniel', cat: 'threeCats', rabbit: 'rabbitCare' }[species]
-    : 'carePets';
+export function PackageArtwork({
+  species = 'dog',
+  days,
+}: {
+  species?: 'dog' | 'cat' | 'rabbit';
+  days?: number | null;
+}) {
+  const palette = {
+    dog: { paper: '#f7dfce', ink: '#934e37' },
+    cat: { paper: '#e1ebdc', ink: '#42725a' },
+    rabbit: { paper: '#ede2f6', ink: '#71566e' },
+  };
+  const { paper, ink } = palette[species];
   return (
-    <img
+    <svg
       className="package-artwork"
-      src={`/images/marketing/illustrations/${illustration}.webp`}
-      alt=""
+      viewBox="0 0 176 112"
       aria-hidden="true"
-    />
+      fill="none"
+      stroke={ink}
+      strokeWidth="1.75"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <ellipse cx="87" cy="96" rx="68" ry="6" fill={paper} opacity=".5" stroke="none" />
+      <rect
+        x="23"
+        y="28"
+        width="134"
+        height="60"
+        rx="12"
+        fill={paper}
+        transform="rotate(7 90 58)"
+      />
+      <path
+        d="M25 20h126a10 10 0 0 1 10 10v16a8 8 0 1 0 0 16v13a10 10 0 0 1-10 10H25a10 10 0 0 1-10-10V62a8 8 0 1 0 0-16V30a10 10 0 0 1 10-10Z"
+        fill="#fffaf2"
+      />
+      <rect x="29" y="31" width="61" height="43" rx="11" fill={paper} stroke="none" />
+      <path d="M100 26v53" strokeDasharray="2 4" opacity=".65" />
+      {days ? (
+        <text
+          x="127"
+          y="53"
+          fill={ink}
+          stroke="none"
+          textAnchor="middle"
+          fontSize="22"
+          fontWeight="700"
+        >
+          {days}
+        </text>
+      ) : (
+        <path d="m116 42 5 5 9-9m-14 17 5 5 9-9m4-9h11m-11 13h11" />
+      )}
+      <path d="M113 69h32" strokeDasharray="1 4" opacity=".65" />
+      {species === 'cat' ? (
+        <path d="M43 58V42l9 5h13l10-5v16q-3 8-16 8t-16-8Z" fill="#fffaf2" />
+      ) : species === 'rabbit' ? (
+        <path
+          d="M51 51q-7-14-2-16 5-2 9 13 2-15 7-15 5 2 1 16 9 3 9 9-2 8-16 8t-15-8q-1-5 7-7Z"
+          fill="#fffaf2"
+        />
+      ) : (
+        <path
+          d="M48 46q11-6 22 0 7-3 8 8 1 7-5 5-3 7-14 7t-14-7q-6 2-5-5 0-11 8-8Z"
+          fill="#fffaf2"
+        />
+      )}
+      <path d="M52 56h.8m12 0h.8m-8 5 2 1 2-1" />
+      <path d="M6 21h8m-4-4v8m150 66h9m-4.5-4.5v9" opacity=".7" />
+    </svg>
   );
 }
 
@@ -1073,6 +1217,11 @@ export function PricingServiceIcon({ kind }: { kind: string }) {
     >
       {kind === 'boarding' ? (
         <path fillRule="evenodd" d="M2 11 12 2l10 9v2h-2v9H4v-9H2ZM10 15v7h4v-7Z" />
+      ) : kind === 'cancellation' ? (
+        <path
+          fillRule="evenodd"
+          d="M7 2h2v3h6V2h2v3h2a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h2ZM5 9v2h14V9Zm5 3.5L8.5 14l2 2-2 2 1.5 1.5 2-2 2 2 1.5-1.5-2-2 2-2-1.5-1.5-2 2Z"
+        />
       ) : kind === 'price2.jpg' || kind === 'bath' ? (
         <>
           <rect x="3" y="12" width="18" height="7" rx="3" />

@@ -1,5 +1,5 @@
 import { uiText } from './i18n';
-import { PreparationArtwork } from './marketing-page-artwork';
+import { CarePreviewArtwork, PreparationArtwork } from './marketing-page-artwork';
 import { useTranslation } from 'react-i18next';
 
 /** Decorative, original vector portraits; never presented as customer photos. */
@@ -12,8 +12,8 @@ export function PetPortrait({
 }) {
   const image = (
     experience
-      ? { dog: 'tinyTeam', cat: 'threeCats', rabbit: 'rabbitCare' }
-      : { dog: 'sleepySpaniel', cat: 'kittenYarn', rabbit: 'rabbitCare' }
+      ? { dog: 'tinyTeam', cat: 'threeCats', rabbit: 'rabbit-familiar-routine' }
+      : { dog: 'goldenGreeting', cat: 'kittenYarn', rabbit: 'rabbitCare' }
   )[species];
   return (
     <svg viewBox="0 0 240 200" aria-hidden="true" focusable="false">
@@ -74,14 +74,27 @@ export function CareStory() {
       className="care-story"
       aria-labelledby="care-story-title"
     >
-      <span className="story-flower" aria-hidden="true" data-scroll-object="portrait">
-        🐾
-      </span>
-      <div data-scroll-object="rise">
+      <div className="section-heading" data-scroll-object="rise">
         <p className="eyebrow">{t('storyLabel')}</p>
         <h2 id="care-story-title">{uiText('ui.marketingShell.ourApproach')}</h2>
-        <p>{t('storyBody')}</p>
       </div>
+      <ul className="care-approach-highlights" role="list">
+        <li>
+          <CarePreviewArtwork kind="meals" />
+          <h3>{uiText('ui.careApproach.meals')}</h3>
+          <p>{uiText('ui.careApproach.mealsCaption')}</p>
+        </li>
+        <li>
+          <CarePreviewArtwork kind="rest" />
+          <h3>{uiText('ui.careApproach.rest')}</h3>
+          <p>{uiText('ui.careApproach.restCaption')}</p>
+        </li>
+        <li>
+          <CarePreviewArtwork kind="greetings" />
+          <h3>{uiText('ui.careApproach.greetings')}</h3>
+          <p>{uiText('ui.careApproach.greetingsCaption')}</p>
+        </li>
+      </ul>
       <a className="text-link" href="/services/#prepare" data-scroll-object="rise">
         {t('prepareLink')} <span aria-hidden="true">↗</span>
       </a>

@@ -205,7 +205,7 @@
     "faqs": {
       "en": {
         "title": "Pet care FAQs · Niu Niu Family Paws",
-        "description": "Answers about signing in and planning pet care. Signing in does not confirm a booking; contact us to arrange care.",
+        "description": "Answers about signing in and planning pet care. Signing in does not confirm a booking. Contact us to arrange care.",
         "answer": ""
       },
       "zh": {
@@ -215,17 +215,17 @@
       },
       "es": {
         "title": "Preguntas sobre el cuidado · Niu Niu Family Paws",
-        "description": "Respuestas sobre iniciar sesión y planificar cuidados. Iniciar sesión no confirma una reserva; contáctanos para coordinarla.",
+        "description": "Respuestas sobre iniciar sesión y planificar cuidados. Iniciar sesión no confirma una reserva. Contáctanos para coordinarla.",
         "answer": ""
       },
       "tl": {
         "title": "Mga tanong sa pag-aalaga · Niu Niu Family Paws",
-        "description": "Mga sagot tungkol sa pag-sign in at pagpaplano ng pag-aalaga. Hindi pagkumpirma ng booking ang pag-sign in; makipag-ugnayan sa amin.",
+        "description": "Mga sagot tungkol sa pag-sign in at pagpaplano ng pag-aalaga. Hindi pagkumpirma ng booking ang pag-sign in. Makipag-ugnayan sa amin.",
         "answer": ""
       },
       "vi": {
         "title": "Câu hỏi chăm sóc thú cưng · Niu Niu Family Paws",
-        "description": "Giải đáp về đăng nhập và lên kế hoạch chăm sóc. Đăng nhập không xác nhận đặt chỗ; hãy liên hệ để sắp xếp.",
+        "description": "Giải đáp về đăng nhập và lên kế hoạch chăm sóc. Đăng nhập không xác nhận đặt chỗ. Hãy liên hệ để sắp xếp.",
         "answer": ""
       },
       "ko": {

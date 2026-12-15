@@ -281,7 +281,26 @@ export function App({ initialPath = '/' }: { initialPath?: string } = {}) {
               <section data-scroll-scene id="faq" className="faq">
                 <MarketingPageHeading kind="faq" eyebrow={t('faqLabel')} title={t('questions')} />
                 <div>
-                  {[4].map((n) => (
+                  {[
+                    { n: 1, href: '/contact/', label: t('contact') },
+                    { n: 3, href: '/services/#prepare', label: t('prepareTitle') },
+                    {
+                      n: 2,
+                      href: '/pricing/',
+                      label: uiText('ui.marketingShell.pricing'),
+                    },
+                    {
+                      n: 7,
+                      href: '/spaces/#locations',
+                      label: uiText('ui.marketingShell.ourSpaces'),
+                    },
+                    {
+                      n: 8,
+                      href: '/academy/',
+                      label: uiText('ui.marketingShell.groomingAcademy'),
+                    },
+                    { n: 4 },
+                  ].map(({ n, href, label }) => (
                     <AnimatedDisclosure
                       data-scroll-object="rise"
                       key={n}
@@ -293,6 +312,14 @@ export function App({ initialPath = '/' }: { initialPath?: string } = {}) {
                       }
                     >
                       <p>{t('a' + n)}</p>
+                      {href && (
+                        <a
+                          className="text-link faq-answer-link"
+                          href={withLanguage(href, i18n.language)}
+                        >
+                          {label} <span aria-hidden="true">↗</span>
+                        </a>
+                      )}
                     </AnimatedDisclosure>
                   ))}
                 </div>
