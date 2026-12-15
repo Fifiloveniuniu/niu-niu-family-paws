@@ -147,6 +147,12 @@
   }
 }
 
+@media (max-width: 760px) and (max-height: 620px) {
+  .marketing-site .home-story.cinematic-story .hero-world .hero-orbit-track {
+    width: min(calc(100vw - 44px), max(160px, calc(100svh - 410px)));
+  }
+}
+
 .human-groomer-hero-choices button[aria-pressed='true'],
 .human-groomer-hero-choices button[aria-pressed='true']:hover {
   background: #275c49;

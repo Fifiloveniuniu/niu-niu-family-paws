@@ -57,8 +57,15 @@ test('phone hero and estimate actions fit above the chapter bar and across the c
     await expect(choice).toHaveAttribute('aria-pressed', 'true');
   }
 
+  await page.setViewportSize({ width: 320, height: 568 });
+  await page.goto('/home/?lang=tl');
+  await expect(choices.first()).toBeVisible();
+  await page.evaluate(() => document.fonts.ready);
+  const lastChoice = (await choices.last().boundingBox())!;
+  expect(lastChoice.y + lastChoice.height).toBeLessThan(568);
+
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto('/pricing/');
+  await page.goto('/pricing/?lang=en');
   const card = page.locator('.estimate-entry');
   const estimate = card.getByRole('button', { name: 'Build estimate' });
   await expect(estimate).toBeVisible();
