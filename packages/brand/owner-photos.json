@@ -60,8 +60,9 @@
     "id": "dog_1",
     "asset": "dog1",
     "file": "pet-boarding/pet-boarding-02.jpg",
-    "collection": "night",
-    "captionKey": "ui.marketingPhotos.dog_1"
+    "collection": "visit",
+    "captionKey": "ui.marketingPhotos.dog_1",
+    "inset": true
   },
   {
     "id": "dog_3",

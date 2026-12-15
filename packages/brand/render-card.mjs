@@ -2,7 +2,19 @@ import QRCode from 'qrcode';
 import { cardIcons, cardIconLicense } from './card-icons.mjs';
 import { cardDesigns, cardStyles } from './card-designs.mjs';
 export { cardStyles } from './card-designs.mjs';
-export const cardArtworkAssets = (style) => [...new Set([cardDesigns[style]?.illustration, ...(cardDesigns[style]?.illustrations ?? []), cardDesigns[style]?.backIllustration].filter(Boolean).map(art => art.asset))];
+export const cardArtworkAssets = (style) => [
+  ...new Set(
+    [
+      cardDesigns[style]?.illustration,
+      ...(cardDesigns[style]?.illustrations ?? []),
+      cardDesigns[style]?.backIllustration,
+    ]
+      .filter(Boolean)
+      .map((art) => art.asset),
+  ),
+];
+export const cardArtworkPath = (business, asset) =>
+  business.marketingArtwork?.[asset] ?? business.graphics?.[asset];
 export const cardArtworkAsset = (style) => cardArtworkAssets(style)[0];
 const xml = (value) =>
   String(value).replace(
@@ -309,8 +321,7 @@ export function renderBusinessCard(
   };
   const rotation = (item, x = item.x, y = item.y) =>
     `transform="rotate(${item.rotation ?? 0} ${x} ${y})"`;
-  const text = (id, value) => {
-    const item = elements[id];
+  const text = (id, value, item = elements[id]) => {
     if (!item.visible) return '';
     const lines = wrap(value, item.wrapAt);
     return `<g data-card-element="${id}" opacity="${item.opacity}" ${rotation(item)}>${lines.map((line, index) => `<text x="${item.x}" y="${item.y + (index - (lines.length - 1) / 2) * item.lineHeight}" font-family="${item.fontFamily}" font-size="${item.fontSize}" font-weight="${item.fontWeight}" letter-spacing="${item.letterSpacing}" text-anchor="${item.align}" fill="${item.fill}" ${item.textWidth ? `textLength="${item.textWidth}" lengthAdjust="spacingAndGlyphs"` : ''}>${xml(line)}</text>`).join('')}</g>`;
@@ -386,13 +397,41 @@ export function renderBusinessCard(
         : '';
   const drawIllustration = (art, face) => {
     const source =
-      art && (!embedFonts ? business.marketingArtwork?.[art.asset] : illustrations[art.asset]);
+      art && (!embedFonts ? cardArtworkPath(business, art.asset) : illustrations[art.asset]);
     if (!source) return '';
-    const clip = `card-art-${style}-${language}-${face}`;
-    const photo = art.asset === 'careComfort';
-    return `${photo ? `<defs><clipPath id="${clip}"><rect x="${art.x}" y="${art.y}" width="${art.width}" height="${art.height}" rx="${art.radius ?? 24}"/></clipPath></defs>` : ''}<image data-card-illustration="${xml(art.asset)}" x="${art.x}" y="${art.y}" width="${art.width}" height="${art.height}" href="${xml(source)}" preserveAspectRatio="xMidYMid ${photo ? 'slice' : 'meet'}" ${photo ? `clip-path="url(#${clip})"` : ''}/>`;
+    const clip = `card-art-${style}-${language}-${face}-${art.asset}`;
+    const photo = art.photo || art.asset === 'careComfort';
+    const zoom = art.photo?.zoom ?? 1;
+    const scale = art.photo ? (art.width * zoom) / art.photo.width : 1;
+    const imageX = art.x - (art.photo?.left ?? 0) * scale;
+    const imageY = art.y - (art.photo?.top ?? 0) * scale;
+    const imageHeight = art.photo ? art.photo.height * scale : art.height;
+    return `${photo ? `<defs><clipPath id="${clip}"><rect x="${art.x}" y="${art.y}" width="${art.width}" height="${art.height}" rx="${art.radius ?? 24}"/></clipPath></defs>` : ''}<image data-card-illustration="${xml(art.asset)}" x="${imageX}" y="${imageY}" width="${art.width * zoom}" height="${imageHeight}" href="${xml(source)}" preserveAspectRatio="xMidYMid ${photo ? 'slice' : 'meet'}" ${photo ? `clip-path="url(#${clip})"` : ''}/>`;
   };
-  const illustration = drawIllustration(design.illustration, 'front') + (design.illustrations ?? []).map(art => drawIllustration(art, 'front')).join('');
+  const illustration =
+    drawIllustration(design.illustration, 'front') +
+    (design.illustrations ?? []).map((art) => drawIllustration(art, 'front')).join('');
+  const illustrationCaptions = (design.illustrations ?? [])
+    .filter((art) => art.service)
+    .map((art) => {
+      const service = business.card.serviceIcons.find(({ id }) => id === art.service);
+      if (!service) return '';
+      return text('service-caption-' + service.id, localized(service.label), {
+        ...elements.services,
+        visible: true,
+        x: art.x + art.width / 2,
+        y: art.captionY,
+        align: 'middle',
+        fontFamily:
+          { zh: 'CardChinese', ko: 'CardKorean', vi: 'CardVietnamese' }[language] ?? 'CardSans',
+        fill: art.captionInk ?? elements.services.fill,
+        fontSize: 27,
+        fontWeight: 700,
+        lineHeight: 27,
+        wrapAt: 16,
+      });
+    })
+    .join('');
   const reverseIllustration = drawIllustration(design.backIllustration, 'back');
   const servicePositions = design.positions;
   const services = business.card.serviceIcons.filter(
@@ -405,6 +444,7 @@ export function renderBusinessCard(
     rect('frontBackground') +
     artwork('front') +
     illustration +
+    illustrationCaptions +
     logoGraphic +
     text('frontName', frontName) +
     text('frontSuffix', frontSuffix) +

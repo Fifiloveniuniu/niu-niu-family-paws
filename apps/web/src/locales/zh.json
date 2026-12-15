@@ -177,7 +177,6 @@
   "ui.publicPrices.discountPending": "折扣待确认",
   "ui.publicPrices.packageSavings": "节省 {{amount}}（{{percent}}%）",
   "ui.publicPrices.purchasePending": "暂未开放在线购买。",
-  "ui.publicPrices.packagesPending": "套餐价格及有效期请联系我们确认。",
   "ui.publicPrices.boarding": "犬只寄养",
   "ui.publicPrices.dogBath": "犬只洗护",
   "ui.publicPrices.dogGrooming": "犬只美容",
@@ -1824,7 +1823,7 @@
   "ui.branding.fontDownload": "下载字体",
   "ui.branding.fontLibrary": "字体库 · 12 个字体家族",
   "ui.branding.fontSample": "关爱相伴，爪爪安心",
-  "ui.branding.fontPairing": "选择一种有特色的标题字体，搭配一种清晰的正文字体。新增字体供设计选择；现有网站及名片暂时保留当前字体。",
+  "ui.branding.fontPairing": "选择一种有特色的标题字体，搭配一种清晰的正文字体。新增字体供设计选择。现有网站及名片暂时保留当前字体。",
   "ui.branding.logoClearSpace": "原始标志 · 四周保留留白",
   "ui.branding.safeArea": "文字及二维码保持在安全区域内",
   "ui.branding.artDirection": "插画风格",
@@ -1873,6 +1872,7 @@
   "ui.branding.kittenYarn": "小猫与毛线",
   "ui.branding.walkTime": "散步时光",
   "ui.branding.bubblePoodle": "贵宾犬泡泡浴",
+  "ui.branding.pawPartyGroomingScissors": "缤纷爪印宠物美容剪刀",
   "ui.branding.brushBuddy": "梳毛伙伴",
   "ui.branding.academyPup": "学习中的小狗",
   "ui.branding.catHammock": "猫咪吊床",
@@ -2037,7 +2037,7 @@
   "ui.analytics.source": "来源",
   "ui.analytics.limits": "计数反映接收到的事件，不代表独立访客或已确认预约。浏览器隐私设置及缺失的来源信息可能影响覆盖范围。不统计 AI 引用或搜索展示次数。",
   "ui.branding.discovery": "搜索与 AI",
-  "ui.branding.pawPartyRule": "“缤纷爪印”将原标志、四幅均衡排列的插画与共用柔和配色结合。插画保持在框内，文字位于印刷安全区，二维码周围保留净空。正反面始终一同导出。",
+  "ui.branding.pawPartyRule": "“缤纷爪印”将原标志、四幅均衡排列的照片与共用柔和配色结合。照片保持在框内，文字位于印刷安全区，二维码周围保留净空。正反面始终一同导出。",
   "ui.analytics.signIns": "登录发起次数",
   "ui.analytics.downloads": "名片下载次数",
   "ui.analytics.direct": "直接访问／站内",
@@ -2174,5 +2174,7 @@
   "ui.branding.groomerNiuNiu2": "Niu Niu，创始人兼宠物美容师",
   "ui.marketingPages.thePersonBehindTheCare": "照护背后的那个人",
   "ui.marketingPages.aLittleClarityForTheirCare": "照护价格，清楚安心",
-  "ui.branding.founderGroomer": "创始人兼美容师插画"
+  "ui.branding.founderGroomer": "创始人兼美容师插画",
+  "ui.branding.niuNiuProfile": "NiuNiu 头像",
+  "ui.publicPrices.packagesPending": "套餐价格及有效期请联系我们确认。"
 }

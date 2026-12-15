@@ -6,6 +6,7 @@ export type CardElement = {
 export type CardOverrides = Record<string, Record<string, string | number | boolean>>;
 export const cardStyles: string[];
 export function cardArtworkAssets(style: string): string[];
+export function cardArtworkPath(business: unknown, asset: string): string | undefined;
 export function cardArtworkAsset(style: string): string | undefined;
 export function colorContrast(a: string, b: string): number;
 export function sanitizeCardOverrides(
