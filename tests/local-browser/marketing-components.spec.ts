@@ -174,10 +174,14 @@ test('pricing preserves approved amounts, aligned columns and usable phone scrol
   await expect(packageCard).toHaveCSS('background-color', 'rgb(255, 255, 255)');
   await expect(packageCard).toHaveCSS('background-image', 'none');
   const cardRadius = await packageCard.evaluate((node) => getComputedStyle(node).borderRadius);
-  const artworkBand = await packageCard.evaluate(
-    (node) => getComputedStyle(node, '::before').backgroundColor,
+  const packageTop = packageCard.locator('.package-card-top');
+  await expect(packageTop.locator('h3')).toBeVisible();
+  await expect(packageTop).toHaveCSS('border-bottom-width', '1px');
+  await expect(packageTop).toHaveCSS('background-image', 'none');
+  expect(await packageTop.evaluate((node) => getComputedStyle(node).backgroundColor)).not.toBe(
+    'rgba(0, 0, 0, 0)',
   );
-  expect(artworkBand).not.toBe('rgba(0, 0, 0, 0)');
+  await expect(packageCard.locator('.package-card-top + .package-card-bottom')).toBeVisible();
   for (const table of await page.locator('.public-price-scroll').all()) {
     await expect(table).toHaveCSS('border-top-width', '1px');
     await expect(table).toHaveCSS('border-top-style', 'solid');

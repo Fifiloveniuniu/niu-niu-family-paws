@@ -1,6 +1,6 @@
 ## Pricing table borders and package cards — 2026-12-14
 
-Public pricing tables use a thin outer border with the shared pricing card corner radius. The border stays on the scroll container. Package cards use a solid color behind the artwork and a white body.
+Public pricing tables use a thin outer border with the shared pricing card corner radius. The border stays on the scroll container. Package cards use a solid color from the artwork through the title and down to the divider, with a white body below.
 
 ## Mobile public pages — 2026-12-14
 
