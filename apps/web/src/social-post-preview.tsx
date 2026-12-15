@@ -88,7 +88,7 @@ export default function SocialPostPreview() {
             <p className="social-post-caption" lang={language}>
               {captions[language] || text('emptyCaption')}
             </p>
-            <a href={link} target="_blank" rel="noreferrer">
+            <a href={link} target="_blank" rel="noreferrer" data-fixed-language>
               {text(destinations[destination])}
             </a>
           </article>
