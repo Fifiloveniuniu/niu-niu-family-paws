@@ -160,6 +160,10 @@ test('analytics accepts only bounded nonidentifying dimensions, respects disable
   });
   assert.equal(getEvents().length, 1);
   assert.equal(analyticsPage('/app/customers/private-id/dialogs/pet/secret/'), 'app-customers');
+  assert.equal(analyticsPage('/app'), 'app-calendar');
+  assert.equal(analyticsPage('/app/payments/'), 'app-payments');
+  assert.equal(analyticsPage('/app/settings/cancellation/'), 'app-settings');
+  assert.equal(analyticsPage('/missing/'), 'error404');
   assert.equal(analyticsSource('https://chatgpt.com/?private=not-recorded'), 'chatgpt');
   assert.equal(analyticsSource('https://google.com.attacker.test/'), 'other');
 });

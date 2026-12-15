@@ -13,9 +13,11 @@ export const analyticsPages = [
   'app-metrics',
   'app-customers',
   'app-balances',
+  'app-payments',
   'app-pricing',
   'app-branding',
   'app-access',
+  'app-settings',
   'app-profile',
   'app-sign-in',
   'app-other',
@@ -61,9 +63,12 @@ export function analyticsPage(path: string): AnalyticsEvent['page'] {
       ? (key as AnalyticsEvent['page'])
       : 'app-other';
   }
-  return analyticsPages.includes(segment[0] as AnalyticsEvent['page'])
+  return !segment[0]?.startsWith('app-') &&
+    analyticsPages.includes(segment[0] as AnalyticsEvent['page'])
     ? (segment[0] as AnalyticsEvent['page'])
-    : 'home';
+    : segment.length
+      ? 'error404'
+      : 'home';
 }
 export function analyticsSource(referrer: string): AnalyticsEvent['source'] {
   try {
