@@ -136,7 +136,20 @@
 
 @media (max-width: 760px) {
   .marketing-site .home-story.cinematic-story .hero-world .hero-orbit-track {
-    width: min(88vw, 43vh);
+    width: min(88vw, 43svh);
+  }
+  .marketing-site .home-story.cinematic-story[data-cinema-enabled] .hero-world .hero-orbit-track {
+    /* Keep the ring and pet controls above the chapter navigation. */
+    width: min(88vw, 43svh, max(176px, calc(var(--stage-height) - 390px)));
+  }
+  .human-groomer-hero-choices {
+    bottom: 14%;
+  }
+}
+
+@media (max-width: 760px) and (max-height: 620px) {
+  .marketing-site .home-story.cinematic-story .hero-world .hero-orbit-track {
+    width: min(calc(100vw - 44px), max(160px, calc(100svh - 410px)));
   }
 }
 

@@ -275,10 +275,17 @@
   .marketing-site.public-page .pricing-page .public-source-prices {
     gap: 88px;
   }
+  .marketing-site.public-page .pricing-page .estimate-entry {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
   .marketing-site.public-page .pricing-page .estimate-entry > div {
     display: block;
+    width: 100%;
   }
   .marketing-site.public-page .pricing-page .estimate-entry .button {
+    width: 100%;
     margin-top: 20px;
   }
   .marketing-site.public-page .pricing-page .pricing-policy-grid article + article {
