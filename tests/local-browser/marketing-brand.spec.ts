@@ -6,6 +6,7 @@ import copy from '../../packages/brand/marketing-copy.json' with { type: 'json' 
 import inventory from '../../packages/brand/marketing-color-inventory.json' with { type: 'json' };
 import tokens from '../../packages/brand/marketing-tokens.json' with { type: 'json' };
 import { mkdir } from 'node:fs/promises';
+import firebase from '../../firebase.json' with { type: 'json' };
 test.use({
   trace: { mode: 'retain-on-failure', screenshots: false, snapshots: false, sources: false },
 });
@@ -479,4 +480,83 @@ test('shared social copy follows the selected language and channel', async ({ pa
   expect(
     await preview.evaluate((element) => element.getBoundingClientRect().right),
   ).toBeLessThanOrEqual(391);
+});
+
+test('plays the same promotional video in multiple channel frames', async ({ page }) => {
+  await sign(page);
+  await page.goto('/app/branding/social/?lang=en');
+  await expect(page.getByLabel('Choose a photo or promotional video')).toBeVisible();
+  const hostingPolicy = firebase.hosting.headers
+    .flatMap(({ headers }) => headers)
+    .find(({ key }) => key === 'Content-Security-Policy')!.value;
+  await page.evaluate(
+    (policy) => {
+      const meta = document.createElement('meta');
+      meta.httpEquiv = 'Content-Security-Policy';
+      meta.content = policy;
+      document.head.append(meta);
+    },
+    hostingPolicy
+      .split('; ')
+      .filter((rule) => /^(img-src|media-src) /.test(rule))
+      .join('; '),
+  );
+  const bytes = await page.evaluate(async () => {
+    const canvas = document.createElement('canvas');
+    canvas.width = 96;
+    canvas.height = 54;
+    const context = canvas.getContext('2d')!;
+    const stream = canvas.captureStream(20);
+    const recorder = new MediaRecorder(stream, { mimeType: 'video/webm' });
+    const recording = new Promise<Blob>((resolve) => {
+      recorder.ondataavailable = ({ data }) => resolve(data);
+    });
+    recorder.start();
+    for (const color of ['#49766d', '#f9d8b9', '#49766d', '#f9d8b9']) {
+      context.fillStyle = color;
+      context.fillRect(0, 0, canvas.width, canvas.height);
+      await new Promise((resolve) => setTimeout(resolve, 70));
+    }
+    recorder.stop();
+    const data = await recording;
+    stream.getTracks().forEach((track) => track.stop());
+    return [...new Uint8Array(await data.arrayBuffer())];
+  });
+  await page.getByLabel('Choose a photo or promotional video').setInputFiles({
+    name: 'preview.webm',
+    mimeType: 'video/webm',
+    buffer: Buffer.from(bytes),
+  });
+  const video = page.locator('video[aria-label="preview.webm"]');
+  await expect(video).toHaveAttribute('controls', '');
+  await video.evaluate((element: HTMLVideoElement) => {
+    element.muted = true;
+    return element.play();
+  });
+  await expect
+    .poll(() => video.evaluate((element: HTMLVideoElement) => element.currentTime))
+    .toBeGreaterThan(0);
+  const source = await video.getAttribute('src');
+  await page.getByRole('combobox', { name: 'Preview channel' }).selectOption('tiktok');
+  await expect(video).toHaveAttribute('src', source!);
+  await expect(page.locator('.social-post-media')).toHaveCSS('aspect-ratio', '9 / 16');
+  await page.getByRole('combobox', { name: 'Preview aspect ratio' }).selectOption('1 / 1');
+  await expect(page.locator('.social-post-media')).toHaveCSS('aspect-ratio', '1 / 1');
+  await page.getByRole('button', { name: 'Remove media' }).click();
+  await expect(video).toHaveCount(0);
+  await page.getByLabel('Choose a photo or promotional video').setInputFiles({
+    name: 'preview.png',
+    mimeType: 'image/png',
+    buffer: Buffer.from(
+      'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aWZkAAAAASUVORK5CYII=',
+      'base64',
+    ),
+  });
+  await expect
+    .poll(() =>
+      page
+        .getByRole('img', { name: 'preview.png' })
+        .evaluate((image: HTMLImageElement) => image.naturalWidth),
+    )
+    .toBe(1);
 });

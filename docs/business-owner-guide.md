@@ -1,3 +1,13 @@
+## Social post and promotional video previews
+
+Open **Branding → Social posts**. Write a caption in English and Simplified Chinese, select a destination, and switch between YouTube, X / Twitter, Instagram, TikTok, and RedNote. The selected language and channel appear in the destination link.
+
+Choose a photo or video from this device. Use the player to review the video and change the aspect ratio to check the crop. The same media follows you between channel previews. The draft and media are kept while the panel is open.
+
+打开**品牌 → 社交帖子**，分别填写英文和简体中文文案，选择目标页面，然后切换平台预览。可选择设备上的照片或宣传视频，播放视频并调整宽高比以检查裁剪。切换平台时会继续使用同一份媒体。关闭面板后，当前预览内容会清除。
+
+Open **Metrics → Site & app analytics → Marketing site** to compare visits, pricing views, estimate opens, and contact clicks by source. Each action has its own count. Open **Business metrics** for saved booking totals.
+
 ## Website estimates and holidays — 2026-12-08
 
 Visitors can see prices while entering an estimate, add multiple items, review each configured holiday and use their ZIP code for a California regional tax lookup. Missing published prices stay quote-only. To configure tax, open **Pricing → Holidays & tax** and confirm the taxable services, included/excluded pricing and rounding first. Until confirmed, the website shows a subtotal and tax pending confirmation. [Details](estimate-tax-and-locations.md).
