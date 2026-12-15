@@ -185,6 +185,16 @@ for (const [width, lang] of [
     expect(filterBounds!.height).toBeLessThan(width >= 1200 ? 220 : 400);
     await expect(page.locator('.calendar-filter-panel .workspace-clock')).toHaveCount(0);
     await expect(page.locator('.calendar-results .workspace-clock')).toBeVisible();
+    const scales = page.locator('.calendar-results .workspace-range-controls > .shared-tabs');
+    const unusedWidth = await scales.evaluate((group) => {
+      const bounds = group.getBoundingClientRect();
+      const right = Math.max(
+        ...[...group.querySelectorAll('button')].map((tab) => tab.getBoundingClientRect().right),
+      );
+      return bounds.right - right - parseFloat(getComputedStyle(group).paddingRight);
+    });
+    expect(Math.abs(unusedWidth)).toBeLessThan(2);
+
     if (width >= 1200) {
       const centers = await page.locator('.calendar-results .hc-toolbar').evaluate((toolbar) => {
         const controls = toolbar.querySelectorAll(
