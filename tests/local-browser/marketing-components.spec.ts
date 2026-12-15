@@ -169,6 +169,11 @@ test('pricing preserves approved amounts, aligned columns and usable phone scrol
   await expect(page.locator('.public-source-prices table').first()).toBeVisible();
   expect(await page.locator('.public-source-prices').innerText()).toContain('$');
   for (const table of await page.locator('.public-price-scroll').all()) {
+    await expect(table).toHaveCSS('border-top-width', '1px');
+    await expect(table).toHaveCSS('border-top-style', 'solid');
+    expect(
+      parseFloat(await table.evaluate((node) => getComputedStyle(node).borderRadius)),
+    ).toBeGreaterThan(0);
     const result = await table.evaluate((node) => ({
       width: node.clientWidth,
       scroll: node.scrollWidth,

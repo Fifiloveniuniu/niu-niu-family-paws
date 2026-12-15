@@ -1,3 +1,7 @@
+## Pricing table borders — 2026-12-14
+
+Public pricing tables use a thin outer border with rounded corners. The border belongs to the scroll container so the table remains usable on narrow phones.
+
 ## Mobile public pages — 2026-12-14
 
 The homepage pet controls fit above chapter navigation on phones. The mobile menu has a vertically centered hamburger and one navigation link per row, with submenus opening within the scrollable panel. Build estimate fills the pricing card’s inner width on phones. Academy headings, text, video and training-card rows are centered on phones, including the final card in an odd row. Local preview is at http://localhost:4180. The local pricing API responds through the preview server.
