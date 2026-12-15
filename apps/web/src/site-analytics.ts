@@ -28,7 +28,7 @@ export async function trackActivity(
   const payload: AnalyticsEvent = {
     eventId: crypto.randomUUID(),
     page,
-    surface: path.startsWith('/app/') ? 'app' : 'marketing',
+    surface: page.startsWith('app-') ? 'app' : 'marketing',
     event,
     language: discoveryLocale(language.startsWith('zh') ? 'zh' : language),
     source,

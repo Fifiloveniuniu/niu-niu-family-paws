@@ -2072,7 +2072,7 @@ export interface components {
             /** @enum {string} */
             surface: "marketing" | "app";
             /** @enum {string} */
-            page: "home" | "services" | "about" | "pricing" | "spaces" | "academy" | "faqs" | "contact" | "error404" | "error500" | "app-calendar" | "app-metrics" | "app-customers" | "app-balances" | "app-pricing" | "app-branding" | "app-access" | "app-profile" | "app-sign-in" | "app-other";
+            page: "home" | "services" | "about" | "pricing" | "spaces" | "academy" | "faqs" | "contact" | "error404" | "error500" | "app-calendar" | "app-metrics" | "app-customers" | "app-balances" | "app-payments" | "app-pricing" | "app-branding" | "app-access" | "app-settings" | "app-profile" | "app-sign-in" | "app-other";
             /** @enum {string} */
             event: "page_view" | "contact_click" | "estimate_open" | "sign_in_start" | "card_download";
             /** @enum {string} */
