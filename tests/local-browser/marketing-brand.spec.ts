@@ -255,6 +255,15 @@ test('administrator discovery previews, analytics and Paw Party remain usable on
     await scopes.getByRole('button', { name: 'Marketing site' }).click();
     await expect(analytics.getByText('Marketing page views', { exact: true })).toBeVisible();
     await expect(analytics.getByText('App page views', { exact: true })).toHaveCount(0);
+    const acquisition = analytics.getByRole('table', {
+      name: 'Acquisition and interest by source',
+    });
+    await expect(
+      acquisition.getByRole('columnheader', { name: 'Pricing page views' }),
+    ).toBeVisible();
+    expect(
+      await acquisition.evaluate((table) => table.parentElement!.getBoundingClientRect().right),
+    ).toBeLessThanOrEqual(width + 1);
     await scopes.getByRole('button', { name: 'App', exact: true }).click();
     await expect(analytics.getByText('App page views', { exact: true })).toBeVisible();
     await expect(analytics.getByText('Marketing page views', { exact: true })).toHaveCount(0);

@@ -2078,7 +2078,7 @@ export interface components {
             /** @enum {string} */
             language: "en" | "zh" | "es" | "tl" | "vi" | "ko";
             /** @enum {string} */
-            source: "direct" | "google" | "bing" | "chatgpt" | "claude" | "pinterest" | "other";
+            source: "direct" | "google" | "bing" | "chatgpt" | "claude" | "pinterest" | "facebook" | "instagram" | "youtube" | "x" | "tiktok" | "rednote" | "email" | "other";
         };
         AnalyticsReport: {
             /** Format: date */

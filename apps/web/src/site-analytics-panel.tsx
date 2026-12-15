@@ -8,6 +8,20 @@ import Button from './button';
 import SegmentedTabs from './segmented-tabs';
 import MetricChart from './metric-chart';
 const text = (key: string) => uiText('ui.analytics.' + key);
+const namedSources = {
+  google: 'Google',
+  bing: 'Bing',
+  chatgpt: 'ChatGPT',
+  claude: 'Claude',
+  pinterest: 'Pinterest',
+  facebook: 'Facebook',
+  instagram: 'Instagram',
+  youtube: 'YouTube',
+  x: 'X / Twitter',
+  tiktok: 'TikTok',
+};
+const sourceName = (source: string) =>
+  namedSources[source as keyof typeof namedSources] ?? text(source);
 export default function SiteAnalyticsPanel() {
   const { i18n } = useTranslation();
   const today = new Date().toISOString().slice(0, 10),
@@ -82,15 +96,7 @@ export default function SiteAnalyticsPanel() {
                           : name === 'error500'
                             ? '/errors/500/'
                             : '/' + name + '/'
-                        : ((
-                            {
-                              google: 'Google',
-                              bing: 'Bing',
-                              chatgpt: 'ChatGPT',
-                              claude: 'Claude',
-                              pinterest: 'Pinterest',
-                            } as Record<string, string>
-                          )[name] ?? text(name))}
+                        : sourceName(name)}
                   </td>
                   <td>{number.format(count)}</td>
                 </tr>
@@ -100,6 +106,20 @@ export default function SiteAnalyticsPanel() {
       </div>
     );
   };
+  const acquisitionMetrics = [
+    { label: 'views', matches: (row: AnalyticsRow) => row.event === 'page_view' },
+    {
+      label: 'pricingViews',
+      matches: (row: AnalyticsRow) => row.event === 'page_view' && row.page === 'pricing',
+    },
+    { label: 'estimates', matches: (row: AnalyticsRow) => row.event === 'estimate_open' },
+    { label: 'contacts', matches: (row: AnalyticsRow) => row.event === 'contact_click' },
+  ];
+  const acquisitionSources = [...new Set(rows.map((row) => row.source))].sort(
+    (a, b) =>
+      sum((row) => row.source === b && row.event === 'page_view') -
+      sum((row) => row.source === a && row.event === 'page_view'),
+  );
   return (
     <section className="site-analytics-panel">
       <h2>{text('title')}</h2>
@@ -172,7 +192,37 @@ export default function SiteAnalyticsPanel() {
               }))}
             />
             {table('page')}
-            {table('source')}
+            {surface === 'marketing' ? (
+              <div className="analytics-table">
+                <table>
+                  <caption>{text('acquisition')}</caption>
+                  <thead>
+                    <tr>
+                      <th scope="col">{text('source')}</th>
+                      {acquisitionMetrics.map(({ label }) => (
+                        <th key={label} scope="col">
+                          {text(label)}
+                        </th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {acquisitionSources.map((source) => (
+                      <tr key={source}>
+                        <th scope="row">{sourceName(source)}</th>
+                        {acquisitionMetrics.map(({ label, matches }) => (
+                          <td key={label}>
+                            {number.format(sum((row) => row.source === source && matches(row)))}
+                          </td>
+                        ))}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            ) : (
+              table('source')
+            )}
           </div>
           <p className="business-metrics-note">{text('limits')}</p>
         </>

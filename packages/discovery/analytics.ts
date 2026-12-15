@@ -36,6 +36,13 @@ export const analyticsSources = [
   'chatgpt',
   'claude',
   'pinterest',
+  'facebook',
+  'instagram',
+  'youtube',
+  'x',
+  'tiktok',
+  'rednote',
+  'email',
   'other',
 ] as const;
 export type AnalyticsEvent = {
@@ -73,6 +80,12 @@ export function analyticsPage(path: string): AnalyticsEvent['page'] {
 export function analyticsSource(referrer: string): AnalyticsEvent['source'] {
   try {
     const host = new URL(referrer).hostname;
+    if (/(^|\.)facebook\.com$/.test(host)) return 'facebook';
+    if (/(^|\.)instagram\.com$/.test(host)) return 'instagram';
+    if (/(^|\.)(youtube\.com|youtu\.be)$/.test(host)) return 'youtube';
+    if (/(^|\.)(x\.com|twitter\.com|t\.co)$/.test(host)) return 'x';
+    if (/(^|\.)tiktok\.com$/.test(host)) return 'tiktok';
+    if (/(^|\.)(rednote\.com|xiaohongshu\.com|xhslink\.com)$/.test(host)) return 'rednote';
     if (/(^|\.)google\.(com|[a-z]{2}|com\.[a-z]{2}|co\.[a-z]{2})$/.test(host)) return 'google';
     if (/(^|\.)bing\.com$/.test(host)) return 'bing';
     if (/(^|\.)(chatgpt\.com|chat\.openai\.com)$/.test(host)) return 'chatgpt';
@@ -83,4 +96,27 @@ export function analyticsSource(referrer: string): AnalyticsEvent['source'] {
   } catch {
     return 'direct';
   }
+}
+
+/** Resolve first entry to a fixed category without retaining raw query values or referrer URLs. */
+export function analyticsAcquisitionSource(
+  search: string,
+  referrer: string,
+  origin: string,
+): AnalyticsEvent['source'] {
+  const campaign = new URLSearchParams(search).get('utm_source')?.trim().toLowerCase();
+  if (campaign === 'fb' || campaign === 'meta') return 'facebook';
+  if (campaign === 'ig') return 'instagram';
+  if (campaign === 'twitter') return 'x';
+  if (campaign === 'xiaohongshu' || campaign === 'xhs' || campaign === '小红书') return 'rednote';
+  const source = analyticsSources.find(
+    (source) => source !== 'direct' && source !== 'other' && source === campaign,
+  );
+  if (source) return source;
+  try {
+    if (new URL(referrer).origin === origin) return 'direct';
+  } catch {
+    return 'direct';
+  }
+  return analyticsSource(referrer);
 }
