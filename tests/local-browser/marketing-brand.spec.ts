@@ -6,6 +6,7 @@ import copy from '../../packages/brand/marketing-copy.json' with { type: 'json' 
 import inventory from '../../packages/brand/marketing-color-inventory.json' with { type: 'json' };
 import tokens from '../../packages/brand/marketing-tokens.json' with { type: 'json' };
 import { mkdir } from 'node:fs/promises';
+import firebase from '../../firebase.json' with { type: 'json' };
 test.use({
   trace: { mode: 'retain-on-failure', screenshots: false, snapshots: false, sources: false },
 });
@@ -484,6 +485,22 @@ test('shared social copy follows the selected language and channel', async ({ pa
 test('plays the same promotional video in multiple channel frames', async ({ page }) => {
   await sign(page);
   await page.goto('/app/branding/social/?lang=en');
+  await expect(page.getByLabel('Choose a photo or promotional video')).toBeVisible();
+  const hostingPolicy = firebase.hosting.headers
+    .flatMap(({ headers }) => headers)
+    .find(({ key }) => key === 'Content-Security-Policy')!.value;
+  await page.evaluate(
+    (policy) => {
+      const meta = document.createElement('meta');
+      meta.httpEquiv = 'Content-Security-Policy';
+      meta.content = policy;
+      document.head.append(meta);
+    },
+    hostingPolicy
+      .split('; ')
+      .filter((rule) => /^(img-src|media-src) /.test(rule))
+      .join('; '),
+  );
   const bytes = await page.evaluate(async () => {
     const canvas = document.createElement('canvas');
     canvas.width = 96;
@@ -527,4 +544,19 @@ test('plays the same promotional video in multiple channel frames', async ({ pag
   await expect(page.locator('.social-post-media')).toHaveCSS('aspect-ratio', '1 / 1');
   await page.getByRole('button', { name: 'Remove media' }).click();
   await expect(video).toHaveCount(0);
+  await page.getByLabel('Choose a photo or promotional video').setInputFiles({
+    name: 'preview.png',
+    mimeType: 'image/png',
+    buffer: Buffer.from(
+      'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aWZkAAAAASUVORK5CYII=',
+      'base64',
+    ),
+  });
+  await expect
+    .poll(() =>
+      page
+        .getByRole('img', { name: 'preview.png' })
+        .evaluate((image: HTMLImageElement) => image.naturalWidth),
+    )
+    .toBe(1);
 });
