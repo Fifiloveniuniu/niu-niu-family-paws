@@ -5,6 +5,7 @@ import { uiText, localeFor } from './i18n';
 import { type AnalyticsReport, type AnalyticsRow } from '../../../packages/discovery/analytics';
 import CustomDateInput from './custom-date-input';
 import Button from './button';
+import SegmentedTabs from './segmented-tabs';
 import MetricChart from './metric-chart';
 const text = (key: string) => uiText('ui.analytics.' + key);
 export default function SiteAnalyticsPanel() {
@@ -16,6 +17,7 @@ export default function SiteAnalyticsPanel() {
     [data, setData] = React.useState<AnalyticsReport | null>(null),
     [error, setError] = React.useState(false),
     [revision, setRevision] = React.useState(0);
+  const [surface, setSurface] = React.useState<'all' | AnalyticsRow['surface']>('all');
   const valid =
     !!from &&
     !!through &&
@@ -31,22 +33,25 @@ export default function SiteAnalyticsPanel() {
     void apiJson<AnalyticsReport>('/site-analytics?' + new URLSearchParams({ from, through }), {
       signal: abort.signal,
     })
-      .then(setData)
+      .then((report) => {
+        if (!abort.signal.aborted) setData(report);
+      })
       .catch(() => {
         if (!abort.signal.aborted) setError(true);
       });
     return () => abort.abort();
   }, [from, through, revision, valid]);
   const number = new Intl.NumberFormat(localeFor(i18n.language));
+  const rows = (data?.rows ?? []).filter((row) => surface === 'all' || row.surface === surface);
   const sum = (predicate: (row: AnalyticsRow) => boolean) =>
-    data?.rows.filter(predicate).reduce((total, row) => total + row.count, 0) ?? 0;
+    rows.filter(predicate).reduce((total, row) => total + row.count, 0);
   const days: string[] = [];
   if (valid)
     for (let at = Date.parse(from); at <= Date.parse(through); at += 86400000)
       days.push(new Date(at).toISOString().slice(0, 10));
   const table = (field: 'page' | 'source') => {
     const counts = new Map<string, number>();
-    for (const row of data?.rows ?? [])
+    for (const row of rows)
       if (row.event === 'page_view')
         counts.set(row[field], (counts.get(row[field]) ?? 0) + row.count);
     return (
@@ -99,6 +104,17 @@ export default function SiteAnalyticsPanel() {
     <section className="site-analytics-panel">
       <h2>{text('title')}</h2>
       <p className="business-metrics-note">{text('privacy')}</p>
+      <SegmentedTabs
+        label={text('surface')}
+        mode="buttons"
+        value={surface}
+        onChange={setSurface}
+        items={[
+          { value: 'all', label: text('combined') },
+          { value: 'marketing', label: text('marketingSite') },
+          { value: 'app', label: text('app') },
+        ]}
+      />
       <div className="business-period-fields">
         <label>
           {text('from')}
@@ -129,14 +145,20 @@ export default function SiteAnalyticsPanel() {
               ['estimates', sum((row) => row.event === 'estimate_open')],
               ['signIns', sum((row) => row.event === 'sign_in_start')],
               ['downloads', sum((row) => row.event === 'card_download')],
-            ].map(([key, value]) => (
-              <div className="business-metric" key={key}>
-                <dt>{text(String(key))}</dt>
-                <dd>{number.format(Number(value))}</dd>
-              </div>
-            ))}
+            ]
+              .filter(
+                ([key]) =>
+                  surface === 'all' ||
+                  (surface === 'marketing' ? key !== 'appViews' : key !== 'marketingViews'),
+              )
+              .map(([key, value]) => (
+                <div className="business-metric" key={key}>
+                  <dt>{text(String(key))}</dt>
+                  <dd>{number.format(Number(value))}</dd>
+                </div>
+              ))}
           </dl>
-          {!data.rows.length && <p>{text('empty')}</p>}
+          {!rows.length && <p>{text('empty')}</p>}
           <div className="business-chart-grid">
             <MetricChart
               id="site-views"

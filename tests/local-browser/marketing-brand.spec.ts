@@ -250,6 +250,17 @@ test('administrator discovery previews, analytics and Paw Party remain usable on
     await page.goto('/app/metrics/?metricsTab=analytics&lang=en');
     await expect(page.locator('.site-analytics-panel')).toBeVisible();
     await expect(page.locator('.site-analytics-panel .business-metric').first()).toBeVisible();
+    const analytics = page.locator('.site-analytics-panel');
+    const scopes = analytics.getByRole('group', { name: 'Traffic source view' });
+    await scopes.getByRole('button', { name: 'Marketing site' }).click();
+    await expect(analytics.getByText('Marketing page views', { exact: true })).toBeVisible();
+    await expect(analytics.getByText('App page views', { exact: true })).toHaveCount(0);
+    await scopes.getByRole('button', { name: 'App', exact: true }).click();
+    await expect(analytics.getByText('App page views', { exact: true })).toBeVisible();
+    await expect(analytics.getByText('Marketing page views', { exact: true })).toHaveCount(0);
+    await scopes.getByRole('button', { name: 'Combined' }).click();
+    await expect(analytics.getByText('Marketing page views', { exact: true })).toBeVisible();
+    await expect(analytics.getByText('App page views', { exact: true })).toBeVisible();
     await page.goto('/app/branding/cards/pawparty/?lang=en');
     const card = page.locator('[data-card-design="pawparty"]');
     await expect(card).toBeVisible();
