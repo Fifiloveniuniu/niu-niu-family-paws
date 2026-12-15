@@ -56,6 +56,26 @@ test('tax applies to selected prices including their holiday uplift with explici
   c.estimateTax.rounding = 'nearest';
   assert.equal(estimateVisitTax(c, [pet()]).taxCents, 1463);
 });
+test('prepaid boarding is untaxed and tax applies only to any uncovered amount', () => {
+  const c = setup();
+  const p = pet();
+  const credit = { petId: p.id, serviceId: p.services[0].id, cents: 15600 };
+  const holidayFee = estimateVisitTax(c, [p], null, credit);
+  assert.equal(holidayFee.subtotalCents, 1040);
+  assert.equal(holidayFee.taxCents, 97);
+  assert.equal(holidayFee.totalCents, 1137);
+  const partial = estimateVisitTax(c, [p], null, { ...credit, cents: 5200 });
+  assert.equal(partial.subtotalCents, 11440);
+  assert.equal(partial.taxCents, 1072);
+  c.holidays = [];
+  delete c.estimateTax;
+  assert.deepEqual(estimateVisitTax(c, [p], null, credit), {
+    subtotalCents: 0,
+    taxCents: 0,
+    totalCents: 0,
+    configured: false,
+  });
+});
 test('included tax is extracted once and never increases the listed total', () => {
   const c = setup();
   c.holidays = [];

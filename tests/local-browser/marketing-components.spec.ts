@@ -108,7 +108,7 @@ test('FAQ rows support keyboard expansion, readable answers and visible focus', 
 }) => {
   await page.goto('/faqs/?lang=en');
   const rows = page.locator('main details');
-  await expect(rows).toHaveCount(1);
+  await expect(rows).toHaveCount(6);
   const first = rows.first();
   const summary = first.locator('summary');
   await summary.hover();
@@ -262,6 +262,44 @@ test('hero artwork and orbit remain visible with reduced motion', async ({ page 
   await expect(page.locator('.hero-equipment-photo, .care-trail, .world-note')).toHaveCount(0);
 });
 
+test('chapter autoplay starts on request and stops when paused or manually interrupted', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 950 });
+  await page.clock.install();
+  await page.goto('/home/?lang=en');
+  const story = page.locator('[data-cinematic-story]');
+  const controls = page.locator('.cinema-controls');
+  await expect(story).toHaveAttribute('data-active-chapter', '0');
+  await expect(controls.locator('[data-cinema-next] svg')).toBeVisible();
+  const timer = controls.locator('[data-cinema-countdown]');
+  await expect(timer).toBeHidden();
+  await controls.getByRole('button', { name: 'Play chapters' }).click();
+  await expect(controls.getByRole('button', { name: 'Pause chapters' })).toBeVisible();
+  await expect(timer).toBeVisible();
+  await expect(timer).toHaveText('0:08');
+  await page.mouse.move(0, 0);
+  await expect(controls).toHaveCSS('opacity', '0.24');
+  await controls.locator('[data-cinema-next]').focus();
+  await page.keyboard.press('Escape');
+  await expect(timer).toBeVisible();
+  await page.clock.fastForward(2000);
+  await expect(timer).toHaveText('0:06');
+  await page.clock.fastForward(6000);
+  await page.clock.runFor(900);
+  await expect(story).toHaveAttribute('data-active-chapter', '1');
+  await expect(timer).toHaveText('0:08');
+  await expect(controls.locator('[data-cinema-previous] svg')).toBeVisible();
+  await controls.getByRole('button', { name: 'Pause chapters' }).click();
+  await expect(timer).toBeHidden();
+  await expect(controls.locator('[data-cinema-position]')).toBeVisible();
+  await page.clock.fastForward(9000);
+  await expect(story).toHaveAttribute('data-active-chapter', '1');
+  await controls.getByRole('button', { name: 'Play chapters' }).click();
+  await controls.locator('[data-cinema-next]').click();
+  await expect(controls.getByRole('button', { name: 'Play chapters' })).toBeVisible();
+});
+
 test('mobile leaves 40px between the care button and painted hero circle', async ({ page }) => {
   for (const [width, height] of [
     [320, 568],
@@ -271,6 +309,15 @@ test('mobile leaves 40px between the care button and painted hero circle', async
   ]) {
     await page.setViewportSize({ width, height });
     await page.goto('/home/');
+    if (height >= 680) {
+      const controls = page.locator('.cinema-controls');
+      await controls.waitFor();
+      const bar = (await controls.boundingBox())!;
+      const track = (await controls.locator('.cinema-progress').boundingBox())!;
+      expect(Math.abs(track.x - bar.x - (bar.x + bar.width - track.x - track.width))).toBeLessThan(
+        1,
+      );
+    }
     await expect
       .poll(() =>
         page.evaluate(() => {
@@ -314,17 +361,15 @@ test('the hero artwork stays in view before its chapter departs', async ({ page 
     expect(
       Math.abs(completedMessage!.y - initialMessage!.y - (completedWorld!.y - initialWorld!.y)),
     ).toBeLessThan(16);
-    const pawAtLastFrame = await page.locator('.hero-orbit-paw').first().getAttribute('style');
+    const orbit = page.locator('.hero-orbit-wheel');
+    const orbitAtLastFrame = await orbit.evaluate((wheel) => getComputedStyle(wheel).transform);
     await page.evaluate(() => scrollTo(0, 660));
     await expect
       .poll(() =>
         page.locator('.hero-world').evaluate((world) => Number(getComputedStyle(world).opacity)),
       )
       .toBe(1);
-    await expect(page.locator('.hero-orbit-paw').first()).not.toHaveAttribute(
-      'style',
-      pawAtLastFrame!,
-    );
+    await expect(orbit).not.toHaveCSS('transform', orbitAtLastFrame);
     const departingMessage = await page.locator('.hero-message').boundingBox();
     const departingWorld = await page.locator('.hero-world').boundingBox();
     expect(departingMessage!.y).toBeLessThan(completedMessage!.y);
@@ -870,7 +915,7 @@ test('dropdowns meet the navbar edge and retain their parent indicator', async (
   await page.setViewportSize({ width: 1440, height: 1000 });
   await page.goto('/spaces/?lang=en');
   const header = page.locator('.marketing-header');
-  const parent = header.locator('.nav-dropdown > a').first();
+  const parent = header.locator('.nav-dropdown:has(> #service-menu) > a');
   const menu = header.locator('#service-menu');
   const indicator = header.locator('.nav-indicator');
   await parent.hover();
@@ -969,16 +1014,17 @@ test('pricing tables are centered and estimate headings stay outside the scrolli
     expect(bathBox.y - boardingBox.y - boardingBox.height).toBeGreaterThanOrEqual(
       width > 760 ? 110 : 86,
     );
-    await expect(group.locator('.pricing-policy-notes h3')).toHaveText('Boarding care notes');
-    await expect(nextGroup.locator('.pricing-policy-notes')).toHaveCount(0);
+    await expect(group.locator('.pricing-policy-notes h3')).toHaveText('Boarding policies');
+    await expect(nextGroup.locator('.boarding-policy-cards')).toHaveCount(0);
     const parent = await page.locator('.public-source-prices').boundingBox();
-    const table = await group.locator('table').boundingBox();
+    const table = await group.locator('.public-price-scroll').boundingBox();
     expect(Math.abs(table!.x + table!.width / 2 - parent!.x - parent!.width / 2)).toBeLessThan(2);
     const entry = page.locator('.estimate-entry');
     const art = await entry.locator('.pricing-calculator-artwork').boundingBox();
     const heading = await entry.locator('h2').boundingBox();
-    expect(art!.x + art!.width).toBeLessThanOrEqual(heading!.x - 10);
-    await expect(group.getByRole('columnheader', { name: 'USD per day' })).toBeVisible();
+    if (width > 760) expect(art!.x + art!.width).toBeLessThanOrEqual(heading!.x - 10);
+    else expect(art!.y + art!.height).toBeLessThanOrEqual(heading!.y);
+    await expect(group.getByRole('columnheader', { name: 'per day' })).toBeVisible();
     await entry.screenshot({ path: `docs/review/marketing-system/estimate-entry-${width}.png` });
     await page.getByRole('button', { name: 'Build estimate', exact: true }).click();
     const dialog = page.locator('.public-estimate-dialog');
@@ -1077,16 +1123,22 @@ test('pricing row artwork stays visible before its labels on desktop and phones'
   }
 });
 
-test('chapter controls retain white paint and service icons articulate with scroll', async ({
+test('chapter controls stay quiet at rest and service icons articulate with scroll', async ({
   page,
 }) => {
   await page.setViewportSize({ width: 1440, height: 1000 });
   await page.goto('/home/?lang=en');
   const controls = page.locator('.cinema-controls');
+  await expect(controls).toHaveCSS('opacity', '0.24');
+  const bar = (await controls.boundingBox())!;
+  expect(bar.width).toBeGreaterThan(800);
+  expect(bar.height).toBe(30);
+  await expect(controls).toHaveCSS('border-top-width', '0px');
+  const track = (await controls.locator('.cinema-progress').boundingBox())!;
+  expect(Math.abs(track.x + track.width / 2 - (bar.x + bar.width / 2))).toBeLessThan(1);
+  await controls.hover();
+  await expect(controls).toHaveCSS('opacity', '1');
   await expect(controls).toHaveCSS('color', 'rgb(255, 255, 255)');
-  expect(await controls.evaluate((node) => getComputedStyle(node).backgroundColor)).toMatch(
-    /^rgba\(0, 0, 0, 0\.45/,
-  );
   await expect(controls.locator('.cinema-progress > span')).toHaveCSS(
     'background-color',
     'rgb(255, 255, 255)',
@@ -1374,10 +1426,11 @@ test('every navigation dropdown label matches its destination section in all lan
 }) => {
   test.setTimeout(120_000);
   await page.setViewportSize({ width: 1440, height: 1000 });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
   for (const lang of ['en', 'zh', 'es', 'tl', 'vi', 'ko']) {
     await page.goto(`/services/?lang=${lang}`);
     const links = page.locator('.marketing-header .nav-submenu a');
-    await expect(links).toHaveCount(20);
+    await expect(links).toHaveCount(29);
     const items = await links.evaluateAll((nodes) =>
       nodes.map((node) => ({
         href: (node as HTMLAnchorElement).href,
@@ -1399,7 +1452,7 @@ test('every navigation dropdown label matches its destination section in all lan
       await expect(page.locator('.marketing-header .nav-submenu a')).toHaveText(
         items.map((item) => item.label),
       );
-      if (['/services/', '/pricing/', '/spaces/', '/about/'].includes(route)) {
+      if (['/home/', '/services/', '/pricing/', '/spaces/', '/about/'].includes(route)) {
         // Every page section heading, including individual rate groups, has a menu destination.
         const headings = page.locator('main h2');
         for (const heading of await headings.all()) {
@@ -1469,7 +1522,7 @@ test('gallery introductions and contact details center, and service pricing link
   }
 });
 
-test('care columns, complete dividers, unique preparation art and centered policy milestones', async ({
+test('care and metric cards have full borders, unique art and centered policy milestones', async ({
   page,
 }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
@@ -1504,13 +1557,12 @@ test('care columns, complete dividers, unique preparation art and centered polic
         expect(geometry).toHaveLength(3);
         if (width > 760) {
           expect(new Set(geometry.map((item) => item.y)).size).toBe(1);
-          expect(geometry.map((item) => item.left)).toEqual(['0px', '1px', '1px']);
           expect(Math.abs(geometry[0].width - geometry[2].width)).toBeLessThan(1);
         } else {
           expect(new Set(geometry.map((item) => item.x)).size).toBe(1);
-          expect(geometry.map((item) => item.top)).toEqual(['0px', '1px', '1px']);
         }
-        expect(geometry.map((item) => item.bottom)).toEqual(['0px', '0px', '0px']);
+        for (const item of geometry)
+          expect([item.left, item.top, item.bottom]).toEqual(['1px', '1px', '1px']);
       }
       const careImages = await page
         .locator('.trust-symbol image')
@@ -1533,9 +1585,15 @@ test('care columns, complete dividers, unique preparation art and centered polic
         expect((await page.request.get(src!)).ok()).toBe(true);
       await page.goto('/pricing/?lang=' + lang);
       for (const milestone of await page.locator('.policy-milestones article').all()) {
+        if (width <= 760) {
+          const title = (await milestone.locator('h3').boundingBox())!;
+          const timing = (await milestone.locator('.policy-timing').boundingBox())!;
+          expect(Math.abs(title.x - timing.x)).toBeLessThan(2);
+          continue;
+        }
         const centered = await milestone.evaluate((node) => {
           const parent = node.getBoundingClientRect();
-          return ['.policy-number', 'h3', 'p'].every((selector) => {
+          return ['h3', '.policy-timing'].every((selector) => {
             const rect = node.querySelector(selector)!.getBoundingClientRect();
             return Math.abs(rect.x + rect.width / 2 - parent.x - parent.width / 2) < 2;
           });
@@ -2054,6 +2112,8 @@ test('cancellation policy shows three clear refund bands', async ({ page }) => {
 test('package section presents empty and published offers clearly', async ({ page }) => {
   const config = await (await page.request.get('/api/public/pricing')).json();
   config.rates = config.rates.filter((rate: { kind: string }) => rate.kind !== 'package');
+  config.holidays = ['2026-12-25'];
+  config.holidayPercent = 20;
   let shown = config;
   await page.route('**/api/public/pricing', (route) => route.fulfill({ json: shown }));
   for (const width of [1440, 390]) {
@@ -2064,9 +2124,22 @@ test('package section presents empty and published offers clearly', async ({ pag
     await expect(packages.locator('.package-empty-state')).toBeVisible();
     await expect(packages.locator('.package-artwork')).toHaveCount(3);
     await expect(packages.locator('.package-species-grid h3')).toHaveText(['Dog', 'Cat', 'Rabbit']);
-    await expect(packages.locator('.package-species-grid article').first()).toContainText(
-      '30, 60, 90 days · Half year',
-    );
+    const dogTiers = packages.locator('[data-species="dog"] .package-quote-list');
+    await expect(dogTiers.locator('dt > span:first-child')).toHaveText([
+      '30 days',
+      '60 days',
+      '90 days',
+    ]);
+    await expect(dogTiers.locator('.package-discount-badge')).toHaveText([
+      '2% off',
+      '4% off',
+      '8% off',
+    ]);
+    await expect(dogTiers.locator('dd:not([hidden])')).toHaveCount(0);
+    await expect(packages.getByText('Ask for price')).toHaveCount(0);
+    await expect(
+      packages.locator('[data-species="cat"] .package-quote-list dd:not([hidden])'),
+    ).toHaveCount(0);
     const boarding = config.rates.find((rate: { kind: string }) => rate.kind === 'boarding');
     shown = {
       ...config,
@@ -2094,7 +2167,10 @@ test('package section presents empty and published offers clearly', async ({ pag
     await expect(packages.locator('.package-offer-card')).toHaveCount(1);
     await expect(packages.locator('.package-day-count')).toHaveText('30 boarding days');
     await expect(packages.locator('.package-offer-price')).toHaveText('$600.00');
-    await expect(packages.locator('.package-offer-savings')).toContainText('Save $900.00 (60.00%)');
+    await expect(packages.locator('.package-offer-card .package-discount-badge')).toHaveText(
+      '60% off',
+    );
+    await expect(packages.locator('.package-offer-savings')).toContainText('Save $900.00');
     const sectionBox = (await packages.boundingBox())!;
     const cardBox = (await packages.locator('.package-offer-card').boundingBox())!;
     expect(
@@ -2103,6 +2179,45 @@ test('package section presents empty and published offers clearly', async ({ pag
     await expect(packages.locator('.package-purchase-status')).toHaveText(
       'Online purchase is not available yet.',
     );
+    await page.getByRole('button', { name: 'Build estimate' }).click();
+    const estimate = page.getByRole('dialog');
+    await estimate.getByLabel('Weight', { exact: true }).fill('5');
+    await estimate.getByLabel('Arrival date', { exact: true }).fill('2026-12-14');
+    await estimate.getByLabel('Pickup date', { exact: true }).fill('2027-01-12');
+    const receipt = estimate.locator('.estimate-live-receipt');
+    const form = estimate.locator('.estimate-form-scroll');
+    await expect(form.getByRole('combobox', { name: 'Boarding package' })).toBeVisible();
+    await expect(receipt.getByRole('combobox', { name: 'Boarding package' })).toHaveCount(0);
+    await expect(form.locator('option[value^="quote-"]')).toHaveCount(0);
+    await chooseCalculator(page, 'Boarding package', '969dcd16-e772-43ce-94a4-22bc1f4ec097');
+    const result = receipt.locator('.estimate-package-result');
+    await expect(receipt.locator('.estimate-package-purchase-savings strong')).toHaveText(
+      '$900.00 · 60%',
+    );
+    await expect(receipt.locator('.estimate-package-cost s')).toHaveText('$1,500.00');
+    await expect(result.getByText('Prepaid days credit')).toBeVisible();
+    await expect(result.locator('.estimate-package-savings dd')).toHaveText('-$1,500.00');
+    await expect(result.locator('div').last()).toContainText('Boarding due$0.00');
+    await expect(receipt.locator('.estimate-tax-breakdown')).toContainText(
+      'Tax on prepaid days$0.00',
+    );
+    await expect(estimate.getByText('Tax pending confirmation', { exact: true })).toHaveCount(0);
+    await estimate.getByLabel('Pickup date', { exact: true }).fill('2027-01-17');
+    await expect(result.locator('div').last()).toContainText('Boarding due$250.00');
+    await expect(estimate.locator('.estimate-grand-total output')).toHaveText('$260.00');
+    await expect(form.locator('option[value="standard-60"]')).toHaveText(
+      '60 boarding days · $2,880.00',
+    );
+    await chooseCalculator(page, 'Boarding package', 'standard-60');
+    await expect(receipt.locator('.estimate-package-purchase-savings strong')).toHaveText(
+      '$70.00 · 4%',
+    );
+    await expect(receipt.locator('.estimate-package-cost strong')).toHaveText('$1,680.00');
+    await expect(result.locator('div').last()).toContainText('Boarding due$0.00');
+    await expect(estimate.locator('.estimate-grand-total output')).toHaveText('$10.00');
+    await expect(estimate.getByLabel('Quoted package price (USD)')).toHaveCount(0);
+    await expect(estimate.getByLabel('Days used before expiry')).toHaveCount(0);
+    await estimate.getByRole('button', { name: 'Close', exact: true }).click();
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(
       true,
     );
@@ -2176,9 +2291,9 @@ test('owner photos appear with matching services and each viewer has its own URL
     await page.setViewportSize({ width, height: 950 });
     await page.goto('/services/?lang=en');
     for (const [id, count] of [
-      ['boarding', 10],
+      ['boarding', 9],
       ['grooming', 7],
-      ['drop-in', 1],
+      ['drop-in', 2],
       ['dog-walking', 7],
     ] as const)
       await expect(page.locator(`#${id} .service-photo-gallery`)).toHaveAttribute(
@@ -2346,6 +2461,28 @@ test('services use borderless single-photo fades and preserve reduced-motion sup
   }
 });
 
+test('the Services page explains Grooming Academy training and links to the curriculum', async ({
+  page,
+}) => {
+  await page.goto('/services/?lang=en#training');
+  const academy = page.locator('#training');
+  await expect(academy.getByRole('heading', { name: 'Grooming Academy' })).toBeVisible();
+  await expect(academy.locator('.academy-service-highlights li')).toHaveText([
+    'Video lessons',
+    '300+ hours in person',
+    'Hands-on practice',
+  ]);
+  await expect(academy).toContainText(/customers’ dogs/);
+  await academy.getByRole('link', { name: 'Explore the Academy' }).click();
+  await expect(page.getByRole('heading', { name: 'Sample curriculum' })).toBeVisible();
+  await page.goto('/about/?lang=en#care-approach');
+  await expect(page.locator('.care-approach-highlights h3')).toHaveText([
+    'Familiar meals',
+    'Favorite resting spots',
+    'Calm greetings',
+  ]);
+});
+
 test('academy illustrations reveal their details on desktop and phones', async ({ page }) => {
   for (const width of [1440, 390]) {
     await page.setViewportSize({ width, height: 900 });
@@ -2356,6 +2493,9 @@ test('academy illustrations reveal their details on desktop and phones', async (
     const before = await card.evaluate((node) => node.getBoundingClientRect().height);
     await control.hover();
     await expect(card.locator('p')).toBeVisible();
+    await expect(card.locator('p')).toHaveCSS('width', '260px');
+    await expect(card).toHaveCSS('background-color', 'rgb(255, 241, 230)');
+    await expect(control).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
     expect(await card.evaluate((node) => node.getBoundingClientRect().height)).toBe(before);
     await page.mouse.move(0, 0);
     await expect(card.locator('p')).toBeHidden();
@@ -2438,14 +2578,36 @@ test('sample academy certificate follows sign-in and today’s local date', asyn
   await expect(art.locator('text').first()).toHaveText('You');
 });
 
-test('the Academy partnership map shows both Bay Area services', async ({ page }) => {
+test('both Bay Area service locations appear below the Our Spaces gallery', async ({ page }) => {
   for (const width of [390, 1440]) {
     await page.setViewportSize({ width, height: 800 });
-    await page.goto('/academy/?lang=en');
-    const section = page.getByRole('region', { name: 'Partner with us' });
-    const map = section.getByRole('figure', { name: 'Illustrated San Francisco Bay Area map' });
-    await expect(map).toContainText(/Fremont\s*Grooming/);
-    await expect(map).toContainText(/San Jose\s*Boarding/);
-    await expect(section.getByRole('link', { name: /Talk to us about partnering/ })).toBeVisible();
+    await page.goto('/spaces/?lang=en#locations');
+    const locations = page.locator('#space-gallery + #locations');
+    const map = locations.getByRole('figure', { name: 'Illustrated San Francisco Bay Area map' });
+    await expect(map.getByRole('link', { name: /Fremont\s*Grooming/ })).toHaveAttribute(
+      'href',
+      '/services/?lang=en#grooming',
+    );
+    await expect(map.getByRole('link', { name: /San Jose\s*Boarding/ })).toHaveAttribute(
+      'href',
+      '/services/?lang=en#boarding',
+    );
+    const pin = map.getByRole('button', { name: 'Fremont · Grooming & Academy' });
+    const dropdown = page.locator('#bay-location-1');
+    await expect(dropdown).toBeHidden();
+    await pin.hover();
+    await expect(pin).toHaveAttribute('aria-expanded', 'true');
+    await dropdown.getByRole('link').hover();
+    await expect(dropdown).toBeVisible();
+    await page.mouse.move(0, 0);
+    await expect(dropdown).toBeHidden();
+    await pin.focus();
+    await pin.press('Enter');
+    await expect(dropdown.getByRole('link')).toHaveAttribute('href', '/services/?lang=en#grooming');
+    await page.keyboard.press('Tab');
+    await expect(dropdown.getByRole('link')).toBeFocused();
+    await page.keyboard.press('Escape');
+    await expect(dropdown).toBeHidden();
+    await expect(pin).toBeFocused();
   }
 });

@@ -18,6 +18,8 @@ import { useTranslation } from 'react-i18next';
 import supplied from '../../../packages/pricing/source-rates.json';
 import {
   packageSavings,
+  discountedPackageCents,
+  publicPackageTerms,
   type PriceRate,
   type PricingConfig,
 } from '../../../packages/pricing/calculations';
@@ -65,6 +67,11 @@ export default function PublicPrices() {
     new Intl.NumberFormat(localeFor(i18n.language), { style: 'currency', currency: 'USD' }).format(
       cents / 100,
     );
+  const percent = (value: number) =>
+    new Intl.NumberFormat(localeFor(i18n.language), {
+      style: 'percent',
+      maximumFractionDigits: 2,
+    }).format(value / 100);
   const groups = [
     ['boarding', 'boarding'],
     ['price2.jpg', 'dogBath'],
@@ -96,7 +103,39 @@ export default function PublicPrices() {
       )}
       {groups.map(([key, label]) => {
         const rows = rates.filter((rate) => rate.active && belongs(rate, key));
-        if (key === 'package' && status === 'ready')
+        if (key === 'package' && status === 'ready') {
+          const standardPackages = (['dog', 'cat', 'rabbit'] as const)
+            .map((species) => {
+              const boarding = rates.filter(
+                (rate) => rate.active && rate.kind === 'boarding' && rate.species === species,
+              );
+              return {
+                species,
+                terms: publicPackageTerms.flatMap((term) => {
+                  const uncovered = boarding.filter(
+                    (band) =>
+                      !rows.some(
+                        (rate) => rate.days === term.days && rate.comparisonRateId === band.id,
+                      ),
+                  );
+                  if (boarding.length && !uncovered.length) return [];
+                  const totals = uncovered.flatMap((band) =>
+                    [band.minCents, band.maxCents].map((cents) =>
+                      discountedPackageCents({ numerator: BigInt(cents), denominator: 1n }, term),
+                    ),
+                  );
+                  return [
+                    {
+                      ...term,
+                      range: totals.length
+                        ? ([Math.min(...totals), Math.max(...totals)] as const)
+                        : null,
+                    },
+                  ];
+                }),
+              };
+            })
+            .filter(({ terms }) => terms.length > 0);
           return (
             <section
               key={key}
@@ -108,7 +147,8 @@ export default function PublicPrices() {
                 <PricingServiceIcon kind={key} />
                 {t(label)}
               </h2>
-              {rows.length ? (
+              <p className="package-validity-note">{t('packageValidity')}</p>
+              {rows.length > 0 && (
                 <div className="package-offer-grid">
                   {rows.map((rate) => {
                     const savings = packageSavings(rate, rates);
@@ -119,7 +159,10 @@ export default function PublicPrices() {
                         data-species={rate.species}
                       >
                         <div className="package-card-top">
-                          <PackageArtwork species={rate.species as 'dog' | 'cat' | 'rabbit'} />
+                          <PackageArtwork
+                            species={rate.species as 'dog' | 'cat' | 'rabbit'}
+                            days={rate.days}
+                          />
                           <span className="package-species">
                             {uiText(`common.species.${rate.species}`)}
                           </span>
@@ -130,15 +173,22 @@ export default function PublicPrices() {
                         </div>
                         <div className="package-card-bottom">
                           <strong className="package-offer-price">{money(rate.minCents)}</strong>
-                          {savings && savings.savingsCents > 0 && (
+                          {savings ? (
                             <p className="package-offer-savings">
-                              {t('packageSavings', {
-                                amount: money(savings.savingsCents),
-                                percent: savings.percent.toFixed(2),
-                              })}
+                              <strong className="package-discount-badge">
+                                {t('packagePercentOff', {
+                                  percent: percent(Math.max(0, savings.percent)),
+                                })}
+                              </strong>
+                              {savings.savingsCents > 0 && (
+                                <span>
+                                  {t('packageSavingsAmount', {
+                                    amount: money(savings.savingsCents),
+                                  })}
+                                </span>
+                              )}
                             </p>
-                          )}
-                          {(!savings || savings.savingsCents <= 0) && (
+                          ) : (
                             <p className="package-discount-pending">{t('discountPending')}</p>
                           )}
                           <p className="package-purchase-status">{t('purchasePending')}</p>
@@ -147,26 +197,49 @@ export default function PublicPrices() {
                     );
                   })}
                 </div>
-              ) : (
+              )}
+              {standardPackages.length > 0 && (
                 <div className="package-empty-state">
                   <div className="package-species-grid">
-                    {(['dog', 'cat', 'rabbit'] as const).map((species) => (
+                    {standardPackages.map(({ species, terms }) => (
                       <article key={species} data-species={species}>
                         <div className="package-card-top">
                           <PackageArtwork species={species} />
                           <h3>{uiText(`common.species.${species}`)}</h3>
                         </div>
                         <div className="package-card-bottom">
-                          <p>{t('packageChoices')}</p>
+                          <dl className="package-quote-list">
+                            {terms.map(({ days, discount, range }) => (
+                              <div key={days} data-discount={discount}>
+                                <dt>
+                                  <span>{t('packageShortDays', { count: days })}</span>
+                                  <span className="package-discount-badge">
+                                    {t('packagePercentOff', { percent: percent(discount) })}
+                                  </span>
+                                </dt>
+                                <dd hidden={!range || range[0] !== range[1]}>
+                                  {range && range[0] === range[1] && money(range[0])}
+                                </dd>
+                              </div>
+                            ))}
+                          </dl>
+                          {terms.some(({ range }) => !range) && (
+                            <a className="text-link package-quote-link" href="/contact/">
+                              {t('requestQuote')} <span aria-hidden="true">↗</span>
+                            </a>
+                          )}
                         </div>
                       </article>
                     ))}
                   </div>
-                  <p>{t('packagesPending')}</p>
                 </div>
               )}
+              <a className="text-link package-estimator-link" href="#price-calculator">
+                {uiText('ui.packagePreview.compare')} <span aria-hidden="true">↗</span>
+              </a>
             </section>
           );
+        }
         if (!rows.length) return null;
         return (
           <section
@@ -395,7 +468,7 @@ export default function PublicPrices() {
             {key === 'boarding' && (
               <aside className="pricing-policy-notes" aria-labelledby="pricing-care-notes">
                 <h3 id="pricing-care-notes">{t('careNotes')}</h3>
-                <div className="pricing-policy-grid">
+                <div className="pricing-policy-grid boarding-policy-cards">
                   <article>
                     <PricingNoteArtwork kind="daily" />
                     <h4>{t('dailyCare')}</h4>

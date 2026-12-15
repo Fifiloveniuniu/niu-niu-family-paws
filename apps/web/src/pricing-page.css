@@ -66,14 +66,11 @@
 .marketing-site.public-page .pricing-page .package-offer-grid .package-offer-card {
   width: min(100%, 390px);
 }
-.marketing-site.public-page .pricing-page .package-empty-state {
-  background: transparent;
-  padding: 28px;
-}
 .marketing-site.public-page .pricing-page .package-offer-card {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
+  align-items: center;
+  text-align: center;
 }
 .marketing-site.public-page .pricing-page :is(.package-offer-card, .package-species-grid article) {
   overflow: hidden;
@@ -86,7 +83,7 @@
   flex-direction: column;
   align-items: inherit;
   align-self: stretch;
-  padding: var(--package-card-padding, clamp(14px, 2vw, 28px));
+  padding: var(--package-card-padding, var(--marketing-panel-padding));
 }
 .marketing-site.public-page .pricing-page .package-card-top {
   border-bottom: 1px dashed var(--marketing-border);
@@ -99,13 +96,17 @@
   --package-wash: #f4eef8;
 }
 .marketing-site.public-page .pricing-page .package-artwork {
-  width: 180px;
-  height: var(--package-artwork-height, 140px);
+  width: 168px;
+  height: var(--package-artwork-height, 108px);
   object-fit: contain;
   flex: none;
 }
 .marketing-site.public-page .pricing-page .package-day-count {
   color: var(--marketing-primary);
+  background: #e4efe7;
+  border-radius: var(--marketing-pillRadius);
+  margin-top: 8px;
+  padding: 4px 10px;
   font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.04em;
@@ -125,9 +126,21 @@
   font-size: 28px;
 }
 .marketing-site.public-page .pricing-page .package-offer-savings {
-  margin: 8px 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 6px 10px;
+  margin: 10px 0 0;
   color: var(--marketing-primary);
   font-size: 14px;
+}
+.package-discount-badge {
+  padding: 4px 10px;
+  border: 1px solid rgb(0 0 0 / 8%);
+  border-radius: 8px;
+  background: var(--marketing-primary);
+  color: white;
 }
 .marketing-site.public-page .pricing-page .package-discount-pending {
   margin: 8px 0 0;
@@ -147,10 +160,11 @@
   text-align: center;
   gap: 24px;
   width: 100%;
+  padding-inline: 0;
 }
 .marketing-site.public-page .pricing-page .package-species-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
   gap: 20px;
 }
 .marketing-site.public-page .pricing-page .package-species-grid article {
@@ -158,19 +172,79 @@
   flex-direction: column;
   align-items: center;
   min-width: 0;
+  --package-card-padding: clamp(14px, 2vw, 20px);
+  --package-artwork-height: 96px;
 }
 .marketing-site.public-page .pricing-page .package-species-grid .package-artwork {
-  width: min(100%, 180px);
+  width: min(100%, 152px);
 }
 .marketing-site.public-page .pricing-page .package-species-grid h3 {
-  margin: 8px 0 4px;
-  font-size: 19px;
+  margin: 2px 0 0;
+  font-size: 22px;
 }
-.marketing-site.public-page .pricing-page .package-empty-state p {
+.marketing-site.public-page .pricing-page .package-validity-note {
+  max-width: 62ch;
+  margin: 0 auto var(--marketing-space-content);
+  color: var(--marketing-muted);
+  text-align: center;
+}
+.marketing-site.public-page .pricing-page .package-estimator-link {
+  display: table;
+  margin: 16px auto 0;
+}
+.marketing-site.public-page .pricing-page .package-quote-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 62px), 1fr));
+  width: 100%;
   margin: 0;
-  color: var(--marketing-cocoa);
-  font-size: 17px;
-  line-height: 1.5;
+  text-align: center;
+}
+.package-quote-list > div {
+  --package-tier-ink: #8b3929;
+  min-width: 0;
+  padding-inline: 4px;
+}
+.package-quote-list > div + div {
+  border-inline-start: 1px solid var(--marketing-border);
+}
+.package-quote-list [data-discount='4'] {
+  --package-tier-ink: #24604c;
+}
+.package-quote-list [data-discount='8'] {
+  --package-tier-ink: #654074;
+}
+.package-quote-list dt {
+  display: grid;
+  gap: 3px;
+  color: var(--marketing-muted);
+  font-size: 13px;
+  font-weight: 600;
+}
+.package-quote-list .package-discount-badge {
+  grid-row: 1;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--package-tier-ink);
+  font-size: 16px;
+  font-weight: 750;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+.package-quote-list dd {
+  margin: 4px 0 0;
+  color: var(--marketing-ink);
+  font-size: 13px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.marketing-site.public-page .pricing-page .package-quote-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 40px;
+  margin-top: 8px;
 }
 @media (max-width: 600px) {
   .marketing-site.public-page .pricing-page .package-species-grid {
@@ -382,6 +456,17 @@
   margin-top: 20px;
 }
 
+.marketing-site.public-page .pricing-page .boarding-policy-cards {
+  gap: var(--marketing-space-group);
+}
+.marketing-site.public-page .pricing-page .boarding-policy-cards article,
+.marketing-site.public-page .pricing-page .boarding-policy-cards article + article {
+  padding: var(--marketing-panel-padding);
+  border: 1px solid var(--marketing-border);
+  border-radius: var(--marketing-cardRadius);
+  background: var(--marketing-surface);
+}
+
 .marketing-site.public-page .pricing-page .price-inclusion-grid {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
@@ -434,68 +519,81 @@
   justify-content: center;
   gap: 12px;
 }
-.marketing-site.public-page .cancellation-section .policy-title-icon {
-  width: 40px;
-  height: 40px;
+.marketing-site.public-page .cancellation-section > h2 .pricing-service-icon {
+  width: 24px;
+  height: 24px;
   flex: none;
 }
 .marketing-site.public-page .cancellation-section .policy-milestones article {
+  --refund-accent: var(--marketing-primary);
+  --refund-tint: var(--marketing-mint);
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  grid-template-rows: auto 1fr auto;
+  gap: 8px;
   padding: 18px 16px 20px;
+  border: 1px solid color-mix(in srgb, var(--refund-accent) 16%, var(--marketing-border));
+  border-radius: var(--marketing-cardRadius);
+  background: color-mix(in srgb, var(--refund-tint) 16%, var(--marketing-white));
+}
+.marketing-site.public-page .cancellation-section .policy-milestones article:nth-child(2) {
+  --refund-accent: var(--marketing-warning);
+  --refund-tint: var(--marketing-butter);
+}
+.marketing-site.public-page .cancellation-section .policy-milestones article:nth-child(3) {
+  --refund-accent: var(--marketing-error);
+  --refund-tint: var(--marketing-roseMist);
 }
 .marketing-site.public-page .cancellation-section .policy-milestones .refund-artwork {
-  width: 124px;
-  height: 92px;
+  display: block;
+  width: 112px;
+  height: 84px;
+  color: var(--refund-accent);
 }
 .marketing-site.public-page .cancellation-section .policy-milestones h3 {
-  font-size: 25px;
-  margin: 10px 0 6px;
+  margin: 0 0 2px;
+  color: var(--marketing-ink);
+  font-size: clamp(18px, 2vw, 22px);
 }
 .marketing-site.public-page .cancellation-section .policy-milestones .policy-timing {
-  display: flex;
+  display: inline-flex;
+  flex-wrap: wrap;
   align-items: baseline;
   justify-content: center;
-  gap: 6px;
-  font-size: 14px;
+  gap: 4px 6px;
+  margin: 0;
+  padding: 5px 12px;
+  border-radius: var(--marketing-pillRadius);
+  background: color-mix(in srgb, var(--refund-tint) 46%, var(--marketing-white));
+  color: var(--refund-accent);
+  font-size: 0.875rem;
   line-height: 1.35;
 }
 .marketing-site.public-page .cancellation-section .policy-milestones .policy-number {
-  display: inline;
   width: auto;
-  font-size: 27px;
-  line-height: 1;
-}
-.marketing-site.public-page .cancellation-section .policy-milestones article:first-child {
-  background: color-mix(in srgb, var(--marketing-mint) 62%, white);
-}
-.marketing-site.public-page .cancellation-section .policy-milestones article:nth-child(2) {
-  background: color-mix(in srgb, var(--marketing-butterLight) 62%, white);
-}
-.marketing-site.public-page .cancellation-section .policy-milestones article:nth-child(3) {
-  background: color-mix(in srgb, var(--marketing-roseMist) 62%, white);
-}
-.marketing-site.public-page
-  .cancellation-section
-  .policy-milestones
-  article:first-child
-  :is(.policy-number, h3, p) {
-  color: var(--marketing-primary);
-}
-.marketing-site.public-page
-  .cancellation-section
-  .policy-milestones
-  article:nth-child(2)
-  :is(.policy-number, h3, p) {
-  color: var(--marketing-warning);
-}
-.marketing-site.public-page
-  .cancellation-section
-  .policy-milestones
-  article:nth-child(3)
-  :is(.policy-number, h3, p) {
-  color: var(--marketing-error);
+  color: inherit;
+  font-size: 1rem;
+  font-weight: 700;
 }
 @media (max-width: 760px) {
   .marketing-site.public-page .cancellation-section .policy-milestones {
     grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+  .marketing-site.public-page .cancellation-section .policy-milestones article {
+    grid-template-columns: 84px minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    justify-items: start;
+    align-items: center;
+    column-gap: 12px;
+    row-gap: 6px;
+    padding: 12px;
+    text-align: start;
+  }
+  .marketing-site.public-page .cancellation-section .policy-milestones .refund-artwork {
+    grid-row: span 2;
+    width: 84px;
+    height: 63px;
   }
 }
