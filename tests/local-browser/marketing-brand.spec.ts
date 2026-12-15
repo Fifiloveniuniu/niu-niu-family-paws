@@ -453,3 +453,30 @@ test('Jewish calendar shows major Diaspora dates without enabling them automatic
   await page.getByRole('option', { name: 'Jewish holidays', exact: true }).click();
   await expect(purim).toBeChecked();
 });
+
+test('shared social copy follows the selected language and channel', async ({ page }) => {
+  await sign(page);
+  await page.getByRole('tab', { name: 'Social posts', exact: true }).click();
+  await expect(page).toHaveURL(/\/app\/branding\/social\//);
+  await page.getByRole('textbox', { name: 'Shared caption' }).fill('Book a care visit.');
+  const preview = page.getByRole('article', { name: 'Social posts' });
+  await expect(preview).toContainText('Book a care visit.');
+  await page.getByRole('combobox', { name: 'Preview channel' }).selectOption('tiktok');
+  await expect(preview).toContainText('Book a care visit.');
+  await expect(preview.getByRole('link')).toHaveAttribute(
+    'href',
+    '/pricing/?lang=en&utm_source=tiktok',
+  );
+  await page.getByRole('combobox', { name: 'Post language' }).selectOption('zh');
+  await page.getByRole('textbox', { name: 'Shared caption' }).fill('预约宠物照护。');
+  await expect(preview).toContainText('预约宠物照护。');
+  await expect(preview.getByRole('link')).toHaveAttribute(
+    'href',
+    '/pricing/?lang=zh&utm_source=tiktok',
+  );
+  await page.setViewportSize({ width: 390, height: 900 });
+  await expect(preview).toBeVisible();
+  expect(
+    await preview.evaluate((element) => element.getBoundingClientRect().right),
+  ).toBeLessThanOrEqual(391);
+});
