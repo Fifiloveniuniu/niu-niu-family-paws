@@ -216,7 +216,7 @@ test('the homepage uses the brand artwork and keeps all chapters readable with r
     .evaluateAll((nodes) =>
       nodes.map((node) => node.getAttribute('href') ?? node.getAttribute('src')),
     );
-  expect(illustrations).toContain('/images/marketing/niu-niu-dog-open-rings-draft.png');
+  expect(illustrations).toContain('/images/marketing/hero-dog.png');
   await expect(page.locator('.live-number')).toHaveCount(0);
   await expect(page.locator('.home-stories blockquote')).toHaveCount(0);
   for (const section of await page.locator('[data-cinematic-panel]').all()) {
@@ -230,28 +230,28 @@ test('hero pet artwork crossfades and late loads preserve the latest choice', as
   await page.setViewportSize({ width: 390, height: 844 });
   let releaseCat: () => void = () => {};
   const catReady = new Promise<void>((resolve) => (releaseCat = resolve));
-  await page.route('**/niu-niu-cat-open-rings-draft.png', async (route) => {
+  await page.route('**/hero-cat.png', async (route) => {
     await catReady;
     await route.continue();
   });
   await page.goto('/home/?lang=en');
   const active = page.locator('.hero-pet-scene[data-active]');
-  const catImage = page.locator('.hero-scene-frame[src*="-cat-"]');
+  const catImage = page.locator('.hero-scene-frame[src$="-cat.png"]');
   try {
     await page.getByRole('button', { name: 'Cat', exact: true }).click();
-    await expect(active.locator('.hero-scene-frame')).toHaveAttribute('src', /-dog-/);
+    await expect(active.locator('.hero-scene-frame')).toHaveAttribute('src', /-dog\.png$/);
     await page.getByRole('button', { name: 'Rabbit', exact: true }).click();
-    await expect(active.locator('.hero-scene-frame')).toHaveAttribute('src', /-rabbit-/);
+    await expect(active.locator('.hero-scene-frame')).toHaveAttribute('src', /-rabbit\.png$/);
   } finally {
     releaseCat();
   }
   await expect
     .poll(() => catImage.evaluate((image: HTMLImageElement) => image.naturalWidth))
     .toBeGreaterThan(0);
-  await expect(active.locator('.hero-scene-frame')).toHaveAttribute('src', /-rabbit-/);
+  await expect(active.locator('.hero-scene-frame')).toHaveAttribute('src', /-rabbit\.png$/);
   await page.getByRole('button', { name: 'Cat', exact: true }).click();
-  await expect(active.locator('.hero-scene-frame')).toHaveAttribute('src', /-cat-/);
-  await expect(active).toHaveCSS('transition-duration', '0.28s, 0.28s');
+  await expect(active.locator('.hero-scene-frame')).toHaveAttribute('src', /-cat\.png$/);
+  await expect(active).toHaveCSS('transition-duration', '0.32s, 0.32s');
   await expect(active).toHaveCSS('opacity', '1');
 });
 
@@ -261,7 +261,7 @@ test('hero artwork and orbit remain visible with reduced motion', async ({ page 
   const artwork = page.locator('.hero-pet-scene[data-active]');
   const scene = artwork.locator('.hero-scene-frame');
   await expect(artwork).toHaveCSS('transition-duration', '0s');
-  await expect(scene).toHaveAttribute('src', '/images/marketing/niu-niu-dog-open-rings-draft.png');
+  await expect(scene).toHaveAttribute('src', '/images/marketing/hero-dog.png');
   await expect
     .poll(() => scene.evaluate((image: HTMLImageElement) => image.naturalWidth))
     .toBeGreaterThan(0);
@@ -273,10 +273,7 @@ test('hero artwork and orbit remain visible with reduced motion', async ({ page 
     const button = page.getByRole('button', { name, exact: true });
     await button.click();
     await expect(button).toHaveAttribute('aria-pressed', 'true');
-    await expect(scene).toHaveAttribute(
-      'src',
-      `/images/marketing/niu-niu-${pet}-open-rings-draft.png`,
-    );
+    await expect(scene).toHaveAttribute('src', `/images/marketing/hero-${pet}.png`);
     await expect
       .poll(() => scene.evaluate((image: HTMLImageElement) => image.naturalWidth))
       .toBeGreaterThan(0);
@@ -386,7 +383,7 @@ test('the hero artwork stays in view before its chapter departs', async ({ page 
       .toBe('59');
     await expect(page.locator('.hero-scene-frame')).toHaveAttribute(
       'src',
-      '/images/marketing/niu-niu-dog-open-rings-draft.png',
+      '/images/marketing/hero-dog.png',
     );
     const completed = await page.locator('.world-dog').boundingBox();
     expect(completed).not.toBeNull();

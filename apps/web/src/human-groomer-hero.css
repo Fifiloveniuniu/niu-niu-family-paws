@@ -18,13 +18,13 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .hero-pet-scene {
-    transform: scale(0.985);
+    transform: translateY(8px);
     transition:
-      opacity 280ms ease,
-      transform 280ms ease;
+      opacity 320ms ease-out,
+      transform 320ms ease-out;
   }
   .hero-pet-scene[data-active] {
-    transform: scale(1);
+    transform: translateY(0);
   }
 }
 
