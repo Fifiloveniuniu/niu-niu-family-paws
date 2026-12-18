@@ -21,6 +21,16 @@ header.marketing-header:not([data-app-header]) {
 .marketing-header:not([data-app-header]) nav [aria-current='page'] {
   color: var(--marketing-primary);
 }
+@media (max-width: 1180px) {
+  .marketing-header:not([data-app-header])[data-menu-open] > .marketing-menu {
+    background: var(--marketing-white);
+  }
+  .marketing-header:not([data-app-header])[data-menu-open] .marketing-menu-toggle,
+  .marketing-header:not([data-app-header]) .marketing-menu-toggle:is(:hover, :focus-visible) {
+    background: color-mix(in srgb, var(--marketing-primary) 8%, var(--marketing-white));
+    color: var(--marketing-primary);
+  }
+}
 .marketing-header:not([data-app-header]) .nav-submenu {
   background: var(--marketing-white);
   border-color: var(--marketing-border);
