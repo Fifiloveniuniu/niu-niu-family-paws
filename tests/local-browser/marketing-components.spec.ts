@@ -314,7 +314,7 @@ test('chapter autoplay starts on request and stops when paused or manually inter
   await expect(timer).toBeVisible();
   await expect(timer).toHaveText('0:08');
   await page.mouse.move(0, 0);
-  await expect(controls).toHaveCSS('opacity', '1');
+  await expect(controls).toHaveCSS('opacity', '0.72');
   await controls.locator('[data-cinema-next]').focus();
   await page.keyboard.press('Escape');
   await expect(timer).toBeVisible();
@@ -1195,13 +1195,29 @@ test('the chapter reveal adds a tint and settles back to the original color', as
   }
 });
 
-test('chapter controls stay visible at rest and service icons articulate with scroll', async ({
+test('chapter controls stay fully visible on touch screens', async ({ browser, baseURL }) => {
+  const page = await browser.newPage({
+    baseURL,
+    viewport: { width: 390, height: 844 },
+    hasTouch: true,
+    isMobile: true,
+  });
+  try {
+    await page.goto('/home/?lang=en');
+    await expect(page.locator('.cinema-controls')).toBeVisible();
+    await expect(page.locator('.cinema-controls')).toHaveCSS('opacity', '1');
+  } finally {
+    await page.close();
+  }
+});
+
+test('chapter controls brighten on interaction and service icons articulate with scroll', async ({
   page,
 }) => {
   await page.setViewportSize({ width: 1440, height: 1000 });
   await page.goto('/home/?lang=en');
   const controls = page.locator('.cinema-controls');
-  await expect(controls).toHaveCSS('opacity', '1');
+  await expect(controls).toHaveCSS('opacity', '0.72');
   const bar = (await controls.boundingBox())!;
   expect(bar.width).toBeGreaterThan(800);
   expect(bar.height).toBe(30);
@@ -1221,6 +1237,11 @@ test('chapter controls stay visible at rest and service icons articulate with sc
     'rgb(255, 255, 255)',
   );
   await expect(controls.locator('.cinema-progress > span')).toHaveCSS('background-image', 'none');
+  await page.mouse.move(0, 0);
+  await expect(controls).toHaveCSS('opacity', '0.72');
+  await page.keyboard.press('Tab');
+  await controls.locator('[data-cinema-next]').focus();
+  await expect(controls).toHaveCSS('opacity', '1');
   await controls.locator('[data-cinema-next]').click();
   await expect(controls.locator('a').last()).toHaveCSS('color', 'rgb(255, 255, 255)');
   await page.goto('/services/?lang=en#grooming');

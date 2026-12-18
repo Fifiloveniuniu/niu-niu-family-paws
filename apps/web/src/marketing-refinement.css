@@ -1176,7 +1176,7 @@ body:has(.marketing-site) :is(.custom-select-options, .custom-date-options) {
   }
 }
 
-/* Keep chapter controls legible over every scene. */
+/* Tone down idle controls only on hover-capable devices. */
 .marketing-site .home-story.cinematic-story[data-cinema-enabled] .cinema-controls {
   background: #292a2d;
   border: 0;
@@ -1187,15 +1187,17 @@ body:has(.marketing-site) :is(.custom-select-options, .custom-date-options) {
   color: white;
   opacity: 1;
 }
-@media (prefers-reduced-motion: no-preference) {
-  .marketing-site .home-story.cinematic-story[data-cinema-enabled] .cinema-controls {
-    transition: background-color 180ms ease-out;
+@media (hover: hover) and (pointer: fine) {
+  .marketing-site
+    .home-story.cinematic-story[data-cinema-enabled]
+    .cinema-controls:not(:hover):not(:has(:focus-visible)) {
+    opacity: 0.72;
   }
 }
-.marketing-site
-  .home-story.cinematic-story[data-cinema-enabled]
-  .cinema-controls:is(:hover, :has(:focus-visible)) {
-  background: #575a60;
+@media (prefers-reduced-motion: no-preference) {
+  .marketing-site .home-story.cinematic-story[data-cinema-enabled] .cinema-controls {
+    transition: opacity 180ms ease-out;
+  }
 }
 .marketing-site .home-story[data-cinema-enabled] .cinema-controls :is(a, span),
 .marketing-site .home-story[data-cinema-enabled] .cinema-controls [data-scene-ink] {
