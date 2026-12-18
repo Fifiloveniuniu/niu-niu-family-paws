@@ -21,6 +21,11 @@ test('phone navigation retains language, exposes focused menus and opens page pa
     await page.goto('/home/?lang=' + lang);
     const toggle = page.locator('.marketing-menu-toggle');
     await toggle.click();
+    await expect(page.locator('#marketing-menu')).toHaveCSS(
+      'background-color',
+      'rgb(255, 255, 255)',
+    );
+    await expect(toggle).toHaveCSS('color', 'rgb(39, 104, 87)');
     const rows = await page
       .locator('.marketing-header nav > :is(a, .nav-dropdown)')
       .evaluateAll((items) => items.map((item) => item.getBoundingClientRect().toJSON()));
