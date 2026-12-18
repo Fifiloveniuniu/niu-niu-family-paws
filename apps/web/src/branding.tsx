@@ -429,6 +429,7 @@ export default function Branding() {
               </p>
               <div className="branding-assets">
                 {(Object.entries(files) as [Asset, string][])
+                  .filter(([kind]) => kind !== 'site:hero')
                   .filter(
                     ([kind]) =>
                       assetFilter === 'all' ||
