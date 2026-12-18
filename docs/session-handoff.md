@@ -1,3 +1,7 @@
+## Mobile menus and chapter controls — 2026-12-18
+
+[Workspace menu #378](https://github.com/Fifiloveniuniu/niu-niu-family-paws/pull/378) gives the Calendar menu an opaque background that follows the workspace theme and keeps account actions inside the scrollable panel. [Public menu #379](https://github.com/Fifiloveniuniu/niu-niu-family-paws/pull/379) uses a white dropdown panel and a soft green toggle highlight. Both passed GitHub validation and merged as a stack ending at `5fadba064ad4e71c06b392e0823cad3283eecb06`. Local headless Chrome verified Calendar profile navigation and English/Simplified Chinese Home navigation. The Home chapter controls also use heavier icons and a higher-contrast progress track that stays visible when idle.
+
 ## First-party marketing workspace — 2026-12-14
 
 The marketing stack adds route categories, combined/marketing/app analytics filters, campaign-source attribution, an acquisition table, bilingual social copy previews, and local image/video playback across channel frames. All collection stays on the existing Google Cloud stack. Recognized UTM sources are bucketed without saving their raw value or referrer URLs. Interest events are separate from confirmed bookings.
