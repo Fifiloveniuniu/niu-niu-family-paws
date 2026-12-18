@@ -12,9 +12,9 @@ import { PetPortrait } from './marketing-sections';
 import { GardenBlossom } from './garden-art';
 
 const heroPets = {
-  dog: '/images/marketing/niu-niu-dog-open-rings-draft.png',
-  cat: '/images/marketing/niu-niu-cat-open-rings-draft.png',
-  rabbit: '/images/marketing/niu-niu-rabbit-open-rings-draft.png',
+  dog: '/images/marketing/hero-dog.png',
+  cat: '/images/marketing/hero-cat.png',
+  rabbit: '/images/marketing/hero-rabbit.png',
 };
 type HeroPet = keyof typeof heroPets;
 
