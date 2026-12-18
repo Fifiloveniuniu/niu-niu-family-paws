@@ -1532,6 +1532,25 @@ test('gallery introductions and contact details center, and service pricing link
   }
 });
 
+test('the animated Home total fits inside its painted area on phones', async ({ page }) => {
+  for (const width of [320, 390]) {
+    await page.setViewportSize({ width, height: 844 });
+    await page.goto('/home/?lang=en#numbers');
+    const total = page.locator('.number-grid .live-number').first();
+    await expect(total).toHaveText('1,280');
+    await expect(total).toHaveAttribute('data-scene-ink', '');
+    const fits = await total.evaluate(async (element) => {
+      await document.fonts.ready;
+      const range = document.createRange();
+      range.selectNodeContents(element);
+      const text = range.getBoundingClientRect();
+      const box = element.getBoundingClientRect();
+      return text.left >= box.left && text.right <= box.right;
+    });
+    expect(fits).toBe(true);
+  }
+});
+
 test('care and metric cards have full borders, unique art and centered policy milestones', async ({
   page,
 }) => {
