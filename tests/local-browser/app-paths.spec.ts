@@ -45,6 +45,12 @@ async function sign(page: Page, path: string) {
   }, email);
 }
 
+test('Branding Assets omits the retired hero illustration', async ({ page }) => {
+  await sign(page, '/app/branding/assets/?lang=en');
+  await expect(page.getByText('Design system · arch', { exact: true })).toBeVisible();
+  await expect(page.getByText('Design system · hero', { exact: true })).toHaveCount(0);
+});
+
 test('app tabs and asset dialogs use paths with reload, history and scroll preserved', async ({
   page,
 }) => {
