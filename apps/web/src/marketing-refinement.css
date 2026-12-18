@@ -2243,9 +2243,12 @@ body:has(.marketing-site) :is(.custom-select-options, .custom-date-options) {
   }
   .marketing-site .home-story.cinematic-story .number-grid article {
     display: grid;
-    grid-template-columns: 40px 60px minmax(0, 1fr);
+    grid-template-columns: 40px 72px minmax(0, 1fr);
     gap: 12px;
     text-align: left;
+  }
+  .marketing-site .home-story.cinematic-story .number-grid .live-number {
+    font-size: min(28px, calc(140px / var(--number-digits, 2)));
   }
 }
 
