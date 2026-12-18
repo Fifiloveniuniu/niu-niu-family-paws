@@ -542,6 +542,11 @@ html[data-ui-style] header.marketing-header {
 html[data-ui-style] .marketing-header :is(.marketing-menu, .header-actions, .app-header-nav) {
   background: transparent;
 }
+@media (max-width: 1180px) {
+  html[data-ui-style] .marketing-header[data-app-header][data-menu-open] > .marketing-menu {
+    background: var(--md-surface-container-low);
+  }
+}
 html[data-ui-style] .marketing-header .app-header-nav {
   gap: 8px;
 }
