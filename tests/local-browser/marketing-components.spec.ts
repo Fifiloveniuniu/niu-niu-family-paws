@@ -226,10 +226,41 @@ test('the homepage uses the brand artwork and keeps all chapters readable with r
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
 
+test('hero pet artwork crossfades and late loads preserve the latest choice', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  let releaseCat: () => void = () => {};
+  const catReady = new Promise<void>((resolve) => (releaseCat = resolve));
+  await page.route('**/niu-niu-cat-open-rings-draft.png', async (route) => {
+    await catReady;
+    await route.continue();
+  });
+  await page.goto('/home/?lang=en');
+  const active = page.locator('.hero-pet-scene[data-active]');
+  const catImage = page.locator('.hero-scene-frame[src*="-cat-"]');
+  try {
+    await page.getByRole('button', { name: 'Cat', exact: true }).click();
+    await expect(active.locator('.hero-scene-frame')).toHaveAttribute('src', /-dog-/);
+    await page.getByRole('button', { name: 'Rabbit', exact: true }).click();
+    await expect(active.locator('.hero-scene-frame')).toHaveAttribute('src', /-rabbit-/);
+  } finally {
+    releaseCat();
+  }
+  await expect
+    .poll(() => catImage.evaluate((image: HTMLImageElement) => image.naturalWidth))
+    .toBeGreaterThan(0);
+  await expect(active.locator('.hero-scene-frame')).toHaveAttribute('src', /-rabbit-/);
+  await page.getByRole('button', { name: 'Cat', exact: true }).click();
+  await expect(active.locator('.hero-scene-frame')).toHaveAttribute('src', /-cat-/);
+  await expect(active).toHaveCSS('transition-duration', '0.28s, 0.28s');
+  await expect(active).toHaveCSS('opacity', '1');
+});
+
 test('hero artwork and orbit remain visible with reduced motion', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/home/?lang=en');
-  const scene = page.locator('.hero-scene-frame');
+  const artwork = page.locator('.hero-pet-scene[data-active]');
+  const scene = artwork.locator('.hero-scene-frame');
+  await expect(artwork).toHaveCSS('transition-duration', '0s');
   await expect(scene).toHaveAttribute('src', '/images/marketing/niu-niu-dog-open-rings-draft.png');
   await expect
     .poll(() => scene.evaluate((image: HTMLImageElement) => image.naturalWidth))

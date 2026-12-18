@@ -11,14 +11,21 @@ import StoryLandscape, { CareSymbol } from './story-landscape';
 import { PetPortrait } from './marketing-sections';
 import { GardenBlossom } from './garden-art';
 
+const heroPets = {
+  dog: '/images/marketing/niu-niu-dog-open-rings-draft.png',
+  cat: '/images/marketing/niu-niu-cat-open-rings-draft.png',
+  rabbit: '/images/marketing/niu-niu-rabbit-open-rings-draft.png',
+};
+type HeroPet = keyof typeof heroPets;
+
 export default function MarketingHome() {
   const { t, i18n } = useTranslation();
-  const [heroPet, setHeroPet] = useState<'dog' | 'cat' | 'rabbit'>('dog');
-  const heroPets = {
-    dog: '/images/marketing/niu-niu-dog-open-rings-draft.png',
-    cat: '/images/marketing/niu-niu-cat-open-rings-draft.png',
-    rabbit: '/images/marketing/niu-niu-rabbit-open-rings-draft.png',
-  };
+  const [heroScene, setHeroScene] = useState<{
+    selected: HeroPet;
+    displayed: HeroPet;
+    requested: HeroPet[];
+    loaded: HeroPet[];
+  }>({ selected: 'dog', displayed: 'dog', requested: ['dog'], loaded: ['dog'] });
   const chapters = [
     { anchor: 'main', label: t('home') },
     { anchor: 'services', label: t('services') },
@@ -93,13 +100,47 @@ export default function MarketingHome() {
                   ))}
                 </div>
                 <div className="world-dog human-groomer-hero">
-                  <img className="hero-scene-frame" src={heroPets[heroPet]} alt="" />
-                  <img
-                    className="human-groomer-hero-logo"
-                    data-pet={heroPet}
-                    src="/images/marketing/logo.png"
-                    alt=""
-                  />
+                  {heroScene.requested.map((pet) => (
+                    <div
+                      className="hero-pet-scene"
+                      data-active={heroScene.displayed === pet || undefined}
+                      key={pet}
+                    >
+                      <img
+                        className="hero-scene-frame"
+                        src={heroPets[pet]}
+                        width="1216"
+                        height="1294"
+                        alt=""
+                        onLoad={() =>
+                          setHeroScene((scene) =>
+                            scene.loaded.includes(pet)
+                              ? scene
+                              : {
+                                  ...scene,
+                                  loaded: [...scene.loaded, pet],
+                                  displayed: scene.selected === pet ? pet : scene.displayed,
+                                },
+                          )
+                        }
+                        onError={() =>
+                          setHeroScene((scene) => ({
+                            ...scene,
+                            selected: scene.selected === pet ? scene.displayed : scene.selected,
+                            requested: scene.requested.filter(
+                              (requested) => requested !== pet || requested === scene.displayed,
+                            ),
+                          }))
+                        }
+                      />
+                      <img
+                        className="human-groomer-hero-logo"
+                        data-pet={pet}
+                        src="/images/marketing/logo.png"
+                        alt=""
+                      />
+                    </div>
+                  ))}
                 </div>
                 <div
                   className="human-groomer-hero-choices"
@@ -110,10 +151,19 @@ export default function MarketingHome() {
                     <button
                       type="button"
                       key={pet}
-                      aria-pressed={heroPet === pet}
+                      aria-pressed={heroScene.selected === pet}
                       aria-label={uiText(`common.species.${pet}`, {}, i18n.language)}
                       title={uiText(`common.species.${pet}`, {}, i18n.language)}
-                      onClick={() => setHeroPet(pet)}
+                      onClick={() =>
+                        setHeroScene((scene) => ({
+                          ...scene,
+                          selected: pet,
+                          displayed: scene.loaded.includes(pet) ? pet : scene.displayed,
+                          requested: scene.requested.includes(pet)
+                            ? scene.requested
+                            : [...scene.requested, pet],
+                        }))
+                      }
                     >
                       <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
                         {pet === 'dog' && (
