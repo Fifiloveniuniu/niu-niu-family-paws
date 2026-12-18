@@ -11,6 +11,7 @@ const heroLastFrame = 59;
 const chapterHoldMs = 8000;
 const autoplayTransitionMs = 600;
 const manualTransitionMs = 800;
+const revealTint = brandRgb(tokens.colors.sand);
 function autoplayTransitionEase(progress: number) {
   if (progress <= 0 || progress >= 1) return clamp(progress);
   // Solve the x coordinate of cubic-bezier(0.87, 0, 0.13, 1) for the curve parameter.
@@ -466,7 +467,9 @@ export function installCinematicStory(story: HTMLElement) {
             hard: poses[paintedPanel].color[0] < 100,
           }).outer;
 
-    const windowColor = poses[paintedPanel].color;
+    // Accentuate the moving reveal without changing the settled chapter colors.
+    const tint = 0.8 * Math.sin(Math.PI * revealProgress);
+    const windowColor = interpolate(poses[paintedPanel].color, revealTint, tint);
     stage.style.backgroundImage = layers
       .map((layer, index) => {
         if (index === paintedPanel || layer.outer === 0)
