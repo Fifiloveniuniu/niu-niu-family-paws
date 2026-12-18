@@ -2,6 +2,30 @@
   top: 46%;
   translate: -50% -50%;
   width: 61.5%;
+  display: grid;
+}
+
+.hero-pet-scene {
+  position: relative;
+  grid-area: 1 / 1;
+  opacity: 0;
+}
+
+.hero-pet-scene[data-active] {
+  z-index: 1;
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-pet-scene {
+    transform: scale(0.985);
+    transition:
+      opacity 280ms ease,
+      transform 280ms ease;
+  }
+  .hero-pet-scene[data-active] {
+    transform: scale(1);
+  }
 }
 
 .human-groomer-hero-logo {
