@@ -424,16 +424,8 @@ export default function MarketingHome() {
             title={t('cinemaPrevious')}
             hidden
           >
-            <svg
-              viewBox="0 0 24 24"
-              aria-hidden="true"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2.5"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            >
-              <path d="m17 5-10 7 10 7" />
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
+              <path d="M5 5h2.5v14H5zM19 5v14L8 12z" />
             </svg>
           </a>
           <button
@@ -444,17 +436,9 @@ export default function MarketingHome() {
             aria-label={t('cinemaPlay')}
             title={t('cinemaPlay')}
           >
-            <svg
-              viewBox="0 0 24 24"
-              aria-hidden="true"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2.5"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            >
-              <path data-play-icon d="m7 5 10 7-10 7Z" />
-              <path data-pause-icon d="M7 5v14m10-14v14" />
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
+              <path data-play-icon d="M8 5v14l11-7z" />
+              <path data-pause-icon d="M6.5 5H10v14H6.5zM14 5h3.5v14H14z" />
             </svg>
           </button>
           <span className="cinema-count">
@@ -467,16 +451,8 @@ export default function MarketingHome() {
             <span />
           </span>
           <a href="#services" data-cinema-next aria-label={t('cinemaNext')} title={t('cinemaNext')}>
-            <svg
-              viewBox="0 0 24 24"
-              aria-hidden="true"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2.5"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            >
-              <path d="m7 5 10 7-10 7" />
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
+              <path d="M5 5v14l11-7zM16.5 5H19v14h-2.5z" />
             </svg>
           </a>
         </div>
