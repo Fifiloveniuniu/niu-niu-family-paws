@@ -281,7 +281,7 @@ export default function MarketingHome() {
               <path
                 d="M37 38q0-7 7-7t7 6q0 4-5 7-3 2-3 5m0 6h.01"
                 stroke="#914b35"
-                strokeWidth="2.5"
+                strokeWidth="1.8"
                 strokeLinecap="round"
               />
               <path
@@ -293,7 +293,7 @@ export default function MarketingHome() {
               <path
                 d="m185 99 6 6 11-13"
                 stroke="#42725a"
-                strokeWidth="2.5"
+                strokeWidth="1.8"
                 strokeLinecap="round"
                 strokeLinejoin="round"
               />
@@ -379,7 +379,7 @@ export default function MarketingHome() {
               aria-hidden="true"
               fill="none"
               stroke="currentColor"
-              strokeWidth="1.8"
+              strokeWidth="2.5"
               strokeLinecap="round"
               strokeLinejoin="round"
             >
@@ -399,7 +399,7 @@ export default function MarketingHome() {
               aria-hidden="true"
               fill="none"
               stroke="currentColor"
-              strokeWidth="1.8"
+              strokeWidth="2.5"
               strokeLinecap="round"
               strokeLinejoin="round"
             >
@@ -422,7 +422,7 @@ export default function MarketingHome() {
               aria-hidden="true"
               fill="none"
               stroke="currentColor"
-              strokeWidth="1.8"
+              strokeWidth="2.5"
               strokeLinecap="round"
               strokeLinejoin="round"
             >

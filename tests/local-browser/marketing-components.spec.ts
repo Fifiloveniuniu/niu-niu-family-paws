@@ -284,7 +284,7 @@ test('chapter autoplay starts on request and stops when paused or manually inter
   await expect(timer).toBeVisible();
   await expect(timer).toHaveText('0:08');
   await page.mouse.move(0, 0);
-  await expect(controls).toHaveCSS('opacity', '0.24');
+  await expect(controls).toHaveCSS('opacity', '1');
   await controls.locator('[data-cinema-next]').focus();
   await page.keyboard.press('Escape');
   await expect(timer).toBeVisible();
@@ -1128,17 +1128,22 @@ test('pricing row artwork stays visible before its labels on desktop and phones'
   }
 });
 
-test('chapter controls stay quiet at rest and service icons articulate with scroll', async ({
+test('chapter controls stay visible at rest and service icons articulate with scroll', async ({
   page,
 }) => {
   await page.setViewportSize({ width: 1440, height: 1000 });
   await page.goto('/home/?lang=en');
   const controls = page.locator('.cinema-controls');
-  await expect(controls).toHaveCSS('opacity', '0.24');
+  await expect(controls).toHaveCSS('opacity', '1');
   const bar = (await controls.boundingBox())!;
   expect(bar.width).toBeGreaterThan(800);
   expect(bar.height).toBe(30);
   await expect(controls).toHaveCSS('border-top-width', '0px');
+  await expect(controls.locator('[data-cinema-autoplay] svg')).toHaveAttribute(
+    'stroke-width',
+    '2.5',
+  );
+  await expect(controls.locator('.cinema-progress')).toHaveCSS('height', '5px');
   const track = (await controls.locator('.cinema-progress').boundingBox())!;
   expect(Math.abs(track.x + track.width / 2 - (bar.x + bar.width / 2))).toBeLessThan(1);
   await controls.hover();
