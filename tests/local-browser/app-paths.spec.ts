@@ -149,3 +149,32 @@ test('Pricing and Balances tabs use paths and survive refresh and browser histor
   await page.goForward();
   await expect(page).toHaveURL(/\/app\/balances\/current\/\?lang=en$/);
 });
+
+test('the mobile Calendar menu covers the workspace and keeps account links reachable', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 568 });
+  await sign(page, '/app/calendar/?lang=en');
+  const header = page.locator('header[data-app-header]');
+  const toggle = header.getByRole('button', { name: 'Menu', exact: true });
+  const menu = header.locator('#marketing-menu');
+  const calendar = menu.getByRole('link', { name: 'Calendar', exact: true });
+  const account = menu.locator('.hc-account-menu');
+
+  await expect(menu).toBeHidden();
+  await toggle.click();
+  await expect(calendar).toHaveAttribute('aria-current', 'page');
+  await expect(menu).toHaveCSS(
+    'background-color',
+    await header.evaluate((element) => getComputedStyle(element).backgroundColor),
+  );
+  await account.locator('summary').click();
+  const profile = account.getByRole('link', { name: 'My profile' });
+  await expect(profile).toBeVisible();
+  await expect(account.locator(':scope > div')).toHaveCSS('position', 'static');
+  await profile.scrollIntoViewIfNeeded();
+  await expect(profile).toBeInViewport({ ratio: 1 });
+  await profile.click();
+  await expect(page).toHaveURL(/\/app\/account\/profile\//);
+  await expect(menu).toBeHidden();
+});

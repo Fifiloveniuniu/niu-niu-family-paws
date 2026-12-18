@@ -3573,6 +3573,17 @@
   margin: 0;
   font: inherit;
 }
+@media (max-width: 1180px) {
+  .hc .marketing-header .hc-account-menu {
+    display: block;
+  }
+  .hc .marketing-header .hc-account-menu > div {
+    position: static;
+    width: 100%;
+    max-width: none;
+    margin-top: 8px;
+  }
+}
 
 /* The shared header owns the only app navigation. */
 .hc-body {
