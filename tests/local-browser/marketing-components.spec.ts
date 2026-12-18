@@ -309,6 +309,8 @@ test('chapter autoplay starts on request and stops when paused or manually inter
   await expect(timer).toBeHidden();
   await controls.getByRole('button', { name: 'Play chapters' }).click();
   await expect(controls.getByRole('button', { name: 'Pause chapters' })).toBeVisible();
+  await expect(controls.locator('[data-pause-icon]')).toBeVisible();
+  await expect(controls.locator('[data-play-icon]')).toBeHidden();
   await expect(timer).toBeVisible();
   await expect(timer).toHaveText('0:08');
   await page.mouse.move(0, 0);
@@ -1204,10 +1206,10 @@ test('chapter controls stay visible at rest and service icons articulate with sc
   expect(bar.width).toBeGreaterThan(800);
   expect(bar.height).toBe(30);
   await expect(controls).toHaveCSS('border-top-width', '0px');
-  await expect(controls.locator('[data-cinema-autoplay] svg')).toHaveAttribute(
-    'stroke-width',
-    '2.5',
-  );
+  for (const icon of await controls.locator('svg').all()) {
+    await expect(icon).toHaveAttribute('fill', 'currentColor');
+    await expect(icon).toHaveCSS('stroke', 'none');
+  }
   await expect(controls.locator('.cinema-progress')).toHaveCSS('height', '5px');
   const track = (await controls.locator('.cinema-progress').boundingBox())!;
   expect(Math.abs(track.x + track.width / 2 - (bar.x + bar.width / 2))).toBeLessThan(1);
