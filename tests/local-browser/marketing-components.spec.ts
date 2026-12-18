@@ -1128,6 +1128,43 @@ test('pricing row artwork stays visible before its labels on desktop and phones'
   }
 });
 
+test('the chapter reveal adds a tint and settles back to the original color', async ({ page }) => {
+  for (const width of [390, 1440]) {
+    await page.setViewportSize({ width, height: 950 });
+    await page.goto('/home/?lang=en');
+    const story = page.locator('[data-cinema-enabled]');
+    await expect(story).toHaveAttribute('data-active-chapter', '0');
+    const sample = (chapter: number) =>
+      story.evaluate(async (element, chapter) => {
+        const stage = element.querySelector<HTMLElement>('.cinematic-stage')!;
+        const layer = stage.querySelector<HTMLElement>('.chapter-window')!;
+        const headerHeight = document
+          .querySelector('.marketing-header')!
+          .getBoundingClientRect().height;
+        scrollTo({
+          top:
+            element.getBoundingClientRect().top +
+            scrollY -
+            headerHeight +
+            ((element.clientHeight - stage.clientHeight) * chapter) / 8,
+          behavior: 'instant',
+        });
+        await new Promise<void>((resolve) =>
+          requestAnimationFrame(() => requestAnimationFrame(() => resolve())),
+        );
+        return {
+          color: layer.style.backgroundColor,
+          progress: Number(layer.style.getPropertyValue('--scene-progress')),
+        };
+      }, chapter);
+    const expanding = await sample(7.75);
+    expect(expanding.progress).toBeGreaterThan(0);
+    expect(expanding.progress).toBeLessThan(1);
+    expect(expanding.color).not.toBe('rgb(250, 249, 246)');
+    expect(await sample(8)).toEqual({ color: 'rgb(250, 249, 246)', progress: 1 });
+  }
+});
+
 test('chapter controls stay visible at rest and service icons articulate with scroll', async ({
   page,
 }) => {
